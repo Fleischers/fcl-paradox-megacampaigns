@@ -1,5 +1,5 @@
 k_armenia={
-	476.1.7 = { liege = e_greater_armenia }
+	476.1.7 = { liege = e_armenia }
 	890.1.1 = { liege = 0 }
 }
 d_greater_armenia={

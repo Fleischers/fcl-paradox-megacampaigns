@@ -1,4 +1,4 @@
-﻿d_cult_of_humban={
+d_cult_of_humban={
 	1.1.1 = { government = theocracy_government }
 }
 h_western_roman_empire={
@@ -61,7 +61,7 @@ e_roman_prefecture_scandia={
 e_roman_prefecture_arabia={
 	890.1.1 = { liege = 0 }
 }
-e_greater_armenia={
+e_roman_prefecture_persia={
 	890.1.1 = { liege = 0 }
 }
 e_roman_prefecture_sarmatia={
