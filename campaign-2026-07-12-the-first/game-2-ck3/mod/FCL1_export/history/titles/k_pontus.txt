@@ -1,6 +1,6 @@
 k_pontus={
-	476.1.7 = { liege = e_greater_armenia }
-	457.6.22 = { government = feudal_government holder = imperator238510 liege = e_greater_armenia succession_laws = { partition_succession_law } }
+	476.1.7 = { liege = e_armenia }
+	457.6.22 = { government = feudal_government holder = imperator238510 liege = e_armenia succession_laws = { partition_succession_law } }
 	514.6.20 = { holder = irtock3_imperator238510_successor_0 }
 	570.6.20 = { holder = irtock3_imperator238510_successor_1 }
 	622.6.20 = { holder = irtock3_imperator238510_successor_2 }
