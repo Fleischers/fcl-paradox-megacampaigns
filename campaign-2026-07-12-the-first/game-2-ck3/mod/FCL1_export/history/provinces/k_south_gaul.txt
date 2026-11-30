@@ -26,7 +26,7 @@
 	holding = city_holding
 }
 2017={
-	culture = gallic
+	culture = etruscan
 	faith = hellenic_pagan
 	holding = castle_holding
 }
@@ -222,7 +222,7 @@
 	holding = castle_holding
 }
 2226={
-	culture = gallic
+	culture = etruscan
 	faith = gallic_celtic
 	holding = tribal_holding
 }
