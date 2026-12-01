@@ -1,4 +1,4 @@
-﻿@correct_culture_primary_score=100
+@correct_culture_primary_score=100
 @better_than_the_alternatives_score=50
 @always_primary_score=1000
 @never_primary_score=-1000
@@ -4495,6 +4495,487 @@ e_roman_prefecture_orientis = {
 	can_create = { always = no }
 	de_jure_drift_disabled = yes
 	can_be_named_after_dynasty = no
+	k_thessalonika = {
+		capital = c_byzantion
+		color = { 19 48 175 }
+		d_thrace = {
+			capital = c_byzantion
+			color = { 180 25 100 }
+			c_byzantion = {
+				color = { 180 35 110 }
+				b_constantinople = {
+					color = { 180 25 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_turkish = cn_konstantiniyye
+					}
+					province = 496
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_kalliopolis = {
+				color = { 185 10 80 }
+				b_kalliopolis = {
+					color = { 185 10 80 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 495
+				}
+				b_ainos = {
+					color = { 185 10 80 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3766
+				}
+				b_kypsela = {
+					color = { 185 10 80 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3765
+				}
+				b_raidestos = {
+					color = { 185 10 80 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3764
+				}
+				b_chariopolis = {
+					color = { 185 10 80 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3763
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_brysis = {
+				color = { 170 55 90 }
+				b_brysis = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 497
+				}
+				b_arkadiopolis = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3760
+				}
+				b_selymbria = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3761
+				}
+				b_herakleiaperinthos = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3762
+				}
+				b_bizye = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3759
+				}
+				b_salmydessus = {
+					color = { 170 55 90 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3758
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		d_strymon = {
+			capital = c_mosynopolis
+			color = { 49 43 135 }
+			c_mosynopolis = {
+				color = { 39 53 135 }
+				b_mosynopolis = {
+					color = { 49 43 135 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 492
+				}
+				b_xanthia = {
+					color = { 49 43 135 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3767
+				}
+				b_traianopolis = {
+					color = { 49 43 135 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3768
+				}
+				b_thasos = {
+					color = { 49 43 135 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3769
+				}
+				b_rodopi = {
+					color = { 49 43 135 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3554
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_serres = {
+				color = { 70 35 130 }
+				b_serres = {
+					color = { 70 35 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3771
+				}
+				b_siderokastron = {
+					color = { 70 35 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3770
+				}
+				b_drama = {
+					color = { 70 35 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3772
+				}
+				b_kavala = {
+					color = { 70 35 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3773
+				}
+				b_chrysopolis = {
+					color = { 70 35 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3774
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+
+		d_thessalonika = {
+			capital = c_thessalonika
+			color = { 189 19 130 }
+			c_thessalonika = {
+				color = { 189 19 130 }
+				b_thessaloniki = {
+					color = { 189 19 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 490
+				}
+				b_gynaikokastron = {
+					color = { 189 19 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3778
+				}
+				b_langades = {
+					color = { 189 19 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3779
+				}
+				b_mavrouda = {
+					color = { 189 19 130 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3780
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_chalkidike = {
+				color = { 165 30 170 }
+				b_polygyros = {
+					color = { 165 30 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 491
+				}
+				b_rendina = {
+					color = { 165 30 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3775
+				}
+				b_kassandreia = {
+					color = { 165 30 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3777
+				}
+				b_ierrisos = {
+					color = { 165 30 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3776
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_veria = {
+				color = { 220 50 170 }
+				b_veria = {
+					color = { 220 50 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3784
+				}
+				b_maglen = {
+					color = { 220 50 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3781
+				}
+				b_sthlanitza = {
+					color = { 220 50 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3782
+				}
+				b_voden = {
+					color = { 220 50 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3783
+				}
+				b_kalyvia = {
+					color = { 220 50 170 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3785
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		d_thessaly = {
+			capital = c_thessalia
+			color = { 170 30 165 }
+			c_thessalia = {
+				color = { 170 30 165 }
+				b_larissa = {
+					color = { 170 30 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 489
+				}
+				b_platamon = {
+					color = { 170 30 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3786
+				}
+				b_servia = {
+					color = { 170 30 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3787
+				}
+				b_elasson = {
+					color = { 170 30 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3788
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_demetrias = {
+				color = { 205 35 165 }
+				b_demetrias = {
+					color = { 205 35 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 488
+				}
+				b_velestino = {
+					color = { 205 35 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3789
+				}
+				b_halmyros = {
+					color = { 205 35 165 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3790
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_neopatras = {
+				color = { 185 60 150 }
+				b_neopatras = {
+					color = { 185 60 150 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3793
+				}
+				b_domokos = {
+					color = { 185 60 150 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3791
+				}
+				b_gardikia = {
+					color = { 185 60 150 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3792
+				}
+				b_zetouni = {
+					color = { 185 60 150 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3794
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_thessaliotis = {
+				color = { 155 30 210 }
+				b_trikala = {
+					color = { 155 30 210 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3797
+				}
+				b_grevena = {
+					color = { 155 30 210 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3795
+				}
+				b_stagoi = {
+					color = { 155 30 210 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3796
+				}
+				b_pharsalos = {
+					color = { 155 30 210 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3570
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+		ai_primary_priority = {
+			if = {
+				limit = {
+					culture = culture:greek
+				}
+				add = @correct_culture_primary_score
+			}
+			if = {
+				limit = {
+					NOT = { culture = culture:greek }
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_byzantine
+							has_cultural_pillar = heritage_caucasian
+						}
+					}
+				}
+				add = @better_than_the_alternatives_score
+			}
+		}
+	}
 }
 e_roman_prefecture_illyrici = {
 	capital = c_szerem
@@ -11347,49 +11828,6 @@ e_britannia = {
 				name_list_breton = cn_circinn
 			}
 		}
-		d_the_isles = {
-			capital = c_isle_of_man
-			color = { 180 90 0 }
-			c_isle_of_man = {
-				color = { 180 90 0 }
-				b_castletown = {
-					color = { 180 90 0 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_holmatun
-						name_list_norwegian = cn_holmatun
-					}
-					province = 1698
-				}
-				b_ramsey = {
-					color = { 180 90 0 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_hramsa
-						name_list_norwegian = cn_hramsa
-					}
-					province = 1699
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_mon
-					name_list_norwegian = cn_mon
-				}
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_norse = cn_mon
-				name_list_norwegian = cn_mon
-			}
-		}
 		d_galloway = {
 			capital = c_lennox
 			color = { 230 120 65 }
@@ -12822,6 +13260,128 @@ e_britannia = {
 	k_mann_the_isles = {
 		capital = c_isle_of_man
 		color = { 124 59 8 }
+		d_the_isles = {
+			capital = c_isle_of_man
+			color = { 180 90 0 }
+			c_isle_of_man = {
+				color = { 180 90 0 }
+				b_castletown = {
+					color = { 180 90 0 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_holmatun
+						name_list_norwegian = cn_holmatun
+					}
+					province = 1698
+				}
+				b_ramsey = {
+					color = { 180 90 0 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_hramsa
+						name_list_norwegian = cn_hramsa
+					}
+					province = 1699
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_mon
+					name_list_norwegian = cn_mon
+				}
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_norse = cn_mon
+				name_list_norwegian = cn_mon
+			}
+		}
+		d_northern_isles = {
+			capital = c_orkney
+			color = { 195 75 75 }
+			c_orkney = {
+				color = { 195 75 75 }
+				b_kirkwall = {
+					color = { 195 75 75 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norwegian = cn_kirkuvag
+						name_list_danish = cn_kyrkovik
+						name_list_swedish = cn_kyrkovik
+						name_list_norse = cn_kirkuvag
+						name_list_pictish = cn_icluasctreh
+						name_list_welsh = cn_eglwystref
+						name_list_irish = cn_baile_na_h_eaglais
+					}
+					province = 8
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_orkneyjar
+					name_list_norwegian = cn_orkneyjar
+				}
+			}
+			c_faereyar = {
+				color = { 200 70 70 }
+				b_torshavn = {
+					color = { 200 70 70 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_torshavn
+						name_list_pictish = cn_pirth_taran
+						name_list_welsh = cn_porth_taran
+						name_list_irish = cn_port_turenn
+					}
+					province = 6
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_shetland = {
+				color = { 205 65 65 }
+				b_scalloway = {
+					color = { 205 65 65 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_skalavagr
+						name_list_norwegian = cn_skalavagr
+						name_list_pictish = cn_bachuuon_maurt
+						name_list_welsh = cn_bachwyon_mawrty
+						name_list_irish = cn_batin_mortaigh
+					}
+					province = 7
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_hjaltland
+					name_list_norwegian = cn_hjaltland
+				}
+			}
+			landless = no
+			definite_form = yes
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_norse = cn_nordreyjar
+			}
+		}
 		landless = no
 		definite_form = no
 		ruler_uses_title_name = no
@@ -19281,210 +19841,10 @@ e_byzantium = {
 		definite_form = no
 		ruler_uses_title_name = no
 	}
-	k_thessalonika = {
-		capital = c_byzantion
-		color = { 19 48 175 }
-		d_thrace = {
-			capital = c_byzantion
-			color = { 180 25 100 }
-			c_byzantion = {
-				color = { 180 35 110 }
-				b_constantinople = {
-					color = { 180 25 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_turkish = cn_konstantiniyye
-					}
-					province = 496
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_kalliopolis = {
-				color = { 185 10 80 }
-				b_kalliopolis = {
-					color = { 185 10 80 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 495
-				}
-				b_ainos = {
-					color = { 185 10 80 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3766
-				}
-				b_kypsela = {
-					color = { 185 10 80 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3765
-				}
-				b_raidestos = {
-					color = { 185 10 80 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3764
-				}
-				b_chariopolis = {
-					color = { 185 10 80 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3763
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_brysis = {
-				color = { 170 55 90 }
-				b_brysis = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 497
-				}
-				b_arkadiopolis = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3760
-				}
-				b_selymbria = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3761
-				}
-				b_herakleiaperinthos = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3762
-				}
-				b_bizye = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3759
-				}
-				b_salmydessus = {
-					color = { 170 55 90 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3758
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_strymon = {
-			capital = c_mosynopolis
-			color = { 49 43 135 }
-			c_mosynopolis = {
-				color = { 39 53 135 }
-				b_mosynopolis = {
-					color = { 49 43 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 492
-				}
-				b_xanthia = {
-					color = { 49 43 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3767
-				}
-				b_traianopolis = {
-					color = { 49 43 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3768
-				}
-				b_thasos = {
-					color = { 49 43 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3769
-				}
-				b_rodopi = {
-					color = { 49 43 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3554
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_serres = {
-				color = { 70 35 130 }
-				b_serres = {
-					color = { 70 35 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3771
-				}
-				b_siderokastron = {
-					color = { 70 35 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3770
-				}
-				b_drama = {
-					color = { 70 35 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3772
-				}
-				b_kavala = {
-					color = { 70 35 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3773
-				}
-				b_chrysopolis = {
-					color = { 70 35 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3774
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
+
+	k_aegean_islands = {
+		capital = c_naxos
+		color = { 220 30 75 }
 		d_aegean_islands = {
 			capital = c_naxos
 			color = { 220 30 75 }
@@ -19517,47 +19877,6 @@ e_byzantium = {
 					definite_form = no
 					ruler_uses_title_name = no
 					province = 3756
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_abydos = {
-				color = { 175 20 100 }
-				b_abydos = {
-					color = { 175 20 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 744
-				}
-				b_lampsakos = {
-					color = { 175 20 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3749
-				}
-				b_ilion = {
-					color = { 175 20 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3750
-				}
-				b_alexandriatroas = {
-					color = { 175 20 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3751
-				}
-				b_pagaea = {
-					color = { 175 20 100 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3748
 				}
 				landless = no
 				definite_form = no
@@ -19648,282 +19967,11 @@ e_byzantium = {
 			definite_form = no
 			ruler_uses_title_name = no
 		}
-		d_thessalonika = {
-			capital = c_thessalonika
-			color = { 189 19 130 }
-			c_thessalonika = {
-				color = { 189 19 130 }
-				b_thessaloniki = {
-					color = { 189 19 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 490
-				}
-				b_gynaikokastron = {
-					color = { 189 19 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3778
-				}
-				b_langades = {
-					color = { 189 19 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3779
-				}
-				b_mavrouda = {
-					color = { 189 19 130 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3780
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_chalkidike = {
-				color = { 165 30 170 }
-				b_polygyros = {
-					color = { 165 30 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 491
-				}
-				b_rendina = {
-					color = { 165 30 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3775
-				}
-				b_kassandreia = {
-					color = { 165 30 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3777
-				}
-				b_ierrisos = {
-					color = { 165 30 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3776
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_veria = {
-				color = { 220 50 170 }
-				b_veria = {
-					color = { 220 50 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3784
-				}
-				b_maglen = {
-					color = { 220 50 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3781
-				}
-				b_sthlanitza = {
-					color = { 220 50 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3782
-				}
-				b_voden = {
-					color = { 220 50 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3783
-				}
-				b_kalyvia = {
-					color = { 220 50 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3785
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_thessaly = {
-			capital = c_thessalia
-			color = { 170 30 165 }
-			c_thessalia = {
-				color = { 170 30 165 }
-				b_larissa = {
-					color = { 170 30 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 489
-				}
-				b_platamon = {
-					color = { 170 30 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3786
-				}
-				b_servia = {
-					color = { 170 30 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3787
-				}
-				b_elasson = {
-					color = { 170 30 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3788
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_demetrias = {
-				color = { 205 35 165 }
-				b_demetrias = {
-					color = { 205 35 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 488
-				}
-				b_velestino = {
-					color = { 205 35 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3789
-				}
-				b_halmyros = {
-					color = { 205 35 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3790
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_neopatras = {
-				color = { 185 60 150 }
-				b_neopatras = {
-					color = { 185 60 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3793
-				}
-				b_domokos = {
-					color = { 185 60 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3791
-				}
-				b_gardikia = {
-					color = { 185 60 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3792
-				}
-				b_zetouni = {
-					color = { 185 60 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3794
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_thessaliotis = {
-				color = { 155 30 210 }
-				b_trikala = {
-					color = { 155 30 210 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3797
-				}
-				b_grevena = {
-					color = { 155 30 210 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3795
-				}
-				b_stagoi = {
-					color = { 155 30 210 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3796
-				}
-				b_pharsalos = {
-					color = { 155 30 210 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 3570
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
 		landless = no
 		definite_form = no
 		ruler_uses_title_name = no
-		ai_primary_priority = {
-			if = {
-				limit = {
-					culture = culture:greek
-				}
-				add = @correct_culture_primary_score
-			}
-			if = {
-				limit = {
-					NOT = { culture = culture:greek }
-					culture = {
-						OR = {
-							has_cultural_pillar = heritage_byzantine
-							has_cultural_pillar = heritage_caucasian
-						}
-					}
-				}
-				add = @better_than_the_alternatives_score
-			}
-		}
 	}
+
 	k_epirus = {
 		capital = c_nicopolis
 		color = { 139 68 114 }
@@ -20634,6 +20682,130 @@ e_byzantium = {
 			name_list_italian = cn_candia
 		}
 	}
+	k_cyprus = {
+		capital = c_nicosia
+		color = { 215 215 20 }
+		d_cyprus = {
+			capital = c_nicosia
+			color = { 215 215 20 }
+			c_nicosia = {
+				color = { 200 200 20 }
+				b_nicosia = {
+					color = { 200 200 20 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_turkish = cn_lefkosa
+					}
+					province = 5681
+				}
+				b_limisol = {
+					color = { 200 200 20 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_turkish = cn_leymosun
+					}
+					province = 756
+				}
+				b_paphos = {
+					color = { 200 200 20 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_turkish = cn_baf
+					}
+					province = 5682
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_turkish = cn_lefkosa
+				}
+			}
+			c_famagusta = {
+				color = { 180 180 25 }
+				b_famagusta = {
+					color = { 180 180 25 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_turkish = cn_magusa
+					}
+					province = 757
+				}
+				b_cerynia = {
+					color = { 180 180 25 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_greek = cn_kyrenia
+						name_list_turkish = cn_girne
+					}
+					province = 5679
+				}
+				b_soli_CYP = {
+					color = { 180 180 25 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 5680
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_turkish = cn_magusa
+				}
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_turkish = cn_kibris
+			}
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+		ai_primary_priority = {
+			if = {
+				limit = {
+					culture = culture:greek
+				}
+				add = @correct_culture_primary_score
+			}
+			if = {
+				limit = {
+					NOT = { culture = culture:greek }
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_byzantine
+							has_cultural_pillar = heritage_caucasian
+						}
+					}
+				}
+				add = @better_than_the_alternatives_score
+			}
+		}
+		can_create = {
+			trigger_if = {
+				limit = {
+					is_ai = yes
+				}
+				faith = { religion_tag = christianity_religion }
+			}
+		}
+		cultural_names = {
+			name_list_turkish = cn_kibris
+		}
+	}
 	k_bosnia = {
 		capital = c_rama
 		color = { 16 125 74 }
@@ -20992,6 +21164,47 @@ e_byzantium = {
 				cultural_names = {
 					name_list_turkish = cn_aiolis
 				}
+			}
+			c_abydos = {
+				color = { 175 20 100 }
+				b_abydos = {
+					color = { 175 20 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 744
+				}
+				b_lampsakos = {
+					color = { 175 20 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3749
+				}
+				b_ilion = {
+					color = { 175 20 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3750
+				}
+				b_alexandriatroas = {
+					color = { 175 20 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3751
+				}
+				b_pagaea = {
+					color = { 175 20 100 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					province = 3748
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
 			}
 			landless = no
 			definite_form = no
@@ -23531,44 +23744,6 @@ k_bulgaria = {
 				add = @correct_culture_primary_score
 			}
 		}
-}
-k_cyprus = {
-	capital = c_nicosia
-	color = { 215 215 20 }
-	landless = no
-	definite_form = no
-	ruler_uses_title_name = no
-	ai_primary_priority = {
-			if = {
-				limit = {
-					culture = culture:greek
-				}
-				add = @correct_culture_primary_score
-			}
-			if = {
-				limit = {
-					NOT = { culture = culture:greek }
-					culture = {
-						OR = {
-							has_cultural_pillar = heritage_byzantine
-							has_cultural_pillar = heritage_caucasian
-						}
-					}
-				}
-				add = @better_than_the_alternatives_score
-			}
-		}
-	can_create = {
-			trigger_if = {
-				limit = {
-					is_ai = yes
-				}
-				faith = { religion_tag = christianity_religion }
-			}
-		}
-	cultural_names = {
-		name_list_turkish = cn_kibris
-	}
 }
 k_sicily = {
 	capital = c_palermo
@@ -26647,85 +26822,6 @@ e_scandinavia = {
 			cultural_names = {
 				name_list_norse = cn_island
 				name_list_norwegian = cn_island
-			}
-		}
-		d_northern_isles = {
-			capital = c_orkney
-			color = { 195 75 75 }
-			c_orkney = {
-				color = { 195 75 75 }
-				b_kirkwall = {
-					color = { 195 75 75 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norwegian = cn_kirkuvag
-						name_list_danish = cn_kyrkovik
-						name_list_swedish = cn_kyrkovik
-						name_list_norse = cn_kirkuvag
-						name_list_pictish = cn_icluasctreh
-						name_list_welsh = cn_eglwystref
-						name_list_irish = cn_baile_na_h_eaglais
-					}
-					province = 8
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_orkneyjar
-					name_list_norwegian = cn_orkneyjar
-				}
-			}
-			c_faereyar = {
-				color = { 200 70 70 }
-				b_torshavn = {
-					color = { 200 70 70 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_torshavn
-						name_list_pictish = cn_pirth_taran
-						name_list_welsh = cn_porth_taran
-						name_list_irish = cn_port_turenn
-					}
-					province = 6
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_shetland = {
-				color = { 205 65 65 }
-				b_scalloway = {
-					color = { 205 65 65 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_skalavagr
-						name_list_norwegian = cn_skalavagr
-						name_list_pictish = cn_bachuuon_maurt
-						name_list_welsh = cn_bachwyon_mawrty
-						name_list_irish = cn_batin_mortaigh
-					}
-					province = 7
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_hjaltland
-					name_list_norwegian = cn_hjaltland
-				}
-			}
-			landless = no
-			definite_form = yes
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_norse = cn_nordreyjar
 			}
 		}
 		d_jamtland = {
@@ -131307,92 +131403,6 @@ e_egypte = {
 			landless = no
 			definite_form = no
 			ruler_uses_title_name = no
-		}
-		d_cyprus = {
-			capital = c_nicosia
-			color = { 215 215 20 }
-			c_nicosia = {
-				color = { 200 200 20 }
-				b_nicosia = {
-					color = { 200 200 20 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_turkish = cn_lefkosa
-					}
-					province = 5681
-				}
-				b_limisol = {
-					color = { 200 200 20 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_turkish = cn_leymosun
-					}
-					province = 756
-				}
-				b_paphos = {
-					color = { 200 200 20 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_turkish = cn_baf
-					}
-					province = 5682
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_turkish = cn_lefkosa
-				}
-			}
-			c_famagusta = {
-				color = { 180 180 25 }
-				b_famagusta = {
-					color = { 180 180 25 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_turkish = cn_magusa
-					}
-					province = 757
-				}
-				b_cerynia = {
-					color = { 180 180 25 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_greek = cn_kyrenia
-						name_list_turkish = cn_girne
-					}
-					province = 5679
-				}
-				b_soli_CYP = {
-					color = { 180 180 25 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 5680
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_turkish = cn_magusa
-				}
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_turkish = cn_kibris
-			}
 		}
 		landless = no
 		definite_form = no

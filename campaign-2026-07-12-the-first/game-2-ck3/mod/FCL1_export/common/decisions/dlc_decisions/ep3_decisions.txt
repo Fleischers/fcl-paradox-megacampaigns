@@ -400,7 +400,6 @@ retake_eastern_provinces_decision = {
 	selection_tooltip = retake_eastern_provinces_decision_tooltip
 	decision_group_type = roman
 	is_shown = {
-		always = no		# IRToCK3: Prevents the decision from being available since it doesn't really make sense given the new history of the world. Removing this line here will add it back in as normal
 		has_ep3_dlc_trigger = yes
 		has_title = title:e_byzantium
 		NOT = {

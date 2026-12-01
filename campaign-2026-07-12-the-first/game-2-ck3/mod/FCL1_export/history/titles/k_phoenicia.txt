@@ -5,7 +5,7 @@ d_antioch={
 	890.1.1 = { liege = 0 }
 }
 d_cyprus={
-	890.1.1 = { liege = 0 }
+	890.1.1 = { liege = k_cyprus }
 }
 d_lebanon={
 	890.1.1 = { liege = 0 }
