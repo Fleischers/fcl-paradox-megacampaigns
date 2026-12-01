@@ -1254,6 +1254,7 @@ form_holy_roman_empire_from_germania_decision = {
 	}
 	desc = form_holy_roman_empire_from_germania_decision_desc
 	selection_tooltip = form_holy_roman_empire_from_germania_decision_tooltip
+	confirm_text = form_holy_roman_empire_from_germania_decision_confirm
 	decision_group_type = major
 
 	ai_check_interval_by_tier = {
