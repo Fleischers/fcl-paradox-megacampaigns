@@ -27,7 +27,9 @@ produces the user's actual in-game result before editing.
 
 1. **Resolve the requested IDs.** Search for the kingdom, duchy, and intended
    parent in the final converted mod. Confirm each title exists; do not infer
-   IDs from their localized names.
+   IDs from their localized names. If a displayed name does not match an ID,
+   check the title's `cultural_names` and the matching base-game title
+   localization before assuming the title is missing or creating a new ID.
 2. **Inspect the static tree.** In
    `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_export/common/landed_titles/`,
    locate the title definitions and their nesting. Check county-to-duchy

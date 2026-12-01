@@ -11828,49 +11828,6 @@ e_britannia = {
 				name_list_breton = cn_circinn
 			}
 		}
-		d_the_isles = {
-			capital = c_isle_of_man
-			color = { 180 90 0 }
-			c_isle_of_man = {
-				color = { 180 90 0 }
-				b_castletown = {
-					color = { 180 90 0 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_holmatun
-						name_list_norwegian = cn_holmatun
-					}
-					province = 1698
-				}
-				b_ramsey = {
-					color = { 180 90 0 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_hramsa
-						name_list_norwegian = cn_hramsa
-					}
-					province = 1699
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_mon
-					name_list_norwegian = cn_mon
-				}
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_norse = cn_mon
-				name_list_norwegian = cn_mon
-			}
-		}
 		d_galloway = {
 			capital = c_lennox
 			color = { 230 120 65 }
@@ -13303,6 +13260,128 @@ e_britannia = {
 	k_mann_the_isles = {
 		capital = c_isle_of_man
 		color = { 124 59 8 }
+		d_the_isles = {
+			capital = c_isle_of_man
+			color = { 180 90 0 }
+			c_isle_of_man = {
+				color = { 180 90 0 }
+				b_castletown = {
+					color = { 180 90 0 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_holmatun
+						name_list_norwegian = cn_holmatun
+					}
+					province = 1698
+				}
+				b_ramsey = {
+					color = { 180 90 0 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_hramsa
+						name_list_norwegian = cn_hramsa
+					}
+					province = 1699
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_mon
+					name_list_norwegian = cn_mon
+				}
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_norse = cn_mon
+				name_list_norwegian = cn_mon
+			}
+		}
+		d_northern_isles = {
+			capital = c_orkney
+			color = { 195 75 75 }
+			c_orkney = {
+				color = { 195 75 75 }
+				b_kirkwall = {
+					color = { 195 75 75 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norwegian = cn_kirkuvag
+						name_list_danish = cn_kyrkovik
+						name_list_swedish = cn_kyrkovik
+						name_list_norse = cn_kirkuvag
+						name_list_pictish = cn_icluasctreh
+						name_list_welsh = cn_eglwystref
+						name_list_irish = cn_baile_na_h_eaglais
+					}
+					province = 8
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_orkneyjar
+					name_list_norwegian = cn_orkneyjar
+				}
+			}
+			c_faereyar = {
+				color = { 200 70 70 }
+				b_torshavn = {
+					color = { 200 70 70 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_torshavn
+						name_list_pictish = cn_pirth_taran
+						name_list_welsh = cn_porth_taran
+						name_list_irish = cn_port_turenn
+					}
+					province = 6
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+			}
+			c_shetland = {
+				color = { 205 65 65 }
+				b_scalloway = {
+					color = { 205 65 65 }
+					landless = no
+					definite_form = no
+					ruler_uses_title_name = no
+					cultural_names = {
+						name_list_norse = cn_skalavagr
+						name_list_norwegian = cn_skalavagr
+						name_list_pictish = cn_bachuuon_maurt
+						name_list_welsh = cn_bachwyon_mawrty
+						name_list_irish = cn_batin_mortaigh
+					}
+					province = 7
+				}
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_norse = cn_hjaltland
+					name_list_norwegian = cn_hjaltland
+				}
+			}
+			landless = no
+			definite_form = yes
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_norse = cn_nordreyjar
+			}
+		}
 		landless = no
 		definite_form = no
 		ruler_uses_title_name = no
@@ -26743,85 +26822,6 @@ e_scandinavia = {
 			cultural_names = {
 				name_list_norse = cn_island
 				name_list_norwegian = cn_island
-			}
-		}
-		d_northern_isles = {
-			capital = c_orkney
-			color = { 195 75 75 }
-			c_orkney = {
-				color = { 195 75 75 }
-				b_kirkwall = {
-					color = { 195 75 75 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norwegian = cn_kirkuvag
-						name_list_danish = cn_kyrkovik
-						name_list_swedish = cn_kyrkovik
-						name_list_norse = cn_kirkuvag
-						name_list_pictish = cn_icluasctreh
-						name_list_welsh = cn_eglwystref
-						name_list_irish = cn_baile_na_h_eaglais
-					}
-					province = 8
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_orkneyjar
-					name_list_norwegian = cn_orkneyjar
-				}
-			}
-			c_faereyar = {
-				color = { 200 70 70 }
-				b_torshavn = {
-					color = { 200 70 70 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_torshavn
-						name_list_pictish = cn_pirth_taran
-						name_list_welsh = cn_porth_taran
-						name_list_irish = cn_port_turenn
-					}
-					province = 6
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_shetland = {
-				color = { 205 65 65 }
-				b_scalloway = {
-					color = { 205 65 65 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_norse = cn_skalavagr
-						name_list_norwegian = cn_skalavagr
-						name_list_pictish = cn_bachuuon_maurt
-						name_list_welsh = cn_bachwyon_mawrty
-						name_list_irish = cn_batin_mortaigh
-					}
-					province = 7
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_norse = cn_hjaltland
-					name_list_norwegian = cn_hjaltland
-				}
-			}
-			landless = no
-			definite_form = yes
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_norse = cn_nordreyjar
 			}
 		}
 		d_jamtland = {
