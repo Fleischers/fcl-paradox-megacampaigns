@@ -1273,17 +1273,30 @@ form_holy_roman_empire_from_germania_decision = {
 
 	is_valid = {
 		prestige_level >= max_prestige_level
+		faith = faith:catholic
+		OR = {
+			NOT = { exists = title:e_byzantium.holder }
+			title:e_byzantium.holder = {
+				NOT = { faith.religion = root.faith.religion }
+			}
+		}
 		AND = {
 			OR = {
-				has_title = title:k_east_francia
-				has_title = title:k_bavaria
-				has_title = title:k_lotharingia
+				has_title = title:k_germania_superior
+				has_title = title:k_bohemia
+				has_title = title:k_saxony
+				has_title = title:k_rhetia
+				has_title = title:k_central_germania
+				has_title = title:k_belgia
 				has_title = title:k_frisia
 				any_vassal = {
 					OR = {
-						has_title = title:k_east_francia
-						has_title = title:k_bavaria
-						has_title = title:k_lotharingia
+						has_title = title:k_germania_superior
+						has_title = title:k_bohemia
+						has_title = title:k_saxony
+						has_title = title:k_rhetia
+						has_title = title:k_central_germania
+						has_title = title:k_belgia
 						has_title = title:k_frisia
 					}
 				}
