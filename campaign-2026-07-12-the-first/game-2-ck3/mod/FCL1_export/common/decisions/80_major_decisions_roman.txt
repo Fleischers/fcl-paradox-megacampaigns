@@ -1247,6 +1247,85 @@ unify_italian_empire_decision = {
 	}
 }
 
+### Form the Holy Roman Empire ###
+form_holy_roman_empire_from_germania_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	desc = form_holy_roman_empire_from_germania_decision_desc
+	selection_tooltip = form_holy_roman_empire_from_germania_decision_tooltip
+	confirm_text = form_holy_roman_empire_from_germania_decision_confirm
+	decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 120
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ruler = yes
+		is_playable_character = yes
+		NOT = { exists = title:e_hre.holder }
+	}
+
+	is_valid = {
+		prestige_level >= max_prestige_level
+		faith = faith:catholic
+		OR = {
+			NOT = { exists = title:e_byzantium.holder }
+			title:e_byzantium.holder = {
+				NOT = { faith.religion = root.faith.religion }
+			}
+		}
+		AND = {
+			OR = {
+				has_title = title:k_germania_superior
+				has_title = title:k_bohemia
+				has_title = title:k_saxony
+				has_title = title:k_rhetia
+				has_title = title:k_central_germania
+				has_title = title:k_IR_Belgia
+				has_title = title:k_frisia
+				any_vassal = {
+					OR = {
+						has_title = title:k_germania_superior
+						has_title = title:k_bohemia
+						has_title = title:k_saxony
+						has_title = title:k_rhetia
+						has_title = title:k_central_germania
+						has_title = title:k_IR_Belgia
+						has_title = title:k_frisia
+					}
+				}
+			}
+			OR = {
+				NOT = { exists = title:e_germany.holder }
+				title:e_germany.holder ?= root
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+		top_liege = this
+		is_at_war = no
+	}
+
+	effect = {
+		restore_holy_roman_empire_decision_scripted_effect = yes
+	}
+
+	ai_potential = {
+		always = no
+	}
+}
+
 #Roman Empires showdown decision.
 ### Dismantle German Pretenders ###
 dismantle_holy_pretender_decision = {

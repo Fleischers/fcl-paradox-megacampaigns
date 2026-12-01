@@ -127667,729 +127667,6 @@ e_gaul = {
 	k_belgia = {
 		capital = c_brugge
 		color = { 95 147 10 }
-		d_flanders = {
-			capital = c_brugge
-			color = { 65 95 180 }
-			c_brugge = {
-				color = { 65 95 180 }
-				b_bruges = {
-					color = { 65 95 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2115
-				}
-				b_gent = {
-					color = { 65 95 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2114
-				}
-				b_roeselare = {
-					color = { 65 95 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2124
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_yperen = {
-				color = { 78 94 185 }
-				b_ypres = {
-					color = { 78 94 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2125
-				}
-				b_veurne = {
-					color = { 78 94 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2128
-				}
-				b_dunkirk = {
-					color = { 78 94 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2131
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_guines = {
-				color = { 80 90 170 }
-				b_calais = {
-					color = { 80 90 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2130
-				}
-				b_grevelines = {
-					color = { 80 90 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2129
-				}
-				b_saint_omer = {
-					color = { 80 90 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2133
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_lille = {
-				color = { 75 115 205 }
-				b_lille = {
-					color = { 75 115 205 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2126
-				}
-				b_courtrai = {
-					color = { 75 115 205 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2123
-				}
-				b_aire = {
-					color = { 75 115 205 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2134
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_boulogne = {
-				color = { 78 103 165 }
-				b_boulogne = {
-					color = { 78 103 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2132
-				}
-				b_montreuil_sur_mer = {
-					color = { 78 103 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2136
-				}
-				b_abbeville = {
-					color = { 78 103 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2137
-				}
-				b_hesdin = {
-					color = { 78 103 165 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2135
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_luxembourg = {
-			capital = c_luxembourg
-			color = { 120 100 155 }
-			c_luxembourg = {
-				color = { 100 120 155 }
-				b_luxembourg = {
-					color = { 110 110 155 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2082
-				}
-				b_bastogne = {
-					color = { 110 110 155 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2090
-				}
-				b_clervaux = {
-					color = { 110 110 155 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2449
-				}
-				b_vianden = {
-					color = { 110 110 155 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2699
-				}
-				b_diekirch = {
-					color = { 110 110 155 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2089
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_bouillon = {
-				color = { 100 110 180 }
-				b_bouillon = {
-					color = { 100 110 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2091
-				}
-				b_chiny = {
-					color = { 100 110 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2686
-				}
-				b_saint_hubert = {
-					color = { 100 110 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2687
-				}
-				b_virton = {
-					color = { 100 110 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2095
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_liege = {
-				color = { 90 95 135 }
-				b_liege = {
-					color = { 90 95 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2097
-				}
-				b_la_roche = {
-					color = { 90 95 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2094
-				}
-				b_huy = {
-					color = { 90 95 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2096
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_namur = {
-				color = { 100 95 150 }
-				b_namur = {
-					color = { 100 95 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2098
-				}
-				b_charleroi = {
-					color = { 100 95 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2116
-				}
-				b_couvin = {
-					color = { 100 95 150 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2122
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_brabant = {
-			capital = c_brabant
-			color = { 110 85 125 }
-			c_brabant = {
-				color = { 110 85 125 }
-				b_leuven = {
-					color = { 110 85 125 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2105
-				}
-				b_brussels = {
-					color = { 110 85 125 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2107
-				}
-				b_turnhout = {
-					color = { 110 85 125 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2111
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_antwerpen = {
-				color = { 125 85 110 }
-				b_antwerpen = {
-					color = { 125 85 110 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2106
-				}
-				b_rosendaal = {
-					color = { 125 85 110 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2108
-				}
-				b_breda = {
-					color = { 125 85 110 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2109
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_hainaut = {
-				color = { 110 95 145 }
-				b_mons = {
-					color = { 110 95 145 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2117
-				}
-				b_tournai = {
-					color = { 110 95 145 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2127
-				}
-				b_ath = {
-					color = { 110 95 145 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2120
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_cambray = {
-				color = { 95 80 135 }
-				b_cambrai = {
-					color = { 95 80 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2118
-				}
-				b_malboden = {
-					color = { 95 80 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2121
-				}
-				b_valenciennes = {
-					color = { 95 80 135 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2119
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_julich = {
-			capital = c_aachen
-			color = { 145 125 195 }
-			c_aachen = {
-				color = { 130 125 175 }
-				b_aachen = {
-					color = { 130 125 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					cultural_names = {
-						name_list_french = cn_aix_la_chapelle
-						name_list_occitan = cn_aquisgrana
-						name_list_italian = cn_aquisgrana
-						name_list_cisalpine = cn_aquisgrana
-						name_list_sicilian = cn_aquisgrana
-					}
-					province = 2092
-				}
-				b_limbourg = {
-					color = { 130 125 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2448
-				}
-				b_duren = {
-					color = { 130 125 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2093
-				}
-				b_eschweiler = {
-					color = { 130 125 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2683
-				}
-				b_prum = {
-					color = { 130 125 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2684
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-				cultural_names = {
-					name_list_french = cn_aix_la_chapelle
-					name_list_occitan = cn_aquisgrana
-					name_list_italian = cn_aquisgrana
-					name_list_cisalpine = cn_aquisgrana
-					name_list_sicilian = cn_aquisgrana
-				}
-			}
-			c_cleves = {
-				color = { 165 120 190 }
-				b_kleve = {
-					color = { 165 120 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2104
-				}
-				b_gladbach = {
-					color = { 165 120 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2102
-				}
-				b_wezel = {
-					color = { 165 120 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2435
-				}
-				b_moers = {
-					color = { 165 120 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2101
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_maastricht = {
-				color = { 145 125 195 }
-				b_maastricht = {
-					color = { 145 125 195 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2099
-				}
-				b_eindhoven = {
-					color = { 145 125 195 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2100
-				}
-				b_tilburg = {
-					color = { 145 125 195 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2110
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-		}
-		d_lower_lorraine = {
-			capital = c_cologne
-			color = { 150 145 180 }
-			c_cologne = {
-				color = { 150 145 180 }
-				b_cologne = {
-					color = { 150 145 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2088
-				}
-				b_bonn = {
-					color = { 150 145 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2087
-				}
-				b_neuss = {
-					color = { 150 145 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2682
-				}
-				b_nauenahr = {
-					color = { 150 145 180 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2685
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_dortmund = {
-				color = { 150 165 185 }
-				b_dortmund = {
-					color = { 150 165 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2673
-				}
-				b_essen = {
-					color = { 150 165 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2677
-				}
-				b_recklinghausen = {
-					color = { 150 165 185 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2675
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_arnsberg = {
-				color = { 170 170 195 }
-				b_arnsberg = {
-					color = { 170 170 195 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2680
-				}
-				b_bilstein = {
-					color = { 170 170 195 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2681
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_mark = {
-				color = { 145 135 175 }
-				b_mark = {
-					color = { 145 135 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2679
-				}
-				b_hagen = {
-					color = { 145 135 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2678
-				}
-				b_hukeswag = {
-					color = { 145 135 175 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2676
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_koblenz = {
-				color = { 150 140 190 }
-				b_koblenz = {
-					color = { 150 140 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2084
-				}
-				b_adenau = {
-					color = { 150 140 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2086
-				}
-				b_cochem = {
-					color = { 150 140 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2697
-				}
-				b_sponhem = {
-					color = { 150 140 190 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2696
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_bergh = {
-				color = { 130 145 170 }
-				b_bergh = {
-					color = { 130 145 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2433
-				}
-				b_siegburg = {
-					color = { 130 145 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2688
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			c_sayn = {
-				color = { 155 140 170 }
-				b_sayn = {
-					color = { 155 140 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2689
-				}
-				b_wied = {
-					color = { 155 140 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2690
-				}
-				b_isenburg = {
-					color = { 155 140 170 }
-					landless = no
-					definite_form = no
-					ruler_uses_title_name = no
-					province = 2691
-				}
-				landless = no
-				definite_form = no
-				ruler_uses_title_name = no
-			}
-			landless = no
-			definite_form = no
-			ruler_uses_title_name = no
-			cultural_names = {
-				name_list_french = cn_lower_lorraine
-				name_list_norman = cn_lower_lorraine
-			}
-		}
 		landless = no
 		definite_form = no
 		ruler_uses_title_name = no
@@ -132309,6 +131586,729 @@ k_IR_Belgia = {
 	landless = no
 	definite_form = no
 	ruler_uses_title_name = no
+	d_flanders = {
+		capital = c_brugge
+		color = { 65 95 180 }
+		c_brugge = {
+			color = { 65 95 180 }
+			b_bruges = {
+				color = { 65 95 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2115
+			}
+			b_gent = {
+				color = { 65 95 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2114
+			}
+			b_roeselare = {
+				color = { 65 95 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2124
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_yperen = {
+			color = { 78 94 185 }
+			b_ypres = {
+				color = { 78 94 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2125
+			}
+			b_veurne = {
+				color = { 78 94 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2128
+			}
+			b_dunkirk = {
+				color = { 78 94 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2131
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_guines = {
+			color = { 80 90 170 }
+			b_calais = {
+				color = { 80 90 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2130
+			}
+			b_grevelines = {
+				color = { 80 90 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2129
+			}
+			b_saint_omer = {
+				color = { 80 90 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2133
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_lille = {
+			color = { 75 115 205 }
+			b_lille = {
+				color = { 75 115 205 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2126
+			}
+			b_courtrai = {
+				color = { 75 115 205 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2123
+			}
+			b_aire = {
+				color = { 75 115 205 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2134
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_boulogne = {
+			color = { 78 103 165 }
+			b_boulogne = {
+				color = { 78 103 165 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2132
+			}
+			b_montreuil_sur_mer = {
+				color = { 78 103 165 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2136
+			}
+			b_abbeville = {
+				color = { 78 103 165 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2137
+			}
+			b_hesdin = {
+				color = { 78 103 165 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2135
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+	}
+	d_brabant = {
+		capital = c_brabant
+		color = { 110 85 125 }
+		c_brabant = {
+			color = { 110 85 125 }
+			b_leuven = {
+				color = { 110 85 125 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2105
+			}
+			b_brussels = {
+				color = { 110 85 125 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2107
+			}
+			b_turnhout = {
+				color = { 110 85 125 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2111
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_antwerpen = {
+			color = { 125 85 110 }
+			b_antwerpen = {
+				color = { 125 85 110 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2106
+			}
+			b_rosendaal = {
+				color = { 125 85 110 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2108
+			}
+			b_breda = {
+				color = { 125 85 110 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2109
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_hainaut = {
+			color = { 110 95 145 }
+			b_mons = {
+				color = { 110 95 145 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2117
+			}
+			b_tournai = {
+				color = { 110 95 145 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2127
+			}
+			b_ath = {
+				color = { 110 95 145 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2120
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_cambray = {
+			color = { 95 80 135 }
+			b_cambrai = {
+				color = { 95 80 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2118
+			}
+			b_malboden = {
+				color = { 95 80 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2121
+			}
+			b_valenciennes = {
+				color = { 95 80 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2119
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+	}
+	d_julich = {
+		capital = c_aachen
+		color = { 145 125 195 }
+		c_aachen = {
+			color = { 130 125 175 }
+			b_aachen = {
+				color = { 130 125 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				cultural_names = {
+					name_list_french = cn_aix_la_chapelle
+					name_list_occitan = cn_aquisgrana
+					name_list_italian = cn_aquisgrana
+					name_list_cisalpine = cn_aquisgrana
+					name_list_sicilian = cn_aquisgrana
+				}
+				province = 2092
+			}
+			b_limbourg = {
+				color = { 130 125 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2448
+			}
+			b_duren = {
+				color = { 130 125 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2093
+			}
+			b_eschweiler = {
+				color = { 130 125 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2683
+			}
+			b_prum = {
+				color = { 130 125 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2684
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+			cultural_names = {
+				name_list_french = cn_aix_la_chapelle
+				name_list_occitan = cn_aquisgrana
+				name_list_italian = cn_aquisgrana
+				name_list_cisalpine = cn_aquisgrana
+				name_list_sicilian = cn_aquisgrana
+			}
+		}
+		c_cleves = {
+			color = { 165 120 190 }
+			b_kleve = {
+				color = { 165 120 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2104
+			}
+			b_gladbach = {
+				color = { 165 120 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2102
+			}
+			b_wezel = {
+				color = { 165 120 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2435
+			}
+			b_moers = {
+				color = { 165 120 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2101
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_maastricht = {
+			color = { 145 125 195 }
+			b_maastricht = {
+				color = { 145 125 195 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2099
+			}
+			b_eindhoven = {
+				color = { 145 125 195 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2100
+			}
+			b_tilburg = {
+				color = { 145 125 195 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2110
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+	}
+	d_lower_lorraine = {
+		capital = c_cologne
+		color = { 150 145 180 }
+		c_cologne = {
+			color = { 150 145 180 }
+			b_cologne = {
+				color = { 150 145 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2088
+			}
+			b_bonn = {
+				color = { 150 145 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2087
+			}
+			b_neuss = {
+				color = { 150 145 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2682
+			}
+			b_nauenahr = {
+				color = { 150 145 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2685
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_dortmund = {
+			color = { 150 165 185 }
+			b_dortmund = {
+				color = { 150 165 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2673
+			}
+			b_essen = {
+				color = { 150 165 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2677
+			}
+			b_recklinghausen = {
+				color = { 150 165 185 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2675
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_arnsberg = {
+			color = { 170 170 195 }
+			b_arnsberg = {
+				color = { 170 170 195 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2680
+			}
+			b_bilstein = {
+				color = { 170 170 195 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2681
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_mark = {
+			color = { 145 135 175 }
+			b_mark = {
+				color = { 145 135 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2679
+			}
+			b_hagen = {
+				color = { 145 135 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2678
+			}
+			b_hukeswag = {
+				color = { 145 135 175 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2676
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_koblenz = {
+			color = { 150 140 190 }
+			b_koblenz = {
+				color = { 150 140 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2084
+			}
+			b_adenau = {
+				color = { 150 140 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2086
+			}
+			b_cochem = {
+				color = { 150 140 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2697
+			}
+			b_sponhem = {
+				color = { 150 140 190 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2696
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_bergh = {
+			color = { 130 145 170 }
+			b_bergh = {
+				color = { 130 145 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2433
+			}
+			b_siegburg = {
+				color = { 130 145 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2688
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_sayn = {
+			color = { 155 140 170 }
+			b_sayn = {
+				color = { 155 140 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2689
+			}
+			b_wied = {
+				color = { 155 140 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2690
+			}
+			b_isenburg = {
+				color = { 155 140 170 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2691
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+		cultural_names = {
+			name_list_french = cn_lower_lorraine
+			name_list_norman = cn_lower_lorraine
+		}
+	}
+	d_luxembourg = {
+		capital = c_luxembourg
+		color = { 120 100 155 }
+		c_luxembourg = {
+			color = { 100 120 155 }
+			b_luxembourg = {
+				color = { 110 110 155 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2082
+			}
+			b_bastogne = {
+				color = { 110 110 155 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2090
+			}
+			b_clervaux = {
+				color = { 110 110 155 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2449
+			}
+			b_vianden = {
+				color = { 110 110 155 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2699
+			}
+			b_diekirch = {
+				color = { 110 110 155 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2089
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_bouillon = {
+			color = { 100 110 180 }
+			b_bouillon = {
+				color = { 100 110 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2091
+			}
+			b_chiny = {
+				color = { 100 110 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2686
+			}
+			b_saint_hubert = {
+				color = { 100 110 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2687
+			}
+			b_virton = {
+				color = { 100 110 180 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2095
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_liege = {
+			color = { 90 95 135 }
+			b_liege = {
+				color = { 90 95 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2097
+			}
+			b_la_roche = {
+				color = { 90 95 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2094
+			}
+			b_huy = {
+				color = { 90 95 135 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2096
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		c_namur = {
+			color = { 100 95 150 }
+			b_namur = {
+				color = { 100 95 150 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2098
+			}
+			b_charleroi = {
+				color = { 100 95 150 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2116
+			}
+			b_couvin = {
+				color = { 100 95 150 }
+				landless = no
+				definite_form = no
+				ruler_uses_title_name = no
+				province = 2122
+			}
+			landless = no
+			definite_form = no
+			ruler_uses_title_name = no
+		}
+		landless = no
+		definite_form = no
+		ruler_uses_title_name = no
+	}
 }
 d_IR_Tibet = {
 	capital = c_gyaca

@@ -3163,15 +3163,21 @@ restore_holy_roman_empire_decision_scripted_effect = {
 		if = {	#If Germania is nae a thing, merge it into the HRE.
 			limit = {
 				OR = {
-					has_title = title:k_east_francia
-					has_title = title:k_bavaria
-					has_title = title:k_lotharingia
+					has_title = title:k_germania_superior
+					has_title = title:k_bohemia
+					has_title = title:k_saxony
+					has_title = title:k_rhetia
+					has_title = title:k_central_germania
+					has_title = title:k_IR_Belgia
 					has_title = title:k_frisia
 					any_vassal = {
 						OR = {
-							has_title = title:k_east_francia
-							has_title = title:k_bavaria
-							has_title = title:k_lotharingia
+							has_title = title:k_germania_superior
+							has_title = title:k_bohemia
+							has_title = title:k_saxony
+							has_title = title:k_rhetia
+							has_title = title:k_central_germania
+							has_title = title:k_IR_Belgia
 							has_title = title:k_frisia
 						}
 					}
