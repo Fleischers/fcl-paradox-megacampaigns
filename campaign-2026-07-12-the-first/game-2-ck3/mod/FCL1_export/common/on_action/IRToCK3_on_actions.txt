@@ -23,6 +23,7 @@ fcl1_custom_game_start_effects = {
 		title:k_mesopotamia ?= { set_de_jure_liege_title = title:e_persia }
 		title:k_jazira ?= { set_de_jure_liege_title = title:e_armenia }
 		title:k_anatolia ?= { set_de_jure_liege_title = title:e_byzantium }
+		title:k_thessalonika ?= { set_de_jure_liege_title = title:e_roman_prefecture_orientis }
 		title:k_cyprus ?= { set_de_jure_liege_title = title:e_byzantium }
 		title:k_krete ?= { set_de_jure_liege_title = title:e_byzantium }
 		title:k_aegean_islands ?= { set_de_jure_liege_title = title:e_byzantium }
