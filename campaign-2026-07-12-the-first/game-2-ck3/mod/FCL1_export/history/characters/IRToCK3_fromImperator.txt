@@ -640267,7 +640267,7 @@ irtock3_imperator226879_successor_7={
 irtock3_imperator226879_successor_8={
 	name = Cuinte
 	dynasty = dynn_irtock3_67109115
-	culture = etruscan
+	culture = french
 	faith = catholic
 	father = irtock3_imperator226879_successor_7
 	828.1.8 = { birth = yes }
@@ -646733,7 +646733,7 @@ irtock3_imperator233017_successor_7={
 irtock3_imperator233017_successor_8={
 	name = Caro
 	dynasty = dynn_irtock3_from_imperator233017
-	culture = non_indo_european_iberian
+	culture = french
 	faith = catholic
 	father = irtock3_imperator233017_successor_7
 	812.1.8 = { birth = yes }
@@ -651876,7 +651876,7 @@ irtock3_imperator236754_successor_8={
 irtock3_imperator236754_successor_9={
 	name = Anthai
 	dynasty = dynn_irtock3_67109115
-	culture = etruscan
+	culture = french
 	faith = hellenic_pagan
 	father = irtock3_imperator236754_successor_8
 	822.1.8 = { birth = yes }
@@ -658995,7 +658995,7 @@ irtock3_imperator244270_successor_8={
 irtock3_imperator244270_successor_9={
 	name = EponI_
 	dynasty = dynn_irtock3_33556663
-	culture = belgae
+	culture = french
 	faith = gallic_celtic
 	father = irtock3_imperator244270_successor_8
 	808.4.11 = { birth = yes }
