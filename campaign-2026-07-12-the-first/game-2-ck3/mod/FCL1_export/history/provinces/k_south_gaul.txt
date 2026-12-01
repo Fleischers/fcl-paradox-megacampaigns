@@ -217,7 +217,7 @@
 	holding = none
 }
 2225={
-	culture = etruscan
+	culture = french
 	faith = catholic
 	holding = castle_holding
 }
@@ -253,7 +253,7 @@
 	holding = church_holding
 }
 2289={
-	culture = etruscan
+	culture = french
 	faith = catholic
 	holding = castle_holding
 }
@@ -270,7 +270,7 @@
 	holding = none
 }
 2294={
-	culture = etruscan
+	culture = french
 	faith = hellenic_pagan
 	holding = castle_holding
 }
@@ -289,7 +289,7 @@
 	holding = none
 }
 2299={
-	culture = etruscan
+	culture = french
 	faith = catholic
 	holding = castle_holding
 }
