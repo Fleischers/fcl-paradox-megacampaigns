@@ -1,0 +1,4 @@
+﻿l_russian:
+ form_holy_roman_empire_from_germania_decision: "Form the Holy Roman Empire"
+ form_holy_roman_empire_from_germania_decision_desc: "With Germania's German heartlands united under my rule, I can claim the imperial dignity of the Holy Roman Empire."
+ form_holy_roman_empire_from_germania_decision_tooltip: "You must be Catholic and follow a different religion from the Byzantine Emperor (if one exists), and hold or have a direct vassal hold Frisia, Germania Superior, Bohemia, Saxony, Rhetia, Central Germania, or Belgia. This grants you the existing Holy Roman Empire title and shifts German de jure kingdoms under it. Your other kingdom- and empire-tier titles, and kingdom titles held by your AI vassals, will be destroyed."
