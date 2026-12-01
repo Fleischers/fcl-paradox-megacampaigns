@@ -1943,10 +1943,10 @@ irtock3_rome_empire_division_aethiopia = {
 	duchies = { d_aksum d_baqlin d_gondar d_lasta d_dahlaks d_danakil d_makuria d_alwa d_bazin d_naqis d_sennar d_gojjam d_showa d_mora d_zaila d_damot d_dawaro d_adal d_nobatia d_sharka d_kordofan d_kaffa d_shabelle d_bali d_sanaag d_west_ajuraan d_hafun d_mogadishu d_samalo d_mombasa d_shamir d_pate d_bonde_la_ufa d_zanzibar }
 }
 irtock3_rome_empire_division_orientis = {
-	duchies = { d_thrace d_optimatoi d_philippopolis d_opsikion d_dobrudja d_turnovo d_aegean_islands d_thracesia d_anatolia d_bucellaria d_ephese d_paphlagonia d_cappadocia d_cibyrrhaeot d_charsianon d_armeniac d_cilicia d_sebasteia d_chaldia d_mesopotamia d_edessa d_antioch d_aleppo d_diyarmudar d_homs d_lebanon d_palmyra d_damascus d_urdunn d_palestine d_oultrejourdain d_sinai d_cairo d_delta d_al-said d_alexandria d_al-wahat d_cyrenaica d_eastern_desert d_cyprus d_strymon }
+	duchies = { d_thrace d_thessalonika d_thessaly d_optimatoi d_philippopolis d_opsikion d_dobrudja d_turnovo d_aegean_islands d_thracesia d_anatolia d_bucellaria d_ephese d_paphlagonia d_cappadocia d_cibyrrhaeot d_charsianon d_armeniac d_cilicia d_sebasteia d_chaldia d_mesopotamia d_edessa d_antioch d_aleppo d_diyarmudar d_homs d_lebanon d_palmyra d_damascus d_urdunn d_palestine d_oultrejourdain d_sinai d_cairo d_delta d_al-said d_alexandria d_al-wahat d_cyrenaica d_eastern_desert d_cyprus d_strymon }
 }
 irtock3_rome_empire_division_illyrici = {
-	duchies = { d_steyermark d_gyor d_slavonia d_krain d_somogy d_lower_bosna d_croatia d_syrmia d_bosna d_macva d_usora d_dalmatia d_rashka d_vidin d_duklja d_bulgaria d_ragusa d_dyrrachion d_thessalonika d_epirus d_thessaly d_cephalonia d_athens d_achaia d_krete }
+	duchies = { d_steyermark d_gyor d_slavonia d_krain d_somogy d_lower_bosna d_croatia d_syrmia d_bosna d_macva d_usora d_dalmatia d_rashka d_vidin d_duklja d_bulgaria d_ragusa d_dyrrachion d_epirus d_cephalonia d_athens d_achaia d_krete }
 }
 irtock3_rome_empire_division_pannonia = {
 	duchies = { d_transylvanian_alps d_muntenia d_oltenia d_transylvania d_moldova d_bugeac d_bukovina d_bihar d_temes d_transcarpathia d_bacs d_ungvar d_nyitra d_visegrad }

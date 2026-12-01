@@ -649,7 +649,7 @@ k_bulgaria={
 	838.11.17 = { holder = irtock3_imperator233881_successor_9 }
 }
 k_cyprus={
-	890.1.1 = { liege = 0 }
+	890.1.1 = { liege = e_byzantium }
 }
 k_sicily={
 	890.1.1 = { liege = 0 }
