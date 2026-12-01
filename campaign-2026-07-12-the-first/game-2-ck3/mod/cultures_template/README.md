@@ -200,7 +200,7 @@ change.
 ## Claude Code skill
 
 The repository skill at
-[`.claude/skills/restore-converted-cultures/SKILL.md`](../../../../.claude/skills/restore-converted-cultures/SKILL.md)
+[`.claude/skills/restore-converted-cultures.md`](../../../../.claude/skills/restore-converted-cultures.md)
 describes how an assistant can help inspect the final conversion, build and
 review the assignment CSV, and run the script safely. The skill guides the
 workflow; the script performs the province-history edits.

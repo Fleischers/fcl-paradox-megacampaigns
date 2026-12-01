@@ -1,3 +1,8 @@
+---
+name: ck3-bloodlines
+description: Plan, implement, update, and verify FCL1 dynasty bloodline traits for Imperator-to-CK3 exports.
+---
+
 # Bloodline rules for Imperator-to-CK3 exports
 
 ## Agreed design
@@ -16,17 +21,17 @@ The start hook resolves the dynasty from the current holder of each title, then 
 
 | Nation | Trait | +1 skill | Current title used to find the dynasty |
 |---|---|---|---|
-| Albion | `blood_of_albion` | Diplomacy | `k_IRTOCK3_ICE` |
+| Albion | `blood_of_albion` | Diplomacy | `k_IR_Albion` |
 | Greater Armenia | `blood_of_armenia` | Stewardship | `e_armenia` |
-| Belgia | `blood_of_belgia` | Diplomacy | `k_IRTOCK3_RMI` |
-| Dacia | `blood_of_dacia` | Martial | `k_IRTOCK3_AHL` |
+| Belgia | `blood_of_belgia` | Diplomacy | `k_IR_Belgia` |
+| Dacia | `blood_of_dacia` | Martial | `k_IR_Dacia` |
 | Germania (formed by Scandia) | `blood_of_germania` | Intrigue | `e_germany` |
 | Greater Iberia | `blood_of_greater_iberia` | Stewardship | `e_spain` |
 | Israel | `blood_of_israel` | Diplomacy | `k_israel` |
-| Macedon | `blood_of_macedon` | Martial | `k_IRTOCK3_MAC` |
-| Numidia (formed by Mauretania) | `blood_of_numidia` | Learning | `k_IRTOCK3_MAU` |
-| Scythia | `blood_of_scythia` | Intrigue | `k_IRTOCK3_A3O` |
-| Tuscia | `blood_of_tuscia` | Stewardship | `e_IRTOCK3_A64` |
+| Macedon | `blood_of_macedon` | Martial | `k_IR_Macedon` |
+| Numidia (formed by Mauretania) | `blood_of_numidia` | Learning | `k_IR_Numidia` |
+| Scythia | `blood_of_scythia` | Intrigue | `e_IR_Scythia` |
+| Tuscia | `blood_of_tuscia` | Stewardship | `e_IR_Tuscia` |
 
 Tuscia's dynasty also receives `blood_of_the_winner` at game start.
 
