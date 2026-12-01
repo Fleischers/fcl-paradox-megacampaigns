@@ -132294,7 +132294,7 @@ d_IR_Eburonia = {
 	ruler_uses_title_name = no
 }
 k_IR_Belgia = {
-	capital = c_duqm
+	capital = c_thiers
 	color = { 95 147 10 }
 	landless = no
 	definite_form = no

@@ -305,6 +305,7 @@ c_thiers={
 	738.1.8 = { holder = irtock3_imperator233017_successor_6 }
 	788.1.8 = { holder = irtock3_imperator233017_successor_7 }
 	832.1.8 = { holder = irtock3_imperator233017_successor_8 }
+	890.1.1 = { liege = k_IR_Belgia holder = irtock3_imperator230049_successor_9 }
 }
 c_toulouse={
 	475.4.26 = { liege = 0 holder = imperator238887 }
