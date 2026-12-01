@@ -644063,7 +644063,7 @@ irtock3_imperator230049_successor_9={
 	dna = dna_230049
 	father = irtock3_imperator230049_successor_8
 	836.6.14 = { birth = yes }
-	890.1.1 = { effect = { add_character_flag = irtock3_pm_indian_hairstyles_straight_obj_male_hair_indian_03_male add_character_flag = has_scripted_appearance } effect = { add_character_flag = irtock3_pm_no_beard_obj_empty_male add_character_flag = has_scripted_appearance } effect = { add_gold=172.02 } }
+	890.1.1 = { effect = { add_character_flag = irtock3_pm_indian_hairstyles_straight_obj_male_hair_indian_03_male add_character_flag = has_scripted_appearance } effect = { add_character_flag = irtock3_pm_no_beard_obj_empty_male add_character_flag = has_scripted_appearance } effect = { add_gold=172.02 } effect = { add_prestige = 300 } }
 }
 irtock3_imperator230072_successor_0={
 	name = Sisupal
