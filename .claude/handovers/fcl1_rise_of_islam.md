@@ -29,6 +29,12 @@ The recent escape and AI requests are implemented on the current branch:
 
 These are the intended script outcomes, not runtime-confirmed results. The Ashkenazi transfer and Flee eligibility/fallback still need in-game verification on a copied save. The 900 burst also needs a fresh 890-start check and a save/reload check against duplicate execution. Script parse and runtime behavior have not been validated in CK3 during this change set.
 
+## Latest in-game observations: unresolved AI behavior
+
+- In a run from the 890 start, the Abbasid ruler still did not declare war on anyone during his first 15 years. This remains strange and unresolved despite the starting war-drive traits, event troops, and the retryable county-conquest kickoff intended to make him act.
+- Independent AI Ash'ari rulers did not join the Islamic Caliphate as soon as possible; the expected behavior is immediate submission once eligible. This is unresolved despite the AI decision and monthly enforcement effect intended to make submission happen by 1000.
+- Treat these as observed runtime failures, not as confirmation that the scripted fixes work. Next investigation should establish whether the relevant pulse/effect is firing, whether scope and eligibility conditions match the live rulers, and whether title/vassal change resolution succeeds. Check CK3 `error.log` and `game.log` while reproducing from a clean 890 start.
+
 ## Ash'ari spread: current behavior and issue to verify
 
 The 900 spread burst is in `common/scripted_effects/fcl1_rise_of_islam_effects.txt`, in `fcl1_process_ashari_900_burst_effect`, called by the yearly pulse. The 950 and 1100 queues remain in `fcl1_process_monthly_ashari_spread_effect`.
@@ -49,7 +55,9 @@ The current user reported waiting until 910 and seeing little Ash'ari spread. No
 2. For a late-loaded save, check `fcl1_ashari_spread_900_burst_complete`, `fcl1_rise_of_islam_wave_900`, and `fcl1_ashari_spread_900_complete` to confirm the legacy migration path. Review CK3 `error.log` and `game.log` for script parse/unknown-scope errors.
 3. The current legacy migration intentionally avoids applying the new burst on saves where the old 900 queue already completed or the save has passed 901 with the 900 invasion already flagged.
 4. Verify in-game that county faith can change under human top lieges and on counties held by Blood-trait characters, while human-controlled characters and Blood-trait characters keep their own faith. The current human notification fires once per region even if no conversion roll succeeds.
-5. Continue runtime checks for the 950 and 1100 batches, invasion target eligibility, the 891-892 Abdallah kickoff, and the player relocation decisions. Do not treat static brace/BOM checks as in-game validation.
+5. Continue runtime checks for the 950 and 1100 batches, invasion target eligibility, and the player relocation decisions. Do not treat static brace/BOM checks as in-game validation.
+6. Reproduce the Abbasid's lack of declarations over the first 15 years from the 890 start; confirm the monthly kickoff is called and inspect its war target eligibility and war-start effects.
+7. Reproduce independent AI Ash'ari rulers failing to submit immediately; confirm the monthly enforcement pulse reaches them, verify the live Caliphate holder scope, and inspect title/vassal change resolution and AI decision timing.
 
 ## Related file
 
