@@ -19,7 +19,7 @@ Updated: 2026-12-02
 
 ## Latest change set and current final state
 
-The recent escape and AI requests are implemented in the working tree and included with the latest branch update:
+The recent escape and AI requests are implemented on the current branch:
 
 - Flee to Germania now admits occupied or unheld de jure duchies in the nine approved kingdoms only when its target hierarchy has no human or FCL1 Blood-trait owner to displace. Direct human-held target titles and titles tied to another human player's dynasty stay excluded. This addresses the reported case where a bloodline character was replaced.
 - If no eligible duchy can be selected, the decision uses an eligible county and its underlying de jure duchy, adds 1,000 gold, moves the capital, and makes every county in the destination duchy Catholic. The decision expires after 1000. It keeps direct/vassal payout rates, Feudal government, Legitimacy, and minimum-obligation vassalization under Germania.
