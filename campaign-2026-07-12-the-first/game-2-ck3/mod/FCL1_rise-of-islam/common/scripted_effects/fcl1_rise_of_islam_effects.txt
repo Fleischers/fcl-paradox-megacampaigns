@@ -404,13 +404,19 @@ fcl1_spread_ashari_in_title_effect = {
                 tier = tier_county
                 exists = holder
                 NOT = { faith = faith:ashari }
-                NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
-                holder = { top_liege = { is_ai = yes } }
             }
             random = {
                 chance = $CHANCE$
                 set_county_faith = faith:ashari
-                holder = { set_character_faith = faith:ashari }
+                holder = {
+                    if = {
+                        limit = {
+                            is_ai = yes
+                            NOT = { fcl1_has_bloodline_trait_trigger = yes }
+                        }
+                        set_character_faith = faith:ashari
+                    }
+                }
             }
         }
     }
@@ -423,8 +429,6 @@ fcl1_convert_one_ashari_county_effect = {
                 tier = tier_county
                 exists = holder
                 NOT = { faith = faith:ashari }
-                NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
-                holder = { top_liege = { is_ai = yes } }
             }
             set_county_faith = faith:ashari
         }
