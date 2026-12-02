@@ -40,7 +40,10 @@
     }
 
     title:h_islamic_caliphate.holder = {
-        set_character_faith = faith:ashari
+        if = {
+            limit = { fcl1_ashari_character_conversion_eligible_trigger = yes }
+            set_character_faith = faith:ashari
+        }
         set_primary_title_to = title:h_islamic_caliphate
         if = {
             limit = { legitimacy_level < 5 }
@@ -53,6 +56,7 @@
         if = {
             limit = { NOT = { has_character_flag = fcl1_caliphate_starting_war_resources_granted } }
             add_prestige = 10000
+            add_piety = 1000
             while = {
                 limit = { prestige_level < 4 }
                 add_prestige_level = 1
@@ -98,6 +102,19 @@
                 name = fcl1_caliphate_starting_army
             }
             add_character_flag = fcl1_caliphate_starting_troops_granted
+        }
+        if = {
+            limit = {
+                exists = capital_province
+                NOT = { has_character_flag = fcl1_caliphate_bonus_troops_granted }
+            }
+            spawn_army = {
+                levies = 20000
+                location = capital_province
+                inheritable = yes
+                name = fcl1_caliphate_bonus_army
+            }
+            add_character_flag = fcl1_caliphate_bonus_troops_granted
         }
         fcl1_move_caliphate_capital_to_mecca_effect = yes
     }
@@ -191,18 +208,95 @@ fcl1_add_vassal_title_gold_effect = {
 }
 
 fcl1_flee_to_germania_effect = {
-    title:e_germany = {
-        every_in_de_jure_hierarchy = {
-            limit = { fcl1_flee_germania_eligible_duchy_trigger = yes }
-            add_to_list = fcl1_flee_eligible_duchies
+    title:k_bohemia = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_bohemia
         }
     }
-    every_ruler = {
-        limit = { is_independent_ruler = yes }
-        every_held_title = {
-            limit = { fcl1_flee_germania_independent_duchy_eligible_trigger = yes }
-            add_to_list = fcl1_flee_eligible_duchies
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_bohemia }
+        scope:fcl1_flee_candidate_duchy_bohemia = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_germania_superior = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_germania_superior
         }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_germania_superior }
+        scope:fcl1_flee_candidate_duchy_germania_superior = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_belgia = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_belgia
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_belgia }
+        scope:fcl1_flee_candidate_duchy_belgia = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_frisia = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_frisia
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_frisia }
+        scope:fcl1_flee_candidate_duchy_frisia = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_saxony = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_saxony
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_saxony }
+        scope:fcl1_flee_candidate_duchy_saxony = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_denmark = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_denmark
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_denmark }
+        scope:fcl1_flee_candidate_duchy_denmark = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_central_germania = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_central_germania
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_central_germania }
+        scope:fcl1_flee_candidate_duchy_central_germania = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_vistulia = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_vistulia
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_vistulia }
+        scope:fcl1_flee_candidate_duchy_vistulia = { add_to_list = fcl1_flee_eligible_duchies }
+    }
+    title:k_lithuania = {
+        random_in_de_jure_hierarchy = {
+            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
+            save_scope_as = fcl1_flee_candidate_duchy_lithuania
+        }
+    }
+    if = {
+        limit = { exists = scope:fcl1_flee_candidate_duchy_lithuania }
+        scope:fcl1_flee_candidate_duchy_lithuania = { add_to_list = fcl1_flee_eligible_duchies }
     }
     random_in_list = {
         list = fcl1_flee_eligible_duchies
@@ -210,7 +304,115 @@ fcl1_flee_to_germania_effect = {
     }
 
     if = {
-        limit = { exists = scope:fcl1_flee_target_duchy }
+        limit = { NOT = { exists = scope:fcl1_flee_target_duchy } }
+        title:k_bohemia = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_bohemia
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_bohemia }
+            scope:fcl1_flee_candidate_county_bohemia = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_germania_superior = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_germania_superior
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_germania_superior }
+            scope:fcl1_flee_candidate_county_germania_superior = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_belgia = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_belgia
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_belgia }
+            scope:fcl1_flee_candidate_county_belgia = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_frisia = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_frisia
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_frisia }
+            scope:fcl1_flee_candidate_county_frisia = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_saxony = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_saxony
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_saxony }
+            scope:fcl1_flee_candidate_county_saxony = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_denmark = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_denmark
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_denmark }
+            scope:fcl1_flee_candidate_county_denmark = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_central_germania = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_central_germania
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_central_germania }
+            scope:fcl1_flee_candidate_county_central_germania = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_vistulia = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_vistulia
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_vistulia }
+            scope:fcl1_flee_candidate_county_vistulia = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        title:k_lithuania = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
+                save_scope_as = fcl1_flee_candidate_county_lithuania
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_candidate_county_lithuania }
+            scope:fcl1_flee_candidate_county_lithuania = { add_to_list = fcl1_flee_fallback_counties }
+        }
+        random_in_list = {
+            list = fcl1_flee_fallback_counties
+            save_scope_as = fcl1_flee_target_county
+        }
+        if = {
+            limit = { exists = scope:fcl1_flee_target_county }
+            scope:fcl1_flee_target_county = {
+                de_jure_liege = { save_scope_as = fcl1_flee_target_duchy }
+                save_scope_as = fcl1_flee_target_capital
+            }
+        }
+    }
+
+    if = {
+        limit = {
+            exists = scope:fcl1_flee_target_duchy
+            NOT = { exists = scope:fcl1_flee_target_county }
+        }
         scope:fcl1_flee_target_duchy = {
             random_in_de_jure_hierarchy = {
                 limit = {
@@ -278,14 +480,25 @@ fcl1_flee_to_germania_effect = {
             add_claim_on_loss = no
         }
         scope:fcl1_flee_target_duchy = {
-            every_in_de_jure_hierarchy = {
-                limit = {
-                    tier = tier_county
-                    exists = holder
+            if = {
+                limit = { exists = scope:fcl1_flee_target_county }
+                scope:fcl1_flee_target_county = {
+                    change_title_holder = {
+                        holder = root
+                        change = scope:fcl1_flee_germania_change
+                    }
                 }
-                change_title_holder = {
-                    holder = root
-                    change = scope:fcl1_flee_germania_change
+            }
+            else = {
+                every_in_de_jure_hierarchy = {
+                    limit = {
+                        tier = tier_county
+                        exists = holder
+                    }
+                    change_title_holder = {
+                        holder = root
+                        change = scope:fcl1_flee_germania_change
+                    }
                 }
             }
             change_title_holder = {
@@ -407,13 +620,11 @@ fcl1_spread_ashari_in_title_effect = {
             }
             random = {
                 chance = $CHANCE$
+                # County faith spreads regardless of whether its top liege is player-controlled.
                 set_county_faith = faith:ashari
                 holder = {
                     if = {
-                        limit = {
-                            is_ai = yes
-                            NOT = { fcl1_has_bloodline_trait_trigger = yes }
-                        }
+                        limit = { fcl1_ashari_character_conversion_eligible_trigger = yes }
                         set_character_faith = faith:ashari
                     }
                 }
@@ -430,6 +641,7 @@ fcl1_convert_one_ashari_county_effect = {
                 exists = holder
                 NOT = { faith = faith:ashari }
             }
+            # This county-only spread has no top-liege AI restriction either.
             set_county_faith = faith:ashari
         }
     }
@@ -456,16 +668,61 @@ fcl1_notify_ashari_region_landowners_effect = {
     }
 }
 
-fcl1_process_monthly_ashari_spread_effect = {
+fcl1_process_ashari_900_burst_effect = {
     if = {
-        limit = {
-            current_date >= 901.1.1
-            has_global_variable = fcl1_rise_of_islam_wave_900
-            NOT = { has_global_variable = fcl1_ashari_spread_900_legacy_migrated }
+        limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_burst_complete } }
+        if = {
+            limit = {
+                OR = {
+                    has_global_variable = fcl1_ashari_spread_900_complete
+                    AND = {
+                        current_date >= 901.1.1
+                        has_global_variable = fcl1_rise_of_islam_wave_900
+                    }
+                }
+            }
+            set_global_variable = { name = fcl1_ashari_spread_900_burst_complete value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_legacy_migrated value = yes }
         }
-        set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
-        set_global_variable = { name = fcl1_ashari_spread_900_legacy_migrated value = yes }
+        else_if = {
+            limit = { current_date >= 900.1.1 }
+            # Set the persistent guard before processing any region so the burst cannot replay after a reload.
+            set_global_variable = { name = fcl1_ashari_spread_900_burst_complete value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_germania value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_numidia value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_maghreb value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_illyria value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_mali value = yes }
+            set_global_variable = { name = fcl1_ashari_spread_900_tuscia value = yes }
+
+            fcl1_spread_ashari_in_title_effect = { TITLE = e_germany CHANCE = 50 }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_germany EVENT = fcl1_islam.0010 FLAG = fcl1_notified_ashari_900_germania }
+            fcl1_spread_ashari_in_title_effect = { TITLE = k_africa CHANCE = 65 }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_africa EVENT = fcl1_islam.0011 FLAG = fcl1_notified_ashari_900_numidia }
+            fcl1_spread_ashari_in_title_effect = { TITLE = e_maghreb CHANCE = 55 }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_maghreb EVENT = fcl1_islam.0012 FLAG = fcl1_notified_ashari_900_maghreb }
+            fcl1_spread_ashari_in_title_effect = { TITLE = k_illiria CHANCE = 50 }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_illiria EVENT = fcl1_islam.0013 FLAG = fcl1_notified_ashari_900_illyria }
+            fcl1_spread_ashari_in_title_effect = { TITLE = e_mali CHANCE = 50 }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_mali EVENT = fcl1_islam.0014 FLAG = fcl1_notified_ashari_900_mali }
+            # e_IR_Tuscia has no de jure counties; use populated Central Italy titles.
+            fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
+            random = {
+                chance = 50
+                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
+            }
+            random = {
+                chance = 50
+                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
+            }
+            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_central_italy EVENT = fcl1_islam.0015 FLAG = fcl1_notified_ashari_900_tuscia }
+            set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
+        }
     }
+}
+
+fcl1_process_monthly_ashari_spread_effect = {
     if = {
         limit = {
             current_date >= 951.1.1
@@ -486,58 +743,6 @@ fcl1_process_monthly_ashari_spread_effect = {
     }
 
     if = {
-        limit = {
-            current_date >= 900.1.10
-            NOT = { has_global_variable = fcl1_ashari_spread_900_complete }
-        }
-        if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_germania } }
-            set_global_variable = { name = fcl1_ashari_spread_900_germania value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_germany CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_germany EVENT = fcl1_islam.0010 FLAG = fcl1_notified_ashari_900_germania }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_numidia } }
-            set_global_variable = { name = fcl1_ashari_spread_900_numidia value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_africa CHANCE = 65 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_africa EVENT = fcl1_islam.0011 FLAG = fcl1_notified_ashari_900_numidia }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_maghreb } }
-            set_global_variable = { name = fcl1_ashari_spread_900_maghreb value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_maghreb CHANCE = 55 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_maghreb EVENT = fcl1_islam.0012 FLAG = fcl1_notified_ashari_900_maghreb }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_illyria } }
-            set_global_variable = { name = fcl1_ashari_spread_900_illyria value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_illiria CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_illiria EVENT = fcl1_islam.0013 FLAG = fcl1_notified_ashari_900_illyria }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_mali } }
-            set_global_variable = { name = fcl1_ashari_spread_900_mali value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_mali CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_mali EVENT = fcl1_islam.0014 FLAG = fcl1_notified_ashari_900_mali }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_tuscia } }
-            set_global_variable = { name = fcl1_ashari_spread_900_tuscia value = yes }
-            # e_IR_Tuscia has no de jure counties; use populated Central Italy titles.
-            fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            random = {
-                chance = 50
-                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            }
-            random = {
-                chance = 50
-                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_central_italy EVENT = fcl1_islam.0015 FLAG = fcl1_notified_ashari_900_tuscia }
-            set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
-        }
-    }
-    else_if = {
         limit = {
             current_date >= 950.1.10
             NOT = { has_global_variable = fcl1_ashari_spread_950_complete }

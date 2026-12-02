@@ -74,6 +74,7 @@ fcl1_rise_of_islam_monthly_pulse = {
 
 fcl1_rise_of_islam_yearly_pulse = {
     effect = {
+        fcl1_process_ashari_900_burst_effect = yes
         if = {
             limit = {
                 current_date >= 900.1.1
