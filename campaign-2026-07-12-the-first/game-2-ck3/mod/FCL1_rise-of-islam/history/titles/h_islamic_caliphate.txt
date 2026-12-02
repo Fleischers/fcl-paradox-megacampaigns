@@ -1,0 +1,5 @@
+﻿h_islamic_caliphate = {
+    890.1.1 = {
+        holder = fcl1_rise_caliph_890
+    }
+}

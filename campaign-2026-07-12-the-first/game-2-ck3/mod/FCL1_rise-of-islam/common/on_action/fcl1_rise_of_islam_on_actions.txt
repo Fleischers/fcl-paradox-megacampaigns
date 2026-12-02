@@ -1,0 +1,120 @@
+﻿on_game_start = {
+    on_actions = {
+        fcl1_rise_of_islam_game_start
+    }
+}
+
+on_title_gain = {
+    on_actions = {
+        fcl1_rise_of_islam_title_gain
+    }
+}
+
+fcl1_rise_of_islam_title_gain = {
+    effect = {
+        if = {
+            limit = {
+                OR = {
+                    scope:title = title:c_mecca
+                    scope:title.tier >= tier_empire
+                }
+            }
+            fcl1_move_caliphate_capital_to_mecca_effect = yes
+        }
+    }
+}
+
+fcl1_rise_of_islam_game_start = {
+    effect = {
+        fcl1_rise_of_islam_setup_effect = yes
+    }
+}
+
+yearly_global_pulse = {
+    on_actions = {
+        fcl1_rise_of_islam_yearly_pulse
+    }
+}
+
+monthly_global_pulse = {
+    on_actions = {
+        fcl1_rise_of_islam_monthly_pulse
+    }
+}
+
+fcl1_rise_of_islam_monthly_pulse = {
+    effect = {
+        if = {
+            limit = { exists = character:fcl1_rise_caliph_890 }
+            character:fcl1_rise_caliph_890 = {
+                if = {
+                    limit = {
+                        is_alive = yes
+                        has_title = title:h_islamic_caliphate
+                    }
+                    fcl1_ensure_caliphate_war_drive_effect = yes
+                }
+                if = {
+                    limit = {
+                        current_date >= 891.1.1
+                        current_date <= 892.12.31
+                        is_alive = yes
+                        is_ai = yes
+                        has_title = title:h_islamic_caliphate
+                        NOT = { has_character_flag = fcl1_caliphate_early_war_launched }
+                        fcl1_caliphate_early_war_available_trigger = yes
+                    }
+                    fcl1_caliphate_early_war_kickoff_effect = yes
+                }
+            }
+        }
+        fcl1_process_monthly_ashari_spread_effect = yes
+    }
+}
+
+fcl1_rise_of_islam_yearly_pulse = {
+    effect = {
+        if = {
+            limit = {
+                current_date >= 900.1.1
+                NOT = { has_global_variable = fcl1_rise_of_islam_wave_900 }
+                exists = title:h_islamic_caliphate.holder
+                title:h_islamic_caliphate.holder = {
+                    fcl1_islamic_wave_900_target_available_trigger = yes
+                }
+            }
+            title:h_islamic_caliphate.holder = {
+                fcl1_launch_islamic_wave_effect = { WAVE = 900 }
+            }
+            set_global_variable = { name = fcl1_rise_of_islam_wave_900 value = yes }
+        }
+        if = {
+            limit = {
+                current_date >= 950.1.1
+                NOT = { has_global_variable = fcl1_rise_of_islam_wave_950 }
+                exists = title:h_islamic_caliphate.holder
+                title:h_islamic_caliphate.holder = {
+                    fcl1_islamic_wave_950_target_available_trigger = yes
+                }
+            }
+            title:h_islamic_caliphate.holder = {
+                fcl1_launch_islamic_wave_effect = { WAVE = 950 }
+            }
+            set_global_variable = { name = fcl1_rise_of_islam_wave_950 value = yes }
+        }
+        if = {
+            limit = {
+                current_date >= 1100.1.1
+                NOT = { has_global_variable = fcl1_rise_of_islam_wave_1100 }
+                exists = title:h_islamic_caliphate.holder
+                title:h_islamic_caliphate.holder = {
+                    fcl1_islamic_wave_1100_target_available_trigger = yes
+                }
+            }
+            title:h_islamic_caliphate.holder = {
+                fcl1_launch_islamic_wave_effect = { WAVE = 1100 }
+            }
+            set_global_variable = { name = fcl1_rise_of_islam_wave_1100 value = yes }
+        }
+    }
+}

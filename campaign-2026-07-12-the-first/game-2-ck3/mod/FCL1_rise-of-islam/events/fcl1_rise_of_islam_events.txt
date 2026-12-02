@@ -1,0 +1,174 @@
+﻿namespace = fcl1_islam
+
+fcl1_islam.0001 = {
+    type = character_event
+    title = fcl1_islamic_defense.t
+    desc = fcl1_islamic_defense.desc
+    theme = faith
+
+    immediate = {
+        every_character_war = {
+            limit = { using_cb = fcl1_islamic_invasion_cb }
+            save_scope_as = fcl1_defense_war
+        }
+    }
+
+    option = {
+        name = fcl1_islamic_defense.catholic
+        set_character_faith = faith:catholic
+        spawn_army = {
+            levies = 3500
+            men_at_arms = { type = bowmen stacks = 3 }
+            men_at_arms = { type = pikemen_unit stacks = 2 }
+            location = capital_province
+            war = scope:fcl1_defense_war
+            inheritable = no
+            name = fcl1_islamic_defense_army
+        }
+    }
+    option = {
+        name = fcl1_islamic_defense.orthodox
+        set_character_faith = faith:orthodox
+        spawn_army = {
+            levies = 3500
+            men_at_arms = { type = bowmen stacks = 3 }
+            men_at_arms = { type = pikemen_unit stacks = 2 }
+            location = capital_province
+            war = scope:fcl1_defense_war
+            inheritable = no
+            name = fcl1_islamic_defense_army
+        }
+    }
+}
+
+fcl1_islam.0010 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0010.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0011 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0011.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0012 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0012.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0013 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0013.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0014 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0014.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0015 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0015.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0016 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0016.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0017 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0017.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0018 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0018.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0019 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0019.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0020 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0020.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}
+
+fcl1_islam.0021 = {
+    type = character_event
+    title = fcl1_islam_spread.t
+    desc = fcl1_islam.0021.desc
+    theme = faith
+    option = {
+        name = fcl1_islam_spread.oh_no
+        add_piety = 100
+    }
+}

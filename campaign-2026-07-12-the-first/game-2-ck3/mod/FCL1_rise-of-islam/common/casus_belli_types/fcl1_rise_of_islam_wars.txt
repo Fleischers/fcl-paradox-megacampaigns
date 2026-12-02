@@ -1,0 +1,116 @@
+﻿fcl1_islamic_invasion_cb = {
+    icon = invasion
+    group = event
+    combine_into_one = yes
+    should_show_war_goal_subview = yes
+    target_titles = all
+    target_title_tier = kingdom
+    target_de_jure_regions_above = yes
+    ignore_effect = change_title_holder
+
+    allowed_for_character = {
+        has_character_flag = fcl1_islamic_wave_attacker
+    }
+    allowed_against_character = {
+        always = yes
+    }
+    valid_to_start = {
+        always = no
+    }
+    should_invalidate = {
+        NOT = {
+            any_in_list = {
+                list = target_titles
+                any_in_de_jure_hierarchy = {
+                    tier = tier_county
+                    holder = {
+                        target_is_same_character_or_above = scope:defender
+                    }
+                }
+            }
+        }
+    }
+
+    on_invalidated_desc = msg_invasion_war_invalidated_message
+    cost = {}
+    war_name = "FCL1_ISLAMIC_INVASION_WAR_NAME"
+    cb_name = "FCL1_ISLAMIC_INVASION_CB_NAME"
+    on_declaration = {
+        on_declared_war = yes
+        scope:attacker = {
+            if = {
+                limit = { var:fcl1_wave_year = 950 }
+                create_character = {
+                    employer = scope:attacker
+                    age = 30
+                    gender = male
+                    culture = culture:adnanite
+                    faith = faith:ashari
+                    trait = education_martial_4
+                    trait = brave
+                    trait = ambitious
+                    dynasty = generate
+                    save_scope_as = fcl1_adventurer_general
+                }
+            }
+            spawn_army = {
+                levies = var:fcl1_wave_strength
+                men_at_arms = { type = light_footmen stacks = 4 }
+                men_at_arms = { type = bowmen stacks = 3 }
+                men_at_arms = { type = light_horsemen stacks = 3 }
+                location = capital_province
+                war = scope:war
+                inheritable = no
+                name = fcl1_islamic_invasion_army
+                save_scope_as = fcl1_islamic_invasion_army
+            }
+            if = {
+                limit = { exists = scope:fcl1_adventurer_general }
+                scope:fcl1_islamic_invasion_army = {
+                    assign_commander = scope:fcl1_adventurer_general
+                }
+            }
+            remove_variable = fcl1_wave_strength
+            remove_variable = fcl1_wave_year
+        }
+        scope:defender = {
+            if = {
+                limit = {
+                    is_ai = no
+                    faith.religion = { is_in_family = rf_pagan }
+                }
+                trigger_event = fcl1_islam.0001
+            }
+        }
+    }
+    on_victory_desc = {
+        desc = fcl1_islamic_invasion_cb_victory_desc
+    }
+    on_defeat_desc = {
+        desc = fcl1_islamic_invasion_cb_defeat_desc
+    }
+    on_white_peace_desc = {
+        desc = fcl1_islamic_invasion_cb_white_peace_desc
+    }
+    on_victory = {
+        create_title_and_vassal_change = {
+            type = conquest
+            save_scope_as = fcl1_invasion_change
+            add_claim_on_loss = yes
+        }
+        setup_invasion_cb = {
+            titles = target_titles
+            attacker = scope:attacker
+            defender = scope:defender
+            change = scope:fcl1_invasion_change
+            take_occupied = yes
+        }
+        resolve_title_and_vassal_change = scope:fcl1_invasion_change
+        scope:target_title = {
+            random_in_de_jure_hierarchy = {
+                limit = { tier = tier_county }
+                set_county_faith = scope:attacker.faith
+            }
+        }
+    }
+}

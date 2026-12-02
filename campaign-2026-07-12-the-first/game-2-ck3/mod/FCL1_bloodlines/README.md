@@ -10,6 +10,12 @@ of the mapped ruling dynasties. Secondary traits have a 50% inheritance chance
 through title holders in the export, so title IDs may need updating after a new
 export. Macedon's trait is assigned through `k_IR_Macedon` in this export.
 
+When `FCL1_rise-of-islam` is enabled after this mod, the Caliphate holder is
+assigned `blood_of_muhammad` and the Abbasid dynasty. The trait uses vanilla's
+`blood_of_prophet.dds` icon. The export replaces vanilla dynasty data, so this
+mod restores vanilla Abbasid dynasty ID `100721` with an Adnanite culture and a
+dedicated house.
+
 For a local installation, copy this folder into the CK3 `mod` directory and
 add it through the launcher. Keep `descriptor.mod` with the mod folder.
 

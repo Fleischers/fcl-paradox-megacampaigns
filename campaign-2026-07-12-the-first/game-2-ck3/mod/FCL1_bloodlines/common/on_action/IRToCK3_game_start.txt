@@ -112,5 +112,12 @@ fcl1_bloodlines_on_game_start_after_lobby = {
 				}
 			}
 		}
+		title:h_islamic_caliphate.holder ?= {
+			set_house = house:house_fcl1_abbasid
+			if = {
+				limit = { NOT = { has_trait = blood_of_muhammad } }
+				add_trait = blood_of_muhammad
+			}
+		}
 	}
 }

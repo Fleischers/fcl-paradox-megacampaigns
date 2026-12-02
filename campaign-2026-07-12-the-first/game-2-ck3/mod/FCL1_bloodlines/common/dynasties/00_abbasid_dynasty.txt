@@ -1,0 +1,4 @@
+﻿100721 = {
+	name = dynn_Abbasid
+	culture = adnanite
+}

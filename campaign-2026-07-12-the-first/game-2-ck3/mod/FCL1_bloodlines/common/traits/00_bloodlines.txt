@@ -340,3 +340,17 @@ blood_of_armenia_secondary = {
 		desc = trait_blood_of_armenia_secondary_desc
 	}
 }
+
+blood_of_muhammad = {
+	type = fame
+	icon = blood_of_prophet.dds
+	martial = 1
+	direct_vassal_opinion = 5
+	genetic = no
+	shown_in_history = yes
+	inherit_chance = 70
+	both_parent_has_trait_inherit_chance = 100
+	desc = {
+		desc = trait_blood_of_muhammad_desc
+	}
+}
