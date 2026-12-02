@@ -119,43 +119,22 @@ fcl1_caliphate_early_war_available_trigger = {
 
 fcl1_flee_germania_eligible_duchy_trigger = {
     tier = tier_duchy
-    exists = holder
-    NOT = {
-        holder = { fcl1_has_bloodline_trait_trigger = yes }
-    }
-    any_in_de_jure_hierarchy = {
-        tier = tier_county
-        exists = holder
-    }
-    NOT = {
-        holder = {
-            is_ai = no
-            NOT = { this = root }
-        }
-    }
-    NOT = {
-        holder = {
-            dynasty ?= {
-                any_dynasty_member = {
-                    is_ai = no
-                    is_alive = yes
-                    OR = {
-                        NOT = { exists = root.dynasty }
-                        NOT = { dynasty = root.dynasty }
-                    }
+    OR = {
+        AND = {
+            NOT = { exists = holder }
+            NOT = {
+                any_in_de_jure_hierarchy = {
+                    tier >= tier_barony
+                    exists = holder
+                    holder = { is_ai = no }
                 }
             }
         }
-    }
-    NOT = {
-        any_in_de_jure_hierarchy = {
-            tier >= tier_barony
+        AND = {
             exists = holder
-            OR = {
-                holder = {
-                    is_ai = no
-                    NOT = { this = root }
-                }
+            NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
+            NOT = { holder = { is_ai = no NOT = { this = root } } }
+            NOT = {
                 holder = {
                     dynasty ?= {
                         any_dynasty_member = {
@@ -171,6 +150,32 @@ fcl1_flee_germania_eligible_duchy_trigger = {
             }
         }
     }
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+    }
+    NOT = {
+        any_in_de_jure_hierarchy = {
+            tier >= tier_barony
+            exists = holder
+            OR = {
+                holder = { is_ai = no NOT = { this = root } }
+                holder = {
+                    dynasty ?= {
+                        any_dynasty_member = {
+                            is_ai = no
+                            is_alive = yes
+                            OR = {
+                                NOT = { exists = root.dynasty }
+                                NOT = { dynasty = root.dynasty }
+                            }
+                        }
+                    }
+                }
+                holder = { fcl1_has_bloodline_trait_trigger = yes }
+            }
+        }
+    }
 }
 
 fcl1_flee_germania_destination_duchy_trigger = {
@@ -178,12 +183,14 @@ fcl1_flee_germania_destination_duchy_trigger = {
     OR = {
         empire = title:e_germany
         holder = { is_independent_ruler = yes }
+        NOT = { exists = holder }
     }
 }
 
 fcl1_flee_germania_fallback_county_eligible_trigger = {
     tier = tier_county
     exists = holder
+    NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
     NOT = { holder = { is_ai = no NOT = { this = root } } }
     NOT = {
         holder = {
@@ -200,7 +207,8 @@ fcl1_flee_germania_fallback_county_eligible_trigger = {
         }
     }
     de_jure_liege = {
-            exists = holder
+        exists = holder
+        NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
         NOT = { holder = { is_ai = no NOT = { this = root } } }
         NOT = {
             holder = {
