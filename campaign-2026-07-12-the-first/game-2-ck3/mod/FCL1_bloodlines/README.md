@@ -5,10 +5,12 @@ Enable both mods, with FCL1 Bloodlines after the export mod.
 
 The mod contains primary and secondary bloodline traits, English localization,
 flag and crown icons, and a new-game hook that grants traits to living members
-of the mapped ruling dynasties. Secondary traits have a 50% inheritance chance
-(90% when both parents have the trait). The hook resolves those dynasties
-through title holders in the export, so title IDs may need updating after a new
-export. Macedon's trait is assigned through `k_IR_Macedon` in this export.
+of the mapped ruling dynasties. Primary traits have an 85% inheritance chance
+(65% for Blood of the Winner); secondary traits have a 55% chance (90% when
+both parents have the trait). Blood of Muhammad also grants +1 Learning. The
+hook resolves those dynasties through title holders in the export, so title IDs
+may need updating after a new export. Macedon's trait is assigned through
+`k_IR_Macedon` in this export.
 
 When `FCL1_rise-of-islam` is enabled after this mod, the Caliphate holder is
 assigned `blood_of_muhammad` and the Abbasid dynasty. The trait uses vanilla's
