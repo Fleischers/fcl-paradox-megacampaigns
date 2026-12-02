@@ -278,26 +278,6 @@ fcl1_flee_to_germania_effect = {
         limit = { exists = scope:fcl1_flee_candidate_duchy_central_germania }
         scope:fcl1_flee_candidate_duchy_central_germania = { add_to_list = fcl1_flee_eligible_duchies }
     }
-    title:k_vistulia = {
-        random_in_de_jure_hierarchy = {
-            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
-            save_scope_as = fcl1_flee_candidate_duchy_vistulia
-        }
-    }
-    if = {
-        limit = { exists = scope:fcl1_flee_candidate_duchy_vistulia }
-        scope:fcl1_flee_candidate_duchy_vistulia = { add_to_list = fcl1_flee_eligible_duchies }
-    }
-    title:k_lithuania = {
-        random_in_de_jure_hierarchy = {
-            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
-            save_scope_as = fcl1_flee_candidate_duchy_lithuania
-        }
-    }
-    if = {
-        limit = { exists = scope:fcl1_flee_candidate_duchy_lithuania }
-        scope:fcl1_flee_candidate_duchy_lithuania = { add_to_list = fcl1_flee_eligible_duchies }
-    }
     random_in_list = {
         list = fcl1_flee_eligible_duchies
         save_scope_as = fcl1_flee_target_duchy
@@ -374,26 +354,6 @@ fcl1_flee_to_germania_effect = {
         if = {
             limit = { exists = scope:fcl1_flee_candidate_county_central_germania }
             scope:fcl1_flee_candidate_county_central_germania = { add_to_list = fcl1_flee_fallback_counties }
-        }
-        title:k_vistulia = {
-            random_in_de_jure_hierarchy = {
-                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
-                save_scope_as = fcl1_flee_candidate_county_vistulia
-            }
-        }
-        if = {
-            limit = { exists = scope:fcl1_flee_candidate_county_vistulia }
-            scope:fcl1_flee_candidate_county_vistulia = { add_to_list = fcl1_flee_fallback_counties }
-        }
-        title:k_lithuania = {
-            random_in_de_jure_hierarchy = {
-                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
-                save_scope_as = fcl1_flee_candidate_county_lithuania
-            }
-        }
-        if = {
-            limit = { exists = scope:fcl1_flee_candidate_county_lithuania }
-            scope:fcl1_flee_candidate_county_lithuania = { add_to_list = fcl1_flee_fallback_counties }
         }
         random_in_list = {
             list = fcl1_flee_fallback_counties

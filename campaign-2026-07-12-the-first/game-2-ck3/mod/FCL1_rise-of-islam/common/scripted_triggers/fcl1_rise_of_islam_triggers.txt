@@ -285,16 +285,6 @@ fcl1_flee_germania_any_eligible_duchy_trigger = {
                 fcl1_flee_germania_destination_duchy_trigger = yes
             }
         }
-        title:k_vistulia = {
-            any_in_de_jure_hierarchy = {
-                fcl1_flee_germania_destination_duchy_trigger = yes
-            }
-        }
-        title:k_lithuania = {
-            any_in_de_jure_hierarchy = {
-                fcl1_flee_germania_destination_duchy_trigger = yes
-            }
-        }
     }
 }
 
@@ -307,8 +297,6 @@ fcl1_flee_germania_any_fallback_county_trigger = {
         title:k_saxony = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
         title:k_denmark = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
         title:k_central_germania = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
-        title:k_vistulia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
-        title:k_lithuania = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
     }
 }
 
