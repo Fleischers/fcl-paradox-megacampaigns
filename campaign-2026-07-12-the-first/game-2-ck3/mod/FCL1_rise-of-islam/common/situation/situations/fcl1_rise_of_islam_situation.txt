@@ -1,6 +1,5 @@
 ﻿fcl1_rise_of_islam = {
     icon = "gfx/interface/icons/faith/sunni.dds"
-    # `window` selects the situation GUI API enum; the situation type key is defined above.
     window = situation
     gui_window_name = "window_situation"
     map_mode = sub_regions
@@ -17,6 +16,7 @@
 
     participant_groups = {
         ashari_rulers = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
             auto_add_landless_rulers = no
             is_character_valid = {
                 is_landed = yes
@@ -25,6 +25,7 @@
             map_color = { 54 133 104 }
         }
         other_rulers = {
+            icon = "gfx/interface/icons/faith/catholic.dds"
             auto_add_landless_rulers = no
             is_character_valid = {
                 is_landed = yes
@@ -44,6 +45,10 @@
             add_dejure_title_to_sub_region = title:k_africa
             add_dejure_title_to_sub_region = title:e_maghreb
             add_dejure_title_to_sub_region = title:k_illiria
+            add_dejure_title_to_sub_region = title:k_sicily
+            add_dejure_title_to_sub_region = title:k_sardinia
+            add_dejure_title_to_sub_region = title:d_granada
+            add_dejure_title_to_sub_region = title:d_sevilla
             add_dejure_title_to_sub_region = title:e_mali
             add_dejure_title_to_sub_region = title:k_central_italy
             add_dejure_title_to_sub_region = title:e_rus
@@ -57,6 +62,15 @@
 
     phases = {
         situation_fcl1_rise_of_islam_buildup = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            duration = { years = 600 }
+            county_modifiers = {
+                county_opinion_add = 1
+            }
+            character_modifiers = {
+                ashari_rulers = { monthly_piety = 0.05 }
+                other_rulers = { monthly_piety = 0.05 }
+            }
             future_phases = {
                 situation_fcl1_rise_of_islam_900_burst = { }
                 situation_fcl1_rise_of_islam_950_expansion = { }
@@ -64,16 +78,44 @@
             }
         }
         situation_fcl1_rise_of_islam_900_burst = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            duration = { years = 600 }
+            county_modifiers = {
+                county_opinion_add = 3
+            }
+            character_modifiers = {
+                ashari_rulers = { monthly_piety = 0.2 }
+                other_rulers = { monthly_piety = 0.1 }
+            }
             future_phases = {
                 situation_fcl1_rise_of_islam_950_expansion = { }
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
         }
         situation_fcl1_rise_of_islam_950_expansion = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            duration = { years = 600 }
+            county_modifiers = {
+                county_opinion_add = 2
+            }
+            character_modifiers = {
+                ashari_rulers = { monthly_piety = 0.1 }
+                other_rulers = { monthly_piety = 0.05 }
+            }
             future_phases = {
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
         }
-        situation_fcl1_rise_of_islam_1100_consolidation = { }
+        situation_fcl1_rise_of_islam_1100_consolidation = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            duration = { years = 600 }
+            county_modifiers = {
+                county_opinion_add = 1
+            }
+            character_modifiers = {
+                ashari_rulers = { monthly_piety = 0.05 }
+                other_rulers = { monthly_piety = 0.05 }
+            }
+        }
     }
 }

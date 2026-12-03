@@ -95,22 +95,7 @@ fcl1_caliphate_claim_mecca_decision = {
         capital_county != title:c_mecca
     }
     effect = {
-        if = {
-            limit = { NOT = { title:c_mecca.holder = root } }
-            create_title_and_vassal_change = {
-                type = revoked
-                save_scope_as = fcl1_caliphate_mecca_revoke
-                add_claim_on_loss = no
-            }
-            title:c_mecca = {
-                change_title_holder = {
-                    holder = root
-                    change = scope:fcl1_caliphate_mecca_revoke
-                }
-            }
-            resolve_title_and_vassal_change = scope:fcl1_caliphate_mecca_revoke
-        }
-        set_realm_capital = title:c_mecca
+        fcl1_caliphate_secure_mecca_effect = yes
     }
     ai_potential = { always = yes }
     ai_will_do = { base = 1000 }

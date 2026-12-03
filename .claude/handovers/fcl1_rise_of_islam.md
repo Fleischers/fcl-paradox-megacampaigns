@@ -1,4 +1,4 @@
-# FCL1 Rise of Islam Handover
+﻿# FCL1 Rise of Islam Handover
 
 Updated: 2026-12-03
 
@@ -74,3 +74,20 @@ The current user reported waiting until 910 and seeing little Ash'ari spread. No
 ## Related file
 
 `FCL1_bloodlines/common/dynasties/00_abbasid_dynasty.txt` only assigns the Abbasid dynasty name and Adnanite culture; it does not itself control Ash'ari spread.
+
+## Mecca title and capital behavior
+
+- Diagnosis: the capital mover only called `set_realm_capital` when the Caliph directly held `c_mecca`. The title-gain hook ran in the gaining holder's scope, so it could not move Mecca up from a vassal-of-vassal. The Caliph's existing decision could revoke Mecca from within the realm and relocate the capital, but AI decision timing was not guaranteed.
+- The Mecca decision now delegates to `fcl1_caliphate_secure_mecca_effect`. A monthly pulse invokes the same effect for an AI Islamic Caliphate holder when Mecca is held anywhere in the Caliph's realm and the Caliph's capital is elsewhere. The effect revokes `c_mecca` to the Caliph, then makes it the realm capital. The explicit Mecca decision remains available for a player Caliph.
+- Static review completed; a clean in-game run is still needed to confirm title revocation from a nested vassal succeeds and the capital changes. Check `error.log` and `game.log` for title-change or scope errors.
+## Rise of Islam Situation display update
+
+- Added explicit 600-year maximum durations to all four phases so the Situation UI has a valid end date; the existing monthly/yearly date and burst-flag script still controls phase transitions. The maximum duration is beyond the campaign end and should not cause the conversion queues to fire or advance early.
+- Added phase icons and small county-opinion/monthly-piety modifiers so Phase Effects is populated. Updated the phase and participant-group descriptions. Participant membership remains descriptive; spread may affect counties under human top lieges, while human characters and FCL1 Bloodline holders remain protected from forced conversion.
+- No spread effects, dates, flags, or queue hooks were changed. Static checks completed; verify end dates, phase effects and icons in the Situation window, phase transitions at 900/950/1100, and `error.log` for parser or unknown-modifier errors in a fresh 890 campaign.
+
+## 900 Ash'ari burst: Sicily and Sardinia
+
+- Added `k_sicily` and `k_sardinia` to the one-time 900 burst using the existing county spread effect at 100% chance. This converts every non-Ash'ari county under those de jure kingdoms while preserving the existing protected-character and bloodline safeguards.
+- Added both kingdoms to the Situation's mapped Ash'ari spread sub-region and updated the 900 phase description. The existing global one-time burst guard remains the only trigger; no additional queue or repeat behavior was introduced.
+- The same 900 burst now also fully converts the de jure counties of `d_granada` and `d_sevilla` (workspace title keys; Seville is spelled `sevilla` in the key). Both duchies are included in the Situation map region.

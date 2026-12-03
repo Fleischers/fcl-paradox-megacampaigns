@@ -691,6 +691,34 @@ fcl1_flee_to_germania_effect = {
     }
 }
 
+fcl1_caliphate_secure_mecca_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            is_landed = yes
+            has_title = title:h_islamic_caliphate
+            capital_county != title:c_mecca
+            exists = title:c_mecca.holder
+            title:c_mecca = { holder = { top_liege = title:h_islamic_caliphate.holder } }
+        }
+        if = {
+            limit = { NOT = { title:c_mecca.holder = title:h_islamic_caliphate.holder } }
+            create_title_and_vassal_change = {
+                type = revoked
+                save_scope_as = fcl1_caliphate_mecca_revoke
+                add_claim_on_loss = no
+            }
+            title:c_mecca = {
+                change_title_holder = {
+                    holder = title:h_islamic_caliphate.holder
+                    change = scope:fcl1_caliphate_mecca_revoke
+                }
+            }
+            resolve_title_and_vassal_change = scope:fcl1_caliphate_mecca_revoke
+        }
+        if = { limit = { has_title = title:c_mecca } set_realm_capital = title:c_mecca }
+    }
+}
 fcl1_move_caliphate_capital_to_mecca_effect = {
     if = {
         limit = {
@@ -823,6 +851,12 @@ fcl1_process_ashari_900_burst_effect = {
                 fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
             }
             fcl1_notify_ashari_region_landowners_effect = { TITLE = k_central_italy EVENT = fcl1_islam.0015 FLAG = fcl1_notified_ashari_900_tuscia }
+
+            # The 900 burst fully converts every county in Sicily and Sardinia.
+            fcl1_spread_ashari_in_title_effect = { TITLE = k_sicily CHANCE = 100 }
+            fcl1_spread_ashari_in_title_effect = { TITLE = k_sardinia CHANCE = 100 }
+            fcl1_spread_ashari_in_title_effect = { TITLE = d_granada CHANCE = 100 }
+            fcl1_spread_ashari_in_title_effect = { TITLE = d_sevilla CHANCE = 100 }
             set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
         }
     }
