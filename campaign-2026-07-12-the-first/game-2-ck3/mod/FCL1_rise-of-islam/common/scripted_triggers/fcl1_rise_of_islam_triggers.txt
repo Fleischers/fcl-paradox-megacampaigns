@@ -365,3 +365,14 @@ fcl1_ashari_character_conversion_eligible_trigger = {
     is_ai = yes
     NOT = { fcl1_has_bloodline_trait_trigger = yes }
 }
+
+fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
+    OR = {
+        is_at_war_with = title:h_islamic_caliphate.holder
+        any_realm_county = {
+            any_neighboring_county = {
+                county.holder.top_liege = title:h_islamic_caliphate.holder
+            }
+        }
+    }
+}

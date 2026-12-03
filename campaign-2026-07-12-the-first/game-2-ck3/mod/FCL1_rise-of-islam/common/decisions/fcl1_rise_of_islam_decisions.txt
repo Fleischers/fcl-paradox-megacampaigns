@@ -5,11 +5,13 @@
         is_independent_ruler = yes
         is_ai = no
         exists = title:h_islamic_caliphate.holder
+        fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
         NOT = { this = title:h_islamic_caliphate.holder }
     }
     is_valid = {
         is_independent_ruler = yes
         exists = title:h_islamic_caliphate.holder
+        fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
         NOT = { this = title:h_islamic_caliphate.holder }
     }
     effect = {

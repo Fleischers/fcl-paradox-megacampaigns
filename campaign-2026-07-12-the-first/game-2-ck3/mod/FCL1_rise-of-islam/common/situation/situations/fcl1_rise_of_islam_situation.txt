@@ -1,0 +1,78 @@
+﻿fcl1_rise_of_islam = {
+    icon = "gfx/interface/icons/faith/sunni.dds"
+    window = fcl1_rise_of_islam
+    gui_window_name = "window_fcl1_rise_of_islam"
+    map_mode = sub_regions
+    situation_group_type = major
+
+    is_unique = yes
+    keep_full_history = yes
+
+    sub_regions = {
+        ashari_spread = {
+            map_color = { 54 133 104 }
+        }
+    }
+
+    participant_groups = {
+        ashari_rulers = {
+            auto_add_landless_rulers = no
+            is_character_valid = {
+                is_landed = yes
+                faith = faith:ashari
+            }
+            map_color = { 54 133 104 }
+        }
+        other_rulers = {
+            auto_add_landless_rulers = no
+            is_character_valid = {
+                is_landed = yes
+                NOT = { faith = faith:ashari }
+            }
+            map_color = { 125 125 125 }
+        }
+    }
+
+    start_phase = situation_fcl1_rise_of_islam_buildup
+
+    on_start = {
+        root.situation_sub_region:ashari_spread = {
+            # Mirror the de jure title scopes used by the spread effects. This keeps
+            # county inclusion independent of the holder's liege or player status.
+            add_dejure_title_to_sub_region = title:e_germany
+            add_dejure_title_to_sub_region = title:k_africa
+            add_dejure_title_to_sub_region = title:e_maghreb
+            add_dejure_title_to_sub_region = title:k_illiria
+            add_dejure_title_to_sub_region = title:e_mali
+            add_dejure_title_to_sub_region = title:k_central_italy
+            add_dejure_title_to_sub_region = title:e_rus
+            add_dejure_title_to_sub_region = title:e_scandinavia
+            add_dejure_title_to_sub_region = title:e_kanem_bornu
+            add_dejure_title_to_sub_region = title:e_armenia
+            add_dejure_title_to_sub_region = title:e_spain
+            add_dejure_title_to_sub_region = title:k_dacia
+        }
+    }
+
+    phases = {
+        situation_fcl1_rise_of_islam_buildup = {
+            future_phases = {
+                situation_fcl1_rise_of_islam_900_burst = { }
+                situation_fcl1_rise_of_islam_950_expansion = { }
+                situation_fcl1_rise_of_islam_1100_consolidation = { }
+            }
+        }
+        situation_fcl1_rise_of_islam_900_burst = {
+            future_phases = {
+                situation_fcl1_rise_of_islam_950_expansion = { }
+                situation_fcl1_rise_of_islam_1100_consolidation = { }
+            }
+        }
+        situation_fcl1_rise_of_islam_950_expansion = {
+            future_phases = {
+                situation_fcl1_rise_of_islam_1100_consolidation = { }
+            }
+        }
+        situation_fcl1_rise_of_islam_1100_consolidation = { }
+    }
+}

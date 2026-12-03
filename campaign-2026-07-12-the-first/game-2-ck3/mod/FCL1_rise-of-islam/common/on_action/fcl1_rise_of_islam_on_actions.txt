@@ -44,6 +44,7 @@ monthly_global_pulse = {
 
 fcl1_rise_of_islam_monthly_pulse = {
     effect = {
+        fcl1_ensure_rise_of_islam_situation_effect = yes
         if = {
             limit = { exists = character:fcl1_rise_caliph_890 }
             character:fcl1_rise_caliph_890 = {
@@ -70,12 +71,14 @@ fcl1_rise_of_islam_monthly_pulse = {
         }
         fcl1_force_independent_ashari_ai_vassalization_effect = yes
         fcl1_process_monthly_ashari_spread_effect = yes
+        fcl1_update_rise_of_islam_situation_phase_effect = yes
     }
 }
 
 fcl1_rise_of_islam_yearly_pulse = {
     effect = {
         fcl1_process_ashari_900_burst_effect = yes
+        fcl1_update_rise_of_islam_situation_phase_effect = yes
         if = {
             limit = {
                 current_date >= 900.1.1

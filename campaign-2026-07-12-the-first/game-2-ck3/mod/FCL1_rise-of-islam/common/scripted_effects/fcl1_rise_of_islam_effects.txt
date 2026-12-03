@@ -55,6 +55,7 @@
         }
         if = {
             limit = { NOT = { has_character_flag = fcl1_caliphate_starting_war_resources_granted } }
+            add_gold = 5000
             add_prestige = 10000
             add_piety = 1000
             while = {
@@ -122,6 +123,99 @@
     every_ruler = {
         limit = { has_title = title:c_mecca }
         fcl1_move_caliphate_capital_to_mecca_effect = yes
+    }
+
+    fcl1_ensure_rise_of_islam_situation_effect = yes
+}
+
+fcl1_ensure_rise_of_islam_situation_effect = {
+    if = {
+        limit = {
+            current_date >= 890.1.1
+            NOT = { exists = situation:fcl1_rise_of_islam }
+        }
+        if = {
+            limit = { current_date >= 1100.1.10 }
+            start_situation = {
+                type = fcl1_rise_of_islam
+                start_phase = situation_fcl1_rise_of_islam_1100_consolidation
+            }
+        }
+        else_if = {
+            limit = { current_date >= 950.1.10 }
+            start_situation = {
+                type = fcl1_rise_of_islam
+                start_phase = situation_fcl1_rise_of_islam_950_expansion
+            }
+        }
+        else_if = {
+            limit = {
+                has_global_variable = fcl1_ashari_spread_900_burst_complete
+            }
+            start_situation = {
+                type = fcl1_rise_of_islam
+                start_phase = situation_fcl1_rise_of_islam_900_burst
+            }
+        }
+        else = {
+            start_situation = {
+                type = fcl1_rise_of_islam
+                start_phase = situation_fcl1_rise_of_islam_buildup
+            }
+        }
+    }
+}
+
+fcl1_update_rise_of_islam_situation_phase_effect = {
+    if = {
+        limit = { exists = situation:fcl1_rise_of_islam }
+        if = {
+            limit = { current_date >= 1100.1.10 }
+            situation:fcl1_rise_of_islam = {
+                situation_sub_region:ashari_spread = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                sub_region_current_phase = situation_fcl1_rise_of_islam_1100_consolidation
+                            }
+                        }
+                        change_phase = { phase = situation_fcl1_rise_of_islam_1100_consolidation }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { current_date >= 950.1.10 }
+            situation:fcl1_rise_of_islam = {
+                situation_sub_region:ashari_spread = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                            }
+                        }
+                        change_phase = { phase = situation_fcl1_rise_of_islam_950_expansion }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                has_global_variable = fcl1_ashari_spread_900_burst_complete
+            }
+            situation:fcl1_rise_of_islam = {
+                situation_sub_region:ashari_spread = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                            }
+                        }
+                        change_phase = { phase = situation_fcl1_rise_of_islam_900_burst }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -471,6 +565,32 @@ fcl1_flee_to_germania_effect = {
             }
         }
         resolve_title_and_vassal_change = scope:fcl1_flee_germania_change
+        scope:fcl1_flee_target_duchy = {
+            every_in_de_jure_hierarchy = {
+                limit = {
+                    tier = tier_county
+                    holder = root
+                }
+                every_county_province = {
+                    limit = { has_holding_type = tribal_holding }
+                    set_variable = {
+                        name = fcl1_tribal_to_feudal_building_level
+                        value = combined_building_level
+                        days = 1
+                    }
+                    set_holding_type = castle_holding
+                    while = {
+                        limit = { var:fcl1_tribal_to_feudal_building_level > 1 }
+                        generate_building = yes
+                        change_variable = {
+                            name = fcl1_tribal_to_feudal_building_level
+                            subtract = 1
+                        }
+                    }
+                    remove_variable = fcl1_tribal_to_feudal_building_level
+                }
+            }
+        }
         set_primary_title_to = scope:fcl1_flee_target_duchy
         set_realm_capital = scope:fcl1_flee_target_capital
         scope:fcl1_flee_target_duchy = {
