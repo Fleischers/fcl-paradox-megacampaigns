@@ -68,5 +68,7 @@
  fcl1_islamic_invasion_army:0 "Caliphate's Expedition"
  fcl1_islamic_defense_army:0 "Defenders of the Faith"
  fcl1_caliphate_starting_army:0 "Caliphate's Founding Host"
+ fcl1_caliphate_bonus_army:0 "Caliphate's Second Host"
+ fcl1_caliphate_reinforcement_army:0 "Caliphate's Reinforcements"
  trait_fcl1_caliphate_war_drive:0 "Conqueror's Drive"
  trait_fcl1_caliphate_war_drive_desc:0 "This ruler is unusually bold, energetic, and eager to expand by force."

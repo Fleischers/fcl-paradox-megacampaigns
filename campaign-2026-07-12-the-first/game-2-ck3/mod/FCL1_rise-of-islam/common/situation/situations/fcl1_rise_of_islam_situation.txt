@@ -1,7 +1,7 @@
 ﻿fcl1_rise_of_islam = {
     icon = "gfx/interface/icons/faith/sunni.dds"
     window = fcl1_rise_of_islam
-    gui_window_name = "window_fcl1_rise_of_islam"
+    gui_window_name = "window_situation"
     map_mode = sub_regions
     situation_group_type = major
 
