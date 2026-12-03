@@ -1,6 +1,7 @@
 ﻿fcl1_rise_of_islam = {
     icon = "gfx/interface/icons/faith/sunni.dds"
-    window = fcl1_rise_of_islam
+    # `window` selects the situation GUI API enum; the situation type key is defined above.
+    window = situation
     gui_window_name = "window_situation"
     map_mode = sub_regions
     situation_group_type = major

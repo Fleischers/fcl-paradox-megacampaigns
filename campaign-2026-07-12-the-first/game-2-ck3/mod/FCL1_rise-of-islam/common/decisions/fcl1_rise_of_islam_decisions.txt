@@ -79,6 +79,42 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
     ai_will_do = { base = 100 }
 }
 
+fcl1_caliphate_claim_mecca_decision = {
+    desc = fcl1_caliphate_claim_mecca_decision_desc
+    selection_tooltip = fcl1_caliphate_claim_mecca_decision_tooltip
+    is_shown = {
+        has_title = title:h_islamic_caliphate
+        exists = title:c_mecca.holder
+        title:c_mecca = { holder = { top_liege = root } }
+        capital_county != title:c_mecca
+    }
+    is_valid = {
+        has_title = title:h_islamic_caliphate
+        exists = title:c_mecca.holder
+        title:c_mecca = { holder = { top_liege = root } }
+        capital_county != title:c_mecca
+    }
+    effect = {
+        if = {
+            limit = { NOT = { title:c_mecca.holder = root } }
+            create_title_and_vassal_change = {
+                type = revoked
+                save_scope_as = fcl1_caliphate_mecca_revoke
+                add_claim_on_loss = no
+            }
+            title:c_mecca = {
+                change_title_holder = {
+                    holder = root
+                    change = scope:fcl1_caliphate_mecca_revoke
+                }
+            }
+            resolve_title_and_vassal_change = scope:fcl1_caliphate_mecca_revoke
+        }
+        set_realm_capital = title:c_mecca
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 1000 }
+}
 fcl1_ashkenazi_escape_decision = {
     desc = fcl1_ashkenazi_escape_decision_desc
     selection_tooltip = fcl1_ashkenazi_escape_decision_tooltip

@@ -70,18 +70,6 @@ fcl1_islamic_wave_1100_target_available_trigger = {
 fcl1_caliphate_early_war_target_trigger = {
     tier = tier_county
     exists = holder
-    NOT = {
-        OR = {
-            kingdom = title:k_belgia
-            kingdom = title:k_IR_Belgia
-            kingdom = title:k_IR_Albion
-            kingdom = title:k_israel
-            kingdom = title:k_egypt
-            empire = title:e_IR_Scythia
-            empire = title:e_egypte
-            empire = title:e_roman_prefecture_orientis
-        }
-    }
     NOT = { faith = faith:ashari }
     holder = {
         is_ai = yes
@@ -104,11 +92,17 @@ fcl1_caliphate_early_war_target_trigger = {
             }
         }
     }
+    title:h_islamic_caliphate.holder = {
+        can_declare_war = {
+            defender = root.holder.top_liege
+            casus_belli = county_conquest_cb
+            target_titles = { root }
+        }
+    }
 }
 
 fcl1_caliphate_early_war_available_trigger = {
     is_at_war = no
-    can_use_conquest_cbs_trigger = yes
     any_held_title = {
         tier = tier_county
         any_neighboring_county = {

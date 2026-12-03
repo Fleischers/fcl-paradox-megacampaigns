@@ -139,6 +139,8 @@
         fcl1_move_caliphate_capital_to_mecca_effect = yes
     }
 
+    # Submit eligible independent Ash'ari rulers as soon as the Caliphate is initialized.
+    fcl1_force_independent_ashari_ai_vassalization_effect = yes
     fcl1_ensure_rise_of_islam_situation_effect = yes
 }
 
@@ -258,7 +260,7 @@ fcl1_caliphate_early_war_kickoff_effect = {
     if = {
         limit = { exists = scope:fcl1_caliphate_early_war_target }
         start_war = {
-            casus_belli = county_conquest_cb
+            cb = county_conquest_cb
             target = scope:fcl1_caliphate_early_war_target.holder.top_liege
             target_title = scope:fcl1_caliphate_early_war_target
         }
