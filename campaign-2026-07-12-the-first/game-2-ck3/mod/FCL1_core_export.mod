@@ -1,9 +1,4 @@
 name="FCL1 core export"
-version="1.0.3"
-tags={
-	"Gameplay"
-	"Total Conversion"
-}
 replace_path="common/bookmarks"
 replace_path="common/bookmarks/bookmarks"
 replace_path="common/bookmarks/challenge_characters"
