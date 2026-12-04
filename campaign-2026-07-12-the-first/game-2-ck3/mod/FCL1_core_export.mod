@@ -1,13 +1,9 @@
-name = "FCL1 core export"
-version="1.0.2"
-tags={
-	"1.19 'Scribe'"
-	"Total Conversion"
-	"Alternative History"
-}
 name="FCL1 core export"
-supported_version="1.19.0.6"
-path = "mod/FCL1_export"
+version="1.0.3"
+tags={
+	"Gameplay"
+	"Total Conversion"
+}
 replace_path="common/bookmarks"
 replace_path="common/bookmarks/bookmarks"
 replace_path="common/bookmarks/challenge_characters"
@@ -27,3 +23,4 @@ replace_path="history/struggles"
 replace_path="history/titles"
 replace_path="history/wars"
 replace_path="map_data/geographical_regions"
+path="C:/Users/fleis/Documents/src/fcl-paradox-megacampaigns/campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_core-export"

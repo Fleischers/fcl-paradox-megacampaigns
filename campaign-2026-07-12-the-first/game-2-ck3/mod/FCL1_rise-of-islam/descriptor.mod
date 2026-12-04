@@ -1,7 +1,7 @@
 name="FCL1 Rise of Islam"
-version="1.0.2"
+version="1.0.3"
 supported_version="1.19.0.6"
-picture="Thumbnail.png"
+picture="thumbnail.png"
 tags={
 	"Gameplay"
 	"Total Conversion"
