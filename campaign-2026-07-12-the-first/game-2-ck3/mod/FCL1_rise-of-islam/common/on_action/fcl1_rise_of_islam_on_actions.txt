@@ -13,17 +13,40 @@ on_title_gain = {
 fcl1_rise_of_islam_title_gain = {
     effect = {
         if = {
-            limit = {
-                OR = {
-                    scope:title = title:c_mecca
-                    scope:title.tier >= tier_empire
-                }
+            limit = { scope:title = title:c_mecca }
+            # If Mecca is gained inside the Caliphate realm, transfer it to the Caliph immediately.
+            title:h_islamic_caliphate.holder = {
+                fcl1_caliphate_secure_mecca_effect = yes
             }
+        }
+        if = {
+            limit = { scope:title.tier >= tier_empire }
             fcl1_move_caliphate_capital_to_mecca_effect = yes
         }
     }
 }
 
+on_vassal_change = {
+    on_actions = {
+        fcl1_rise_of_islam_vassal_change
+    }
+}
+
+fcl1_rise_of_islam_vassal_change = {
+    effect = {
+        # A realm may acquire Mecca indirectly when an entire vassal realm joins.
+        if = {
+            limit = {
+                exists = title:h_islamic_caliphate.holder
+                exists = title:c_mecca.holder
+                title:c_mecca = { holder = { top_liege = title:h_islamic_caliphate.holder } }
+            }
+            title:h_islamic_caliphate.holder = {
+                fcl1_caliphate_secure_mecca_effect = yes
+            }
+        }
+    }
+}
 fcl1_rise_of_islam_game_start = {
     effect = {
         fcl1_rise_of_islam_setup_effect = yes
@@ -69,13 +92,22 @@ fcl1_rise_of_islam_monthly_pulse = {
                 }
             }
         }
+
+        fcl1_force_independent_ashari_ai_vassalization_effect = yes
+        fcl1_process_monthly_ashari_spread_effect = yes
+        fcl1_update_rise_of_islam_situation_phase_effect = yes
+    }
+}
+
+fcl1_rise_of_islam_yearly_pulse = {
+    effect = {
+        # Fallback recovery runs yearly; title-gain and liege-change hooks handle immediate acquisition.
         if = {
             limit = { exists = title:h_islamic_caliphate.holder }
             title:h_islamic_caliphate.holder = {
                 if = {
                     limit = {
                         is_alive = yes
-                        is_ai = yes
                         has_title = title:h_islamic_caliphate
                         capital_county != title:c_mecca
                         exists = title:c_mecca.holder
@@ -85,14 +117,6 @@ fcl1_rise_of_islam_monthly_pulse = {
                 }
             }
         }
-        fcl1_force_independent_ashari_ai_vassalization_effect = yes
-        fcl1_process_monthly_ashari_spread_effect = yes
-        fcl1_update_rise_of_islam_situation_phase_effect = yes
-    }
-}
-
-fcl1_rise_of_islam_yearly_pulse = {
-    effect = {
         fcl1_process_ashari_900_burst_effect = yes
         fcl1_update_rise_of_islam_situation_phase_effect = yes
         if = {

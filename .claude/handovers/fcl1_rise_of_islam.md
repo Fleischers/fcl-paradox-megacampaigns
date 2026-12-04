@@ -78,7 +78,7 @@ The current user reported waiting until 910 and seeing little Ash'ari spread. No
 ## Mecca title and capital behavior
 
 - Diagnosis: the capital mover only called `set_realm_capital` when the Caliph directly held `c_mecca`. The title-gain hook ran in the gaining holder's scope, so it could not move Mecca up from a vassal-of-vassal. The Caliph's existing decision could revoke Mecca from within the realm and relocate the capital, but AI decision timing was not guaranteed.
-- The Mecca decision now delegates to `fcl1_caliphate_secure_mecca_effect`. A monthly pulse invokes the same effect for an AI Islamic Caliphate holder when Mecca is held anywhere in the Caliph's realm and the Caliph's capital is elsewhere. The effect revokes `c_mecca` to the Caliph, then makes it the realm capital. The explicit Mecca decision remains available for a player Caliph.
+- The Mecca decision now delegates to `fcl1_caliphate_secure_mecca_effect`. A yearly pulse invokes the same effect for the Islamic Caliphate holder when Mecca is held anywhere in the Caliph's realm and the capital is elsewhere. The effect revokes `c_mecca` to the Caliph, then makes it the realm capital. The explicit Mecca decision remains available for a player Caliph.
 - Static review completed; a clean in-game run is still needed to confirm title revocation from a nested vassal succeeds and the capital changes. Check `error.log` and `game.log` for title-change or scope errors.
 ## Rise of Islam Situation display update
 
@@ -91,3 +91,21 @@ The current user reported waiting until 910 and seeing little Ash'ari spread. No
 - Added `k_sicily` and `k_sardinia` to the one-time 900 burst using the existing county spread effect at 100% chance. This converts every non-Ash'ari county under those de jure kingdoms while preserving the existing protected-character and bloodline safeguards.
 - Added both kingdoms to the Situation's mapped Ash'ari spread sub-region and updated the 900 phase description. The existing global one-time burst guard remains the only trigger; no additional queue or repeat behavior was introduced.
 - The same 900 burst now also fully converts the de jure counties of `d_granada` and `d_sevilla` (workspace title keys; Seville is spelled `sevilla` in the key). Both duchies are included in the Situation map region.
+
+## Immediate Mecca acquisition for the Caliph
+
+- The prior monthly fallback required an AI Caliph and only checked after the realm already contained Mecca. It has been moved to the yearly pulse. An immediate `on_vassal_change` hook that detects when `c_mecca` is now under the Islamic Caliphate holder, including a nested vassal realm, and invokes the existing revoke-and-capitalize effect.
+- The title-gain hook now sends Mecca to the Caliph if the county is acquired while already inside the realm. Game setup also checks whether Mecca is already within the realm. The title is transferred directly to the living Islamic Caliphate holder and `set_realm_capital` runs after the transfer.
+- Needs in-game verification: acquire Mecca by vassalizing its liege while its holder is a vassal-of-vassal, then confirm `c_mecca` is directly held by the Caliph and the capital changes on the same day. Check `error.log` for invalid on-action scopes or title-change errors.
+
+## Sicily coverage correction for the 900 burst
+
+- The first Sicily target used `k_sicily`, but in `FCL1_export` that title is empty and the actual Sicilian counties are under `d_sicily` (de jure `k_magna_graecia`). Since the spread helper walks a title's de jure hierarchy, that empty title converted no counties.
+- Changed the 900 burst and Situation sub-region to target `d_sicily` at 100% chance. This covers its Sicilian counties and continues to use the existing protected character conversion checks.
+- Runtime confirmation still needed in a fresh 890 start: check the Sicilian counties after the 900 burst and verify the burst completion flag is set.
+
+## Situation cohesion and AI dismantling war
+
+- Ash'ari participant rulers receive phase-specific vassal opinion and piety bonuses: +15 / +0.05 monthly piety in buildup, +10 / +0.2 during the 900 wave, +5 / +0.1 during 950 expansion, then no character bonus in 1100 consolidation.
+- Added an AI-only late-phase decision for independent non-Ash'ari Situation participants with kingdom rank or higher and at least 100 realm counties. It starts a dedicated war against the Caliphate title. On attacker victory, the Caliph's direct vassals become independent and `h_islamic_caliphate` is destroyed. The CB is scripted-only and cannot be declared by player characters.
+- Static review only; verify that an eligible AI ruler starts the war in the final phase, no player receives the decision, and victory releases vassals and removes the Hegemony title. Review `error.log` for CB validation, title scope, and `becomes_independent` errors.

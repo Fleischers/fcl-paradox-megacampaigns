@@ -423,3 +423,64 @@ fcl1_flee_to_germania_decision = {
     }
     ai_potential = { always = no }
 }
+
+fcl1_ai_dismantle_islamic_hegemony_decision = {
+    desc = fcl1_ai_dismantle_islamic_hegemony_decision_desc
+    selection_tooltip = fcl1_ai_dismantle_islamic_hegemony_decision_tooltip
+    is_shown = {
+        is_ai = yes
+        is_landed = yes
+        is_independent_ruler = yes
+        highest_held_title_tier >= tier_kingdom
+        realm_size >= 100
+        NOT = { faith = faith:ashari }
+        NOT = { has_character_flag = fcl1_dismantle_hegemony_war_started }
+        current_date >= 1100.1.10
+        any_character_situation = { situation_type = fcl1_rise_of_islam }
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                sub_region_current_phase = situation_fcl1_rise_of_islam_1100_consolidation
+            }
+        }
+        exists = title:h_islamic_caliphate.holder
+        title:h_islamic_caliphate.holder = { is_alive = yes }
+        NOT = { this = title:h_islamic_caliphate.holder }
+        is_at_war = no
+
+    }
+    is_valid = {
+        is_ai = yes
+        is_landed = yes
+        is_independent_ruler = yes
+        highest_held_title_tier >= tier_kingdom
+        realm_size >= 100
+        NOT = { faith = faith:ashari }
+        current_date >= 1100.1.10
+        any_character_situation = { situation_type = fcl1_rise_of_islam }
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                sub_region_current_phase = situation_fcl1_rise_of_islam_1100_consolidation
+            }
+        }
+        exists = title:h_islamic_caliphate.holder
+        title:h_islamic_caliphate.holder = { is_alive = yes }
+        NOT = { this = title:h_islamic_caliphate.holder }
+        is_at_war = no
+
+    }
+    effect = {
+        add_character_flag = fcl1_dismantle_hegemony_cb_attacker
+        start_war = {
+            casus_belli = fcl1_dismantle_islamic_hegemony_cb
+            target = title:h_islamic_caliphate.holder
+            target_title = title:h_islamic_caliphate
+        }
+        remove_character_flag = fcl1_dismantle_hegemony_cb_attacker
+        if = {
+            limit = { is_at_war = yes }
+            add_character_flag = fcl1_dismantle_hegemony_war_started
+        }
+    }
+    ai_potential = { always = yes }
+    ai_will_do = { base = 100 }
+}

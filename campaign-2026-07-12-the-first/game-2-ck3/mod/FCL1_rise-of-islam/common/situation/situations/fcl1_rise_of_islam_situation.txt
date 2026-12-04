@@ -45,7 +45,7 @@
             add_dejure_title_to_sub_region = title:k_africa
             add_dejure_title_to_sub_region = title:e_maghreb
             add_dejure_title_to_sub_region = title:k_illiria
-            add_dejure_title_to_sub_region = title:k_sicily
+            add_dejure_title_to_sub_region = title:d_sicily
             add_dejure_title_to_sub_region = title:k_sardinia
             add_dejure_title_to_sub_region = title:d_granada
             add_dejure_title_to_sub_region = title:d_sevilla
@@ -68,8 +68,7 @@
                 county_opinion_add = 1
             }
             character_modifiers = {
-                ashari_rulers = { monthly_piety = 0.05 }
-                other_rulers = { monthly_piety = 0.05 }
+                ashari_rulers = { vassal_opinion = 15 monthly_piety = 0.05 }
             }
             future_phases = {
                 situation_fcl1_rise_of_islam_900_burst = { }
@@ -84,8 +83,7 @@
                 county_opinion_add = 3
             }
             character_modifiers = {
-                ashari_rulers = { monthly_piety = 0.2 }
-                other_rulers = { monthly_piety = 0.1 }
+                ashari_rulers = { vassal_opinion = 10 monthly_piety = 0.2 }
             }
             future_phases = {
                 situation_fcl1_rise_of_islam_950_expansion = { }
@@ -99,8 +97,7 @@
                 county_opinion_add = 2
             }
             character_modifiers = {
-                ashari_rulers = { monthly_piety = 0.1 }
-                other_rulers = { monthly_piety = 0.05 }
+                ashari_rulers = { vassal_opinion = 5 monthly_piety = 0.1 }
             }
             future_phases = {
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
@@ -112,10 +109,7 @@
             county_modifiers = {
                 county_opinion_add = 1
             }
-            character_modifiers = {
-                ashari_rulers = { monthly_piety = 0.05 }
-                other_rulers = { monthly_piety = 0.05 }
-            }
+
         }
     }
 }

@@ -15,7 +15,7 @@
         always = yes
     }
     valid_to_start = {
-        always = no
+        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
     }
     should_invalidate = {
         NOT = {
@@ -167,6 +167,59 @@
                 remove_character_flag = fcl1_islamic_wave_adventurer_general
             }
             resolve_title_and_vassal_change = scope:fcl1_adventurer_fealty_liege_change
+        }
+    }
+}
+
+fcl1_dismantle_islamic_hegemony_cb = {
+    icon = invasion
+    group = independence
+    combine_into_one = yes
+    should_show_war_goal_subview = yes
+    target_titles = all
+    target_title_tier = empire
+    ignore_effect = change_title_holder
+
+    allowed_for_character = {
+        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
+    }
+    allowed_against_character = {
+        has_title = title:h_islamic_caliphate
+    }
+    valid_to_start = {
+        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
+    }
+    should_invalidate = {
+        NOT = { scope:defender = { has_title = title:h_islamic_caliphate } }
+    }
+
+    cost = {}
+    war_name = "FCL1_DISMANTLE_ISLAMIC_HEGEMONY_WAR_NAME"
+    cb_name = "FCL1_DISMANTLE_ISLAMIC_HEGEMONY_CB_NAME"
+    on_declaration = {
+        on_declared_war = yes
+    }
+    on_victory_desc = {
+        desc = fcl1_dismantle_islamic_hegemony_cb_victory_desc
+    }
+    on_defeat_desc = {
+        desc = fcl1_dismantle_islamic_hegemony_cb_defeat_desc
+    }
+    on_white_peace_desc = {
+        desc = fcl1_dismantle_islamic_hegemony_cb_white_peace_desc
+    }
+    on_victory = {
+        scope:defender = {
+            every_vassal = {
+                create_title_and_vassal_change = {
+                    type = independency
+                    save_scope_as = fcl1_hegemony_dismantle_independence
+                    add_claim_on_loss = no
+                }
+                becomes_independent = { change = scope:fcl1_hegemony_dismantle_independence }
+                resolve_title_and_vassal_change = scope:fcl1_hegemony_dismantle_independence
+            }
+            destroy_title = title:h_islamic_caliphate
         }
     }
 }
