@@ -1,5 +1,5 @@
 name="FCL1 Bloodlines"
-version="1.0.6"
+version="1.1.0"
 dependencies={
 	"FCL1 core export"
 }

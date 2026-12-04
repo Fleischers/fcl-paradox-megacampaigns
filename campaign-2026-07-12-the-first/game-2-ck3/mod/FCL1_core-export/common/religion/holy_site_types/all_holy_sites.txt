@@ -3506,16 +3506,16 @@ IRtoCK3_b_ommen_hellenic_pagan={
 		army_maintenance_mult = -0.025
 	}
 }
-IRtoCK3_b_atri_hellenic_pagan={
-	county = c_teramo
-	barony = b_atri
+IRtoCK3_b_nih_hellenic_pagan={
+	county = c_nih
+	barony = b_nih
 	character_modifier = {
 		cultural_head_fascination_mult = 0.075
 	}
 }
-IRtoCK3_b_ravenna_hellenic_pagan={
-	county = c_ravenna
-	barony = b_ravenna
+IRtoCK3_b_provence_hellenic_pagan={
+	county = c_provence
+	barony = b_marseille
 	character_modifier = {
 		knight_effectiveness_mult = 0.5
 		county_opinion_add = 5

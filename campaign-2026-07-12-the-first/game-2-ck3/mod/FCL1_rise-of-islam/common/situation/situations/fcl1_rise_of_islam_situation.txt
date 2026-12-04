@@ -73,7 +73,7 @@
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
                     ashari_rulers = {
                         character_modifier = {
-                            vassal_opinion = 15
+                            vassal_opinion = 40
                             monthly_piety = 0.05
                         }
                     }
@@ -91,8 +91,8 @@
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
                     ashari_rulers = {
                         character_modifier = {
-                            vassal_opinion = 10
-                            monthly_piety = 0.2
+                            vassal_opinion = 30
+                            monthly_piety = 1.1
                         }
                     }
                 }
