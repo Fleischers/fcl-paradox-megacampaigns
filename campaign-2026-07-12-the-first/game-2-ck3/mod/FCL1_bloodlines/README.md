@@ -5,10 +5,20 @@ Enable both mods, with FCL1 Bloodlines after the export mod.
 
 The mod contains primary and secondary bloodline traits, English localization,
 flag and crown icons, and a new-game hook that grants traits to living members
-of the mapped ruling dynasties. Secondary traits have a 50% inheritance chance
-(90% when both parents have the trait). The hook resolves those dynasties
+of the mapped ruling dynasties. Primary traits have a 90% inheritance chance
+(70% for Blood of the Winner); secondary traits have a 60% chance (90% when
+both parents have the trait). Blood of Muhammad grants +1 Learning. Its secondary
+trait provides the Caliphate holder +1000% Development Growth in directly held
+countries, applied by a monthly county modifier. The hook resolves those dynasties
 through title holders in the export, so title IDs may need updating after a new
-export. Macedon's trait is assigned through `k_IR_Macedon` in this export.
+export. Macedon's trait is assigned through
+`k_IR_Macedon` in this export.
+
+When `FCL1_rise-of-islam` is enabled after this mod, the Caliphate holder is
+assigned `blood_of_muhammad` and the Abbasid dynasty. The trait uses vanilla's
+`blood_of_prophet.dds` icon. The export replaces vanilla dynasty data, so this
+mod restores vanilla Abbasid dynasty ID `100721` with an Adnanite culture and a
+dedicated house.
 
 For a local installation, copy this folder into the CK3 `mod` directory and
 add it through the launcher. Keep `descriptor.mod` with the mod folder.

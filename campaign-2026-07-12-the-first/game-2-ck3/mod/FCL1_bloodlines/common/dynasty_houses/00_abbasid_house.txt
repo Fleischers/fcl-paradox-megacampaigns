@@ -1,0 +1,4 @@
+﻿house_fcl1_abbasid = {
+	name = dynn_Abbasid
+	dynasty = 100721
+}

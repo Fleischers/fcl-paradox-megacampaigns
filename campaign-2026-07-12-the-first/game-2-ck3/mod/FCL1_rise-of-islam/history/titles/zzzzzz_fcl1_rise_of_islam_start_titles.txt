@@ -1,0 +1,14 @@
+﻿d_najd = {
+    890.1.1 = {
+        holder = fcl1_rise_caliph_890
+        government = tribal_government
+        liege = 0
+    }
+}
+
+c_subay = {
+    890.1.1 = {
+        holder = fcl1_rise_caliph_890
+        liege = 0
+    }
+}

@@ -1,0 +1,373 @@
+﻿fcl1_islamic_wave_target_trigger = {
+    tier = tier_county
+    exists = holder
+    NOT = {
+        OR = {
+            kingdom = title:k_belgia
+            kingdom = title:k_IR_Belgia
+            kingdom = title:k_IR_Albion
+            kingdom = title:k_israel
+            kingdom = title:k_egypt
+            empire = title:e_IR_Scythia
+            empire = title:e_egypte
+            empire = title:e_roman_prefecture_orientis
+        }
+    }
+    holder = {
+        faith.religion = { is_in_family = rf_pagan }
+        top_liege = {
+            is_ai = yes
+            NOT = {
+                OR = {
+                    has_title = title:k_belgia
+                    has_title = title:k_IR_Belgia
+                    has_title = title:k_IR_Albion
+                    has_title = title:k_israel
+                    has_title = title:k_egypt
+                    has_title = title:e_IR_Scythia
+                    has_title = title:e_egypte
+                    has_title = title:e_roman_prefecture_orientis
+                }
+            }
+        }
+    }
+}
+
+fcl1_islamic_wave_900_target_available_trigger = {
+    OR = {
+        title:e_maghreb = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_germany = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_mali = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:k_illiria = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_scandinavia = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+    }
+}
+
+fcl1_islamic_wave_950_target_available_trigger = {
+    OR = {
+        title:e_germany = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:k_africa = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_maghreb = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:k_illiria = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_mali = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_rus = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_scandinavia = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_kanem_bornu = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_armenia = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_spain = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_carpathia = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+    }
+}
+
+fcl1_islamic_wave_1100_target_available_trigger = {
+    OR = {
+        title:e_mali = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_kanem_bornu = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+        title:e_maghreb = { any_in_de_jure_hierarchy = { fcl1_islamic_wave_target_trigger = yes } }
+    }
+}
+
+fcl1_caliphate_early_war_target_trigger = {
+    tier = tier_county
+    exists = holder
+    NOT = { faith = faith:ashari }
+    holder = {
+        is_ai = yes
+        top_liege = {
+            is_ai = yes
+            NOT = { faith = faith:ashari }
+            NOT = { this = title:h_islamic_caliphate.holder.top_liege }
+            NOT = { any_vassal_or_below = { is_ai = no } }
+            NOT = {
+                OR = {
+                    has_title = title:k_belgia
+                    has_title = title:k_IR_Belgia
+                    has_title = title:k_IR_Albion
+                    has_title = title:k_israel
+                    has_title = title:k_egypt
+                    has_title = title:e_IR_Scythia
+                    has_title = title:e_egypte
+                    has_title = title:e_roman_prefecture_orientis
+                }
+            }
+        }
+    }
+    title:h_islamic_caliphate.holder = {
+        can_declare_war = {
+            defender = root.holder.top_liege
+            casus_belli = county_conquest_cb
+            target_titles = { root }
+        }
+    }
+}
+
+fcl1_caliphate_early_war_available_trigger = {
+    is_at_war = no
+    any_held_title = {
+        tier = tier_county
+        any_neighboring_county = {
+            fcl1_caliphate_early_war_target_trigger = yes
+        }
+    }
+}
+
+fcl1_flee_germania_eligible_duchy_trigger = {
+    tier = tier_duchy
+    OR = {
+        AND = {
+            NOT = { exists = holder }
+            NOT = {
+                any_in_de_jure_hierarchy = {
+                    tier >= tier_barony
+                    exists = holder
+                    holder = { is_ai = no }
+                }
+            }
+        }
+        AND = {
+            exists = holder
+            NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
+            NOT = { holder = { is_ai = no NOT = { this = root } } }
+            NOT = {
+                holder = {
+                    dynasty ?= {
+                        any_dynasty_member = {
+                            is_ai = no
+                            is_alive = yes
+                            OR = {
+                                NOT = { exists = root.dynasty }
+                                NOT = { dynasty = root.dynasty }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+    }
+    NOT = {
+        any_in_de_jure_hierarchy = {
+            tier >= tier_barony
+            exists = holder
+            OR = {
+                holder = { is_ai = no NOT = { this = root } }
+                holder = {
+                    dynasty ?= {
+                        any_dynasty_member = {
+                            is_ai = no
+                            is_alive = yes
+                            OR = {
+                                NOT = { exists = root.dynasty }
+                                NOT = { dynasty = root.dynasty }
+                            }
+                        }
+                    }
+                }
+                holder = { fcl1_has_bloodline_trait_trigger = yes }
+            }
+        }
+    }
+}
+
+fcl1_flee_germania_destination_duchy_trigger = {
+    fcl1_flee_germania_eligible_duchy_trigger = yes
+    OR = {
+        empire = title:e_germany
+        holder = { is_independent_ruler = yes }
+        NOT = { exists = holder }
+    }
+}
+
+fcl1_flee_germania_fallback_county_eligible_trigger = {
+    tier = tier_county
+    exists = holder
+    NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
+    NOT = { holder = { is_ai = no NOT = { this = root } } }
+    NOT = {
+        holder = {
+            dynasty ?= {
+                any_dynasty_member = {
+                    is_ai = no
+                    is_alive = yes
+                    OR = {
+                        NOT = { exists = root.dynasty }
+                        NOT = { dynasty = root.dynasty }
+                    }
+                }
+            }
+        }
+    }
+    de_jure_liege = {
+        exists = holder
+        NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
+        NOT = { holder = { is_ai = no NOT = { this = root } } }
+        NOT = {
+            holder = {
+                dynasty ?= {
+                    any_dynasty_member = {
+                        is_ai = no
+                        is_alive = yes
+                        OR = {
+                            NOT = { exists = root.dynasty }
+                            NOT = { dynasty = root.dynasty }
+                        }
+                    }
+                }
+            }
+        }
+        NOT = {
+            any_in_de_jure_hierarchy = {
+                tier >= tier_barony
+                exists = holder
+                OR = {
+                    holder = { is_ai = no NOT = { this = root } }
+                    holder = {
+                        dynasty ?= {
+                            any_dynasty_member = {
+                                is_ai = no
+                                is_alive = yes
+                                OR = {
+                                    NOT = { exists = root.dynasty }
+                                    NOT = { dynasty = root.dynasty }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fcl1_flee_germania_any_eligible_duchy_trigger = {
+    OR = {
+        title:k_bohemia = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_germania_superior = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_belgia = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_frisia = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_saxony = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_denmark = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+        title:k_central_germania = {
+            any_in_de_jure_hierarchy = {
+                fcl1_flee_germania_destination_duchy_trigger = yes
+            }
+        }
+    }
+}
+
+fcl1_flee_germania_any_fallback_county_trigger = {
+    OR = {
+        title:k_bohemia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_germania_superior = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_belgia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_frisia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_saxony = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_denmark = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+        title:k_central_germania = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
+    }
+}
+
+fcl1_ashkenazi_escape_eligible_duchy_trigger = {
+    tier = tier_duchy
+    exists = holder
+    holder = { is_ai = yes }
+    NOT = {
+        holder = { fcl1_has_bloodline_trait_trigger = yes }
+    }
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+    }
+}
+
+fcl1_ashkenazi_escape_fallback_county_eligible_trigger = {
+    tier = tier_county
+    exists = holder
+    holder = { is_ai = yes }
+    de_jure_liege = {
+        tier = tier_duchy
+        NOT = { exists = holder }
+    }
+}
+
+fcl1_ashkenazi_escape_any_fallback_county_trigger = {
+    OR = {
+        title:k_germania_superior = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_frisia = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_saxony = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_central_germania = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+    }
+}
+
+fcl1_has_bloodline_trait_trigger = {
+    OR = {
+        has_trait = blood_of_albion
+        has_trait = blood_of_armenia
+        has_trait = blood_of_belgia
+        has_trait = blood_of_dacia
+        has_trait = blood_of_germania
+        has_trait = blood_of_greater_iberia
+        has_trait = blood_of_israel
+        has_trait = blood_of_macedon
+        has_trait = blood_of_numidia
+        has_trait = blood_of_scythia
+        has_trait = blood_of_tuscia
+        has_trait = blood_of_the_winner
+        has_trait = blood_of_albion_secondary
+        has_trait = blood_of_greater_iberia_secondary
+        has_trait = blood_of_tuscia_secondary
+        has_trait = blood_of_belgia_secondary
+        has_trait = blood_of_dacia_secondary
+        has_trait = blood_of_scythia_secondary
+        has_trait = blood_of_numidia_secondary
+        has_trait = blood_of_macedon_secondary
+        has_trait = blood_of_israel_secondary
+        has_trait = blood_of_germania_secondary
+        has_trait = blood_of_armenia_secondary
+        has_trait = blood_of_muhammad
+        has_trait = blood_of_muhammad_secondary
+    }
+}
+
+fcl1_ashari_character_conversion_eligible_trigger = {
+    is_ai = yes
+    NOT = { fcl1_has_bloodline_trait_trigger = yes }
+}
+
+fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
+    OR = {
+        is_at_war_with = title:h_islamic_caliphate.holder
+        any_realm_county = {
+            any_neighboring_county = {
+                county.holder.top_liege = title:h_islamic_caliphate.holder
+            }
+        }
+    }
+}

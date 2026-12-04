@@ -1,0 +1,12 @@
+﻿h_islamic_caliphate = {
+    color = { 20 160 30 }
+    capital = c_mecca
+    landless = no
+    definite_form = yes
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = yes
+    can_use_nomadic_naming = no
+    can_create = {
+        faith = { religion_tag = islam_religion }
+    }
+}
