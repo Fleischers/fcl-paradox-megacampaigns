@@ -1,10 +1,11 @@
 name="FCL1 core export"
-version="1.0.5"
+version="1.0.6"
 tags={
 	"1.19 'Scribe'"
 	"Total Conversion"
 	"Alternative History"
 }
+picture="thumbnail.png"
 replace_path="common/bookmarks"
 replace_path="common/bookmarks/bookmarks"
 replace_path="common/bookmarks/challenge_characters"
