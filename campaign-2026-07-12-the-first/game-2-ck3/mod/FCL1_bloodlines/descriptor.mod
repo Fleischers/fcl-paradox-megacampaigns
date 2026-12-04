@@ -1,10 +1,13 @@
 name="FCL1 Bloodlines"
-version="1.0.1"
+version="1.0.2"
 dependencies={
-	"Converted - FCL1_export"
+	"FCL1 core export"
 }
+version="1.0.0"
 tags={
-	"Gameplay"
+	"1.19 'Scribe'"
+	"Total Conversion"
+	"Alternative History"
 }
 supported_version="1.19.0.6"
 path="C:/Users/fleis/Documents/Paradox Interactive/Crusader Kings III/mod/FCL1_bloodlines"
