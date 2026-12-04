@@ -1,5 +1,12 @@
 name = "Converted - FCL1_export"
-version="1.19.0.6"
+version="1.0.0"
+tags={
+	"1.19 'Scribe'"
+	"Total Conversion"
+	"Alternative History"
+}
+name="FCL1 core export"
+supported_version="1.19.0.6"
 path = "mod/FCL1_export"
 replace_path="common/bookmarks"
 replace_path="common/bookmarks/bookmarks"

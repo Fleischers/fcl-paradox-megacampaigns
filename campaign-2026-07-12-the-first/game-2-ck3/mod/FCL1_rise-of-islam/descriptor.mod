@@ -1,5 +1,5 @@
 name="FCL1 Rise of Islam"
-version="1.19.0.6"
+version="1.0.0"
 supported_version="1.19.0.6"
 picture="Thumbnail.png"
 tags={
