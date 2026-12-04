@@ -1,0 +1,4 @@
+﻿blood_of_muhammad_development_modifier = {
+    icon = county_modifier_development_positive
+    development_growth_factor = 10.0
+}

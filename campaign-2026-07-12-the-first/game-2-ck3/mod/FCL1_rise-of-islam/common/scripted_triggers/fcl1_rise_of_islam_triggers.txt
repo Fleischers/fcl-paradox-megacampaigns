@@ -352,6 +352,7 @@ fcl1_has_bloodline_trait_trigger = {
         has_trait = blood_of_germania_secondary
         has_trait = blood_of_armenia_secondary
         has_trait = blood_of_muhammad
+        has_trait = blood_of_muhammad_secondary
     }
 }
 

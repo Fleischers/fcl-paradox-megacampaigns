@@ -63,53 +63,60 @@
     phases = {
         situation_fcl1_rise_of_islam_buildup = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            duration = { years = 600 }
-            county_modifiers = {
-                county_opinion_add = 1
-            }
-            character_modifiers = {
-                ashari_rulers = { vassal_opinion = 15 monthly_piety = 0.05 }
-            }
             future_phases = {
                 situation_fcl1_rise_of_islam_900_burst = { }
                 situation_fcl1_rise_of_islam_950_expansion = { }
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
+            modifier_sets = {
+                fcl1_rise_islam_ruler_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+                    ashari_rulers = {
+                        character_modifier = {
+                            vassal_opinion = 15
+                            monthly_piety = 0.05
+                        }
+                    }
+                }
+            }
         }
         situation_fcl1_rise_of_islam_900_burst = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            duration = { years = 600 }
-            county_modifiers = {
-                county_opinion_add = 3
-            }
-            character_modifiers = {
-                ashari_rulers = { vassal_opinion = 10 monthly_piety = 0.2 }
-            }
             future_phases = {
                 situation_fcl1_rise_of_islam_950_expansion = { }
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
+            modifier_sets = {
+                fcl1_rise_islam_ruler_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+                    ashari_rulers = {
+                        character_modifier = {
+                            vassal_opinion = 10
+                            monthly_piety = 0.2
+                        }
+                    }
+                }
+            }
         }
         situation_fcl1_rise_of_islam_950_expansion = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            duration = { years = 600 }
-            county_modifiers = {
-                county_opinion_add = 2
-            }
-            character_modifiers = {
-                ashari_rulers = { vassal_opinion = 5 monthly_piety = 0.1 }
-            }
             future_phases = {
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
+            }
+            modifier_sets = {
+                fcl1_rise_islam_ruler_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+                    ashari_rulers = {
+                        character_modifier = {
+                            vassal_opinion = 5
+                            monthly_piety = 0.1
+                        }
+                    }
+                }
             }
         }
         situation_fcl1_rise_of_islam_1100_consolidation = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            duration = { years = 600 }
-            county_modifiers = {
-                county_opinion_add = 1
-            }
-
         }
     }
 }

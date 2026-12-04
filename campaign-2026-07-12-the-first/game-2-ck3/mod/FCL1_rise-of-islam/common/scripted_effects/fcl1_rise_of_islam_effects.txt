@@ -247,6 +247,35 @@ fcl1_ensure_caliphate_war_drive_effect = {
     }
 }
 
+fcl1_ensure_muhammad_development_bloodline_effect = {
+    if = {
+        limit = { exists = title:h_islamic_caliphate.holder NOT = { has_global_variable = fcl1_muhammad_secondary_initial_grant_done } }
+        title:h_islamic_caliphate.holder ?= {
+            if = {
+                limit = { NOT = { has_trait = blood_of_muhammad_secondary } }
+                add_trait = blood_of_muhammad_secondary
+            }
+        }
+        set_global_variable = { name = fcl1_muhammad_secondary_initial_grant_done value = yes }
+    }
+    title:h_islamic_caliphate.holder ?= {
+        if = {
+            limit = {
+                is_alive = yes
+                has_title = title:h_islamic_caliphate
+                has_trait = blood_of_muhammad_secondary
+            }
+            every_held_title = {
+                limit = { tier = tier_county }
+                add_county_modifier = {
+                    modifier = blood_of_muhammad_development_modifier
+                    days = 35
+                }
+            }
+        }
+    }
+}
+
 fcl1_caliphate_early_war_kickoff_effect = {
     every_held_title = {
         limit = { tier = tier_county }
@@ -810,6 +839,29 @@ fcl1_notify_ashari_region_landowners_effect = {
 }
 
 fcl1_process_ashari_900_burst_effect = {
+    # Grant the Abbasid Caliphate one additional 50,000-levy event army when the 900 phase begins.
+    # Keep this guard independent from the spread guard so existing saves can receive it once as well.
+    if = {
+        limit = {
+            current_date >= 900.1.1
+            exists = title:h_islamic_caliphate.holder
+            title:h_islamic_caliphate.holder = {
+                is_alive = yes
+                has_title = title:h_islamic_caliphate
+                exists = capital_province
+                NOT = { has_character_flag = fcl1_caliphate_900_phase_troops_granted }
+            }
+        }
+        title:h_islamic_caliphate.holder = {
+            spawn_army = {
+                levies = 50000
+                location = capital_province
+                inheritable = yes
+                name = fcl1_caliphate_900_phase_army
+            }
+            add_character_flag = fcl1_caliphate_900_phase_troops_granted
+        }
+    }
     if = {
         limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_burst_complete } }
         if = {
@@ -905,6 +957,36 @@ fcl1_force_independent_ashari_ai_vassalization_effect = {
     }
 }
 
+fcl1_process_ashari_950_burst_effect = {
+    if = {
+        limit = {
+            current_date >= 950.1.1
+            NOT = { has_global_variable = fcl1_ashari_spread_950_burst_complete }
+        }
+        # Set the one-time guard first so reloading a save cannot replay the regional burst.
+        set_global_variable = { name = fcl1_ashari_spread_950_burst_complete value = yes }
+        set_global_variable = { name = fcl1_ashari_spread_950_rus value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_rus CHANCE = 33 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_rus EVENT = fcl1_islam.0016 FLAG = fcl1_notified_ashari_950_rus }
+        set_global_variable = { name = fcl1_ashari_spread_950_scandinavia value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_scandinavia CHANCE = 33 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_scandinavia EVENT = fcl1_islam.0017 FLAG = fcl1_notified_ashari_950_scandinavia }
+        set_global_variable = { name = fcl1_ashari_spread_950_kanem_bornu value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_kanem_bornu CHANCE = 33 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_kanem_bornu EVENT = fcl1_islam.0018 FLAG = fcl1_notified_ashari_950_kanem_bornu }
+        set_global_variable = { name = fcl1_ashari_spread_950_armenia value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_armenia CHANCE = 10 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_armenia EVENT = fcl1_islam.0019 FLAG = fcl1_notified_ashari_950_armenia }
+        set_global_variable = { name = fcl1_ashari_spread_950_iberia value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_spain CHANCE = 10 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_spain EVENT = fcl1_islam.0020 FLAG = fcl1_notified_ashari_950_iberia }
+        set_global_variable = { name = fcl1_ashari_spread_950_dacia value = yes }
+        fcl1_spread_ashari_in_title_effect = { TITLE = k_dacia CHANCE = 10 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = k_dacia EVENT = fcl1_islam.0021 FLAG = fcl1_notified_ashari_950_dacia }
+        set_global_variable = { name = fcl1_ashari_spread_950_complete value = yes }
+    }
+}
+
 fcl1_process_monthly_ashari_spread_effect = {
     if = {
         limit = {
@@ -924,51 +1006,7 @@ fcl1_process_monthly_ashari_spread_effect = {
         set_global_variable = { name = fcl1_ashari_spread_1100_complete value = yes }
         set_global_variable = { name = fcl1_ashari_spread_1100_legacy_migrated value = yes }
     }
-
     if = {
-        limit = {
-            current_date >= 950.1.10
-            NOT = { has_global_variable = fcl1_ashari_spread_950_complete }
-        }
-        if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_rus } }
-            set_global_variable = { name = fcl1_ashari_spread_950_rus value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_rus CHANCE = 33 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_rus EVENT = fcl1_islam.0016 FLAG = fcl1_notified_ashari_950_rus }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_scandinavia } }
-            set_global_variable = { name = fcl1_ashari_spread_950_scandinavia value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_scandinavia CHANCE = 33 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_scandinavia EVENT = fcl1_islam.0017 FLAG = fcl1_notified_ashari_950_scandinavia }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_kanem_bornu } }
-            set_global_variable = { name = fcl1_ashari_spread_950_kanem_bornu value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_kanem_bornu CHANCE = 33 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_kanem_bornu EVENT = fcl1_islam.0018 FLAG = fcl1_notified_ashari_950_kanem_bornu }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_armenia } }
-            set_global_variable = { name = fcl1_ashari_spread_950_armenia value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_armenia CHANCE = 10 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_armenia EVENT = fcl1_islam.0019 FLAG = fcl1_notified_ashari_950_armenia }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_iberia } }
-            set_global_variable = { name = fcl1_ashari_spread_950_iberia value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_spain CHANCE = 10 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_spain EVENT = fcl1_islam.0020 FLAG = fcl1_notified_ashari_950_iberia }
-        }
-        else_if = {
-            limit = { NOT = { has_global_variable = fcl1_ashari_spread_950_dacia } }
-            set_global_variable = { name = fcl1_ashari_spread_950_dacia value = yes }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_dacia CHANCE = 10 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_dacia EVENT = fcl1_islam.0021 FLAG = fcl1_notified_ashari_950_dacia }
-            set_global_variable = { name = fcl1_ashari_spread_950_complete value = yes }
-        }
-    }
-    else_if = {
         limit = {
             current_date >= 1100.1.10
             NOT = { has_global_variable = fcl1_ashari_spread_1100_complete }

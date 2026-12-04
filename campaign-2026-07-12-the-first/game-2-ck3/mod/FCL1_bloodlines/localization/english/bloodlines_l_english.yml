@@ -47,3 +47,7 @@
  trait_blood_of_armenia_secondary_desc:0 "Armenia's highland strongholds sheltered a people who endured through resolve and diplomacy."
  trait_blood_of_muhammad:0 "Blood of Muhammad"
  trait_blood_of_muhammad_desc:0 "A lineage revered for its descent from the Prophet Muhammad, carrying authority and martial renown."
+ trait_blood_of_muhammad_secondary:0 "Muhammad's Legacy"
+ trait_blood_of_muhammad_secondary_desc:0 "The Prophet's descendants cultivate their personal counties with exceptional care, increasing Development Growth by 1000%."
+ blood_of_muhammad_development_modifier:0 "Prophetic Stewardship"
+ blood_of_muhammad_development_modifier_desc:0 "Development Growth: +1000%"
