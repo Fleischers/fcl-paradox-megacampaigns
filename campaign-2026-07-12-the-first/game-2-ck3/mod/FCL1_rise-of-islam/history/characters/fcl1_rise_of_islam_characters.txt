@@ -4,5 +4,6 @@
     culture = adnanite
     faith = ashari
     dynasty_house = house_fcl1_abbasid
+    trait = conqueror
     870.1.1 = { birth = yes }
 }
