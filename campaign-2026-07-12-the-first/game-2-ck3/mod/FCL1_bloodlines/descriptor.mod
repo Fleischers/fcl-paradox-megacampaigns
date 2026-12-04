@@ -1,9 +1,8 @@
 name="FCL1 Bloodlines"
-version="1.0.3"
+version="1.0.5"
 dependencies={
 	"FCL1 core export"
 }
-version="1.0.0"
 tags={
 	"1.19 'Scribe'"
 	"Total Conversion"
