@@ -141,6 +141,10 @@
         fcl1_move_caliphate_capital_to_mecca_effect = yes
     }
 
+    # Apply the Blood of Muhammad county development effect immediately at setup.
+    # The monthly pulse refreshes it later for counties the Caliph holds directly.
+    fcl1_ensure_muhammad_development_bloodline_effect = yes
+
     # Submit eligible independent Ash'ari rulers as soon as the Caliphate is initialized.
     fcl1_force_independent_ashari_ai_vassalization_effect = yes
     fcl1_ensure_rise_of_islam_situation_effect = yes
