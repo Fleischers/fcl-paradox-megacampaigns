@@ -1,8 +1,10 @@
 fcl1_rise_of_islam = {
     icon = "gfx/interface/icons/faith/sunni.dds"
+    illustration = "gfx/interface/illustrations/event_story/fp3_struggle_start.dds"
     window = situation
     gui_window_name = "window_situation"
-    map_mode = sub_regions
+    gui_tooltip_group_focused = yes
+    map_mode = participant_groups
     situation_group_type = major
 
     is_unique = yes
@@ -86,12 +88,10 @@ fcl1_rise_of_islam = {
     phases = {
         situation_fcl1_rise_of_islam_buildup = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 109500 }
+            max_duration = { days = 3650 }
             max_duration_next_phase = random_non_takeover
             future_phases = {
                 situation_fcl1_rise_of_islam_900_burst = { }
-                situation_fcl1_rise_of_islam_950_expansion = { }
-                situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
             modifier_sets = {
                 fcl1_rise_islam_ruler_effects = {
@@ -105,6 +105,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
+                            faith_conversion_piety_cost_mult = 0.15
                         }
                     }
                 }
@@ -112,11 +113,10 @@ fcl1_rise_of_islam = {
         }
         situation_fcl1_rise_of_islam_900_burst = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 109500 }
+            max_duration = { days = 18250 }
             max_duration_next_phase = random_non_takeover
             future_phases = {
                 situation_fcl1_rise_of_islam_950_expansion = { }
-                situation_fcl1_rise_of_islam_1100_consolidation = { }
             }
             modifier_sets = {
                 fcl1_rise_islam_ruler_effects = {
@@ -130,6 +130,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
+                            faith_conversion_piety_cost_mult = 0.25
                         }
                     }
                 }
@@ -137,7 +138,7 @@ fcl1_rise_of_islam = {
         }
         situation_fcl1_rise_of_islam_950_expansion = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 109500 }
+            max_duration = { days = 54750 }
             max_duration_next_phase = random_non_takeover
             future_phases = {
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
@@ -154,6 +155,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
+                            faith_conversion_piety_cost_mult = 0.15
                         }
                     }
                 }
@@ -161,13 +163,16 @@ fcl1_rise_of_islam = {
         }
         situation_fcl1_rise_of_islam_1100_consolidation = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 109500 }
+            max_duration = { days = 36500 }
             modifier_sets = {
                 fcl1_rise_islam_ruler_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
+                        }
+                        parameters = {
+                            fcl1_dismantle_hegemony_cb_unlocked = yes
                         }
                     }
                 }

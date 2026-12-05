@@ -1,4 +1,4 @@
-﻿fcl1_islamic_wave_target_trigger = {
+fcl1_islamic_wave_target_trigger = {
     tier = tier_county
     exists = holder
     NOT = {
@@ -92,11 +92,12 @@ fcl1_caliphate_early_war_target_trigger = {
             }
         }
     }
+    save_temporary_scope_as = fcl1_early_war_county
     title:h_islamic_caliphate.holder = {
         can_declare_war = {
-            defender = root.holder.top_liege
+            defender = scope:fcl1_early_war_county.holder.top_liege
             casus_belli = county_conquest_cb
-            target_titles = { root }
+            target_titles = { scope:fcl1_early_war_county }
         }
     }
 }
@@ -366,7 +367,8 @@ fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
         is_at_war_with = title:h_islamic_caliphate.holder
         any_realm_county = {
             any_neighboring_county = {
-                county.holder.top_liege = title:h_islamic_caliphate.holder
+                exists = holder
+                holder.top_liege = title:h_islamic_caliphate.holder
             }
         }
     }

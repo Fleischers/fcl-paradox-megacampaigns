@@ -39,19 +39,30 @@ fcl1_rise_of_islam_setup_effect = {
         resolve_title_and_vassal_change = scope:fcl1_starting_title_change
     }
 
+    title:b_ad-dathina.title_province = {
+        if = {
+            limit = { NOT = { has_holding_type = castle_holding } }
+            set_holding_type = castle_holding
+        }
+        if = {
+            limit = { NOT = { has_building_or_higher = camel_farms_01 } }
+            add_building = camel_farms_01
+        }
+    }
+
     title:h_islamic_caliphate.holder = {
         if = {
             limit = { fcl1_ashari_character_conversion_eligible_trigger = yes }
             set_character_faith = faith:ashari
         }
-        set_primary_title_to = title:h_islamic_caliphate
         if = {
+            limit = { NOT = { government_has_flag = government_is_feudal } }
+            change_government = feudal_government
+        }
+        set_primary_title_to = title:h_islamic_caliphate
+        while = {
             limit = { legitimacy_level < 5 }
-            add_legitimacy = {
-                value = legitimacy_level_5
-                add = 100
-                subtract = legitimacy
-            }
+            add_legitimacy = 300
         }
         if = {
             limit = { NOT = { has_character_flag = fcl1_caliphate_starting_war_resources_granted } }
@@ -141,12 +152,6 @@ fcl1_rise_of_islam_setup_effect = {
         fcl1_move_caliphate_capital_to_mecca_effect = yes
     }
 
-    # Apply the Blood of Muhammad county development effect immediately at setup.
-    # The monthly pulse refreshes it later for counties the Caliph holds directly.
-    fcl1_ensure_muhammad_development_bloodline_effect = yes
-
-    # Submit eligible independent Ash'ari rulers as soon as the Caliphate is initialized.
-    fcl1_force_independent_ashari_ai_vassalization_effect = yes
     fcl1_ensure_rise_of_islam_situation_effect = yes
 }
 
@@ -154,17 +159,18 @@ fcl1_ensure_rise_of_islam_situation_effect = {
     if = {
         limit = {
             current_date >= 890.1.1
+            current_date < 1200.1.1
             NOT = { exists = situation:fcl1_rise_of_islam }
         }
         if = {
-            limit = { current_date >= 1100.1.10 }
+            limit = { current_date >= 1100.1.1 }
             start_situation = {
                 type = fcl1_rise_of_islam
                 start_phase = situation_fcl1_rise_of_islam_1100_consolidation
             }
         }
         else_if = {
-            limit = { current_date >= 950.1.10 }
+            limit = { current_date >= 950.1.1 }
             start_situation = {
                 type = fcl1_rise_of_islam
                 start_phase = situation_fcl1_rise_of_islam_950_expansion
@@ -192,7 +198,13 @@ fcl1_update_rise_of_islam_situation_phase_effect = {
     if = {
         limit = { exists = situation:fcl1_rise_of_islam }
         if = {
-            limit = { current_date >= 1100.1.10 }
+            limit = { current_date >= 1200.1.1 }
+            situation:fcl1_rise_of_islam = {
+                end_situation = yes
+            }
+        }
+        else_if = {
+            limit = { current_date >= 1100.1.1 }
             situation:fcl1_rise_of_islam = {
                 situation_sub_region:ashari_spread = {
                     if = {
@@ -207,7 +219,7 @@ fcl1_update_rise_of_islam_situation_phase_effect = {
             }
         }
         else_if = {
-            limit = { current_date >= 950.1.10 }
+            limit = { current_date >= 950.1.1 }
             situation:fcl1_rise_of_islam = {
                 situation_sub_region:ashari_spread = {
                     if = {
@@ -252,16 +264,8 @@ fcl1_ensure_caliphate_war_drive_effect = {
 }
 
 fcl1_ensure_muhammad_development_bloodline_effect = {
-    if = {
-        limit = { exists = title:h_islamic_caliphate.holder NOT = { has_global_variable = fcl1_muhammad_secondary_initial_grant_done } }
-        title:h_islamic_caliphate.holder ?= {
-            if = {
-                limit = { NOT = { has_trait = blood_of_muhammad_secondary } }
-                add_trait = blood_of_muhammad_secondary
-            }
-        }
-        set_global_variable = { name = fcl1_muhammad_secondary_initial_grant_done value = yes }
-    }
+    # Traits are granted once at new-game start in FCL1_bloodlines (IRToCK3_game_start.txt).
+    # Refresh the county-scoped development modifier on counties directly held by the Caliph.
     title:h_islamic_caliphate.holder ?= {
         if = {
             limit = {
@@ -867,69 +871,56 @@ fcl1_process_ashari_900_burst_effect = {
         }
     }
     if = {
-        limit = { NOT = { has_global_variable = fcl1_ashari_spread_900_burst_complete } }
-        if = {
-            limit = {
-                OR = {
-                    has_global_variable = fcl1_ashari_spread_900_complete
-                    AND = {
-                        current_date >= 901.1.1
-                        has_global_variable = fcl1_rise_of_islam_wave_900
-                    }
-                }
-            }
-            set_global_variable = { name = fcl1_ashari_spread_900_burst_complete value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_legacy_migrated value = yes }
+        limit = {
+            current_date >= 900.1.1
+            NOT = { has_global_variable = fcl1_ashari_spread_900_burst_complete }
         }
-        else_if = {
-            limit = { current_date >= 900.1.1 }
-            # Set the persistent guard before processing any region so the burst cannot replay after a reload.
-            set_global_variable = { name = fcl1_ashari_spread_900_burst_complete value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_germania value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_numidia value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_maghreb value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_illyria value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_mali value = yes }
-            set_global_variable = { name = fcl1_ashari_spread_900_tuscia value = yes }
+        # Set the persistent guard before processing any region so the burst cannot replay after a reload.
+        set_global_variable = { name = fcl1_ashari_spread_900_burst_complete value = yes }
 
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_germany CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_germany EVENT = fcl1_islam.0010 FLAG = fcl1_notified_ashari_900_germania }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_africa CHANCE = 65 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_africa EVENT = fcl1_islam.0011 FLAG = fcl1_notified_ashari_900_numidia }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_maghreb CHANCE = 55 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_maghreb EVENT = fcl1_islam.0012 FLAG = fcl1_notified_ashari_900_maghreb }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_illiria CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_illiria EVENT = fcl1_islam.0013 FLAG = fcl1_notified_ashari_900_illyria }
-            fcl1_spread_ashari_in_title_effect = { TITLE = e_mali CHANCE = 50 }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = e_mali EVENT = fcl1_islam.0014 FLAG = fcl1_notified_ashari_900_mali }
-            # e_IR_Tuscia has no de jure counties; use populated Central Italy titles.
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_germany CHANCE = 50 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_germany EVENT = fcl1_islam.0010 FLAG = fcl1_notified_ashari_900_germania }
+        fcl1_spread_ashari_in_title_effect = { TITLE = k_africa CHANCE = 65 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = k_africa EVENT = fcl1_islam.0011 FLAG = fcl1_notified_ashari_900_numidia }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_maghreb CHANCE = 55 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_maghreb EVENT = fcl1_islam.0012 FLAG = fcl1_notified_ashari_900_maghreb }
+        fcl1_spread_ashari_in_title_effect = { TITLE = k_illiria CHANCE = 50 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = k_illiria EVENT = fcl1_islam.0013 FLAG = fcl1_notified_ashari_900_illyria }
+        fcl1_spread_ashari_in_title_effect = { TITLE = e_mali CHANCE = 50 }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = e_mali EVENT = fcl1_islam.0014 FLAG = fcl1_notified_ashari_900_mali }
+        # e_IR_Tuscia has no de jure counties; use populated Central Italy titles.
+        fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
+        random = {
+            chance = 50
             fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            random = {
-                chance = 50
-                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            }
-            random = {
-                chance = 50
-                fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
-            }
-            fcl1_notify_ashari_region_landowners_effect = { TITLE = k_central_italy EVENT = fcl1_islam.0015 FLAG = fcl1_notified_ashari_900_tuscia }
-
-            # The 900 burst fully converts every county in Sicily and Sardinia.
-            # Sicily is de jure d_sicily under k_magna_graecia; k_sicily is empty in this title setup.
-            fcl1_spread_ashari_in_title_effect = { TITLE = d_sicily CHANCE = 100 }
-            fcl1_spread_ashari_in_title_effect = { TITLE = k_sardinia CHANCE = 100 }
-            fcl1_spread_ashari_in_title_effect = { TITLE = d_granada CHANCE = 100 }
-            fcl1_spread_ashari_in_title_effect = { TITLE = d_sevilla CHANCE = 100 }
-            set_global_variable = { name = fcl1_ashari_spread_900_complete value = yes }
         }
+        random = {
+            chance = 50
+            fcl1_convert_one_ashari_county_effect = { TITLE = k_central_italy }
+        }
+        fcl1_notify_ashari_region_landowners_effect = { TITLE = k_central_italy EVENT = fcl1_islam.0015 FLAG = fcl1_notified_ashari_900_tuscia }
+
+        # The 900 burst fully converts every county in Sicily, Sardinia, Granada, and Seville.
+        # Sicily is de jure d_sicily under k_magna_graecia; k_sicily is empty in this title setup.
+        fcl1_spread_ashari_in_title_effect = { TITLE = d_sicily CHANCE = 100 }
+        fcl1_spread_ashari_in_title_effect = { TITLE = k_sardinia CHANCE = 100 }
+        fcl1_spread_ashari_in_title_effect = { TITLE = d_granada CHANCE = 100 }
+        fcl1_spread_ashari_in_title_effect = { TITLE = d_sevilla CHANCE = 100 }
     }
 }
 
 fcl1_force_independent_ashari_ai_vassalization_effect = {
     if = {
         limit = {
-            current_date <= 1000.12.31
+            exists = situation:fcl1_rise_of_islam
+            situation:fcl1_rise_of_islam = {
+                situation_sub_region:ashari_spread = {
+                    OR = {
+                        sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                        sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                    }
+                }
+            }
             exists = title:h_islamic_caliphate.holder
             title:h_islamic_caliphate.holder = { is_alive = yes }
         }
@@ -969,50 +960,25 @@ fcl1_process_ashari_950_burst_effect = {
         }
         # Set the one-time guard first so reloading a save cannot replay the regional burst.
         set_global_variable = { name = fcl1_ashari_spread_950_burst_complete value = yes }
-        set_global_variable = { name = fcl1_ashari_spread_950_rus value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = e_rus CHANCE = 33 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = e_rus EVENT = fcl1_islam.0016 FLAG = fcl1_notified_ashari_950_rus }
-        set_global_variable = { name = fcl1_ashari_spread_950_scandinavia value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = e_scandinavia CHANCE = 33 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = e_scandinavia EVENT = fcl1_islam.0017 FLAG = fcl1_notified_ashari_950_scandinavia }
-        set_global_variable = { name = fcl1_ashari_spread_950_kanem_bornu value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = e_kanem_bornu CHANCE = 33 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = e_kanem_bornu EVENT = fcl1_islam.0018 FLAG = fcl1_notified_ashari_950_kanem_bornu }
-        set_global_variable = { name = fcl1_ashari_spread_950_armenia value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = e_armenia CHANCE = 10 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = e_armenia EVENT = fcl1_islam.0019 FLAG = fcl1_notified_ashari_950_armenia }
-        set_global_variable = { name = fcl1_ashari_spread_950_iberia value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = e_spain CHANCE = 10 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = e_spain EVENT = fcl1_islam.0020 FLAG = fcl1_notified_ashari_950_iberia }
-        set_global_variable = { name = fcl1_ashari_spread_950_dacia value = yes }
         fcl1_spread_ashari_in_title_effect = { TITLE = k_dacia CHANCE = 10 }
         fcl1_notify_ashari_region_landowners_effect = { TITLE = k_dacia EVENT = fcl1_islam.0021 FLAG = fcl1_notified_ashari_950_dacia }
-        set_global_variable = { name = fcl1_ashari_spread_950_complete value = yes }
     }
 }
 
 fcl1_process_monthly_ashari_spread_effect = {
     if = {
         limit = {
-            current_date >= 951.1.1
-            has_global_variable = fcl1_rise_of_islam_wave_950
-            NOT = { has_global_variable = fcl1_ashari_spread_950_legacy_migrated }
-        }
-        set_global_variable = { name = fcl1_ashari_spread_950_complete value = yes }
-        set_global_variable = { name = fcl1_ashari_spread_950_legacy_migrated value = yes }
-    }
-    if = {
-        limit = {
-            current_date >= 1101.1.1
-            has_global_variable = fcl1_rise_of_islam_wave_1100
-            NOT = { has_global_variable = fcl1_ashari_spread_1100_legacy_migrated }
-        }
-        set_global_variable = { name = fcl1_ashari_spread_1100_complete value = yes }
-        set_global_variable = { name = fcl1_ashari_spread_1100_legacy_migrated value = yes }
-    }
-    if = {
-        limit = {
-            current_date >= 1100.1.10
+            current_date >= 1100.1.1
             NOT = { has_global_variable = fcl1_ashari_spread_1100_complete }
         }
         if = {
@@ -1156,11 +1122,15 @@ fcl1_launch_islamic_wave_effect = {
         set_variable = { name = fcl1_wave_year value = $WAVE$ }
         add_character_flag = fcl1_islamic_wave_attacker
         start_war = {
-            casus_belli = fcl1_islamic_invasion_cb
+            cb = fcl1_islamic_invasion_cb
             target = scope:fcl1_target_county.holder.top_liege
             target_title = scope:fcl1_target_kingdom
         }
         remove_character_flag = fcl1_islamic_wave_attacker
         remove_variable = fcl1_wave_year
+        if = {
+            limit = { has_variable = fcl1_wave_strength }
+            remove_variable = fcl1_wave_strength
+        }
     }
 }

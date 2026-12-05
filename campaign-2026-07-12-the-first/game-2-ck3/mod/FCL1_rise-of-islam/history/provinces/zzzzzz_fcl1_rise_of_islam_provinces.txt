@@ -1,0 +1,12 @@
+6229 = {
+    culture = adnanite
+    faith = ashari
+    holding = castle_holding
+    890.1.1 = {
+        faith = ashari
+        holding = castle_holding
+        buildings = {
+            camel_farms_01
+        }
+    }
+}

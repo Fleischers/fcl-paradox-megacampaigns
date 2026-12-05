@@ -1,4 +1,4 @@
-﻿on_game_start = {
+on_game_start = {
     on_actions = {
         fcl1_rise_of_islam_game_start
     }
@@ -132,8 +132,11 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 900 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_900 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_900 value = yes }
         }
         if = {
             limit = {
@@ -146,8 +149,11 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 950 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_950 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_950 value = yes }
         }
         if = {
             limit = {
@@ -160,8 +166,11 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 1100 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_1100 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_1100 value = yes }
         }
     }
 }

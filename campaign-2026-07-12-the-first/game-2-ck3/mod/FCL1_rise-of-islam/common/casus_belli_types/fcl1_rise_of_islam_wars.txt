@@ -1,4 +1,4 @@
-﻿fcl1_islamic_invasion_cb = {
+fcl1_islamic_invasion_cb = {
     icon = invasion
     group = event
     combine_into_one = yes
@@ -15,7 +15,7 @@
         always = yes
     }
     valid_to_start = {
-        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
+        has_character_flag = fcl1_islamic_wave_attacker
     }
     should_invalidate = {
         NOT = {
@@ -109,7 +109,9 @@
             take_occupied = yes
         }
         resolve_title_and_vassal_change = scope:fcl1_invasion_change
-        scope:target_title = {
+        every_in_list = {
+            list = target_titles
+            save_scope_as = fcl1_conquered_kingdom
             random_in_de_jure_hierarchy = {
                 limit = { tier = tier_county }
                 set_county_faith = scope:attacker.faith
@@ -127,17 +129,18 @@
         if = {
             limit = {
                 exists = scope:fcl1_victorious_adventurer_general
-                scope:target_title = { holder = scope:attacker }
+                exists = scope:fcl1_conquered_kingdom
+                scope:fcl1_conquered_kingdom = { holder = scope:attacker }
             }
             create_title_and_vassal_change = {
                 type = granted
                 save_scope_as = fcl1_adventurer_fealty_title_change
                 add_claim_on_loss = no
             }
-            scope:target_title = {
+            scope:fcl1_conquered_kingdom = {
                 every_in_de_jure_hierarchy = {
                     limit = {
-                        tier >= tier_barony
+                        tier >= tier_county
                         exists = holder
                         holder = scope:attacker
                     }
@@ -159,7 +162,7 @@
                 add_claim_on_loss = no
             }
             scope:fcl1_victorious_adventurer_general = {
-                set_primary_title_to = scope:target_title
+                set_primary_title_to = scope:fcl1_conquered_kingdom
                 change_liege = {
                     liege = scope:attacker
                     change = scope:fcl1_adventurer_fealty_liege_change
@@ -177,7 +180,7 @@ fcl1_dismantle_islamic_hegemony_cb = {
     combine_into_one = yes
     should_show_war_goal_subview = yes
     target_titles = all
-    target_title_tier = empire
+    target_title_tier = all
     ignore_effect = change_title_holder
 
     allowed_for_character = {
@@ -187,12 +190,13 @@ fcl1_dismantle_islamic_hegemony_cb = {
         has_title = title:h_islamic_caliphate
     }
     valid_to_start = {
-        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
+        has_character_flag = fcl1_islamic_wave_attacker
     }
     should_invalidate = {
         NOT = { scope:defender = { has_title = title:h_islamic_caliphate } }
     }
 
+    on_invalidated_desc = msg_invasion_war_invalidated_message
     cost = {}
     war_name = "FCL1_DISMANTLE_ISLAMIC_HEGEMONY_WAR_NAME"
     cb_name = "FCL1_DISMANTLE_ISLAMIC_HEGEMONY_CB_NAME"
