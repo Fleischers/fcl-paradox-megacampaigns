@@ -1,4 +1,4 @@
-fcl1_submit_to_islamic_caliphate_decision = {
+﻿fcl1_submit_to_islamic_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
     }
@@ -15,9 +15,12 @@ fcl1_submit_to_islamic_caliphate_decision = {
     }
     is_valid = {
         is_independent_ruler = yes
-        exists = title:h_islamic_caliphate.holder
-        fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
-        NOT = { this = title:h_islamic_caliphate.holder }
+        custom_tooltip = {
+            text = fcl1_submit_to_caliphate_border_or_war_tt
+            exists = title:h_islamic_caliphate.holder
+            NOT = { this = title:h_islamic_caliphate.holder }
+            fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
+        }
     }
     effect = {
         save_scope_as = fcl1_submitting_ruler
