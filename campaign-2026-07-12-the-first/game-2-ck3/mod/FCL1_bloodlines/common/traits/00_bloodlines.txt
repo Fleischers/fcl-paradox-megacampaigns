@@ -1,4 +1,4 @@
-blood_of_albion = {
+﻿blood_of_albion = {
     category = fame
     icon = blood_of_albion.dds
     diplomacy = 1

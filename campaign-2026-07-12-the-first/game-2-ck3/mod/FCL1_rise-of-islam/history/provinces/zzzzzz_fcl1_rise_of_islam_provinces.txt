@@ -1,4 +1,4 @@
-6229 = {
+﻿6229 = {
     culture = adnanite
     faith = ashari
     holding = castle_holding

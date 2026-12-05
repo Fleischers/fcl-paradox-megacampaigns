@@ -1,4 +1,4 @@
-fcl1_rise_of_islam = {
+﻿fcl1_rise_of_islam = {
     icon = "gfx/interface/icons/faith/sunni.dds"
     illustration = "gfx/interface/illustrations/event_story/fp3_struggle_start.dds"
     window = situation
@@ -43,7 +43,7 @@ fcl1_rise_of_islam = {
         root.situation_sub_region:ashari_spread = {
             # Include the Islamic Caliphate Hegemony (de jure Arabia, Persia, Egypt, Maghreb, Mali)
             # and its holder's active realm so Islamic heartland rulers receive Situation modifiers,
-            # alongside all de jure title scopes used by the 900/950/1100 spread effects.
+            # alongside all de jure title scopes used by the 900/950/1000 spread effects.
             add_dejure_title_to_sub_region = title:h_islamic_caliphate
             if = {
                 limit = { exists = title:h_islamic_caliphate.holder }
@@ -76,11 +76,12 @@ fcl1_rise_of_islam = {
             }
         }
         fcl1_force_independent_ashari_ai_vassalization_effect = yes
+        fcl1_rise_of_islam_monthly_pulse_effect = yes
     }
 
     on_yearly = {
         if = {
-            limit = { current_date >= 1200.1.1 }
+            limit = { current_date >= 1050.1.1 }
             end_situation = yes
         }
     }
@@ -105,7 +106,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
-                            faith_conversion_piety_cost_mult = 0.15
+                            faith_conversion_piety_cost_mult = -0.20
                         }
                     }
                 }
@@ -130,7 +131,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
-                            faith_conversion_piety_cost_mult = 0.25
+                            faith_conversion_piety_cost_mult = -0.20
                         }
                     }
                 }
@@ -138,7 +139,7 @@ fcl1_rise_of_islam = {
         }
         situation_fcl1_rise_of_islam_950_expansion = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 54750 }
+            max_duration = { days = 18250 }
             max_duration_next_phase = random_non_takeover
             future_phases = {
                 situation_fcl1_rise_of_islam_1100_consolidation = { }
@@ -155,7 +156,7 @@ fcl1_rise_of_islam = {
                     other_rulers = {
                         character_modifier = {
                             monthly_prestige = -0.1
-                            faith_conversion_piety_cost_mult = 0.15
+                            faith_conversion_piety_cost_mult = -0.20
                         }
                     }
                 }
@@ -163,7 +164,7 @@ fcl1_rise_of_islam = {
         }
         situation_fcl1_rise_of_islam_1100_consolidation = {
             icon = "gfx/interface/icons/faith/sunni.dds"
-            max_duration = { days = 36500 }
+            max_duration = { days = 18250 }
             modifier_sets = {
                 fcl1_rise_islam_ruler_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"

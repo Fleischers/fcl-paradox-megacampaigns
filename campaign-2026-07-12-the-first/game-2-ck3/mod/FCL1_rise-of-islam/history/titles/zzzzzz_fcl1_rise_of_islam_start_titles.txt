@@ -1,7 +1,7 @@
 d_najd = {
     890.1.1 = {
         holder = fcl1_rise_caliph_890
-        government = feudal_government
+        government = clan_government
         liege = 0
     }
 }
@@ -9,7 +9,7 @@ d_najd = {
 c_subay = {
     890.1.1 = {
         holder = fcl1_rise_caliph_890
-        government = feudal_government
+        government = clan_government
         liege = 0
     }
 }

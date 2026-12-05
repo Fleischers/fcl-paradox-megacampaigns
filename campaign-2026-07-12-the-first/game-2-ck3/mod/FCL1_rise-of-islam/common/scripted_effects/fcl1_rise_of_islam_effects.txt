@@ -56,8 +56,8 @@ fcl1_rise_of_islam_setup_effect = {
             set_character_faith = faith:ashari
         }
         if = {
-            limit = { NOT = { government_has_flag = government_is_feudal } }
-            change_government = feudal_government
+            limit = { NOT = { government_has_flag = government_is_clan } }
+            change_government = clan_government
         }
         set_primary_title_to = title:h_islamic_caliphate
         while = {
@@ -159,11 +159,11 @@ fcl1_ensure_rise_of_islam_situation_effect = {
     if = {
         limit = {
             current_date >= 890.1.1
-            current_date < 1200.1.1
+            current_date < 1050.1.1
             NOT = { exists = situation:fcl1_rise_of_islam }
         }
         if = {
-            limit = { current_date >= 1100.1.1 }
+            limit = { current_date >= 1000.1.1 }
             start_situation = {
                 type = fcl1_rise_of_islam
                 start_phase = situation_fcl1_rise_of_islam_1100_consolidation
@@ -198,13 +198,13 @@ fcl1_update_rise_of_islam_situation_phase_effect = {
     if = {
         limit = { exists = situation:fcl1_rise_of_islam }
         if = {
-            limit = { current_date >= 1200.1.1 }
+            limit = { current_date >= 1050.1.1 }
             situation:fcl1_rise_of_islam = {
                 end_situation = yes
             }
         }
         else_if = {
-            limit = { current_date >= 1100.1.1 }
+            limit = { current_date >= 1000.1.1 }
             situation:fcl1_rise_of_islam = {
                 situation_sub_region:ashari_spread = {
                     if = {
@@ -277,11 +277,43 @@ fcl1_ensure_muhammad_development_bloodline_effect = {
                 limit = { tier = tier_county }
                 add_county_modifier = {
                     modifier = blood_of_muhammad_development_modifier
-                    days = 35
+                    days = 120
                 }
             }
         }
     }
+}
+
+fcl1_rise_of_islam_monthly_pulse_effect = {
+    if = {
+        limit = { exists = character:fcl1_rise_caliph_890 }
+        character:fcl1_rise_caliph_890 = {
+            if = {
+                limit = {
+                    is_alive = yes
+                    has_title = title:h_islamic_caliphate
+                }
+                fcl1_ensure_caliphate_war_drive_effect = yes
+            }
+            if = {
+                limit = {
+                    current_date >= 891.1.1
+                    current_date <= 905.12.31
+                    is_alive = yes
+                    is_ai = yes
+                    has_title = title:h_islamic_caliphate
+                    NOT = { has_character_flag = fcl1_caliphate_early_war_launched }
+                    fcl1_caliphate_early_war_available_trigger = yes
+                }
+                fcl1_caliphate_early_war_kickoff_effect = yes
+            }
+        }
+    }
+
+    fcl1_process_ashari_950_burst_effect = yes
+    fcl1_ensure_muhammad_development_bloodline_effect = yes
+    fcl1_process_monthly_ashari_spread_effect = yes
+    fcl1_update_rise_of_islam_situation_phase_effect = yes
 }
 
 fcl1_caliphate_early_war_kickoff_effect = {
@@ -944,7 +976,10 @@ fcl1_force_independent_ashari_ai_vassalization_effect = {
             }
             resolve_title_and_vassal_change = scope:fcl1_forced_ashari_submission_change
             if = {
-                limit = { government_has_flag = government_is_feudal }
+                limit = {
+                    is_independent_ruler = no
+                    government_has_flag = government_is_feudal
+                }
                 vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
                 vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
             }
@@ -978,7 +1013,7 @@ fcl1_process_ashari_950_burst_effect = {
 fcl1_process_monthly_ashari_spread_effect = {
     if = {
         limit = {
-            current_date >= 1100.1.1
+            current_date >= 1000.1.1
             NOT = { has_global_variable = fcl1_ashari_spread_1100_complete }
         }
         if = {

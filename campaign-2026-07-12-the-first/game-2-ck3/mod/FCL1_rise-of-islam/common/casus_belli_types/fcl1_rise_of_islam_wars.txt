@@ -190,7 +190,7 @@ fcl1_dismantle_islamic_hegemony_cb = {
         has_title = title:h_islamic_caliphate
     }
     valid_to_start = {
-        has_character_flag = fcl1_islamic_wave_attacker
+        has_character_flag = fcl1_dismantle_hegemony_cb_attacker
     }
     should_invalidate = {
         NOT = { scope:defender = { has_title = title:h_islamic_caliphate } }
