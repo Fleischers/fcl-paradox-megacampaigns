@@ -14,6 +14,8 @@
 - Require bordering an Islamic ruler (or their vassal) or having an Islamic liege to activate `fcl1_flee_to_germania_decision`.
 
 ### Fixed
+- Fix `fcl1_flee_to_germania_decision`: capital is now always a county, each held county is surrendered to its own local ruler (higher titles and baronies to one landed ruler), the Germanian emperor is excluded, and destination duchies/fallback counties must be de jure Germania (e.g. Holland) or held in the Germania realm, never a foreign empire's realm; the allowlist drops Denmark (Bohemia, Germania Superior, Belgia, Frisia, Saxony, Central Germania).
+- Fix `fcl1_ashkenazi_escape_decision`: invalid `adnanite` culture scope, Abbasid house for the fallback Caliph, zero-county grants, missing feudal/tribal-to-castle conversion, bloodline/human-dynasty/Germania-realm safeguards, an updated kingdom allowlist (Germania Superior, Saxony, Central Germania, Bohemia, Vistulia, Lithuania), and minor baronies being dumped on the Caliph; obligation changes are skipped for independent rulers in both escape decisions.
 - Fix `fcl1_rise_islam_ruler_effects_concept` Phase Effects localization, decision pictures/confirmation keys, and `fcl1_islamic_invasion_cb` / `fcl1_dismantle_islamic_hegemony_cb` CB script errors.
 - Fix `blood_of_muhammad_development_modifier` (`+1000%` Development Growth) and monthly Caliphate pulse hooks by replacing non-existent `monthly_global_pulse` with `on_game_start_after_lobby`, Situation `on_monthly`, and `quarterly_playable_pulse`.
 

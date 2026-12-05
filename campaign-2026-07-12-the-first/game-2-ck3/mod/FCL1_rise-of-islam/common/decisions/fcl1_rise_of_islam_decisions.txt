@@ -234,12 +234,14 @@ fcl1_ashkenazi_escape_decision = {
         is_ai = no
         faith = faith:rabbinism
         has_title = title:k_israel
+        NOT = { this = title:e_germany.holder }
         NOT = { has_character_flag = fcl1_ashkenazi_escape_used }
         exists = title:e_germany.holder
     }
     is_valid = {
         is_landed = yes
         exists = capital_county
+        NOT = { this = title:e_germany.holder }
         NOT = { has_character_flag = fcl1_ashkenazi_escape_used }
         OR = {
             title:k_germania_superior = {
@@ -247,7 +249,17 @@ fcl1_ashkenazi_escape_decision = {
                     fcl1_ashkenazi_escape_eligible_duchy_trigger = yes
                 }
             }
-            title:k_frisia = {
+            title:k_bohemia = {
+                any_in_de_jure_hierarchy = {
+                    fcl1_ashkenazi_escape_eligible_duchy_trigger = yes
+                }
+            }
+            title:k_vistulia = {
+                any_in_de_jure_hierarchy = {
+                    fcl1_ashkenazi_escape_eligible_duchy_trigger = yes
+                }
+            }
+            title:k_lithuania = {
                 any_in_de_jure_hierarchy = {
                     fcl1_ashkenazi_escape_eligible_duchy_trigger = yes
                 }
@@ -276,15 +288,35 @@ fcl1_ashkenazi_escape_decision = {
             limit = { exists = scope:fcl1_escape_candidate_duchy_germania_superior }
             scope:fcl1_escape_candidate_duchy_germania_superior = { add_to_list = fcl1_escape_eligible_duchies }
         }
-        title:k_frisia = {
+        title:k_bohemia = {
             random_in_de_jure_hierarchy = {
                 limit = { fcl1_ashkenazi_escape_eligible_duchy_trigger = yes }
-                save_scope_as = fcl1_escape_candidate_duchy_frisia
+                save_scope_as = fcl1_escape_candidate_duchy_bohemia
             }
         }
         if = {
-            limit = { exists = scope:fcl1_escape_candidate_duchy_frisia }
-            scope:fcl1_escape_candidate_duchy_frisia = { add_to_list = fcl1_escape_eligible_duchies }
+            limit = { exists = scope:fcl1_escape_candidate_duchy_bohemia }
+            scope:fcl1_escape_candidate_duchy_bohemia = { add_to_list = fcl1_escape_eligible_duchies }
+        }
+        title:k_vistulia = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_ashkenazi_escape_eligible_duchy_trigger = yes }
+                save_scope_as = fcl1_escape_candidate_duchy_vistulia
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_escape_candidate_duchy_vistulia }
+            scope:fcl1_escape_candidate_duchy_vistulia = { add_to_list = fcl1_escape_eligible_duchies }
+        }
+        title:k_lithuania = {
+            random_in_de_jure_hierarchy = {
+                limit = { fcl1_ashkenazi_escape_eligible_duchy_trigger = yes }
+                save_scope_as = fcl1_escape_candidate_duchy_lithuania
+            }
+        }
+        if = {
+            limit = { exists = scope:fcl1_escape_candidate_duchy_lithuania }
+            scope:fcl1_escape_candidate_duchy_lithuania = { add_to_list = fcl1_escape_eligible_duchies }
         }
         title:k_saxony = {
             random_in_de_jure_hierarchy = {
@@ -322,15 +354,35 @@ fcl1_ashkenazi_escape_decision = {
                 limit = { exists = scope:fcl1_escape_candidate_county_germania_superior }
                 scope:fcl1_escape_candidate_county_germania_superior = { add_to_list = fcl1_escape_fallback_counties }
             }
-            title:k_frisia = {
+            title:k_bohemia = {
                 random_in_de_jure_hierarchy = {
                     limit = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes }
-                    save_scope_as = fcl1_escape_candidate_county_frisia
+                    save_scope_as = fcl1_escape_candidate_county_bohemia
                 }
             }
             if = {
-                limit = { exists = scope:fcl1_escape_candidate_county_frisia }
-                scope:fcl1_escape_candidate_county_frisia = { add_to_list = fcl1_escape_fallback_counties }
+                limit = { exists = scope:fcl1_escape_candidate_county_bohemia }
+                scope:fcl1_escape_candidate_county_bohemia = { add_to_list = fcl1_escape_fallback_counties }
+            }
+            title:k_vistulia = {
+                random_in_de_jure_hierarchy = {
+                    limit = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes }
+                    save_scope_as = fcl1_escape_candidate_county_vistulia
+                }
+            }
+            if = {
+                limit = { exists = scope:fcl1_escape_candidate_county_vistulia }
+                scope:fcl1_escape_candidate_county_vistulia = { add_to_list = fcl1_escape_fallback_counties }
+            }
+            title:k_lithuania = {
+                random_in_de_jure_hierarchy = {
+                    limit = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes }
+                    save_scope_as = fcl1_escape_candidate_county_lithuania
+                }
+            }
+            if = {
+                limit = { exists = scope:fcl1_escape_candidate_county_lithuania }
+                scope:fcl1_escape_candidate_county_lithuania = { add_to_list = fcl1_escape_fallback_counties }
             }
             title:k_saxony = {
                 random_in_de_jure_hierarchy = {
@@ -462,11 +514,8 @@ fcl1_ashkenazi_escape_decision = {
             change = scope:fcl1_escape_vassal_change
         }
         resolve_title_and_vassal_change = scope:fcl1_escape_vassal_change
-        if = {
-            limit = { government_has_flag = government_is_feudal }
-            vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
-            vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
-        }
+        scope:fcl1_escape_duchy = { fcl1_escape_tribal_to_castle_effect = yes }
+        fcl1_escape_feudal_government_effect = yes
 
         if = {
             limit = {
@@ -481,8 +530,8 @@ fcl1_ashkenazi_escape_decision = {
                 location = scope:fcl1_escape_capital.title_province
                 age = 20
                 gender_female_chance = 0
-                dynasty = dynasty:100721
-                culture = adnanite
+                house = house:house_fcl1_abbasid
+                culture = culture:adnanite
                 faith = faith:ashari
                 save_scope_as = caliph_recipient
             }
@@ -494,7 +543,10 @@ fcl1_ashkenazi_escape_decision = {
         }
         every_in_list = {
             list = fcl1_escape_old_realm_titles
-            limit = { NOT = { is_in_list = fcl1_escape_new_destination_titles } }
+            limit = {
+                tier >= tier_county
+                NOT = { is_in_list = fcl1_escape_new_destination_titles }
+            }
             change_title_holder = {
                 holder = scope:caliph_recipient
                 change = scope:fcl1_escape_old_title_change
@@ -536,12 +588,14 @@ fcl1_flee_to_germania_decision = {
         is_ai = no
         is_alive = yes
         current_date <= 1000.12.31
+        NOT = { this = title:e_germany.holder }
         NOT = { has_character_flag = fcl1_fled_to_germania }
     }
     is_valid = {
         is_ai = no
         is_alive = yes
         current_date <= 1000.12.31
+        NOT = { this = title:e_germany.holder }
         NOT = { has_character_flag = fcl1_fled_to_germania }
         custom_tooltip = {
             text = fcl1_flee_to_germania_islamic_border_or_liege_tt

@@ -388,6 +388,87 @@ fcl1_add_vassal_title_gold_effect = {
     }
 }
 
+# Scope: destination duchy title. Converts tribal holdings in counties held by root to castles, keeping building level.
+fcl1_escape_tribal_to_castle_effect = {
+    every_in_de_jure_hierarchy = {
+        limit = {
+            tier = tier_county
+            holder = root
+        }
+        every_county_province = {
+            limit = { has_holding_type = tribal_holding }
+            set_variable = {
+                name = fcl1_tribal_to_feudal_building_level
+                value = combined_building_level
+                days = 1
+            }
+            set_holding_type = castle_holding
+            while = {
+                limit = { var:fcl1_tribal_to_feudal_building_level > 1 }
+                generate_building = yes
+                change_variable = {
+                    name = fcl1_tribal_to_feudal_building_level
+                    subtract = 1
+                }
+            }
+            remove_variable = fcl1_tribal_to_feudal_building_level
+        }
+    }
+}
+
+# Scope: character (a vassal of the Germanian emperor). Switches to feudal government and sets minimum obligations.
+fcl1_escape_feudal_government_effect = {
+    if = {
+        limit = { NOT = { government_has_flag = government_is_feudal } }
+        change_government = feudal_government
+    }
+    if = {
+        limit = {
+            OR = {
+                has_realm_law = tribal_authority_0
+                has_realm_law = tribal_authority_1
+                has_realm_law = tribal_authority_2
+                has_realm_law = tribal_authority_3
+            }
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_0 }
+            remove_realm_law = tribal_authority_0
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_1 }
+            remove_realm_law = tribal_authority_1
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_2 }
+            remove_realm_law = tribal_authority_2
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_3 }
+            remove_realm_law = tribal_authority_3
+        }
+        if = {
+            limit = {
+                NOR = {
+                    has_realm_law = crown_authority_0
+                    has_realm_law = crown_authority_1
+                    has_realm_law = crown_authority_2
+                    has_realm_law = crown_authority_3
+                }
+            }
+            add_realm_law_skip_effects = crown_authority_0
+        }
+    }
+    if = {
+        limit = {
+            is_independent_ruler = no
+            government_has_flag = government_is_feudal
+        }
+        vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
+        vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
+    }
+}
+
 fcl1_flee_to_germania_effect = {
     title:k_bohemia = {
         random_in_de_jure_hierarchy = {
@@ -438,16 +519,6 @@ fcl1_flee_to_germania_effect = {
     if = {
         limit = { exists = scope:fcl1_flee_candidate_duchy_saxony }
         scope:fcl1_flee_candidate_duchy_saxony = { add_to_list = fcl1_flee_eligible_duchies }
-    }
-    title:k_denmark = {
-        random_in_de_jure_hierarchy = {
-            limit = { fcl1_flee_germania_destination_duchy_trigger = yes }
-            save_scope_as = fcl1_flee_candidate_duchy_denmark
-        }
-    }
-    if = {
-        limit = { exists = scope:fcl1_flee_candidate_duchy_denmark }
-        scope:fcl1_flee_candidate_duchy_denmark = { add_to_list = fcl1_flee_eligible_duchies }
     }
     title:k_central_germania = {
         random_in_de_jure_hierarchy = {
@@ -516,16 +587,6 @@ fcl1_flee_to_germania_effect = {
             limit = { exists = scope:fcl1_flee_candidate_county_saxony }
             scope:fcl1_flee_candidate_county_saxony = { add_to_list = fcl1_flee_fallback_counties }
         }
-        title:k_denmark = {
-            random_in_de_jure_hierarchy = {
-                limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
-                save_scope_as = fcl1_flee_candidate_county_denmark
-            }
-        }
-        if = {
-            limit = { exists = scope:fcl1_flee_candidate_county_denmark }
-            scope:fcl1_flee_candidate_county_denmark = { add_to_list = fcl1_flee_fallback_counties }
-        }
         title:k_central_germania = {
             random_in_de_jure_hierarchy = {
                 limit = { fcl1_flee_germania_fallback_county_eligible_trigger = yes }
@@ -557,7 +618,7 @@ fcl1_flee_to_germania_effect = {
         scope:fcl1_flee_target_duchy = {
             random_in_de_jure_hierarchy = {
                 limit = {
-                    tier >= tier_barony
+                    tier = tier_county
                     exists = holder
                 }
                 save_scope_as = fcl1_flee_target_capital
@@ -586,30 +647,66 @@ fcl1_flee_to_germania_effect = {
                     fcl1_add_vassal_title_gold_effect = yes
                 }
             }
+            # Pay out every directly held title (barony through empire) at the full rate.
             every_held_title = {
-                add_to_list = fcl1_flee_surrendered_titles
+                fcl1_add_surrendered_title_gold_effect = yes
+            }
+            # Surrender each directly held county (its capital barony follows) to its own local ruler.
+            # Titles inside the destination duchy are never surrendered.
+            random_held_title = {
+                limit = {
+                    tier = tier_county
+                    NOR = {
+                        this = scope:fcl1_flee_target_duchy
+                        duchy = scope:fcl1_flee_target_duchy
+                    }
+                }
+                save_scope_as = fcl1_flee_fallback_county
+            }
+            if = {
+                limit = { exists = scope:fcl1_flee_fallback_county }
+                create_character = {
+                    location = scope:fcl1_flee_origin_county.title_province
+                    age = 30
+                    gender_female_chance = 50
+                    dynasty = generate
+                    faith = scope:fcl1_flee_origin_county.faith
+                    culture = scope:fcl1_flee_origin_county.culture
+                    save_scope_as = fcl1_flee_fallback_character
+                }
             }
             create_title_and_vassal_change = {
                 type = granted
                 save_scope_as = fcl1_flee_surrender_change
                 add_claim_on_loss = no
             }
-            every_in_list = {
-                list = fcl1_flee_surrendered_titles
-                save_scope_as = fcl1_flee_surrendered_title
-                fcl1_add_surrendered_title_gold_effect = yes
-                root = {
-                    create_character = {
-                        location = scope:fcl1_flee_origin_county.title_province
-                        age = 30
-                        gender_female_chance = 50
-                        dynasty = generate
-                        faith = scope:fcl1_flee_origin_county.faith
-                        culture = scope:fcl1_flee_origin_county.culture
-                        save_scope_as = fcl1_flee_local_character
+            every_held_title = {
+                limit = {
+                    tier = tier_county
+                    NOR = {
+                        this = scope:fcl1_flee_target_duchy
+                        duchy = scope:fcl1_flee_target_duchy
                     }
                 }
-                scope:fcl1_flee_surrendered_title = {
+                if = {
+                    limit = { this = scope:fcl1_flee_fallback_county }
+                    change_title_holder = {
+                        holder = scope:fcl1_flee_fallback_character
+                        change = scope:fcl1_flee_surrender_change
+                    }
+                }
+                else = {
+                    root = {
+                        create_character = {
+                            location = scope:fcl1_flee_origin_county.title_province
+                            age = 30
+                            gender_female_chance = 50
+                            dynasty = generate
+                            faith = scope:fcl1_flee_origin_county.faith
+                            culture = scope:fcl1_flee_origin_county.culture
+                            save_scope_as = fcl1_flee_local_character
+                        }
+                    }
                     change_title_holder = {
                         holder = scope:fcl1_flee_local_character
                         change = scope:fcl1_flee_surrender_change
@@ -617,6 +714,35 @@ fcl1_flee_to_germania_effect = {
                 }
             }
             resolve_title_and_vassal_change = scope:fcl1_flee_surrender_change
+            # Remaining higher-tier titles and baronies go to the landed fallback ruler, never a landless one.
+            if = {
+                limit = {
+                    exists = scope:fcl1_flee_fallback_character
+                    scope:fcl1_flee_fallback_character = { is_landed = yes }
+                }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = fcl1_flee_surrender_higher_change
+                    add_claim_on_loss = no
+                }
+                every_held_title = {
+                    limit = {
+                        OR = {
+                            tier >= tier_duchy
+                            tier = tier_barony
+                        }
+                        NOR = {
+                            this = scope:fcl1_flee_target_duchy
+                            duchy = scope:fcl1_flee_target_duchy
+                        }
+                    }
+                    change_title_holder = {
+                        holder = scope:fcl1_flee_fallback_character
+                        change = scope:fcl1_flee_surrender_higher_change
+                    }
+                }
+                resolve_title_and_vassal_change = scope:fcl1_flee_surrender_higher_change
+            }
         }
 
         create_title_and_vassal_change = {
@@ -652,32 +778,7 @@ fcl1_flee_to_germania_effect = {
             }
         }
         resolve_title_and_vassal_change = scope:fcl1_flee_germania_change
-        scope:fcl1_flee_target_duchy = {
-            every_in_de_jure_hierarchy = {
-                limit = {
-                    tier = tier_county
-                    holder = root
-                }
-                every_county_province = {
-                    limit = { has_holding_type = tribal_holding }
-                    set_variable = {
-                        name = fcl1_tribal_to_feudal_building_level
-                        value = combined_building_level
-                        days = 1
-                    }
-                    set_holding_type = castle_holding
-                    while = {
-                        limit = { var:fcl1_tribal_to_feudal_building_level > 1 }
-                        generate_building = yes
-                        change_variable = {
-                            name = fcl1_tribal_to_feudal_building_level
-                            subtract = 1
-                        }
-                    }
-                    remove_variable = fcl1_tribal_to_feudal_building_level
-                }
-            }
-        }
+        scope:fcl1_flee_target_duchy = { fcl1_escape_tribal_to_castle_effect = yes }
         set_primary_title_to = scope:fcl1_flee_target_duchy
         set_realm_capital = scope:fcl1_flee_target_capital
         scope:fcl1_flee_target_duchy = {
@@ -704,52 +805,7 @@ fcl1_flee_to_germania_effect = {
             }
         }
         resolve_title_and_vassal_change = scope:fcl1_flee_liege_change
-        if = {
-            limit = { NOT = { government_has_flag = government_is_feudal } }
-            change_government = feudal_government
-        }
-        if = {
-            limit = {
-                OR = {
-                    has_realm_law = tribal_authority_0
-                    has_realm_law = tribal_authority_1
-                    has_realm_law = tribal_authority_2
-                    has_realm_law = tribal_authority_3
-                }
-            }
-            if = {
-                limit = { has_realm_law = tribal_authority_0 }
-                remove_realm_law = tribal_authority_0
-            }
-            if = {
-                limit = { has_realm_law = tribal_authority_1 }
-                remove_realm_law = tribal_authority_1
-            }
-            if = {
-                limit = { has_realm_law = tribal_authority_2 }
-                remove_realm_law = tribal_authority_2
-            }
-            if = {
-                limit = { has_realm_law = tribal_authority_3 }
-                remove_realm_law = tribal_authority_3
-            }
-            if = {
-                limit = {
-                    NOR = {
-                        has_realm_law = crown_authority_0
-                        has_realm_law = crown_authority_1
-                        has_realm_law = crown_authority_2
-                        has_realm_law = crown_authority_3
-                    }
-                }
-                add_realm_law_skip_effects = crown_authority_0
-            }
-        }
-        if = {
-            limit = { government_has_flag = government_is_feudal }
-            vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
-            vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
-        }
+        fcl1_escape_feudal_government_effect = yes
         if = {
             limit = { legitimacy < var:fcl1_flee_saved_legitimacy }
             add_legitimacy = {
