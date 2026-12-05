@@ -1,6 +1,11 @@
 ﻿fcl1_submit_to_islamic_caliphate_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+    }
     desc = fcl1_submit_to_islamic_caliphate_decision_desc
     selection_tooltip = fcl1_submit_to_islamic_caliphate_decision_tooltip
+    confirm_text = fcl1_submit_to_islamic_caliphate_decision_confirm
+    ai_check_interval = 0
     is_shown = {
         is_independent_ruler = yes
         is_ai = no
@@ -10,23 +15,54 @@
     }
     is_valid = {
         is_independent_ruler = yes
-        exists = title:h_islamic_caliphate.holder
-        fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
-        NOT = { this = title:h_islamic_caliphate.holder }
+        custom_tooltip = {
+            text = fcl1_submit_to_caliphate_border_or_war_tt
+            exists = title:h_islamic_caliphate.holder
+            NOT = { this = title:h_islamic_caliphate.holder }
+            fcl1_is_bordering_or_at_war_with_caliphate_trigger = yes
+        }
     }
     effect = {
+        save_scope_as = fcl1_submitting_ruler
+        title:h_islamic_caliphate.holder = {
+            save_scope_as = fcl1_caliph_liege
+        }
+        every_character_war = {
+            limit = {
+                OR = {
+                    AND = {
+                        primary_defender = scope:fcl1_submitting_ruler
+                        OR = {
+                            primary_attacker = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                            is_attacker = scope:fcl1_caliph_liege
+                        }
+                    }
+                    AND = {
+                        primary_attacker = scope:fcl1_submitting_ruler
+                        OR = {
+                            primary_defender = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                            is_defender = scope:fcl1_caliph_liege
+                        }
+                    }
+                }
+            }
+            end_war = invalidated
+        }
         create_title_and_vassal_change = {
             type = granted
             save_scope_as = fcl1_submission_change
             add_claim_on_loss = no
         }
         change_liege = {
-            liege = title:h_islamic_caliphate.holder
+            liege = scope:fcl1_caliph_liege
             change = scope:fcl1_submission_change
         }
         resolve_title_and_vassal_change = scope:fcl1_submission_change
         if = {
-            limit = { government_has_flag = government_is_feudal }
+            limit = {
+                is_independent_ruler = no
+                government_has_flag = government_is_feudal
+            }
             vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
             vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
         }
@@ -36,14 +72,27 @@
 
 
 fcl1_ai_ashari_submit_to_caliphate_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+    }
     desc = fcl1_ai_ashari_submit_to_caliphate_decision_desc
     selection_tooltip = fcl1_ai_ashari_submit_to_caliphate_decision_tooltip
+    confirm_text = fcl1_ai_ashari_submit_to_caliphate_decision_confirm
+    ai_check_interval = 12
     is_shown = {
         is_ai = yes
         is_landed = yes
         is_independent_ruler = yes
         faith = faith:ashari
-        current_date <= 1000.12.31
+        exists = situation:fcl1_rise_of_islam
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                OR = {
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                }
+            }
+        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
@@ -53,24 +102,60 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
         is_landed = yes
         is_independent_ruler = yes
         faith = faith:ashari
-        current_date <= 1000.12.31
+        exists = situation:fcl1_rise_of_islam
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                OR = {
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                }
+            }
+        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
     }
     effect = {
+        save_scope_as = fcl1_submitting_ruler
+        title:h_islamic_caliphate.holder = {
+            save_scope_as = fcl1_caliph_liege
+        }
+        every_character_war = {
+            limit = {
+                OR = {
+                    AND = {
+                        primary_defender = scope:fcl1_submitting_ruler
+                        OR = {
+                            primary_attacker = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                            is_attacker = scope:fcl1_caliph_liege
+                        }
+                    }
+                    AND = {
+                        primary_attacker = scope:fcl1_submitting_ruler
+                        OR = {
+                            primary_defender = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                            is_defender = scope:fcl1_caliph_liege
+                        }
+                    }
+                }
+            }
+            end_war = invalidated
+        }
         create_title_and_vassal_change = {
             type = granted
             save_scope_as = fcl1_ai_submission_change
             add_claim_on_loss = no
         }
         change_liege = {
-            liege = title:h_islamic_caliphate.holder
+            liege = scope:fcl1_caliph_liege
             change = scope:fcl1_ai_submission_change
         }
         resolve_title_and_vassal_change = scope:fcl1_ai_submission_change
         if = {
-            limit = { government_has_flag = government_is_feudal }
+            limit = {
+                is_independent_ruler = no
+                government_has_flag = government_is_feudal
+            }
             vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }
             vassal_contract_set_obligation_level = { type = feudal_government_levies level = 0 }
         }
@@ -80,8 +165,13 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
 }
 
 fcl1_caliphate_claim_mecca_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+    }
     desc = fcl1_caliphate_claim_mecca_decision_desc
     selection_tooltip = fcl1_caliphate_claim_mecca_decision_tooltip
+    confirm_text = fcl1_caliphate_claim_mecca_decision_confirm
+    ai_check_interval = 12
     is_shown = {
         has_title = title:h_islamic_caliphate
         exists = title:c_mecca.holder
@@ -101,8 +191,13 @@ fcl1_caliphate_claim_mecca_decision = {
     ai_will_do = { base = 1000 }
 }
 fcl1_ashkenazi_escape_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+    }
     desc = fcl1_ashkenazi_escape_decision_desc
     selection_tooltip = fcl1_ashkenazi_escape_decision_tooltip
+    confirm_text = fcl1_ashkenazi_escape_decision_confirm
+    ai_check_interval = 0
     is_shown = {
         is_ai = no
         faith = faith:rabbinism
@@ -398,9 +493,13 @@ fcl1_ashkenazi_escape_decision = {
 }
 
 fcl1_flee_to_germania_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+    }
     desc = fcl1_flee_to_germania_decision_desc
     selection_tooltip = fcl1_flee_to_germania_decision_tooltip
     confirm_text = fcl1_flee_to_germania_decision_confirm
+    ai_check_interval = 0
     is_shown = {
         is_ai = no
         is_alive = yes
@@ -412,6 +511,10 @@ fcl1_flee_to_germania_decision = {
         is_alive = yes
         current_date <= 1000.12.31
         NOT = { has_character_flag = fcl1_fled_to_germania }
+        custom_tooltip = {
+            text = fcl1_flee_to_germania_islamic_border_or_liege_tt
+            fcl1_is_bordering_or_under_islamic_ruler_trigger = yes
+        }
         exists = title:e_germany.holder
         OR = {
             fcl1_flee_germania_any_eligible_duchy_trigger = yes
@@ -425,8 +528,13 @@ fcl1_flee_to_germania_decision = {
 }
 
 fcl1_ai_dismantle_islamic_hegemony_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+    }
     desc = fcl1_ai_dismantle_islamic_hegemony_decision_desc
     selection_tooltip = fcl1_ai_dismantle_islamic_hegemony_decision_tooltip
+    confirm_text = fcl1_ai_dismantle_islamic_hegemony_decision_confirm
+    ai_check_interval = 24
     is_shown = {
         is_ai = yes
         is_landed = yes
@@ -435,7 +543,7 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         realm_size >= 100
         NOT = { faith = faith:ashari }
         NOT = { has_character_flag = fcl1_dismantle_hegemony_war_started }
-        current_date >= 1100.1.10
+        current_date >= 1000.1.1
         any_character_situation = { situation_type = fcl1_rise_of_islam }
         situation:fcl1_rise_of_islam = {
             situation_sub_region:ashari_spread = {
@@ -446,7 +554,6 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
         is_at_war = no
-
     }
     is_valid = {
         is_ai = yes
@@ -455,7 +562,7 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         highest_held_title_tier >= tier_kingdom
         realm_size >= 100
         NOT = { faith = faith:ashari }
-        current_date >= 1100.1.10
+        current_date >= 1000.1.1
         any_character_situation = { situation_type = fcl1_rise_of_islam }
         situation:fcl1_rise_of_islam = {
             situation_sub_region:ashari_spread = {
@@ -466,12 +573,11 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
         is_at_war = no
-
     }
     effect = {
         add_character_flag = fcl1_dismantle_hegemony_cb_attacker
         start_war = {
-            casus_belli = fcl1_dismantle_islamic_hegemony_cb
+            cb = fcl1_dismantle_islamic_hegemony_cb
             target = title:h_islamic_caliphate.holder
             target_title = title:h_islamic_caliphate
         }

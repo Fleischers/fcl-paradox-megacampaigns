@@ -1,10 +1,9 @@
 ﻿blood_of_albion = {
-    type = fame
+    category = fame
     icon = blood_of_albion.dds
     diplomacy = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -15,12 +14,11 @@
 }
 
 blood_of_armenia = {
-    type = fame
+    category = fame
     icon = blood_of_armenia.dds
     stewardship = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -31,12 +29,11 @@ blood_of_armenia = {
 }
 
 blood_of_belgia = {
-    type = fame
+    category = fame
     icon = blood_of_belgia.dds
     diplomacy = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -47,12 +44,11 @@ blood_of_belgia = {
 }
 
 blood_of_dacia = {
-    type = fame
+    category = fame
     icon = blood_of_dacia.dds
     martial = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -63,12 +59,11 @@ blood_of_dacia = {
 }
 
 blood_of_germania = {
-    type = fame
+    category = fame
     icon = blood_of_germania.dds
     intrigue = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -79,12 +74,11 @@ blood_of_germania = {
 }
 
 blood_of_greater_iberia = {
-    type = fame
+    category = fame
     icon = blood_of_greater_iberia.dds
     stewardship = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -95,12 +89,11 @@ blood_of_greater_iberia = {
 }
 
 blood_of_israel = {
-    type = fame
+    category = fame
     icon = blood_of_israel.dds
     diplomacy = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -111,12 +104,11 @@ blood_of_israel = {
 }
 
 blood_of_macedon = {
-    type = fame
+    category = fame
     icon = blood_of_macedon.dds
     martial = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -127,12 +119,11 @@ blood_of_macedon = {
 }
 
 blood_of_numidia = {
-    type = fame
+    category = fame
     icon = blood_of_numidia.dds
     learning = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -143,12 +134,11 @@ blood_of_numidia = {
 }
 
 blood_of_scythia = {
-    type = fame
+    category = fame
     icon = blood_of_scythia.dds
     intrigue = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -159,12 +149,11 @@ blood_of_scythia = {
 }
 
 blood_of_tuscia = {
-    type = fame
+    category = fame
     icon = blood_of_tuscia.dds
     stewardship = 1
     monthly_prestige = 0.1
     direct_vassal_opinion = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
@@ -175,10 +164,9 @@ blood_of_tuscia = {
 }
 
 blood_of_the_winner = {
-    type = fame
+    category = fame
     icon = blood_of_the_winner.dds
     monthly_prestige = 0.1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 70
     both_parent_has_trait_inherit_chance = 100
@@ -189,10 +177,10 @@ blood_of_the_winner = {
 }
 
 blood_of_albion_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_albion_secondary.dds
     embarkation_cost_mult = -0.15
     character_travel_speed = 10
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -203,10 +191,10 @@ blood_of_albion_secondary = {
 }
 
 blood_of_greater_iberia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_greater_iberia_secondary.dds
     monthly_income_mult = 0.01
     coastal_advantage = 2
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -217,9 +205,9 @@ blood_of_greater_iberia_secondary = {
 }
 
 blood_of_tuscia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_tuscia_secondary.dds
     defender_advantage = 1
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -230,10 +218,10 @@ blood_of_tuscia_secondary = {
 }
 
 blood_of_belgia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_belgia_secondary.dds
     build_speed = -0.05
     garrison_size = 0.05
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -244,10 +232,10 @@ blood_of_belgia_secondary = {
 }
 
 blood_of_dacia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_dacia_secondary.dds
     dread_baseline_add = 5
     light_cavalry_maintenance_mult = -0.10
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -258,10 +246,10 @@ blood_of_dacia_secondary = {
 }
 
 blood_of_scythia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_scythia_secondary.dds
     movement_speed = 0.05
     character_travel_safety = 10
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -272,10 +260,10 @@ blood_of_scythia_secondary = {
 }
 
 blood_of_numidia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_numidia_secondary.dds
     desert_advantage = 3
-    hostile_scheme_power_add = 5
-    shown_in_history = yes
+    owned_hostile_scheme_success_chance_add = 5
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -286,10 +274,10 @@ blood_of_numidia_secondary = {
 }
 
 blood_of_macedon_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_macedon_secondary.dds
     cultural_head_fascination_mult = 0.05
     different_culture_opinion = 3
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -300,10 +288,10 @@ blood_of_macedon_secondary = {
 }
 
 blood_of_israel_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_israel_secondary.dds
     monthly_piety_gain_mult = 0.05
-    scheme_resistance = 5
-    shown_in_history = yes
+    enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -314,10 +302,10 @@ blood_of_israel_secondary = {
 }
 
 blood_of_germania_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_germania_secondary.dds
     prowess = 2
     forest_advantage = 3
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -328,10 +316,10 @@ blood_of_germania_secondary = {
 }
 
 blood_of_armenia_secondary = {
-    type = fame
+    category = fame
+    icon = blood_of_armenia_secondary.dds
     mountains_advantage = 1
     diplomacy_lifestyle_xp_gain_mult = 0.05
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
     both_parent_has_trait_inherit_chance = 90
@@ -342,11 +330,12 @@ blood_of_armenia_secondary = {
 }
 
 blood_of_muhammad_secondary = {
-    type = fame
+    category = fame
     icon = blood_of_prophet.dds
-    shown_in_history = yes
     genetic = no
     inherit_chance = 60
+    different_culture_opinion = 50
+    different_faith_opinion = 50
     both_parent_has_trait_inherit_chance = 90
     ruler_designer_cost = 15
     desc = {
@@ -356,12 +345,11 @@ blood_of_muhammad_secondary = {
 
 blood_of_muhammad = {
     learning = 1
-    type = fame
+    category = fame
     icon = blood_of_prophet.dds
     martial = 1
-    direct_vassal_opinion = 20
+    direct_vassal_opinion = 30
     genetic = no
-    shown_in_history = yes
     inherit_chance = 90
     both_parent_has_trait_inherit_chance = 100
     desc = {

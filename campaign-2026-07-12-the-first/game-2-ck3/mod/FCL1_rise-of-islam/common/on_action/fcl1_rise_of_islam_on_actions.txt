@@ -4,6 +4,31 @@
     }
 }
 
+on_game_start_after_lobby = {
+    on_actions = {
+        fcl1_rise_of_islam_after_lobby
+    }
+}
+
+fcl1_rise_of_islam_after_lobby = {
+    effect = {
+        # Start the Conqueror story cycle after lobby once game rules are finalized (vanilla game_start.txt pattern).
+        # Having trait = conqueror without story_conqueror gives -100 ai_war_chance with no Conqueror war script running.
+        character:fcl1_rise_caliph_890 ?= {
+            if = {
+                limit = {
+                    is_alive = yes
+                    NOT = { has_game_rule = no_conquerors_frequency }
+                    NOT = { any_owned_story = { story_type = story_conqueror } }
+                }
+                create_story = story_conqueror
+            }
+        }
+        # Runs after FCL1_bloodlines grants blood_of_muhammad_secondary so c_subay gets +1000% Development Growth on Day 1.
+        fcl1_ensure_muhammad_development_bloodline_effect = yes
+    }
+}
+
 on_title_gain = {
     on_actions = {
         fcl1_rise_of_islam_title_gain
@@ -15,13 +40,20 @@ fcl1_rise_of_islam_title_gain = {
         if = {
             limit = { scope:title = title:c_mecca }
             # If Mecca is gained inside the Caliphate realm, transfer it to the Caliph immediately.
-            title:h_islamic_caliphate.holder = {
+            title:h_islamic_caliphate.holder ?= {
                 fcl1_caliphate_secure_mecca_effect = yes
             }
         }
         if = {
             limit = { scope:title.tier >= tier_empire }
             fcl1_move_caliphate_capital_to_mecca_effect = yes
+        }
+        if = {
+            limit = {
+                scope:title.tier = tier_county
+                has_title = title:h_islamic_caliphate
+            }
+            fcl1_ensure_muhammad_development_bloodline_effect = yes
         }
     }
 }
@@ -59,50 +91,26 @@ yearly_global_pulse = {
     }
 }
 
-monthly_global_pulse = {
+quarterly_playable_pulse = {
     on_actions = {
-        fcl1_rise_of_islam_monthly_pulse
+        fcl1_rise_of_islam_quarterly_playable_pulse
     }
 }
 
-fcl1_rise_of_islam_monthly_pulse = {
+fcl1_rise_of_islam_quarterly_playable_pulse = {
+    trigger = {
+        has_title = title:h_islamic_caliphate
+        has_trait = blood_of_muhammad_secondary
+    }
     effect = {
-        fcl1_ensure_rise_of_islam_situation_effect = yes
-        if = {
-            limit = { exists = character:fcl1_rise_caliph_890 }
-            character:fcl1_rise_caliph_890 = {
-                if = {
-                    limit = {
-                        is_alive = yes
-                        has_title = title:h_islamic_caliphate
-                    }
-                    fcl1_ensure_caliphate_war_drive_effect = yes
-                }
-                if = {
-                    limit = {
-                        current_date >= 891.1.1
-                        current_date <= 905.12.31
-                        is_alive = yes
-                        is_ai = yes
-                        has_title = title:h_islamic_caliphate
-                        NOT = { has_character_flag = fcl1_caliphate_early_war_launched }
-                        fcl1_caliphate_early_war_available_trigger = yes
-                    }
-                    fcl1_caliphate_early_war_kickoff_effect = yes
-                }
-            }
-        }
-
-        fcl1_force_independent_ashari_ai_vassalization_effect = yes
-        fcl1_process_ashari_950_burst_effect = yes
         fcl1_ensure_muhammad_development_bloodline_effect = yes
-        fcl1_process_monthly_ashari_spread_effect = yes
-        fcl1_update_rise_of_islam_situation_phase_effect = yes
     }
 }
 
 fcl1_rise_of_islam_yearly_pulse = {
     effect = {
+        fcl1_ensure_rise_of_islam_situation_effect = yes
+        fcl1_ensure_muhammad_development_bloodline_effect = yes
         # Fallback recovery runs yearly; title-gain and liege-change hooks handle immediate acquisition.
         if = {
             limit = { exists = title:h_islamic_caliphate.holder }
@@ -133,8 +141,11 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 900 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_900 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_900 value = yes }
         }
         if = {
             limit = {
@@ -147,12 +158,15 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 950 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_950 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_950 value = yes }
         }
         if = {
             limit = {
-                current_date >= 1100.1.1
+                current_date >= 1000.1.1
                 NOT = { has_global_variable = fcl1_rise_of_islam_wave_1100 }
                 exists = title:h_islamic_caliphate.holder
                 title:h_islamic_caliphate.holder = {
@@ -161,8 +175,11 @@ fcl1_rise_of_islam_yearly_pulse = {
             }
             title:h_islamic_caliphate.holder = {
                 fcl1_launch_islamic_wave_effect = { WAVE = 1100 }
+                if = {
+                    limit = { any_character_war = { using_cb = fcl1_islamic_invasion_cb } }
+                    set_global_variable = { name = fcl1_rise_of_islam_wave_1100 value = yes }
+                }
             }
-            set_global_variable = { name = fcl1_rise_of_islam_wave_1100 value = yes }
         }
     }
 }
