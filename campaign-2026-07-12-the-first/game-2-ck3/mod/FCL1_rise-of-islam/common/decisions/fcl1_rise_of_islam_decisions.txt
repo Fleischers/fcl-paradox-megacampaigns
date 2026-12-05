@@ -1,4 +1,4 @@
-﻿fcl1_submit_to_islamic_caliphate_decision = {
+fcl1_submit_to_islamic_caliphate_decision = {
     desc = fcl1_submit_to_islamic_caliphate_decision_desc
     selection_tooltip = fcl1_submit_to_islamic_caliphate_decision_tooltip
     is_shown = {
@@ -43,7 +43,15 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
         is_landed = yes
         is_independent_ruler = yes
         faith = faith:ashari
-        current_date <= 1000.12.31
+        exists = situation:fcl1_rise_of_islam
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                OR = {
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                }
+            }
+        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
@@ -53,7 +61,15 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
         is_landed = yes
         is_independent_ruler = yes
         faith = faith:ashari
-        current_date <= 1000.12.31
+        exists = situation:fcl1_rise_of_islam
+        situation:fcl1_rise_of_islam = {
+            situation_sub_region:ashari_spread = {
+                OR = {
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_900_burst
+                    sub_region_current_phase = situation_fcl1_rise_of_islam_950_expansion
+                }
+            }
+        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }

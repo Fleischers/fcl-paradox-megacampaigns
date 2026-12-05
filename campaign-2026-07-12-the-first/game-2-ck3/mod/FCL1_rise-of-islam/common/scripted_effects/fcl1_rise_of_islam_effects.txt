@@ -1,4 +1,4 @@
-﻿fcl1_rise_of_islam_setup_effect = {
+fcl1_rise_of_islam_setup_effect = {
     title:e_maghreb = { set_de_jure_liege_title = title:h_islamic_caliphate }
     title:e_egypte = { set_de_jure_liege_title = title:h_islamic_caliphate }
     title:e_arabia = { set_de_jure_liege_title = title:h_islamic_caliphate }

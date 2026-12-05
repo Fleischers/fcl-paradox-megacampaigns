@@ -93,7 +93,6 @@ fcl1_rise_of_islam_monthly_pulse = {
             }
         }
 
-        fcl1_force_independent_ashari_ai_vassalization_effect = yes
         fcl1_process_ashari_950_burst_effect = yes
         fcl1_ensure_muhammad_development_bloodline_effect = yes
         fcl1_process_monthly_ashari_spread_effect = yes

@@ -10,5 +10,4 @@ tags={
 }
 picture="thumbnail.png"
 supported_version="1.19.0.6"
-path="C:/Users/fleis/Documents/Paradox Interactive/Crusader Kings III/mod/FCL1_bloodlines"
 remote_file_id="3850672571"
