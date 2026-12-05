@@ -1,4 +1,4 @@
-fcl1_rise_caliph_890 = {
+﻿fcl1_rise_caliph_890 = {
     name = Abdallah
     female = no
     culture = adnanite

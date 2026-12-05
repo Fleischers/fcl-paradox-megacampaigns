@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
  fcl1_rise_of_islam:0 "Rise of Islam"
  fcl1_rise_of_islam_desc:0 "The spread of Ash'ari faith across the regions reached by the Caliphate's preachers. This Situation tracks the campaign's existing conversion waves; it does not change county or character faith by itself."
  window_fcl1_rise_of_islam:0 "Rise of Islam"
@@ -60,8 +60,8 @@
  fcl1_caliphate_claim_mecca_decision_tooltip:0 "Take the County of Mecca from a realm vassal if needed and move your capital there."
  fcl1_caliphate_claim_mecca_decision_confirm:0 "Claim Mecca as Our Capital"
  fcl1_submit_to_islamic_caliphate_decision:0 "Submit to the Islamic Caliphate"
- fcl1_submit_to_islamic_caliphate_decision_desc:0 "Rather than risk total conquest, offer vassalage to the Islamic Caliphate. This may also be chosen during an active war with its ruler."
- fcl1_submit_to_islamic_caliphate_decision_tooltip:0 "Become a vassal of the Islamic Caliphate."
+ fcl1_submit_to_islamic_caliphate_decision_desc:0 "Rather than risk total conquest, offer vassalage to the Islamic Caliphate. Any active war against the Caliphate or its vassals ends inconclusively upon submission."
+ fcl1_submit_to_islamic_caliphate_decision_tooltip:0 "Become a vassal of the Islamic Caliphate and end any active war with the Caliphate inconclusively."
  fcl1_submit_to_islamic_caliphate_decision_confirm:0 "Pledge Fealty to the Caliph"
  fcl1_ai_ashari_submit_to_caliphate_decision:0 "Pledge to the Caliphate"
  fcl1_ai_ashari_submit_to_caliphate_decision_desc:0 "As an independent Ash'ari ruler during the 900 and 950 Rise of Islam phases, submit to the Islamic Caliphate and become its vassal before 1000."

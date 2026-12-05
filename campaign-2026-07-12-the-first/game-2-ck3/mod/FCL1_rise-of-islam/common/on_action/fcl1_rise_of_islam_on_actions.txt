@@ -1,4 +1,4 @@
-on_game_start = {
+﻿on_game_start = {
     on_actions = {
         fcl1_rise_of_islam_game_start
     }

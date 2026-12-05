@@ -1,4 +1,4 @@
-﻿fcl1_islamic_wave_target_trigger = {
+fcl1_islamic_wave_target_trigger = {
     tier = tier_county
     exists = holder
     NOT = {
@@ -365,6 +365,12 @@ fcl1_ashari_character_conversion_eligible_trigger = {
 fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
     OR = {
         is_at_war_with = title:h_islamic_caliphate.holder
+        any_character_war = {
+            OR = {
+                primary_attacker = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+                primary_defender = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+            }
+        }
         any_realm_county = {
             any_neighboring_county = {
                 exists = holder

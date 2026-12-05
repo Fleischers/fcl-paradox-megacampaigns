@@ -18,13 +18,16 @@ fcl1_islamic_invasion_cb = {
         has_character_flag = fcl1_islamic_wave_attacker
     }
     should_invalidate = {
-        NOT = {
-            any_in_list = {
-                list = target_titles
-                any_in_de_jure_hierarchy = {
-                    tier = tier_county
-                    holder = {
-                        target_is_same_character_or_above = scope:defender
+        OR = {
+            scope:defender.top_liege = scope:attacker.top_liege
+            NOT = {
+                any_in_list = {
+                    list = target_titles
+                    any_in_de_jure_hierarchy = {
+                        tier = tier_county
+                        holder = {
+                            target_is_same_character_or_above = scope:defender
+                        }
                     }
                 }
             }
