@@ -178,6 +178,7 @@ blood_of_the_winner = {
 
 blood_of_albion_secondary = {
     category = fame
+    icon = blood_of_albion_secondary.dds
     embarkation_cost_mult = -0.15
     character_travel_speed = 10
     genetic = no
@@ -191,6 +192,7 @@ blood_of_albion_secondary = {
 
 blood_of_greater_iberia_secondary = {
     category = fame
+    icon = blood_of_greater_iberia_secondary.dds
     monthly_income_mult = 0.01
     coastal_advantage = 2
     genetic = no
@@ -204,6 +206,7 @@ blood_of_greater_iberia_secondary = {
 
 blood_of_tuscia_secondary = {
     category = fame
+    icon = blood_of_tuscia_secondary.dds
     defender_advantage = 1
     genetic = no
     inherit_chance = 60
@@ -216,6 +219,7 @@ blood_of_tuscia_secondary = {
 
 blood_of_belgia_secondary = {
     category = fame
+    icon = blood_of_belgia_secondary.dds
     build_speed = -0.05
     garrison_size = 0.05
     genetic = no
@@ -229,6 +233,7 @@ blood_of_belgia_secondary = {
 
 blood_of_dacia_secondary = {
     category = fame
+    icon = blood_of_dacia_secondary.dds
     dread_baseline_add = 5
     light_cavalry_maintenance_mult = -0.10
     genetic = no
@@ -242,6 +247,7 @@ blood_of_dacia_secondary = {
 
 blood_of_scythia_secondary = {
     category = fame
+    icon = blood_of_scythia_secondary.dds
     movement_speed = 0.05
     character_travel_safety = 10
     genetic = no
@@ -255,6 +261,7 @@ blood_of_scythia_secondary = {
 
 blood_of_numidia_secondary = {
     category = fame
+    icon = blood_of_numidia_secondary.dds
     desert_advantage = 3
     owned_hostile_scheme_success_chance_add = 5
     genetic = no
@@ -268,6 +275,7 @@ blood_of_numidia_secondary = {
 
 blood_of_macedon_secondary = {
     category = fame
+    icon = blood_of_macedon_secondary.dds
     cultural_head_fascination_mult = 0.05
     different_culture_opinion = 3
     genetic = no
@@ -281,6 +289,7 @@ blood_of_macedon_secondary = {
 
 blood_of_israel_secondary = {
     category = fame
+    icon = blood_of_israel_secondary.dds
     monthly_piety_gain_mult = 0.05
     enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
     genetic = no
@@ -294,6 +303,7 @@ blood_of_israel_secondary = {
 
 blood_of_germania_secondary = {
     category = fame
+    icon = blood_of_germania_secondary.dds
     prowess = 2
     forest_advantage = 3
     genetic = no
@@ -307,6 +317,7 @@ blood_of_germania_secondary = {
 
 blood_of_armenia_secondary = {
     category = fame
+    icon = blood_of_armenia_secondary.dds
     mountains_advantage = 1
     diplomacy_lifestyle_xp_gain_mult = 0.05
     genetic = no
