@@ -75,6 +75,7 @@ l_english:
  fcl1_flee_to_germania_decision_desc:0 "Abandon all of our current titles to newly generated local rulers and relocate to an eligible de jure duchy in Bohemia, Germania Superior, Belgia, Frisia, Saxony, Denmark, or Central Germania. Unheld de jure duchies are eligible when no player or Blood-trait holder would be displaced. If no eligible duchy is available, take an eligible county and its de jure duchy in one of those kingdoms and receive an extra 1,000 gold. All counties in the destination duchy become Catholic. Become a vassal of Germania, retain your current Legitimacy, and receive 50 gold per directly held barony, 200 per county, 600 per duchy, 1,500 per kingdom, and 3,000 per empire-tier title surrendered; vassal and sub-vassal titles pay one-fifth of those rates."
  fcl1_flee_to_germania_decision_tooltip:0 "Surrender every current title for rank-based compensation, plus one-fifth rates for vassal titles; take an eligible duchy, or county with its de jure duchy, in one of the seven approved kingdoms, keep your Legitimacy, gain an extra 1,000 gold if you must use the county fallback, convert all counties in the new duchy to Catholicism, and become Germania's vassal."
  fcl1_flee_to_germania_decision_confirm:0 "Flee to Germania"
+ fcl1_flee_to_germania_islamic_border_or_liege_tt:0 "You border an Islamic [ruler|E] (or their [vassal|E]), or have an Islamic [liege|E]"
  fcl1_islamic_invasion_army:0 "Caliphate's Expedition"
  fcl1_islamic_defense_army:0 "Defenders of the Faith"
  fcl1_caliphate_starting_army:0 "Caliphate's Founding Host"

@@ -379,3 +379,30 @@ fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
         }
     }
 }
+
+fcl1_is_bordering_or_under_islamic_ruler_trigger = {
+    save_temporary_scope_as = fcl1_fleeing_ruler
+    OR = {
+        any_liege_or_above = {
+            religion = religion:islam_religion
+        }
+        any_realm_county = {
+            any_neighboring_county = {
+                exists = holder
+                NOT = {
+                    holder = {
+                        target_is_same_character_or_above = scope:fcl1_fleeing_ruler
+                    }
+                }
+                holder = {
+                    OR = {
+                        religion = religion:islam_religion
+                        any_liege_or_above = {
+                            religion = religion:islam_religion
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

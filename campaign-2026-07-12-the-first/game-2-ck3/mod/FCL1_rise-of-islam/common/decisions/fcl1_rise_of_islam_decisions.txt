@@ -508,6 +508,10 @@ fcl1_flee_to_germania_decision = {
         is_alive = yes
         current_date <= 1000.12.31
         NOT = { has_character_flag = fcl1_fled_to_germania }
+        custom_tooltip = {
+            text = fcl1_flee_to_germania_islamic_border_or_liege_tt
+            fcl1_is_bordering_or_under_islamic_ruler_trigger = yes
+        }
         exists = title:e_germany.holder
         OR = {
             fcl1_flee_germania_any_eligible_duchy_trigger = yes
