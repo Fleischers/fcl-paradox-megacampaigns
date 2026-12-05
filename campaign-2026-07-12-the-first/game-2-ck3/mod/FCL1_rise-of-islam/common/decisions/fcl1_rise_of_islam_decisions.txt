@@ -58,6 +58,22 @@
             change = scope:fcl1_submission_change
         }
         resolve_title_and_vassal_change = scope:fcl1_submission_change
+        every_character_war = {
+            limit = {
+                primary_defender = scope:fcl1_submitting_ruler
+                using_civil_war_cb_trigger = no
+                NOR = {
+                    primary_attacker = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                    is_attacker = scope:fcl1_caliph_liege
+                    is_defender = scope:fcl1_caliph_liege
+                    primary_attacker = { is_allied_in_war = scope:fcl1_caliph_liege }
+                }
+            }
+            hidden_effect = {
+                set_called_to = scope:fcl1_caliph_liege
+            }
+            add_defender = scope:fcl1_caliph_liege
+        }
         if = {
             limit = {
                 is_independent_ruler = no
@@ -151,6 +167,22 @@ fcl1_ai_ashari_submit_to_caliphate_decision = {
             change = scope:fcl1_ai_submission_change
         }
         resolve_title_and_vassal_change = scope:fcl1_ai_submission_change
+        every_character_war = {
+            limit = {
+                primary_defender = scope:fcl1_submitting_ruler
+                using_civil_war_cb_trigger = no
+                NOR = {
+                    primary_attacker = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                    is_attacker = scope:fcl1_caliph_liege
+                    is_defender = scope:fcl1_caliph_liege
+                    primary_attacker = { is_allied_in_war = scope:fcl1_caliph_liege }
+                }
+            }
+            hidden_effect = {
+                set_called_to = scope:fcl1_caliph_liege
+            }
+            add_defender = scope:fcl1_caliph_liege
+        }
         if = {
             limit = {
                 is_independent_ruler = no

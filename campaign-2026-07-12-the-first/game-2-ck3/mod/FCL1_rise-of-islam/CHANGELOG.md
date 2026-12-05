@@ -2,12 +2,20 @@
 
 ## v1.1.0
 
-- make more vassal relations bonuses for Islam rulers
-- include Islamic Caliphate Hegemony heartland in Rise of Islam Situation, move final consolidation phase to 1000 with a 1050 Situation end date, and apply -0.1 monthly prestige plus a -20% faith conversion cost bonus to non-Ash'ari participant rulers during active spread phases
-- attach independent AI Ash'ari ruler submission directly to the 900 and 950 Rise of Islam Situation phases (900-1000) and fix `fcl1_rise_islam_ruler_effects_concept` Phase Effects localization
-- give starting Caliph Clan government (unlocking County/Duchy Conquest and Clan Invasion CBs), start `story_conqueror` after lobby so `conqueror` actively launches wars instead of applying `-100 ai_war_chance`, add a castle holding with Camelry in `b_ad-dathina`, and fix `blood_of_muhammad_development_modifier` (+1000% Development Growth) and monthly Caliphate pulse hooks by replacing dead `monthly_global_pulse` with `on_game_start_after_lobby`, Situation `on_monthly`, and `quarterly_playable_pulse`
-- cancel active wars with the Islamic Caliphate (or its vassals) inconclusively when submitting to the Caliphate
-- require bordering an Islamic ruler (or their vassal) or having an Islamic liege to activate `Flee to Germania`
+### Added
+- Include Islamic Caliphate Hegemony (`h_islamic_caliphate`) heartland and active realm in the Rise of Islam Situation, applying Ash'ari ruler buffs and `-0.1` monthly prestige plus a `-20%` faith conversion cost bonus to non-Ash'ari participant rulers during active spread phases.
+- Add castle holding and Camelry (`camel_farms_01`) in `b_ad-dathina` (`c_subay`) and start `story_conqueror` for the starting Abbasid Caliph after lobby.
+- Add Caliph (`h_islamic_caliphate` holder) as a defender (`add_defender`) in ongoing external defensive wars and cancel active wars with the Caliphate inconclusively when submitting via `fcl1_submit_to_islamic_caliphate_decision` or AI Ash'ari submission.
+
+### Changed
+- Increase vassal opinion bonuses for Ash'ari rulers and switch starting Abbasid Caliph to `clan_government` (unlocking County/Duchy Conquest and Clan Invasion CBs).
+- Move the final Rise of Islam consolidation phase and 3rd spread/invasion wave from `1100` to `1000`, and end the Situation in `1050`.
+- Attach independent AI Ash'ari ruler submission directly to the `900` and `950` Rise of Islam Situation phases (`900`–`1000`).
+- Require bordering an Islamic ruler (or their vassal) or having an Islamic liege to activate `fcl1_flee_to_germania_decision`.
+
+### Fixed
+- Fix `fcl1_rise_islam_ruler_effects_concept` Phase Effects localization, decision pictures/confirmation keys, and `fcl1_islamic_invasion_cb` / `fcl1_dismantle_islamic_hegemony_cb` CB script errors.
+- Fix `blood_of_muhammad_development_modifier` (`+1000%` Development Growth) and monthly Caliphate pulse hooks by replacing non-existent `monthly_global_pulse` with `on_game_start_after_lobby`, Situation `on_monthly`, and `quarterly_playable_pulse`.
 
 ## v1.0.6
 
