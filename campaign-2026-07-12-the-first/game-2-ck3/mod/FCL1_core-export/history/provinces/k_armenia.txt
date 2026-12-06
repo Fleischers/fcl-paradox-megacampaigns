@@ -52,7 +52,7 @@
 	holding = none
 }
 5709={
-	holding = castle_holding
+	holding = none
 }
 5710={
 	holding = city_holding
@@ -67,7 +67,7 @@
 	holding = none
 }
 5714={
-	holding = castle_holding
+	holding = none
 }
 5715={
 	culture = armenian
@@ -89,7 +89,7 @@
 	holding = none
 }
 5720={
-	holding = castle_holding
+	holding = none
 }
 5721={
 	holding = none
@@ -142,7 +142,7 @@
 	holding = church_holding
 }
 5780={
-	holding = castle_holding
+	holding = none
 }
 5781={
 	holding = none
@@ -159,7 +159,7 @@
 	holding = none
 }
 5785={
-	holding = castle_holding
+	holding = none
 }
 5786={
 	holding = none
