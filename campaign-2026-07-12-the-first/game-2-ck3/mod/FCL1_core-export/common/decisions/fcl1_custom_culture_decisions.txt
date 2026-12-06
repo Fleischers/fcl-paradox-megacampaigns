@@ -1,0 +1,65 @@
+fcl1_zalmoxiani_convert_dacian_getian_counties_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	desc = fcl1_zalmoxiani_convert_dacian_getian_counties_decision_desc
+	selection_tooltip = fcl1_zalmoxiani_convert_dacian_getian_counties_decision_tooltip
+	confirm_text = fcl1_zalmoxiani_convert_dacian_getian_counties_decision_confirm
+
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		culture = culture:zalmoxiani
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = fcl1_zalmoxiani_convert_dacian_getian_counties_valid_tt
+			any_held_title = {
+				tier = tier_county
+				OR = {
+					culture = culture:getian
+					culture = culture:dacian
+				}
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = 0
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					OR = {
+						culture = culture:getian
+						culture = culture:dacian
+					}
+				}
+				add = 50
+			}
+		}
+	}
+
+	effect = {
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				OR = {
+					culture = culture:getian
+					culture = culture:dacian
+				}
+			}
+			set_county_culture = culture:zalmoxiani
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
