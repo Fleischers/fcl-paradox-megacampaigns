@@ -102,7 +102,7 @@
 	holding = castle_holding
 }
 6145={
-	holding = castle_holding
+	holding = none
 }
 6146={
 	holding = none
@@ -157,7 +157,7 @@
 	holding = city_holding
 }
 6160={
-	holding = castle_holding
+	holding = none
 }
 6161={
 	culture = adnanite
@@ -273,7 +273,7 @@
 	holding = none
 }
 6196={
-	holding = castle_holding
+	holding = none
 }
 6197={
 	culture = nabatean
@@ -281,7 +281,7 @@
 	holding = castle_holding
 }
 6198={
-	holding = castle_holding
+	holding = none
 }
 6199={
 	holding = none
@@ -293,7 +293,7 @@
 	holding = church_holding
 }
 6203={
-	holding = castle_holding
+	holding = none
 }
 6204={
 	holding = church_holding
@@ -352,13 +352,13 @@
 	holding = city_holding
 }
 6220={
-	holding = castle_holding
+	holding = none
 }
 6221={
-	holding = castle_holding
+	holding = none
 }
 6222={
-	holding = castle_holding
+	holding = none
 }
 6223={
 	culture = adnanite
@@ -376,10 +376,10 @@
 	holding = castle_holding
 }
 6226={
-	holding = castle_holding
+	holding = none
 }
 6227={
-	holding = castle_holding
+	holding = none
 }
 6228={
 	holding = none
@@ -413,13 +413,13 @@
 	holding = city_holding
 }
 6237={
-	holding = castle_holding
+	holding = none
 }
 6238={
 	holding = none
 }
 6239={
-	holding = castle_holding
+	holding = none
 }
 6244={
 	culture = qahtanite
@@ -427,7 +427,7 @@
 	holding = castle_holding
 }
 6245={
-	holding = castle_holding
+	holding = none
 }
 6246={
 	culture = qahtanite
