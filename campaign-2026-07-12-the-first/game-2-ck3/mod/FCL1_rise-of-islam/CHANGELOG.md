@@ -2,6 +2,9 @@
 
 ## v1.1.2
 
+### Added
+- Add repeatable player-only `Decolonize` decision (`fcl1_decolonize_decision`, costing `1,000` gold) that elevates every direct vassal outside your held de jure titles to a new titular title of the same tier as your primary title (preserving their Coat of Arms and map color, granting decolonized ruler `1,000` gold with a 10-year mutual truce, and awarding `25` Prestige per released county plus `+50` per Duke / `+100` per King / `+400` per Emperor).
+
 ### Changed
 - Lower AI priority for `fcl1_caliphate_vassalize_cb` (Caliphate Subjugation: `ai_score` `100000` -> `50`, and limit Conqueror AI evaluation to a `15%` roll behind `clan_invasion_war` and `major_religious_war` once the war chest is full) so the Caliphate primarily chooses Clan Invasions and standard Conqueror wars.
 

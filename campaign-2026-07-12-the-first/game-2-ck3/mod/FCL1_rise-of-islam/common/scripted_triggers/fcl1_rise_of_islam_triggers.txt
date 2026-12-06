@@ -1,4 +1,4 @@
-﻿fcl1_islamic_wave_target_trigger = {
+fcl1_islamic_wave_target_trigger = {
     tier = tier_county
     exists = holder
     NOT = {
@@ -459,6 +459,24 @@ fcl1_is_bordering_or_under_islamic_ruler_trigger = {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+fcl1_is_non_dejure_vassal_of_liege_trigger = {
+    is_landed = yes
+    primary_title.tier >= tier_county
+    primary_title.tier < $LIEGE$.primary_title.tier
+    NOT = { government_has_flag = government_is_herder }
+    trigger_if = {
+        limit = { exists = $LIEGE$.diarch }
+        NOT = { this = $LIEGE$.diarch }
+    }
+    NOT = {
+        primary_title = {
+            any_this_title_or_de_jure_above = {
+                holder = $LIEGE$
             }
         }
     }

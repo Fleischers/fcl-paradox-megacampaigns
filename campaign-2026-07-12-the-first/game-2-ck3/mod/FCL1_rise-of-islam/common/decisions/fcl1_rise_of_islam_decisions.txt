@@ -1,4 +1,4 @@
-﻿fcl1_submit_to_islamic_caliphate_decision = {
+fcl1_submit_to_islamic_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
     }
@@ -157,6 +157,180 @@ fcl1_call_caliph_to_defensive_war_decision = {
                 set_called_to = scope:fcl1_caliph_liege
             }
             add_defender = scope:fcl1_caliph_liege
+        }
+    }
+    ai_potential = { always = no }
+}
+
+
+fcl1_decolonize_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+    }
+    desc = fcl1_decolonize_decision_desc
+    selection_tooltip = fcl1_decolonize_decision_tooltip
+    confirm_text = fcl1_decolonize_decision_confirm
+    ai_check_interval = 0
+    is_shown = {
+        is_ai = no
+        is_landed = yes
+        primary_title.tier >= tier_duchy
+        any_vassal = {
+            fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
+        }
+    }
+    is_valid = {
+        is_ai = no
+        is_at_war = no
+        primary_title.tier >= tier_duchy
+        custom_tooltip = {
+            text = fcl1_decolonize_has_non_dejure_vassal_tt
+            any_vassal = {
+                fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
+            }
+        }
+    }
+    cost = {
+        gold = 1000
+    }
+    effect = {
+        add_prestige = {
+            value = 0
+            every_vassal = {
+                limit = {
+                    fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
+                }
+                every_sub_realm_county = {
+                    add = 25
+                }
+                if = {
+                    limit = { highest_held_title_tier = tier_duchy }
+                    add = 50
+                }
+                else_if = {
+                    limit = { highest_held_title_tier = tier_kingdom }
+                    add = 100
+                }
+                else_if = {
+                    limit = { highest_held_title_tier >= tier_empire }
+                    add = 400
+                }
+            }
+        }
+        every_vassal = {
+            limit = {
+                fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
+            }
+            custom_tooltip = fcl1_decolonize_vassal_effect_tt
+        }
+        hidden_effect = {
+            every_vassal = {
+                limit = {
+                    fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
+                }
+                add_to_list = fcl1_decolonize_vassals
+            }
+            every_in_list = {
+                list = fcl1_decolonize_vassals
+                save_scope_as = fcl1_decolonized_vassal
+                primary_title = {
+                    save_scope_as = old_title
+                }
+                if = {
+                    limit = { root.primary_title.tier = tier_duchy }
+                    create_dynamic_title = {
+                        tier = duchy
+                        name = NEW_CREATED_TITLE_NAME
+                        adj = FCL1_DECOLONIZE_NEW_TITLE_ADJ
+                    }
+                }
+                else_if = {
+                    limit = { root.primary_title.tier = tier_kingdom }
+                    create_dynamic_title = {
+                        tier = kingdom
+                        name = NEW_CREATED_TITLE_NAME
+                        adj = FCL1_DECOLONIZE_NEW_TITLE_ADJ
+                    }
+                }
+                else_if = {
+                    limit = { root.primary_title.tier = tier_empire }
+                    create_dynamic_title = {
+                        tier = empire
+                        name = NEW_CREATED_TITLE_NAME
+                        adj = FCL1_DECOLONIZE_NEW_TITLE_ADJ
+                    }
+                }
+                else_if = {
+                    limit = { root.primary_title.tier = tier_hegemony }
+                    create_dynamic_title = {
+                        tier = hegemony
+                        name = NEW_CREATED_TITLE_NAME
+                        adj = FCL1_DECOLONIZE_NEW_TITLE_ADJ
+                    }
+                }
+                if = {
+                    limit = { exists = scope:new_title }
+                    create_title_and_vassal_change = {
+                        type = granted
+                        save_scope_as = fcl1_decolonize_change
+                        add_claim_on_loss = no
+                    }
+                    scope:new_title = {
+                        change_title_holder = {
+                            holder = scope:fcl1_decolonized_vassal
+                            change = scope:fcl1_decolonize_change
+                        }
+                    }
+                    if = {
+                        limit = {
+                            root = { is_independent_ruler = no }
+                            exists = root.liege
+                            root.liege.primary_title.tier > root.primary_title.tier
+                        }
+                        scope:fcl1_decolonized_vassal = {
+                            change_liege = {
+                                liege = root.liege
+                                change = scope:fcl1_decolonize_change
+                            }
+                        }
+                    }
+                    else = {
+                        scope:fcl1_decolonized_vassal = {
+                            becomes_independent = {
+                                change = scope:fcl1_decolonize_change
+                            }
+                        }
+                    }
+                    resolve_title_and_vassal_change = scope:fcl1_decolonize_change
+
+                    scope:new_title = {
+                        set_coa = scope:old_title
+                        set_color_from_title = scope:old_title
+                        if = {
+                            limit = { exists = scope:old_title.title_capital_county }
+                            set_capital_county = scope:old_title.title_capital_county
+                        }
+                        else_if = {
+                            limit = { exists = scope:fcl1_decolonized_vassal.capital_county }
+                            set_capital_county = scope:fcl1_decolonized_vassal.capital_county
+                        }
+                    }
+                    scope:fcl1_decolonized_vassal = {
+                        set_primary_title_to = scope:new_title
+                        add_gold = 1000
+                        add_opinion = {
+                            target = root
+                            modifier = granted_independence_opinion
+                        }
+                        add_truce_both_ways = {
+                            character = root
+                            days = 3650
+                            name = TRUCE_GRANT_INDEPENDENCE
+                        }
+                    }
+                    clear_saved_scope = new_title
+                }
+            }
         }
     }
     ai_potential = { always = no }

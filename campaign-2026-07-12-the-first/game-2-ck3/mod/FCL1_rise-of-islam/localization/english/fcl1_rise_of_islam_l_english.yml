@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
  fcl1_rise_of_islam:0 "The Rise of Islam"
  fcl1_rise_of_islam_desc:0 "$situation_type_fcl1_rise_of_islam_desc$"
  situation_fcl1_rise_of_islam:0 "The Rise of Islam"
@@ -83,6 +83,13 @@
  fcl1_call_caliph_to_defensive_war_decision_confirm:0 "Summon the Caliph's Hosts"
  fcl1_call_caliph_vassal_tt:0 "You are a [vassal|E] of the living Islamic Caliphate [holder|E]"
  fcl1_call_caliph_5_years_war_tt:0 "You are the primary defender in an external [war|E] that has lasted at least 5 years (1,825 days) without the Caliph participating"
+ fcl1_decolonize_decision:0 "Decolonize"
+ fcl1_decolonize_decision_desc:0 "Pay a one-time treasury outlay of 1,000 gold to release every direct vassal outside your held de jure titles, elevating each of them to a new titular title of the same rank as your primary title (inheriting their existing Coat of Arms and realm color) and endowing each newly autonomous ruler with 1,000 gold. Earn Prestige scaled to the lands released (25 per county, plus 50 per Duke, 100 per King, and 400 per Emperor) alongside a 10-year mutual truce."
+ fcl1_decolonize_decision_tooltip:0 "Spend 1,000 gold once to grant every non-de-jure direct vassal a titular title matching your primary title's rank and 1,000 gold each, releasing them with a 10-year truce and gaining Prestige scaled to the lands released."
+ fcl1_decolonize_decision_confirm:0 "Grant Titular Autonomy"
+ fcl1_decolonize_has_non_dejure_vassal_tt:0 "You have at least one direct [vassal|E] outside the [de_jure|E] hierarchy of your held [titles|E]"
+ fcl1_decolonize_vassal_effect_tt:0 "[THIS.Char.GetShortUIName|U] receives #V 1,000#! [gold|E], a titular [ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] of #V [THIS.Char.GetPrimaryTitle.GetBaseNameNoTierNoTooltip]#!, and leaves your direct rule with a 10-year [truce|E]"
+ FCL1_DECOLONIZE_NEW_TITLE_ADJ:0 "[old_title.GetAdjectiveNoTooltip]"
  fcl1_ai_ashari_submit_to_caliphate_decision:0 "Pledge to the Caliphate"
  fcl1_ai_ashari_submit_to_caliphate_decision_desc:0 "As an independent Ash'ari ruler during the 900 and 950 Rise of Islam phases, submit to the Islamic Caliphate and become its vassal before 1000."
  fcl1_ai_ashari_submit_to_caliphate_decision_tooltip:0 "Join the living Caliphate holder as a vassal while the 900 or 950 Rise of Islam phase is active."
