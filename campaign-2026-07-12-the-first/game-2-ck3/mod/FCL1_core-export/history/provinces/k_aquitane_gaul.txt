@@ -1,5 +1,5 @@
 2008={
-	holding = church_holding
+	holding = none
 }
 2009={
 	culture = basque
@@ -100,7 +100,7 @@
 	holding = castle_holding
 }
 2202={
-	holding = city_holding
+	holding = none
 }
 2203={
 	holding = none
@@ -115,7 +115,7 @@
 	holding = none
 }
 2207={
-	holding = church_holding
+	holding = none
 }
 2232={
 	culture = occitan
