@@ -1,5 +1,10 @@
 # FCL1_core-export changes
 
+## v1.2.1
+
+### Changed
+- Updated `IRtoCK3_b_jerusalem_rabbinism` (Rabbinism's Jerusalem holy site) modifier to match the Vatican (`rome`: `development_growth_factor = 0.1`, `stewardship = 1`) instead of `-30 county_opinion_add` and `-5 different_culture_opinion`.
+
 ## v1.2.0
 
 ### Added

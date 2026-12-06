@@ -1,5 +1,5 @@
 name="FCL1 core export"
-version="1.2.0"
+version="1.2.1"
 tags={
 	"1.19 'Scribe'"
 	"Total Conversion"

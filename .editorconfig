@@ -1,0 +1,7 @@
+root = true
+
+[campaign-2026-07-12-the-first/game-2-ck3/mod/**/*.yml]
+charset = utf-8-bom
+
+[campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_rise-of-islam/**/*.txt]
+charset = utf-8-bom

@@ -3575,8 +3575,9 @@ IRtoCK3_b_jerusalem_rabbinism={
 	county = c_jerusalem
 	barony = b_jerusalem
 	character_modifier = {
-		county_opinion_add = -30
-		different_culture_opinion = -5
+		name = holy_site_IRtoCK3_b_jerusalem_rabbinism_effect_name
+		development_growth_factor = 0.1
+		stewardship = 1
 	}
 }
 IRtoCK3_b_ghazza_rabbinism={
