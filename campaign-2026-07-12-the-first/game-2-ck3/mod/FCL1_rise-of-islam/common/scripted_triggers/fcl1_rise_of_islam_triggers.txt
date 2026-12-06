@@ -1,4 +1,4 @@
-﻿fcl1_islamic_wave_target_trigger = {
+fcl1_islamic_wave_target_trigger = {
     tier = tier_county
     exists = holder
     NOT = {
@@ -218,7 +218,10 @@ fcl1_flee_germania_fallback_county_eligible_trigger = {
         }
     }
     fcl1_flee_germania_title_realm_ok_trigger = yes
-    de_jure_liege = {
+    exists = de_jure_liege
+    trigger_if = {
+        limit = { exists = de_jure_liege }
+        de_jure_liege = {
         trigger_if = {
             limit = { exists = holder }
             NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
@@ -260,6 +263,7 @@ fcl1_flee_germania_fallback_county_eligible_trigger = {
                 }
             }
         }
+    }
     }
 }
 

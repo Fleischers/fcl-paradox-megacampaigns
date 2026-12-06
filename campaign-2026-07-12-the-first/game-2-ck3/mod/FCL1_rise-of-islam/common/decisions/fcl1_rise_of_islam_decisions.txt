@@ -1,4 +1,4 @@
-﻿fcl1_submit_to_islamic_caliphate_decision = {
+fcl1_submit_to_islamic_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
     }
@@ -530,7 +530,7 @@ fcl1_ashkenazi_escape_decision = {
                 location = scope:fcl1_escape_capital.title_province
                 age = 20
                 gender_female_chance = 0
-                house = house:house_fcl1_abbasid
+                dynasty_house = house:house_fcl1_abbasid
                 culture = culture:adnanite
                 faith = faith:ashari
                 save_scope_as = caliph_recipient

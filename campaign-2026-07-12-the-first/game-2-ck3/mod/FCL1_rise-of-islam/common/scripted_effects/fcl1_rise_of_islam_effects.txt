@@ -1,4 +1,4 @@
-﻿fcl1_rise_of_islam_setup_effect = {
+fcl1_rise_of_islam_setup_effect = {
     title:e_maghreb = { set_de_jure_liege_title = title:h_islamic_caliphate }
     title:e_egypte = { set_de_jure_liege_title = title:h_islamic_caliphate }
     title:e_arabia = { set_de_jure_liege_title = title:h_islamic_caliphate }
@@ -642,6 +642,13 @@ fcl1_flee_to_germania_effect = {
         if = {
             limit = { is_landed = yes }
             capital_county = { save_scope_as = fcl1_flee_origin_county }
+            # Remember every title of the destination duchy so none of them is surrendered.
+            scope:fcl1_flee_target_duchy = {
+                add_to_list = fcl1_flee_destination_titles
+                every_in_de_jure_hierarchy = {
+                    add_to_list = fcl1_flee_destination_titles
+                }
+            }
             every_vassal_or_below = {
                 every_held_title = {
                     fcl1_add_vassal_title_gold_effect = yes
@@ -656,10 +663,7 @@ fcl1_flee_to_germania_effect = {
             random_held_title = {
                 limit = {
                     tier = tier_county
-                    NOR = {
-                        this = scope:fcl1_flee_target_duchy
-                        duchy = scope:fcl1_flee_target_duchy
-                    }
+                    NOT = { is_in_list = fcl1_flee_destination_titles }
                 }
                 save_scope_as = fcl1_flee_fallback_county
             }
@@ -683,10 +687,7 @@ fcl1_flee_to_germania_effect = {
             every_held_title = {
                 limit = {
                     tier = tier_county
-                    NOR = {
-                        this = scope:fcl1_flee_target_duchy
-                        duchy = scope:fcl1_flee_target_duchy
-                    }
+                    NOT = { is_in_list = fcl1_flee_destination_titles }
                 }
                 if = {
                     limit = { this = scope:fcl1_flee_fallback_county }
@@ -714,7 +715,7 @@ fcl1_flee_to_germania_effect = {
                 }
             }
             resolve_title_and_vassal_change = scope:fcl1_flee_surrender_change
-            # Remaining higher-tier titles and baronies go to the landed fallback ruler, never a landless one.
+            # Anything still held outside the destination duchy (higher titles, baronies, any leftover county) goes to the landed fallback ruler, never a landless one.
             if = {
                 limit = {
                     exists = scope:fcl1_flee_fallback_character
@@ -728,13 +729,13 @@ fcl1_flee_to_germania_effect = {
                 every_held_title = {
                     limit = {
                         OR = {
-                            tier >= tier_duchy
-                            tier = tier_barony
+                            tier >= tier_county
+                            AND = {
+                                tier = tier_barony
+                                is_capital_barony = no
+                            }
                         }
-                        NOR = {
-                            this = scope:fcl1_flee_target_duchy
-                            duchy = scope:fcl1_flee_target_duchy
-                        }
+                        NOT = { is_in_list = fcl1_flee_destination_titles }
                     }
                     change_title_holder = {
                         holder = scope:fcl1_flee_fallback_character
@@ -807,7 +808,10 @@ fcl1_flee_to_germania_effect = {
         resolve_title_and_vassal_change = scope:fcl1_flee_liege_change
         fcl1_escape_feudal_government_effect = yes
         if = {
-            limit = { legitimacy < var:fcl1_flee_saved_legitimacy }
+            limit = {
+                has_variable = fcl1_flee_saved_legitimacy
+                legitimacy < var:fcl1_flee_saved_legitimacy
+            }
             add_legitimacy = {
                 value = var:fcl1_flee_saved_legitimacy
                 subtract = legitimacy
