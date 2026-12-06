@@ -87,6 +87,82 @@
 }
 
 
+fcl1_call_caliph_to_defensive_war_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+    }
+    desc = fcl1_call_caliph_to_defensive_war_decision_desc
+    selection_tooltip = fcl1_call_caliph_to_defensive_war_decision_tooltip
+    confirm_text = fcl1_call_caliph_to_defensive_war_decision_confirm
+    ai_check_interval = 0
+    is_shown = {
+        is_ai = no
+        is_landed = yes
+        exists = title:h_islamic_caliphate.holder
+        title:h_islamic_caliphate.holder = { is_alive = yes }
+        is_vassal_or_below_of = title:h_islamic_caliphate.holder
+        save_temporary_scope_as = fcl1_defending_vassal
+        any_character_war = {
+            primary_defender = scope:fcl1_defending_vassal
+            using_civil_war_cb_trigger = no
+            NOR = {
+                primary_attacker = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+                is_attacker = title:h_islamic_caliphate.holder
+                is_defender = title:h_islamic_caliphate.holder
+            }
+        }
+    }
+    is_valid = {
+        is_ai = no
+        custom_tooltip = {
+            text = fcl1_call_caliph_vassal_tt
+            exists = title:h_islamic_caliphate.holder
+            title:h_islamic_caliphate.holder = { is_alive = yes }
+            is_vassal_or_below_of = title:h_islamic_caliphate.holder
+        }
+        custom_tooltip = {
+            text = fcl1_call_caliph_5_years_war_tt
+            save_temporary_scope_as = fcl1_defending_vassal
+            any_character_war = {
+                primary_defender = scope:fcl1_defending_vassal
+                using_civil_war_cb_trigger = no
+                war_days >= 1825
+                NOR = {
+                    primary_attacker = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+                    is_attacker = title:h_islamic_caliphate.holder
+                    is_defender = title:h_islamic_caliphate.holder
+                    primary_attacker = { is_allied_in_war = title:h_islamic_caliphate.holder }
+                }
+            }
+        }
+    }
+    effect = {
+        save_scope_as = fcl1_defending_vassal
+        title:h_islamic_caliphate.holder = {
+            save_scope_as = fcl1_caliph_liege
+        }
+        every_character_war = {
+            limit = {
+                primary_defender = scope:fcl1_defending_vassal
+                using_civil_war_cb_trigger = no
+                war_days >= 1825
+                NOR = {
+                    primary_attacker = { target_is_same_character_or_above = scope:fcl1_caliph_liege }
+                    is_attacker = scope:fcl1_caliph_liege
+                    is_defender = scope:fcl1_caliph_liege
+                    primary_attacker = { is_allied_in_war = scope:fcl1_caliph_liege }
+                }
+            }
+            hidden_effect = {
+                set_called_to = scope:fcl1_caliph_liege
+            }
+            add_defender = scope:fcl1_caliph_liege
+        }
+    }
+    ai_potential = { always = no }
+}
+
+
 fcl1_ai_ashari_submit_to_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"

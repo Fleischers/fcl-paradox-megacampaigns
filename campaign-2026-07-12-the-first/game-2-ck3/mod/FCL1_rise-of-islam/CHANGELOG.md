@@ -7,6 +7,7 @@
 - Add castle holding and Camelry (`camel_farms_01`) in `b_ad-dathina` (`c_subay`) and start `story_conqueror` for the starting Abbasid Caliph after lobby.
 - Add Caliph (`h_islamic_caliphate` holder) as a defender (`add_defender`) in ongoing external defensive wars and cancel active wars with the Caliphate inconclusively when submitting via `fcl1_submit_to_islamic_caliphate_decision` or AI Ash'ari submission.
 - Add `fcl1_caliphate_vassalize_cb` (Caliphate Subjugation) for the `h_islamic_caliphate` holder against bordering independent kingdom/empire-tier human players with high `ai_score`, usurping their highest-tier title(s) and vassalizing them on victory.
+- Add `fcl1_call_caliph_to_defensive_war_decision` allowing player vassals of `h_islamic_caliphate` to call the Caliph in as a defender (`add_defender`) once an external border/defensive war has lasted at least 5 years (`1,825` days).
 
 ### Changed
 - Increase vassal opinion bonuses for Ash'ari rulers and switch starting Abbasid Caliph to `clan_government` (unlocking County/Duchy Conquest and Clan Invasion CBs).
