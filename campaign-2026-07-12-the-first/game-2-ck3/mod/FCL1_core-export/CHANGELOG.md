@@ -1,6 +1,6 @@
 # FCL1_core-export changes
 
-## [Unreleased]
+## v1.2.0
 
 ### Added
 - Added starting innovation history files (`history/cultures/`) for custom cultures `azerbaijani`, `daco_getian`, `ingiloys`, `javakheti`, and `zalmoxiani`.
