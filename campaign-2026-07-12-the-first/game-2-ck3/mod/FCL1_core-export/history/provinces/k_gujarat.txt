@@ -107,13 +107,13 @@
 	holding = none
 }
 3363={
-	holding = castle_holding
+	holding = none
 }
 3364={
 	holding = none
 }
 3365={
-	holding = castle_holding
+	holding = none
 }
 3366={
 	holding = none
@@ -146,7 +146,7 @@
 	holding = none
 }
 3376={
-	holding = castle_holding
+	holding = none
 }
 3377={
 	holding = none
@@ -164,7 +164,7 @@
 	holding = none
 }
 3382={
-	holding = castle_holding
+	holding = church_holding
 }
 3383={
 	holding = none
