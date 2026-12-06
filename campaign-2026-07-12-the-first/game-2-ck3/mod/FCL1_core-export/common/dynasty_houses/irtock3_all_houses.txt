@@ -621,3 +621,7 @@ house_yitzchaki={
 	name = dynn_Yitzchaki
 	dynasty = yitzchaki
 }
+house_vaisali_kasake={
+	name = house_vaisali_kasake
+	dynasty = dynn_irtock3_2596
+}

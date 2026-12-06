@@ -4,11 +4,13 @@ k_khotan={
 }
 d_charkliq={
 	866.1.1 = { holder = uyghur0096 government = feudal_government liege = k_dzungaria }
+	890.1.1 = { government = nomad_government }
 }
 d_karashar={
 	843.1.1 = { holder = 302970 government = feudal_government liege = k_dzungaria }
 	864.10.1 = { holder = 302972 }
 	880.1.1 = { holder = uyghur0036 }
+	890.1.1 = { government = nomad_government }
 }
 d_kashgar={
 	890.1.1 = { liege = 0 }

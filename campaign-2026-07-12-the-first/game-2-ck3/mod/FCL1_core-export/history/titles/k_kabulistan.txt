@@ -10,6 +10,7 @@ k_kabulistan={
 	757.6.3 = { holder = irtock3_imperator240183_successor_7 }
 	796.6.3 = { holder = irtock3_imperator240183_successor_8 }
 	835.6.3 = { holder = irtock3_imperator240183_successor_9 }
+	890.1.1 = { government = nomad_government }
 }
 d_kabul={
 	890.1.1 = { liege = 0 }

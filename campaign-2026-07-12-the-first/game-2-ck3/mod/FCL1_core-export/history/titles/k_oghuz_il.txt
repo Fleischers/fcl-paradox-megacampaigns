@@ -9,6 +9,7 @@ k_oghuz_il={
 	763.3.19 = { holder = irtock3_imperator245432_successor_6 }
 	800.3.19 = { holder = irtock3_imperator245432_successor_7 }
 	857.3.19 = { holder = irtock3_imperator245432_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 d_aral_il={
 	890.1.1 = { liege = 0 }

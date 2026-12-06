@@ -1,5 +1,5 @@
 name="FCL1 core export"
-version="1.0.6"
+version="1.1.0"
 tags={
 	"1.19 'Scribe'"
 	"Total Conversion"
@@ -26,5 +26,4 @@ replace_path="history/titles"
 replace_path="history/wars"
 replace_path="map_data/geographical_regions"
 supported_version="1.19.0.6"
-path="C:/Users/fleis/Documents/Paradox Interactive/Crusader Kings III/mod/FCL1_core-export"
 remote_file_id="3850701700"

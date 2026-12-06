@@ -31,7 +31,7 @@ produces the user's actual in-game result before editing.
    check the title's `cultural_names` and the matching base-game title
    localization before assuming the title is missing or creating a new ID.
 2. **Inspect the static tree.** In
-   `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_export/common/landed_titles/`,
+   `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_core-export/common/landed_titles/`,
    locate the title definitions and their nesting. Check county-to-duchy
    membership too if the request changes counties. Search for duplicate title
    definitions or alternate mod files that can affect load order.

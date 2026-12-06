@@ -1,0 +1,26 @@
+# FCL1_rise-of-islam changes
+
+## v1.1.0
+
+### Added
+- Include Islamic Caliphate Hegemony (`h_islamic_caliphate`) heartland and active realm in the Rise of Islam Situation, applying Ash'ari ruler buffs and `-0.1` monthly prestige plus a `-20%` faith conversion cost bonus to non-Ash'ari participant rulers during active spread phases.
+- Add castle holding and Camelry (`camel_farms_01`) in `b_ad-dathina` (`c_subay`) and start `story_conqueror` for the starting Abbasid Caliph after lobby.
+- Add Caliph (`h_islamic_caliphate` holder) as a defender (`add_defender`) in ongoing external defensive wars and cancel active wars with the Caliphate inconclusively when submitting via `fcl1_submit_to_islamic_caliphate_decision` or AI Ash'ari submission.
+- Add `fcl1_caliphate_vassalize_cb` (Caliphate Subjugation, `group = vassalization`) for the `h_islamic_caliphate` holder against bordering independent kingdom/empire-tier human players (including Conqueror AI evaluation via `ai_start_best_war`), usurping their highest-tier title(s) and vassalizing both them and all their direct vassals under the Caliphate on victory.
+- Add `fcl1_call_caliph_to_defensive_war_decision` allowing player vassals of `h_islamic_caliphate` to call the Caliph in as a defender (`add_defender`) once an external border/defensive war has lasted at least 5 years (`1,825` days).
+
+### Changed
+- Increase vassal opinion bonuses for Ash'ari rulers and switch starting Abbasid Caliph to `clan_government` (unlocking County/Duchy Conquest and Clan Invasion CBs).
+- Move the final Rise of Islam consolidation phase and 3rd spread/invasion wave from `1100` to `1000`, and end the Situation in `1050`.
+- Attach independent AI Ash'ari ruler submission directly to the `900` and `950` Rise of Islam Situation phases (`900`–`1000`).
+- Require bordering an Islamic ruler (or their vassal) or having an Islamic liege to activate `fcl1_flee_to_germania_decision`.
+
+### Fixed
+- Fix `fcl1_flee_to_germania_decision`: capital is now always a county, each held county is surrendered to its own local ruler (higher titles and baronies to one landed ruler), the Germanian emperor is excluded, and destination duchies/fallback counties must be de jure Germania (e.g. Holland) or held in the Germania realm, never a foreign empire's realm; the allowlist drops Denmark (Bohemia, Germania Superior, Belgia, Frisia, Saxony, Central Germania).
+- Fix `fcl1_ashkenazi_escape_decision`: invalid `adnanite` culture scope, Abbasid house for the fallback Caliph, zero-county grants, missing feudal/tribal-to-castle conversion, bloodline/human-dynasty/Germania-realm safeguards, an updated kingdom allowlist (Germania Superior, Saxony, Central Germania, Bohemia, Vistulia, Lithuania), and minor baronies being dumped on the Caliph; obligation changes are skipped for independent rulers in both escape decisions.
+- Fix `fcl1_rise_islam_ruler_effects_concept` Phase Effects localization, decision pictures/confirmation keys, and `fcl1_islamic_invasion_cb` / `fcl1_dismantle_islamic_hegemony_cb` CB script errors.
+- Fix `blood_of_muhammad_development_modifier` (`+1000%` Development Growth) and monthly Caliphate pulse hooks by replacing non-existent `monthly_global_pulse` with `on_game_start_after_lobby`, Situation `on_monthly`, and `quarterly_playable_pulse`.
+
+## v1.0.6
+
+- Initial mod upload to Steam Workshop

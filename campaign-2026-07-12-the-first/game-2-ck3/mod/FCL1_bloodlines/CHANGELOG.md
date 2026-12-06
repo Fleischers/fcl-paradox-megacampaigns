@@ -1,0 +1,12 @@
+# FCL1_bloodlines changes
+
+## v1.1.0
+
+- Exclude `Vaisali-Kasake` (`house_vaisali_kasake`) from receiving `blood_of_scythia` at game start while keeping `blood_of_scythia_secondary` ("Spirit of the Steppe")
+- Buff Muhammad bloodline: `direct_vassal_opinion = 30`
+- Add custom `256x256` trait icons (`B8G8R8A8_UNORM` `.dds` and `.png` previews) and wire `icon = <trait_id>.dds` for all 11 regional `*_secondary` bloodline traits
+- Fix CK3 1.19 trait syntax/modifiers in `00_bloodlines.txt` and convert all primary bloodline `.dds` trait icons to uncompressed `B8G8R8A8_UNORM`
+
+## v1.0.6
+
+- Initial mod upload to Steam Workshop

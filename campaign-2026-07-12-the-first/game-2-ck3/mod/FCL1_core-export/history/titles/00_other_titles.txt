@@ -7104,6 +7104,7 @@ set_variable = { name = imperator_tag value = flag:AB1 }
 	763.1.8 = { holder = irtock3_imperator225962_successor_7 }
 	804.1.8 = { holder = irtock3_imperator225962_successor_8 }
 	853.1.8 = { holder = irtock3_imperator225962_successor_9 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Langobardia={
 	131.6.1 = { holder = imperator136478 government = feudal_government }
@@ -7304,6 +7305,7 @@ set_variable = { name = imperator_tag value = flag:AFH }
 	780.2.12 = { holder = irtock3_imperator245690_successor_5 }
 	819.2.12 = { holder = irtock3_imperator245690_successor_6 }
 	869.2.12 = { holder = irtock3_imperator245690_successor_7 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Taftan={
 	173.7.14 = { holder = imperator133821 government = feudal_government }
@@ -7400,6 +7402,7 @@ set_variable = { name = imperator_tag value = flag:AFZ }
 	771.9.10 = { holder = irtock3_imperator236479_successor_6 }
 	820.9.10 = { holder = irtock3_imperator236479_successor_7 }
 	847.9.10 = { holder = irtock3_imperator236479_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Apulensis={
 	176.4.1 = { holder = imperator146946 government = feudal_government }
@@ -7933,6 +7936,7 @@ set_variable = { name = imperator_tag value = flag:AL9 }
 	760.3.28 = { holder = irtock3_imperator234474_successor_7 }
 	816.3.28 = { holder = irtock3_imperator234474_successor_8 }
 	869.3.28 = { holder = irtock3_imperator234474_successor_9 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Costobocia={
 	259.6.1 = { holder = imperator173444 government = feudal_government }
@@ -8373,6 +8377,7 @@ set_variable = { name = imperator_tag value = flag:AP3 }
 	756.3.23 = { holder = irtock3_imperator230331_successor_6 }
 	794.3.23 = { holder = irtock3_imperator230331_successor_7 }
 	831.3.23 = { holder = irtock3_imperator230331_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Turdetanian_Mosali={
 	398.1.1 = { holder = imperator222408 government = feudal_government }
@@ -8457,6 +8462,7 @@ set_variable = { name = imperator_tag value = flag:APT }
 	767.5.17 = { holder = irtock3_imperator242966_successor_6 }
 	822.5.17 = { holder = irtock3_imperator242966_successor_7 }
 	861.5.17 = { holder = irtock3_imperator242966_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 d_IR_Jyv={
 	435.9.3 = { holder = imperator236452 government = feudal_government }
@@ -13280,6 +13286,7 @@ d_IR_North_Tarim_Basin={
 	768.9.12 = { holder = irtock3_imperator248748_successor_6 }
 	817.9.12 = { holder = irtock3_imperator248748_successor_7 }
 	857.9.12 = { holder = irtock3_imperator248748_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 d_IR_Lauriacum={
 	474.10.22 = { liege = k_IR_Licatia holder = imperator249691 government = feudal_government succession_laws = { high_partition_succession_law } }

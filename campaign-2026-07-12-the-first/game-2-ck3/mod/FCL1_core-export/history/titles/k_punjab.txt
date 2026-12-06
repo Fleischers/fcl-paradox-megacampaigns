@@ -9,6 +9,7 @@ k_punjab={
 	736.11.4 = { holder = irtock3_imperator231432_successor_6 }
 	767.11.4 = { holder = irtock3_imperator231432_successor_7 }
 	823.11.4 = { holder = irtock3_imperator231432_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 d_gandhara={
 	890.1.1 = { liege = 0 }

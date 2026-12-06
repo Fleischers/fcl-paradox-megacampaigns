@@ -1,4 +1,4 @@
-﻿on_game_start_after_lobby = {
+on_game_start_after_lobby = {
     on_actions = { fcl1_bloodlines_on_game_start_after_lobby }
 }
 fcl1_bloodlines_on_game_start_after_lobby = {
@@ -88,7 +88,10 @@ fcl1_bloodlines_on_game_start_after_lobby = {
             dynasty ?= {
                 every_dynasty_member = {
                     limit = { is_alive = yes }
-                    add_trait = blood_of_scythia
+                    if = {
+                        limit = { NOT = { house ?= house:house_vaisali_kasake } }
+                        add_trait = blood_of_scythia
+                    }
                     add_trait = blood_of_scythia_secondary
                 }
             }

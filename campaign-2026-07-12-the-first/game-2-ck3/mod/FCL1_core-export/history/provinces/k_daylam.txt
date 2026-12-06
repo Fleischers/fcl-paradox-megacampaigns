@@ -2,7 +2,7 @@
 	holding = none
 }
 669={
-	culture = georgian
+	culture = ingiloys
 	faith = dacian_pagan
 	holding = castle_holding
 }
@@ -108,7 +108,7 @@
 	holding = none
 }
 4534={
-	culture = persian
+	culture = azerbaijani
 	faith = afridunism
 	holding = castle_holding
 }
@@ -189,7 +189,7 @@
 	holding = city_holding
 }
 5771={
-	culture = persian
+	culture = zalmoxiani
 	faith = dacian_pagan
 	holding = castle_holding
 }
@@ -209,7 +209,7 @@
 	holding = church_holding
 }
 5777={
-	culture = georgian
+	culture = ingiloys
 	faith = dacian_pagan
 	holding = castle_holding
 }
@@ -226,7 +226,7 @@
 	holding = none
 }
 5790={
-	culture = persian
+	culture = zalmoxiani
 	faith = orthodox
 	holding = castle_holding
 }

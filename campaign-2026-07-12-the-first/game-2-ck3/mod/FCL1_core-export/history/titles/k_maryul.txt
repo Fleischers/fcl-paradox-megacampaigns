@@ -8,6 +8,7 @@ k_maryul={
 	752.8.9 = { holder = irtock3_imperator237802_successor_5 }
 	794.8.9 = { holder = irtock3_imperator237802_successor_6 }
 	829.8.9 = { holder = irtock3_imperator237802_successor_7 }
+	890.1.1 = { government = nomad_government }
 }
 d_aksai_chin={
 	890.1.1 = { holder = IRToCK3_c_thaldat_holder government = tribal_government liege = 0 }

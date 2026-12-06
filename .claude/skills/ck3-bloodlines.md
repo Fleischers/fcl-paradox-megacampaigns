@@ -43,14 +43,17 @@ Their modifiers reflect each nation's campaign identity.
 
 ## Implementation
 
-Bloodlines are packaged as the separate companion mod `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_bloodlines`, which depends on and should load after `Converted - FCL1_export`.
+Bloodlines are packaged as the separate companion mod `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_bloodlines`, which depends on and loads after `FCL1 core export` (`FCL1_core-export`).
 
 - Trait definitions and inheritance settings: `common/traits/00_bloodlines.txt`
 - English names and descriptions: `localization/english/bloodlines_l_english.yml`
-- Trait icon DDS files and PNG previews: `gfx/interface/icons/traits/`. The 256x256 icons use 12-pixel transparent perimeters (3 pixels at 64x64 icon scale). In each trait definition, set `icon = <trait>.dds`; CK3 prepends `gfx/interface/icons/traits/` automatically, so don't include the directory in the `icon` value.
-- Start assignment: `common/on_action/IRToCK3_game_start.txt`, called after the lobby closes.
+- Trait icon DDS files: `gfx/interface/icons/traits/`.
+  - **Mandatory CK3 1.19 DDS format:** Every `256x256` trait icon MUST be saved as **uncompressed 32-bit BGRA (`B8G8R8A8_UNORM`)** — exact file size **`262,272` bytes** (`128`-byte DDS header + `256 * 256 * 4` bytes), no mipmaps, with a 12-pixel transparent perimeter (3 pixels at `64x64` icon scale). Compressed `DXT5`/`BC3` trait icons fail CK3's CPU glow generator in `error.log`. Keep working `.png` preview files out of shipped `gfx/` folders when packaging for Workshop.
+  - In each trait definition, set `icon = <trait>.dds`; CK3 prepends `gfx/interface/icons/traits/` automatically, so don't include the directory in `icon`.
+- Start assignment: `common/on_action/IRToCK3_game_start.txt`, called via `on_game_start_after_lobby` (`fcl1_bloodlines_on_game_start_after_lobby`).
+  - **Cadet-house exclusions:** When a split branch of a player dynasty should keep the descendant (`*_secondary`) trait without receiving the main-line primary trait (e.g. `house:house_vaisali_kasake` excluded from `blood_of_scythia` while keeping `blood_of_scythia_secondary`), filter `NOT = { house ?= house:<house_id> }` on the primary grant inside `IRToCK3_game_start.txt`.
+  - **Prophet bloodline (`blood_of_muhammad_secondary`):** Defined in `00_bloodlines.txt` and paired with `FCL1_rise-of-islam`'s dynamic `+1000%` County Development Growth capital modifier (`blood_of_muhammad_development_modifier`), which runs in `on_game_start_after_lobby`, `on_title_gain`, and `quarterly_playable_pulse`.
 - Mod installation and dependency notes: `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_bloodlines/README.md`
-- The game-start hook uses the unique `fcl1_bloodlines_on_game_start_after_lobby` action to avoid colliding with converter on_actions.
 
 The assignments affect characters at the start of a new game. They do not retroactively grant traits to characters in an already-started save.
 
@@ -65,4 +68,4 @@ The assignments affect characters at the start of a new game. They do not retroa
 
 ## Standalone testing
 
-FCL1 Bloodlines depends on `Converted - FCL1_export`; its dynasty grants use export-specific title IDs and are intended for new games with that export. To test trait visuals in vanilla, remove the dependency and disable the export-specific game-start hook, then add traits to test characters with the in-game console.
+FCL1 Bloodlines depends on `FCL1 core export` (`FCL1_core-export`); its dynasty grants use export-specific title IDs and are intended for new games with that export. To test trait visuals in vanilla, remove the dependency and disable the export-specific game-start hook, then add traits to test characters with the in-game console.

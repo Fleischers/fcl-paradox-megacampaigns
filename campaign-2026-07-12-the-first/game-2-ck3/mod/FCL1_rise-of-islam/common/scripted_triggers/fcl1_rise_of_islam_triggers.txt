@@ -92,11 +92,12 @@ fcl1_caliphate_early_war_target_trigger = {
             }
         }
     }
+    save_temporary_scope_as = fcl1_early_war_county
     title:h_islamic_caliphate.holder = {
         can_declare_war = {
-            defender = root.holder.top_liege
+            defender = scope:fcl1_early_war_county.holder.top_liege
             casus_belli = county_conquest_cb
-            target_titles = { root }
+            target_titles = { scope:fcl1_early_war_county }
         }
     }
 }
@@ -172,11 +173,27 @@ fcl1_flee_germania_eligible_duchy_trigger = {
     }
 }
 
+# Scope: held title. Held by a Germania vassal, or by an independent/vassal ruler in de jure Germania
+# (e.g. Holland), but never by a foreign empire's realm.
+fcl1_flee_germania_title_realm_ok_trigger = {
+    exists = holder
+    OR = {
+        holder = { top_liege = title:e_germany.holder }
+        AND = {
+            holder = {
+                top_liege = {
+                    NOT = { highest_held_title_tier = tier_empire }
+                }
+            }
+            empire = title:e_germany
+        }
+    }
+}
+
 fcl1_flee_germania_destination_duchy_trigger = {
     fcl1_flee_germania_eligible_duchy_trigger = yes
     OR = {
-        empire = title:e_germany
-        holder = { is_independent_ruler = yes }
+        fcl1_flee_germania_title_realm_ok_trigger = yes
         NOT = { exists = holder }
     }
 }
@@ -200,23 +217,30 @@ fcl1_flee_germania_fallback_county_eligible_trigger = {
             }
         }
     }
-    de_jure_liege = {
-        exists = holder
-        NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
-        NOT = { holder = { is_ai = no NOT = { this = root } } }
-        NOT = {
-            holder = {
-                dynasty ?= {
-                    any_dynasty_member = {
-                        is_ai = no
-                        is_alive = yes
-                        OR = {
-                            NOT = { exists = root.dynasty }
-                            NOT = { dynasty = root.dynasty }
+    fcl1_flee_germania_title_realm_ok_trigger = yes
+    exists = de_jure_liege
+    trigger_if = {
+        limit = { exists = de_jure_liege }
+        de_jure_liege = {
+        trigger_if = {
+            limit = { exists = holder }
+            NOT = { holder = { fcl1_has_bloodline_trait_trigger = yes } }
+            NOT = { holder = { is_ai = no NOT = { this = root } } }
+            NOT = {
+                holder = {
+                    dynasty ?= {
+                        any_dynasty_member = {
+                            is_ai = no
+                            is_alive = yes
+                            OR = {
+                                NOT = { exists = root.dynasty }
+                                NOT = { dynasty = root.dynasty }
+                            }
                         }
                     }
                 }
             }
+            fcl1_flee_germania_title_realm_ok_trigger = yes
         }
         NOT = {
             any_in_de_jure_hierarchy = {
@@ -239,6 +263,7 @@ fcl1_flee_germania_fallback_county_eligible_trigger = {
                 }
             }
         }
+    }
     }
 }
 
@@ -269,11 +294,6 @@ fcl1_flee_germania_any_eligible_duchy_trigger = {
                 fcl1_flee_germania_destination_duchy_trigger = yes
             }
         }
-        title:k_denmark = {
-            any_in_de_jure_hierarchy = {
-                fcl1_flee_germania_destination_duchy_trigger = yes
-            }
-        }
         title:k_central_germania = {
             any_in_de_jure_hierarchy = {
                 fcl1_flee_germania_destination_duchy_trigger = yes
@@ -289,7 +309,6 @@ fcl1_flee_germania_any_fallback_county_trigger = {
         title:k_belgia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
         title:k_frisia = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
         title:k_saxony = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
-        title:k_denmark = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
         title:k_central_germania = { any_in_de_jure_hierarchy = { fcl1_flee_germania_fallback_county_eligible_trigger = yes } }
     }
 }
@@ -297,20 +316,57 @@ fcl1_flee_germania_any_fallback_county_trigger = {
 fcl1_ashkenazi_escape_eligible_duchy_trigger = {
     tier = tier_duchy
     exists = holder
-    holder = { is_ai = yes }
-    NOT = {
-        holder = { fcl1_has_bloodline_trait_trigger = yes }
+    save_temporary_scope_as = escape_duchy_check
+    holder = {
+        is_ai = yes
+        NOT = { fcl1_has_bloodline_trait_trigger = yes }
+        NOT = {
+            dynasty ?= {
+                any_dynasty_member = {
+                    is_ai = no
+                    is_alive = yes
+                    OR = {
+                        NOT = { exists = root.dynasty }
+                        NOT = { dynasty = root.dynasty }
+                    }
+                }
+            }
+        }
+        OR = {
+            top_liege = title:e_germany.holder
+            is_independent_ruler = yes
+        }
     }
+    # The duke must personally hold a county inside the duchy so the player is granted at least one county.
     any_in_de_jure_hierarchy = {
         tier = tier_county
-        exists = holder
+        holder = scope:escape_duchy_check.holder
     }
 }
 
 fcl1_ashkenazi_escape_fallback_county_eligible_trigger = {
     tier = tier_county
     exists = holder
-    holder = { is_ai = yes }
+    holder = {
+        is_ai = yes
+        NOT = { fcl1_has_bloodline_trait_trigger = yes }
+        NOT = {
+            dynasty ?= {
+                any_dynasty_member = {
+                    is_ai = no
+                    is_alive = yes
+                    OR = {
+                        NOT = { exists = root.dynasty }
+                        NOT = { dynasty = root.dynasty }
+                    }
+                }
+            }
+        }
+        OR = {
+            top_liege = title:e_germany.holder
+            is_independent_ruler = yes
+        }
+    }
     de_jure_liege = {
         tier = tier_duchy
         NOT = { exists = holder }
@@ -320,7 +376,9 @@ fcl1_ashkenazi_escape_fallback_county_eligible_trigger = {
 fcl1_ashkenazi_escape_any_fallback_county_trigger = {
     OR = {
         title:k_germania_superior = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
-        title:k_frisia = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_bohemia = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_vistulia = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
+        title:k_lithuania = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
         title:k_saxony = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
         title:k_central_germania = { any_in_de_jure_hierarchy = { fcl1_ashkenazi_escape_fallback_county_eligible_trigger = yes } }
     }
@@ -364,9 +422,43 @@ fcl1_ashari_character_conversion_eligible_trigger = {
 fcl1_is_bordering_or_at_war_with_caliphate_trigger = {
     OR = {
         is_at_war_with = title:h_islamic_caliphate.holder
+        any_character_war = {
+            OR = {
+                primary_attacker = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+                primary_defender = { target_is_same_character_or_above = title:h_islamic_caliphate.holder }
+            }
+        }
         any_realm_county = {
             any_neighboring_county = {
-                county.holder.top_liege = title:h_islamic_caliphate.holder
+                exists = holder
+                holder.top_liege = title:h_islamic_caliphate.holder
+            }
+        }
+    }
+}
+
+fcl1_is_bordering_or_under_islamic_ruler_trigger = {
+    save_temporary_scope_as = fcl1_fleeing_ruler
+    OR = {
+        any_liege_or_above = {
+            religion = religion:islam_religion
+        }
+        any_realm_county = {
+            any_neighboring_county = {
+                exists = holder
+                NOT = {
+                    holder = {
+                        target_is_same_character_or_above = scope:fcl1_fleeing_ruler
+                    }
+                }
+                holder = {
+                    OR = {
+                        religion = religion:islam_religion
+                        any_liege_or_above = {
+                            religion = religion:islam_religion
+                        }
+                    }
+                }
             }
         }
     }

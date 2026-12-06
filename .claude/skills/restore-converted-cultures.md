@@ -31,7 +31,11 @@ existing save or automatically change character cultures.
 4. Review the culture IDs available in the template's
    `common/culture/cultures` definitions. Never invent an ID. If the requested
    local culture is not defined, explain that its definition must be added
-   separately before assigning it.
+   separately before assigning it. When defining a custom culture's
+   `clothing_gfx = { ... }`, keep the relative order of shared clothing GFX keys
+   consistent with existing cultures (e.g. `western_clothing_gfx` vs
+   `byzantine_clothing_gfx`), or CK3 logs `culture_template.cpp:317` sequence
+   warnings.
 5. Build or update
    `data/province_culture_assignments.csv` with explicit `province_id,culture`
    pairs and optional notes. Do not bulk-replace all uses of a broad culture

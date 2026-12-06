@@ -12,7 +12,7 @@ d_tarbagatai={
 }
 d_zhetysu={
 	850.1.1 = { holder = 34872 government = nomad_government }
-	890.1.1 = { holder = IRToCK3_c_qayaliq_holder government = tribal_government liege = 0 }
+	890.1.1 = { holder = IRToCK3_c_qayaliq_holder government = nomad_government liege = 0 }
 }
 c_aksuyek={
 	476.1.7 = { liege = 0 change_development_level = 0 }

@@ -139,4 +139,34 @@
 		position = { 150 531 }
 		animation = personality_rational
 	}
+	character = {
+		name = bm_converted_irtock3_imperator232153_successor_8
+		dynasty = dynn_irtock3_16778938
+		dynasty_splendor_level = 1
+		type = male
+		history_id = irtock3_imperator232153_successor_8
+		birth = 807.9.29
+		title = e_armenia
+		government = feudal_government
+		culture = armenian
+		religion=armenian_apostolic
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_EASY"
+		position = { 500 910 }
+		animation = personality_rational
+	}
+	character = {
+		name = bm_converted_irtock3_imperator235892_successor_8
+		dynasty = dynn_irtock3_83888118
+		dynasty_splendor_level = 1
+		type = male
+		history_id = irtock3_imperator235892_successor_8
+		birth = 827.4.11
+		title = k_IR_Dacia
+		government = feudal_government
+		culture = macedonian
+		religion=dacian_pagan
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_EASY"
+		position = { 1220 910 }
+		animation = personality_rational
+	}
 }
