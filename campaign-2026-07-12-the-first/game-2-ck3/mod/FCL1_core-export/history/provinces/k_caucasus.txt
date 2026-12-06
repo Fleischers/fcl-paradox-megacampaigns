@@ -14,7 +14,7 @@
 	holding = city_holding
 }
 603={
-	culture = georgian
+	culture = daco_getian
 	faith = dacian_pagan
 	holding = castle_holding
 }
@@ -35,7 +35,7 @@
 	holding = city_holding
 }
 674={
-	culture = persian
+	culture = zalmoxiani
 	faith = dacian_pagan
 	holding = castle_holding
 }

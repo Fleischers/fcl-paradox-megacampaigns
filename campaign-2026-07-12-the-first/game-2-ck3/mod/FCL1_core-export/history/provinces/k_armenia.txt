@@ -2,7 +2,7 @@
 	holding = city_holding
 }
 671={
-	culture = armenian
+	culture = ingiloys
 	faith = dacian_pagan
 	holding = castle_holding
 }
@@ -151,7 +151,7 @@
 	holding = none
 }
 5783={
-	culture = georgian
+	culture = ingiloys
 	faith = dacian_pagan
 	holding = castle_holding
 }

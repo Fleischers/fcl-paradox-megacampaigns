@@ -19,12 +19,12 @@
 	holding = castle_holding
 }
 4556={
-	culture = carthaginian
+	culture = punic_iberian
 	faith = coptic
 	holding = castle_holding
 }
 4557={
-	culture = carthaginian
+	culture = punic_iberian
 	faith = coptic
 	holding = castle_holding
 }
@@ -38,7 +38,7 @@
 	holding = castle_holding
 }
 4561={
-	culture = carthaginian
+	culture = punic_iberian
 	faith = catholic
 	holding = castle_holding
 }
@@ -92,7 +92,7 @@
 	holding = none
 }
 4575={
-	culture = carthaginian
+	culture = punic_iberian
 	faith = catholic
 	holding = castle_holding
 }
@@ -170,7 +170,7 @@
 	holding = castle_holding
 }
 4594={
-	culture = carthaginian
+	culture = punic_iberian
 	faith = iberian_pagan
 	holding = castle_holding
 }

@@ -42,7 +42,7 @@
 	holding = city_holding
 }
 5737={
-	culture = georgian
+	culture = javakheti
 	faith = armenian_apostolic
 	holding = castle_holding
 }
@@ -53,7 +53,7 @@
 	holding = city_holding
 }
 5740={
-	culture = georgian
+	culture = javakheti
 	faith = armenian_apostolic
 	holding = castle_holding
 }
