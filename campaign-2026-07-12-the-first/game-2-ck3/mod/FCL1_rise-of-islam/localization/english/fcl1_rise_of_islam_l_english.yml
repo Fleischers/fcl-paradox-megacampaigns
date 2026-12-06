@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
  fcl1_rise_of_islam:0 "Rise of Islam"
  fcl1_rise_of_islam_desc:0 "The spread of Ash'ari faith across the regions reached by the Caliphate's preachers. This Situation tracks the campaign's existing conversion waves; it does not change county or character faith by itself."
  window_fcl1_rise_of_islam:0 "Rise of Islam"
@@ -40,7 +40,7 @@
  fcl1_caliphate_vassalize_cb:0 "Caliphate Subjugation"
  FCL1_CALIPHATE_VASSALIZE_WAR_NAME:0 "Caliphate Subjugation of [DEFENDER.GetPrimaryTitle.GetName]"
  FCL1_CALIPHATE_VASSALIZE_CB_NAME:0 "Caliphate Subjugation"
- fcl1_caliphate_vassalize_cb_victory_desc:0 "The Caliph usurps [DEFENDER.GetShortUINamePossessive] highest title(s) and vassalizes [DEFENDER.GetHerHim]."
+ fcl1_caliphate_vassalize_cb_victory_desc:0 "The Caliph usurps [DEFENDER.GetShortUINamePossessive] highest title(s) and vassalizes [DEFENDER.GetHerHim] and [DEFENDER.GetHerHis] vassals."
  fcl1_caliphate_vassalize_cb_defeat_desc:0 "The Caliphate's subjugation war has been defeated."
  fcl1_caliphate_vassalize_cb_white_peace_desc:0 "The Caliphate's subjugation war has ended without a decisive victory."
  fcl1_islamic_defense.t:0 "A New Faith or a Costly Resistance"

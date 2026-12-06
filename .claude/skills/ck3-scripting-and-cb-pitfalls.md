@@ -31,6 +31,8 @@ Use this skill whenever writing or debugging CK3 `common/casus_belli_types/`, `c
 
 ## 2. Vassalization & active war interactions
 
+- **Subjugating a ruler while usurping their top-tier title MUST use a single `title_and_vassal_change`:**
+  Never resolve `change_title_holder` on a King/Emperor's highest title(s) in one `resolve_title_and_vassal_change` and then `change_liege` on `scope:defender` in a second transaction! Dropping `scope:defender`'s tier first immediately releases all of their direct vassals whose tier is `>=` `scope:defender`'s remaining tier as **independent**. Always queue `change_title_holder` (top title(s)), `every_vassal = { limit = { primary_title.tier >= tier_county } change_liege = { liege = scope:attacker ... } }`, and `scope:defender = { change_liege = { liege = scope:attacker ... } }` inside the **same** `title_and_vassal_change` before calling `resolve_title_and_vassal_change`.
 - **`change_liege` does NOT clean up or join existing wars automatically:**
   - If the submitting ruler is currently at war *with* their new liege, explicitly end those wars first (`end_war = invalidated`) before resolving `change_liege`.
   - Pre-existing defensive wars declared *before* vassalization continue against the vassal alone unless script explicitly adds the new liege via `add_defender = <liege_scope>` (filter out civil/liege wars so the liege is never added against their own vassal or themselves).
