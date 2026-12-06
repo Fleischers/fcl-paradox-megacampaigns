@@ -12,7 +12,7 @@
 	holding = none
 }
 2087={
-	holding = castle_holding
+	holding = none
 }
 2088={
 	culture = belgae
@@ -64,7 +64,7 @@
 	holding = castle_holding
 }
 2100={
-	holding = castle_holding
+	holding = none
 }
 2101={
 	holding = none
@@ -219,7 +219,7 @@
 	holding = none
 }
 2449={
-	holding = castle_holding
+	holding = none
 }
 2673={
 	culture = frankish
