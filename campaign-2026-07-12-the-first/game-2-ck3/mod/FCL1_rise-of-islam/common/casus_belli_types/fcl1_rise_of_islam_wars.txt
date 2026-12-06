@@ -233,11 +233,21 @@ fcl1_dismantle_islamic_hegemony_cb = {
 
 fcl1_caliphate_vassalize_cb = {
     icon = vassalization
-    group = event
+    group = vassalization
+    ai_only_against_neighbors = yes
     combine_into_one = yes
     should_show_war_goal_subview = yes
     target_titles = none
     ignore_effect = change_title_holder
+
+    attacker_score_from_occupation_scale = 150
+    attacker_score_from_battles_scale = 150
+    defender_score_from_battles_scale = 150
+    max_defender_score_from_occupation = 150
+    max_attacker_score_from_occupation = 150
+    ticking_war_score_targets_entire_realm = yes
+    attacker_ticking_warscore = 0
+    attacker_wargoal_percentage = 0.8
 
     allowed_for_character = {
         has_title = title:h_islamic_caliphate
@@ -246,6 +256,8 @@ fcl1_caliphate_vassalize_cb = {
         is_ai = no
         is_independent_ruler = yes
         highest_held_title_tier >= tier_kingdom
+        highest_held_title_tier < tier_hegemony
+        NOT = { government_has_flag = cannot_be_vassal_or_liege }
         NOT = { top_liege = scope:attacker.top_liege }
         any_realm_county = {
             any_neighboring_county = {
@@ -260,6 +272,8 @@ fcl1_caliphate_vassalize_cb = {
             is_ai = no
             is_independent_ruler = yes
             highest_held_title_tier >= tier_kingdom
+            highest_held_title_tier < tier_hegemony
+            NOT = { government_has_flag = cannot_be_vassal_or_liege }
         }
     }
     should_invalidate = {
@@ -267,6 +281,7 @@ fcl1_caliphate_vassalize_cb = {
             NOT = { scope:attacker = { has_title = title:h_islamic_caliphate } }
             scope:defender = { is_independent_ruler = no }
             scope:defender.top_liege = scope:attacker.top_liege
+            scope:defender = { highest_held_title_tier >= tier_hegemony }
         }
     }
 
@@ -274,6 +289,10 @@ fcl1_caliphate_vassalize_cb = {
     cost = {}
     war_name = "FCL1_CALIPHATE_VASSALIZE_WAR_NAME"
     cb_name = "FCL1_CALIPHATE_VASSALIZE_CB_NAME"
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
     ai_score = {
         value = 100000
     }
@@ -331,5 +350,13 @@ fcl1_caliphate_vassalize_cb = {
             }
         }
         resolve_title_and_vassal_change = scope:fcl1_caliphate_vassalize_fealty_change
+
+        add_truce_attacker_victory_effect = yes
+    }
+    on_white_peace = {
+        add_truce_white_peace_effect = yes
+    }
+    on_defeat = {
+        add_truce_attacker_defeat_effect = yes
     }
 }

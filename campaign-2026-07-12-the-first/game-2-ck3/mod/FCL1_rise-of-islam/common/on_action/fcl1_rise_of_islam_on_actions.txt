@@ -181,5 +181,28 @@ fcl1_rise_of_islam_yearly_pulse = {
                 }
             }
         }
+        # Conqueror AI sets ai_war_chance = -100 and relies on ai_start_best_war, so evaluate Caliphate Subjugation explicitly.
+        if = {
+            limit = { exists = title:h_islamic_caliphate.holder }
+            title:h_islamic_caliphate.holder = {
+                if = {
+                    limit = {
+                        is_alive = yes
+                        is_ai = yes
+                        is_at_war = no
+                        gold >= 0
+                        has_trait = conqueror
+                        NOT = { has_character_flag = conqueror_pacing_flag }
+                    }
+                    ai_start_best_war = {
+                        cb = {
+                            fcl1_caliphate_vassalize_cb
+                        }
+                        is_valid = {
+                        }
+                    }
+                }
+            }
+        }
     }
 }

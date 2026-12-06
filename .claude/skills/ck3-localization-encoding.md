@@ -1,6 +1,6 @@
 ---
 name: ck3-localization-encoding
-description: Prevent and diagnose missing CK3 localization (raw keys in-game) caused by stripped UTF-8 BOM headers or formatting issues in .yml files.
+description: Prevent and diagnose missing CK3 localization (raw keys in-game) or lexer BOM warnings caused by stripped UTF-8 BOM headers, formatting issues, or Steam Workshop ugc_*.mod playset overrides.
 ---
 
 # CK3 localization encoding & validation
@@ -29,12 +29,17 @@ Get-ChildItem "campaign-2026-07-12-the-first\game-2-ck3\mod" -Recurse -File -Fil
 }
 ```
 
-## Restoring a missing UTF-8 BOM
+## Restoring a missing UTF-8 BOM (`.yml` and `.txt` files)
 
-If any `.yml` file is missing its BOM, rewrite it with `UTF8Encoding($true)`:
+CK3's `lexer.cpp:306` also logs missing UTF-8 BOM warnings on `.txt` script files under `common/`, `events/`, and `history/`. When restoring a UTF-8 BOM, strip any leading `0xFEFF` character first so you never write a double BOM:
 
 ```powershell
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $text = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
+if ($text.Length -gt 0 -and [int][char]$text[0] -eq 0xFEFF) { $text = $text.Substring(1) }
 [IO.File]::WriteAllText($path, $text, $utf8Bom)
 ```
+
+## If local edits still don't appear in-game: check `ugc_*.mod` overrides
+
+Uploading or subscribing on Steam Workshop creates `ugc_3850701700.mod`, `ugc_3850672571.mod`, and `ugc_3850697580.mod` in `Documents\Paradox Interactive\Crusader Kings III\mod\` pointing to `Steam\steamapps\workshop\content\1158310\...` with identical `name=` strings. If the launcher playset loads the Workshop `ugc_*.mod` copy instead of the local `FCL1_*.mod`, local changes will appear ignored—verify the mounted path in `Documents\Paradox Interactive\Crusader Kings III\logs\debug.log` or `error.log`.
