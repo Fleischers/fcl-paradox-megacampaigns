@@ -4041,3 +4041,128 @@ IRtoCK3_b_kizlyar_dacian_pagan={
 		
 	}
 }
+
+# FCL1 v1.1.0 relocated player faith holy sites
+fcl1_cherbourg_briton_paganism={
+	county = c_avranches
+	barony = b_cherbourg
+	character_modifier = {
+		name = holy_site_fcl1_cherbourg_briton_paganism_effect_name
+		same_faith_opinion = 5
+		levy_reinforcement_rate = 0.025
+		vassal_opinion = -5
+	}
+}
+fcl1_ierapetra_briton_paganism={
+	county = c_chandax
+	barony = b_ierapetra
+	character_modifier = {
+		name = holy_site_fcl1_ierapetra_briton_paganism_effect_name
+		knight_effectiveness_mult = 0.3
+	}
+}
+fcl1_brest_briton_paganism={
+	county = c_french_leon
+	barony = b_brest
+	character_modifier = {
+		name = holy_site_fcl1_brest_briton_paganism_effect_name
+		county_opinion_add = 5
+	}
+}
+fcl1_baku_dacian_pagan={
+	county = c_shirvan
+	barony = b_baku
+	character_modifier = {
+		name = holy_site_fcl1_baku_dacian_pagan_effect_name
+		development_growth_factor = 0.1
+	}
+}
+fcl1_chalcedon_dacian_pagan={
+	county = c_bithynia
+	barony = b_chalcedon
+	character_modifier = {
+		name = holy_site_fcl1_chalcedon_dacian_pagan_effect_name
+		cultural_head_fascination_mult = 0.1
+	}
+}
+fcl1_petra_dacian_pagan={
+	county = c_acampse
+	barony = b_petra
+	character_modifier = {
+		name = holy_site_fcl1_petra_dacian_pagan_effect_name
+		monthly_piety_gain_mult = 0.1
+	}
+}
+fcl1_carmona_iberian_pagan={
+	county = c_sevilla
+	barony = b_carmona
+	character_modifier = {
+		name = holy_site_fcl1_carmona_iberian_pagan_effect_name
+		tax_mult = 0.1
+	}
+}
+fcl1_gizeh_iberian_pagan={
+	county = c_giza
+	barony = b_gizeh
+	character_modifier = {
+		name = holy_site_fcl1_gizeh_iberian_pagan_effect_name
+		county_opinion_add = 5
+	}
+}
+fcl1_yary_rabbinism={
+	county = c_uman
+	barony = b_yary
+	character_modifier = {
+		name = holy_site_fcl1_yary_rabbinism_effect_name
+		tyranny_gain_mult = -0.125
+	}
+}
+fcl1_krakow_rabbinism={
+	county = c_krakowska
+	barony = b_krakow
+	character_modifier = {
+		name = holy_site_fcl1_krakow_rabbinism_effect_name
+		monthly_martial_lifestyle_xp_gain_mult = 0.05
+	}
+}
+fcl1_awssa_rabbinism={
+	county = c_awssa
+	barony = b_awssa
+	character_modifier = {
+		name = holy_site_fcl1_awssa_rabbinism_effect_name
+		county_opinion_add = 5
+	}
+}
+fcl1_sabta_canaanite_pagan={
+	county = c_ceuta
+	barony = b_sabta
+	character_modifier = {
+		name = holy_site_fcl1_sabta_canaanite_pagan_effect_name
+		county_opinion_add = 5
+	}
+}
+fcl1_beirut_canaanite_pagan={
+	county = c_beirut
+	barony = b_beirut
+	character_modifier = {
+		name = holy_site_fcl1_beirut_canaanite_pagan_effect_name
+		supply_duration = 0.15
+	}
+}
+fcl1_marrakesh_canaanite_pagan={
+	county = c_marrakesh
+	barony = b_marrakesh
+	character_modifier = {
+		name = holy_site_fcl1_marrakesh_canaanite_pagan_effect_name
+		tax_mult = 0.1
+	}
+}
+fcl1_almeria_canaanite_pagan={
+	county = c_almeria
+	barony = b_almeria
+	character_modifier = {
+		name = holy_site_fcl1_almeria_canaanite_pagan_effect_name
+		embarkation_cost_mult = -0.05
+		different_culture_opinion = -5
+	}
+}

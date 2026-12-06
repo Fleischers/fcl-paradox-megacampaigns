@@ -8,6 +8,7 @@
 
 ### Changed
 - Moved all 84 members of the `Kasake` dynasty (`dynn_irtock3_16779014`, rulers of `Qalai Scythia` / `e_IR_Qalai`) into the `Vaisali-Kasake` cadet house
+- Relocated 15 holy sites across 5 player faiths (`briton_paganism`, `dacian_pagan`, `iberian_pagan`, `rabbinism`, `canaanite_pagan`) to dedicated `fcl1_*` entries in `common/religion/holy_site_types/all_holy_sites.txt` with localization in `localization/replace/english/fcl1_holy_sites_l_english.yml`
 - Changed `Qalai Scythia` (`e_IR_Qalai`) and its 6 direct kingdom vassals (`k_bengal`, `k_himalaya`, `k_kabulistan`, `k_maryul`, `k_oghuz_il`, `k_punjab`) to `nomad_government` at 890.1.1
 - Changed `Dashband` (`k_IR_Dashband`) to `nomad_government` at 890.1.1
 - Changed `Qocho` (`k_dzungaria`) and its 5 direct vassals (`d_karashar`, `d_gurbantunggut`, `d_charkliq`, `c_burgasutai`, `c_chamil`), `Sakia` (`k_IR_Sakia`) and its direct vassal (`d_IR_North_Tarim_Basin`), `Aktobe` (`k_IR_Aktobe`), `Qalmaqqyrgan` (`k_IR_Qalmaqqyrgan`), `Nakhshab` (`k_IR_Nakhshab`), and `Zhetysu` (`d_zhetysu`) to `nomad_government` at 890.1.1 (`e_kirghiz_khanate` was already `nomad_government`)
