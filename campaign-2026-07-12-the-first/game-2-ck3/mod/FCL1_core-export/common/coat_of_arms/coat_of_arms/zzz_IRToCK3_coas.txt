@@ -4194,6 +4194,7 @@ dynn_irtock3_83888367=k_IR_Icenian_Oros_Masios
 dynn_irtock3_16779009=k_IR_Icenian_Dvaraka
 dynn_irtock3_16778784=d_IR_Laodicea_ad_Libanum
 dynn_irtock3_16779014=e_IR_Qalai
+house_vaisali_kasake=e_IR_Qalai
 dynn_irtock3_2202=e_germany
 dynn_irtock3_67110513=k_IR_Alana
 dynn_irtock3_2904=d_IR_Halin
