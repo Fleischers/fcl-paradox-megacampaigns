@@ -12,7 +12,7 @@
 	holding = castle_holding
 }
 58={
-	holding = castle_holding
+	holding = city_holding
 }
 59={
 	culture = old_saxon
@@ -25,7 +25,7 @@
 	holding = castle_holding
 }
 61={
-	holding = city_holding
+	holding = none
 }
 62={
 	culture = angle
@@ -39,7 +39,7 @@
 	holding = castle_holding
 }
 64={
-	holding = castle_holding
+	holding = city_holding
 }
 65={
 	culture = old_saxon
@@ -67,13 +67,13 @@
 	special_building_slot = lund_cathedral_01
 }
 71={
-	holding = city_holding
+	holding = none
 }
 72={
-	holding = city_holding
+	holding = none
 }
 73={
-	holding = city_holding
+	holding = none
 }
 74={
 	culture = norse
@@ -84,7 +84,7 @@
 	holding = city_holding
 }
 76={
-	holding = city_holding
+	holding = church_holding
 }
 77={
 	culture = norse
@@ -97,10 +97,10 @@
 	holding = tribal_holding
 }
 79={
-	holding = city_holding
+	holding = none
 }
 80={
-	holding = city_holding
+	holding = none
 }
 81={
 	culture = old_saxon
@@ -122,13 +122,13 @@
 	holding = none
 }
 86={
-	holding = city_holding
+	holding = none
 }
 87={
-	holding = city_holding
+	holding = none
 }
 220={
-	holding = castle_holding
+	holding = church_holding
 }
 221={
 	holding = church_holding
@@ -158,5 +158,5 @@
 	holding = none
 }
 434={
-	holding = castle_holding
+	holding = church_holding
 }

@@ -16,10 +16,10 @@
 	holding = none
 }
 2403={
-	holding = castle_holding
+	holding = none
 }
 2404={
-	holding = castle_holding
+	holding = none
 }
 2405={
 	culture = frisian
@@ -32,16 +32,16 @@
 	holding = tribal_holding
 }
 2407={
-	holding = city_holding
+	holding = none
 }
 2408={
-	holding = city_holding
+	holding = none
 }
 2409={
-	holding = city_holding
+	holding = none
 }
 2410={
-	holding = castle_holding
+	holding = church_holding
 }
 2411={
 	holding = none
@@ -60,10 +60,10 @@
 	holding = tribal_holding
 }
 2415={
-	holding = city_holding
+	holding = none
 }
 2416={
-	holding = castle_holding
+	holding = city_holding
 }
 2417={
 	culture = old_saxon
@@ -76,7 +76,7 @@
 	holding = tribal_holding
 }
 2419={
-	holding = city_holding
+	holding = none
 }
 2420={
 	holding = none
@@ -88,7 +88,7 @@
 	holding = castle_holding
 }
 2422={
-	holding = city_holding
+	holding = none
 }
 2423={
 	holding = church_holding
@@ -99,13 +99,13 @@
 	holding = tribal_holding
 }
 2425={
-	holding = castle_holding
+	holding = city_holding
 }
 2426={
 	holding = none
 }
 2427={
-	holding = castle_holding
+	holding = city_holding
 }
 2428={
 	culture = frankish
@@ -127,7 +127,7 @@
 	holding = none
 }
 2437={
-	holding = city_holding
+	holding = none
 }
 2450={
 	culture = belgae
@@ -138,10 +138,10 @@
 	holding = none
 }
 2452={
-	holding = castle_holding
+	holding = none
 }
 2453={
-	holding = city_holding
+	holding = none
 }
 2454={
 	holding = none

@@ -1,5 +1,5 @@
 1850={
-	holding = city_holding
+	holding = none
 }
 1851={
 	holding = city_holding
@@ -25,7 +25,7 @@
 	holding = tribal_holding
 }
 1856={
-	holding = city_holding
+	holding = none
 }
 1857={
 	culture = non_indo_european_iberian
@@ -52,10 +52,10 @@
 	holding = tribal_holding
 }
 1927={
-	holding = city_holding
+	holding = none
 }
 1928={
-	holding = city_holding
+	holding = none
 }
 1929={
 	holding = none
@@ -80,7 +80,7 @@
 	holding = tribal_holding
 }
 1938={
-	holding = city_holding
+	holding = none
 }
 1939={
 	holding = none
@@ -95,7 +95,7 @@
 	holding = none
 }
 1944={
-	holding = city_holding
+	holding = none
 }
 1945={
 	holding = none
@@ -117,7 +117,7 @@
 	holding = tribal_holding
 }
 1950={
-	holding = city_holding
+	holding = none
 }
 1951={
 	holding = none
@@ -151,7 +151,7 @@
 	holding = none
 }
 1964={
-	holding = city_holding
+	holding = none
 }
 1967={
 	culture = celtiberian
@@ -171,7 +171,7 @@
 	holding = none
 }
 1973={
-	holding = city_holding
+	holding = none
 }
 2000={
 	culture = catalan

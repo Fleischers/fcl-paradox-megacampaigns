@@ -40,7 +40,7 @@
 }
 2160={
 	culture = breton
-	holding = city_holding
+	holding = none
 }
 2161={
 	culture = breton
@@ -57,7 +57,7 @@
 }
 2164={
 	culture = breton
-	holding = city_holding
+	holding = none
 }
 2165={
 	culture = breton
@@ -77,7 +77,7 @@
 	holding = none
 }
 2169={
-	holding = castle_holding
+	holding = none
 }
 2170={
 	culture = gallic
@@ -99,13 +99,13 @@
 	holding = castle_holding
 }
 2175={
-	holding = city_holding
+	holding = none
 }
 2176={
 	holding = none
 }
 2177={
-	holding = city_holding
+	holding = none
 }
 2178={
 	culture = belgae
@@ -180,7 +180,7 @@
 	holding = castle_holding
 }
 2326={
-	holding = castle_holding
+	holding = none
 }
 2327={
 	holding = none

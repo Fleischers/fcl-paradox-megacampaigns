@@ -7,7 +7,7 @@
 	holding = castle_holding
 }
 4000={
-	holding = castle_holding
+	holding = none
 }
 4001={
 	culture = persian
@@ -15,7 +15,7 @@
 	holding = castle_holding
 }
 4002={
-	holding = castle_holding
+	holding = none
 }
 4003={
 	holding = city_holding
@@ -32,7 +32,7 @@
 	holding = none
 }
 4028={
-	holding = castle_holding
+	holding = none
 }
 4029={
 	culture = parthian
@@ -60,7 +60,7 @@
 	holding = none
 }
 4310={
-	holding = city_holding
+	holding = none
 }
 4311={
 	holding = city_holding
@@ -116,7 +116,7 @@
 	holding = city_holding
 }
 4536={
-	holding = castle_holding
+	holding = none
 }
 4537={
 	culture = armenian
@@ -124,7 +124,7 @@
 	holding = castle_holding
 }
 4538={
-	holding = city_holding
+	holding = none
 }
 4539={
 	holding = none
@@ -152,7 +152,7 @@
 	holding = castle_holding
 }
 4546={
-	holding = castle_holding
+	holding = none
 }
 4547={
 	holding = none
@@ -186,7 +186,7 @@
 	holding = castle_holding
 }
 4772={
-	holding = city_holding
+	holding = none
 }
 5771={
 	culture = zalmoxiani
@@ -197,7 +197,7 @@
 	holding = city_holding
 }
 5773={
-	holding = city_holding
+	holding = none
 }
 5774={
 	holding = city_holding
@@ -220,7 +220,7 @@
 	holding = none
 }
 5788={
-	holding = city_holding
+	holding = none
 }
 5789={
 	holding = none

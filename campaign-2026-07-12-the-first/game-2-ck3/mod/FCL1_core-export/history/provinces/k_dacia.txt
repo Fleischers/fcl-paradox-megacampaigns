@@ -32,7 +32,7 @@
 	holding = none
 }
 4980={
-	holding = city_holding
+	holding = castle_holding
 }
 4981={
 	culture = thracian
@@ -98,7 +98,7 @@
 	holding = castle_holding
 }
 4998={
-	holding = castle_holding
+	holding = city_holding
 }
 4999={
 	holding = none
@@ -120,7 +120,7 @@
 	holding = city_holding
 }
 5004={
-	holding = city_holding
+	holding = castle_holding
 }
 5005={
 	culture = getian

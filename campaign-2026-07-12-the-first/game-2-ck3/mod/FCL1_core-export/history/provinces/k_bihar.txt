@@ -5,16 +5,16 @@
 	holding = city_holding
 }
 869={
-	holding = church_holding
+	holding = none
 }
 870={
-	holding = church_holding
+	holding = none
 }
 871={
 	holding = church_holding
 }
 872={
-	holding = church_holding
+	holding = none
 }
 873={
 	holding = church_holding
@@ -163,7 +163,7 @@
 	holding = castle_holding
 }
 9655={
-	holding = castle_holding
+	holding = none
 }
 9656={
 	holding = city_holding

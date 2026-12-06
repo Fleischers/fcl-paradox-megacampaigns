@@ -56,7 +56,7 @@
 }
 2948={
 	culture = bavarian
-	holding = castle_holding
+	holding = city_holding
 }
 2949={
 	culture = bavarian
@@ -106,7 +106,7 @@
 }
 2965={
 	culture = bavarian
-	holding = castle_holding
+	holding = church_holding
 }
 2966={
 	culture = bavarian
@@ -114,7 +114,7 @@
 }
 2967={
 	culture = bavarian
-	holding = castle_holding
+	holding = city_holding
 }
 2968={
 	culture = bavarian
@@ -148,7 +148,7 @@
 }
 2976={
 	culture = bavarian
-	holding = castle_holding
+	holding = church_holding
 }
 2977={
 	culture = bavarian
@@ -157,7 +157,7 @@
 }
 2978={
 	culture = bavarian
-	holding = city_holding
+	holding = church_holding
 }
 2979={
 	culture = bavarian
@@ -290,7 +290,7 @@
 }
 3072={
 	culture = bavarian
-	holding = castle_holding
+	holding = church_holding
 }
 3073={
 	culture = celtic_pannonian
@@ -298,7 +298,7 @@
 	holding = castle_holding
 }
 3074={
-	holding = castle_holding
+	holding = none
 }
 3075={
 	holding = none
@@ -317,7 +317,7 @@
 }
 3080={
 	culture = slovien
-	holding = city_holding
+	holding = church_holding
 }
 3081={
 	culture = celtic_pannonian
@@ -325,10 +325,10 @@
 	holding = castle_holding
 }
 3082={
-	holding = city_holding
+	holding = church_holding
 }
 3084={
-	holding = castle_holding
+	holding = church_holding
 }
 3085={
 	holding = none
@@ -382,7 +382,7 @@
 }
 3132={
 	culture = bavarian
-	holding = castle_holding
+	holding = city_holding
 }
 3133={
 	culture = bavarian
@@ -543,7 +543,7 @@
 }
 4160={
 	culture = czech
-	holding = castle_holding
+	holding = church_holding
 }
 4161={
 	culture = czech
@@ -557,7 +557,7 @@
 }
 4163={
 	culture = slovien
-	holding = city_holding
+	holding = church_holding
 }
 4164={
 	culture = slovien
