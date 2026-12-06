@@ -13,7 +13,7 @@
 }
 6032={
 	culture = egyptian
-	holding = church_holding
+	holding = city_holding
 }
 6033={
 	culture = egyptian
@@ -43,7 +43,7 @@
 }
 6039={
 	culture = egyptian
-	holding = castle_holding
+	holding = none
 }
 6040={
 	culture = egyptian
@@ -61,15 +61,15 @@
 }
 6043={
 	culture = egyptian
-	holding = city_holding
+	holding = church_holding
 }
 6044={
 	culture = egyptian
-	holding = castle_holding
+	holding = city_holding
 }
 6045={
 	culture = egyptian
-	holding = city_holding
+	holding = castle_holding
 }
 6046={
 	culture = egyptian
@@ -78,11 +78,11 @@
 }
 6047={
 	culture = egyptian
-	holding = city_holding
+	holding = castle_holding
 }
 6048={
 	culture = egyptian
-	holding = city_holding
+	holding = none
 }
 6049={
 	culture = egyptian
@@ -90,7 +90,7 @@
 }
 6050={
 	culture = egyptian
-	holding = church_holding
+	holding = none
 }
 6051={
 	culture = egyptian
@@ -113,7 +113,7 @@
 }
 6055={
 	culture = egyptian
-	holding = castle_holding
+	holding = city_holding
 }
 6056={
 	culture = egyptian
@@ -161,7 +161,7 @@
 }
 6066={
 	culture = egyptian
-	holding = castle_holding
+	holding = church_holding
 }
 6067={
 	culture = egyptian
@@ -195,7 +195,7 @@
 }
 6074={
 	culture = egyptian
-	holding = church_holding
+	holding = city_holding
 }
 6075={
 	culture = egyptian
@@ -203,7 +203,7 @@
 }
 6076={
 	culture = egyptian
-	holding = church_holding
+	holding = none
 }
 6077={
 	culture = egyptian
@@ -212,7 +212,7 @@
 }
 6078={
 	culture = egyptian
-	holding = church_holding
+	holding = none
 }
 6079={
 	culture = egyptian
@@ -229,7 +229,7 @@
 }
 6082={
 	culture = egyptian
-	holding = city_holding
+	holding = church_holding
 }
 6083={
 	culture = ancient_egyptian
@@ -245,7 +245,7 @@
 	holding = castle_holding
 }
 6086={
-	holding = castle_holding
+	holding = city_holding
 }
 6087={
 	holding = none
@@ -264,7 +264,7 @@
 	holding = city_holding
 }
 6091={
-	holding = city_holding
+	holding = church_holding
 }
 6092={
 	holding = none
@@ -275,13 +275,13 @@
 	holding = castle_holding
 }
 6094={
-	holding = castle_holding
+	holding = city_holding
 }
 6095={
 	holding = none
 }
 6096={
-	holding = castle_holding
+	holding = city_holding
 }
 6097={
 	culture = butr
@@ -316,7 +316,7 @@
 	holding = castle_holding
 }
 6105={
-	holding = castle_holding
+	holding = church_holding
 }
 6106={
 	culture = butr
@@ -338,7 +338,7 @@
 	holding = none
 }
 6117={
-	holding = castle_holding
+	holding = city_holding
 }
 6118={
 	culture = beja
