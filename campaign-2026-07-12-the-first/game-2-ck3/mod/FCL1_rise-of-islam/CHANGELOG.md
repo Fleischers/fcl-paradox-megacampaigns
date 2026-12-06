@@ -1,5 +1,11 @@
 # FCL1_rise-of-islam changes
 
+## v1.1.2
+
+### Fixed
+- Restore missing UTF-8 BOM (`EF BB BF`) on `localization/english/fcl1_rise_of_islam_l_english.yml` and `common/casus_belli_types/fcl1_rise_of_islam_wars.txt` so CK3 loads all Rise of Islam Situation, decision (`Flee to Germania`, `Submit to the Islamic Caliphate`, `Call the Caliph to Our Defense`), CB, and event localization keys.
+- Add missing CK3 Situation localization keys (`situation_type_fcl1_rise_of_islam`, `situation_type_fcl1_rise_of_islam_desc`, `fcl1_rise_of_islam_sub_region_ashari_spread`, `fcl1_rise_of_islam_ashari_rulers`, and `fcl1_rise_of_islam_other_rulers` character-modifier breakdown labels) and align phase descriptions with the `890`–`1050` timeline.
+
 ## v1.1.0
 
 ### Added

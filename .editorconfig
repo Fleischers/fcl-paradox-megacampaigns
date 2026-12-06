@@ -1,0 +1,4 @@
+root = true
+
+[campaign-2026-07-12-the-first/game-2-ck3/mod/**/*.yml]
+charset = utf-8-bom

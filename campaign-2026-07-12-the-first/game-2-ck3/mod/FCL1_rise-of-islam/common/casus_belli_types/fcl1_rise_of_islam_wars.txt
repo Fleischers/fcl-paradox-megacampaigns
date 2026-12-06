@@ -1,4 +1,4 @@
-fcl1_islamic_invasion_cb = {
+﻿fcl1_islamic_invasion_cb = {
     icon = invasion
     group = event
     combine_into_one = yes
