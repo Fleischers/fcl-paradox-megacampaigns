@@ -37,7 +37,7 @@
 	holding = none
 }
 8288={
-	holding = city_holding
+	holding = none
 }
 8289={
 	culture = ethiopian
@@ -48,13 +48,13 @@
 	holding = city_holding
 }
 8291={
-	holding = city_holding
+	holding = none
 }
 8292={
 	holding = none
 }
 8293={
-	holding = city_holding
+	holding = none
 }
 8294={
 	culture = ethiopian
@@ -62,10 +62,10 @@
 	holding = castle_holding
 }
 8295={
-	holding = city_holding
+	holding = none
 }
 8296={
-	holding = city_holding
+	holding = none
 }
 8297={
 	holding = none
@@ -175,7 +175,7 @@
 	holding = none
 }
 8328={
-	holding = city_holding
+	holding = none
 }
 8329={
 	holding = none
