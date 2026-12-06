@@ -43,7 +43,7 @@
 	holding = none
 }
 5288={
-	holding = city_holding
+	holding = none
 }
 5289={
 	holding = none
@@ -71,7 +71,7 @@
 	holding = church_holding
 }
 5302={
-	holding = city_holding
+	holding = none
 }
 5303={
 	culture = khazar
@@ -115,7 +115,7 @@
 	holding = none
 }
 5332={
-	holding = city_holding
+	holding = none
 }
 5333={
 	holding = none
@@ -130,16 +130,16 @@
 	holding = none
 }
 5337={
-	holding = city_holding
+	holding = none
 }
 5338={
-	holding = city_holding
+	holding = none
 }
 5339={
-	holding = city_holding
+	holding = none
 }
 5340={
-	holding = city_holding
+	holding = none
 }
 5341={
 	holding = none
