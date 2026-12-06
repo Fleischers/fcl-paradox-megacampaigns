@@ -1,11 +1,11 @@
 828={
-	holding = castle_holding
+	holding = none
 }
 829={
-	holding = castle_holding
+	holding = none
 }
 830={
-	holding = castle_holding
+	holding = none
 }
 831={
 	holding = none
@@ -40,7 +40,7 @@
 	holding = castle_holding
 }
 841={
-	holding = castle_holding
+	holding = none
 }
 842={
 	holding = city_holding
@@ -58,10 +58,10 @@
 	holding = city_holding
 }
 847={
-	holding = castle_holding
+	holding = none
 }
 848={
-	holding = church_holding
+	holding = none
 }
 850={
 	holding = none
@@ -78,7 +78,7 @@
 	holding = castle_holding
 }
 854={
-	holding = castle_holding
+	holding = none
 }
 855={
 	holding = city_holding
@@ -111,7 +111,7 @@
 	holding = none
 }
 865={
-	holding = castle_holding
+	holding = none
 }
 866={
 	holding = none
@@ -206,7 +206,7 @@
 	holding = castle_holding
 }
 8722={
-	holding = castle_holding
+	holding = none
 }
 9657={
 	holding = church_holding
