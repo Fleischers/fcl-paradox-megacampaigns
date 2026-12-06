@@ -46,7 +46,7 @@
 	holding = city_holding
 }
 5707={
-	holding = city_holding
+	holding = none
 }
 5708={
 	holding = none
@@ -58,7 +58,7 @@
 	holding = city_holding
 }
 5711={
-	holding = city_holding
+	holding = none
 }
 5712={
 	holding = none
@@ -113,7 +113,7 @@
 	holding = none
 }
 5728={
-	holding = church_holding
+	holding = none
 	304.1.1 = { special_building_slot = etchmiadzin_cathedral }
 }
 5729={
