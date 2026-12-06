@@ -122,7 +122,7 @@
 }
 3814={
 	culture = slovien
-	holding = city_holding
+	holding = church_holding
 }
 3815={
 	culture = slovien
@@ -142,7 +142,7 @@
 	holding = none
 }
 3819={
-	holding = castle_holding
+	holding = church_holding
 }
 3820={
 	culture = celtic_pannonian
@@ -153,7 +153,7 @@
 	holding = city_holding
 }
 3822={
-	holding = castle_holding
+	holding = city_holding
 }
 3823={
 	culture = celtic_pannonian
@@ -164,7 +164,7 @@
 	holding = none
 }
 3825={
-	holding = castle_holding
+	holding = church_holding
 }
 3826={
 	culture = celtic_pannonian
@@ -269,7 +269,7 @@
 }
 3852={
 	culture = slovien
-	holding = city_holding
+	holding = church_holding
 }
 3853={
 	culture = slovien
@@ -299,7 +299,7 @@
 }
 3859={
 	culture = slovien
-	holding = city_holding
+	holding = church_holding
 }
 3860={
 	holding = none
@@ -493,7 +493,7 @@
 	holding = none
 }
 3915={
-	holding = church_holding
+	holding = city_holding
 }
 3916={
 	culture = mogyer
@@ -543,7 +543,7 @@
 	holding = none
 }
 3930={
-	holding = castle_holding
+	holding = city_holding
 }
 3931={
 	culture = dacian
@@ -564,7 +564,7 @@
 	holding = city_holding
 }
 3936={
-	holding = city_holding
+	holding = church_holding
 }
 3937={
 	holding = none
@@ -608,7 +608,7 @@
 	holding = none
 }
 3973={
-	holding = city_holding
+	holding = church_holding
 }
 3974={
 	holding = church_holding

@@ -7,7 +7,7 @@
 	holding = castle_holding
 }
 673={
-	holding = church_holding
+	holding = none
 }
 676={
 	culture = georgian
@@ -47,7 +47,7 @@
 	holding = castle_holding
 }
 5738={
-	holding = castle_holding
+	holding = church_holding
 }
 5739={
 	holding = city_holding
@@ -106,7 +106,7 @@
 	holding = city_holding
 }
 5756={
-	holding = city_holding
+	holding = church_holding
 }
 5757={
 	holding = none
@@ -126,7 +126,7 @@
 	holding = city_holding
 }
 5762={
-	holding = city_holding
+	holding = church_holding
 }
 5763={
 	holding = church_holding
@@ -149,7 +149,7 @@
 	holding = castle_holding
 }
 5769={
-	holding = church_holding
+	holding = city_holding
 }
 5770={
 	holding = church_holding

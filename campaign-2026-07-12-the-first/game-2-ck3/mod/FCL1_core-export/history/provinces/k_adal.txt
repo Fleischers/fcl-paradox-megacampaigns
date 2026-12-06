@@ -18,7 +18,7 @@
 	holding = none
 }
 8337={
-	holding = castle_holding
+	holding = none
 }
 8338={
 	holding = none
@@ -63,7 +63,7 @@
 	holding = none
 }
 8391={
-	holding = city_holding
+	holding = none
 }
 8392={
 	culture = somali
@@ -170,7 +170,7 @@
 8425={
 	culture = somali
 	faith = coptic
-	holding = city_holding
+	holding = castle_holding
 }
 8426={
 	holding = none

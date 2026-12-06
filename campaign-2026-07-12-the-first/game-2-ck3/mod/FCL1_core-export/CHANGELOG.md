@@ -1,5 +1,13 @@
 # FCL1_core-export changes
 
+## v1.2.0
+
+### Added
+- Added starting innovation history files (`history/cultures/`) for custom cultures `azerbaijani`, `daco_getian`, `ingiloys`, `javakheti`, and `zalmoxiani`.
+
+### Changed
+- Rebalanced `333` starting barony holdings across `34` regional province-history files (`history/provinces/k_*.txt`): cleared `222` overbuilt converter secondary baronies to `none` (`114` cities, `83` castles, `25` temples) to free empty holding slots, and converted `111` secondary baronies to diversify county temple/city/castle mixes (`72` to `church_holding`, `31` to `city_holding`, `8` to `castle_holding`).
+
 ## v1.1.0
 
 ### Added

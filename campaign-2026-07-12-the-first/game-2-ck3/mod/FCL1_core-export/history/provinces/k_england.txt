@@ -4,7 +4,7 @@
 }
 1500={
 	culture = angle
-	holding = city_holding
+	holding = none
 }
 1502={
 	culture = brythonic
@@ -15,10 +15,10 @@
 	holding = city_holding
 }
 1504={
-	holding = city_holding
+	holding = church_holding
 }
 1505={
-	holding = city_holding
+	holding = none
 }
 1506={
 	culture = brythonic
@@ -29,10 +29,10 @@
 	holding = city_holding
 }
 1508={
-	holding = city_holding
+	holding = church_holding
 }
 1509={
-	holding = city_holding
+	holding = none
 }
 1510={
 	culture = brythonic
@@ -71,10 +71,10 @@
 	holding = city_holding
 }
 1520={
-	holding = castle_holding
+	holding = church_holding
 }
 1521={
-	holding = city_holding
+	holding = none
 }
 1522={
 	culture = brythonic
@@ -85,10 +85,10 @@
 	holding = city_holding
 }
 1524={
-	holding = city_holding
+	holding = church_holding
 }
 1525={
-	holding = city_holding
+	holding = none
 }
 1526={
 	holding = church_holding
@@ -102,10 +102,10 @@
 	holding = city_holding
 }
 1529={
-	holding = city_holding
+	holding = none
 }
 1530={
-	holding = city_holding
+	holding = none
 }
 1531={
 	culture = brythonic
@@ -116,7 +116,7 @@
 	holding = city_holding
 }
 1533={
-	holding = city_holding
+	holding = church_holding
 }
 1534={
 	culture = brythonic
@@ -127,10 +127,10 @@
 	holding = city_holding
 }
 1536={
-	holding = city_holding
+	holding = church_holding
 }
 1537={
-	holding = city_holding
+	holding = none
 }
 1538={
 	culture = brythonic
@@ -141,7 +141,7 @@
 	holding = city_holding
 }
 1540={
-	holding = city_holding
+	holding = church_holding
 }
 1541={
 	culture = brythonic
@@ -152,7 +152,7 @@
 	holding = city_holding
 }
 1543={
-	holding = city_holding
+	holding = church_holding
 }
 1544={
 	culture = brythonic
@@ -163,13 +163,13 @@
 	holding = city_holding
 }
 1546={
-	holding = city_holding
+	holding = church_holding
 }
 1547={
-	holding = city_holding
+	holding = none
 }
 1548={
-	holding = city_holding
+	holding = none
 }
 1549={
 	culture = brythonic
@@ -185,10 +185,10 @@
 	holding = city_holding
 }
 1553={
-	holding = city_holding
+	holding = church_holding
 }
 1554={
-	holding = city_holding
+	holding = none
 }
 1555={
 	culture = brythonic
@@ -196,7 +196,7 @@
 	holding = castle_holding
 }
 1556={
-	holding = castle_holding
+	holding = church_holding
 }
 1557={
 	holding = city_holding
@@ -211,7 +211,7 @@
 	holding = city_holding
 }
 1560={
-	holding = city_holding
+	holding = church_holding
 }
 1561={
 	culture = brythonic
@@ -223,7 +223,7 @@
 	holding = church_holding
 }
 1563={
-	holding = castle_holding
+	holding = church_holding
 }
 1564={
 	holding = none
@@ -237,10 +237,10 @@
 	holding = city_holding
 }
 1567={
-	holding = city_holding
+	holding = church_holding
 }
 1568={
-	holding = city_holding
+	holding = none
 }
 1569={
 	culture = cornish
@@ -265,7 +265,7 @@
 	holding = city_holding
 }
 1575={
-	holding = city_holding
+	holding = church_holding
 }
 1576={
 	culture = brythonic
@@ -303,15 +303,15 @@
 }
 1585={
 	culture = angle
-	holding = city_holding
+	holding = church_holding
 }
 1586={
 	culture = angle
-	holding = city_holding
+	holding = none
 }
 1587={
 	culture = angle
-	holding = city_holding
+	holding = none
 }
 1588={
 	culture = angle
@@ -324,7 +324,7 @@
 }
 1590={
 	culture = angle
-	holding = city_holding
+	holding = church_holding
 }
 1591={
 	culture = angle
@@ -337,7 +337,7 @@
 }
 1593={
 	culture = angle
-	holding = city_holding
+	holding = church_holding
 }
 1594={
 	culture = angle
@@ -354,15 +354,15 @@
 }
 1597={
 	culture = angle
-	holding = city_holding
+	holding = church_holding
 }
 1598={
 	culture = angle
-	holding = city_holding
+	holding = none
 }
 1599={
 	culture = angle
-	holding = city_holding
+	holding = none
 }
 1600={
 	culture = brythonic
@@ -373,7 +373,7 @@
 	holding = city_holding
 }
 1602={
-	holding = city_holding
+	holding = church_holding
 }
 1603={
 	culture = brythonic
@@ -412,7 +412,7 @@
 	holding = city_holding
 }
 1613={
-	holding = city_holding
+	holding = none
 }
 1615={
 	culture = brythonic
@@ -423,7 +423,7 @@
 	holding = city_holding
 }
 1617={
-	holding = city_holding
+	holding = church_holding
 }
 1618={
 	culture = brythonic
@@ -434,7 +434,7 @@
 	holding = city_holding
 }
 1620={
-	holding = city_holding
+	holding = church_holding
 }
 1621={
 	culture = brythonic
@@ -464,7 +464,7 @@
 	holding = castle_holding
 }
 1628={
-	holding = castle_holding
+	holding = church_holding
 }
 1629={
 	holding = city_holding
@@ -494,7 +494,7 @@
 	holding = city_holding
 }
 1641={
-	holding = city_holding
+	holding = church_holding
 }
 1642={
 	holding = city_holding
@@ -508,7 +508,7 @@
 	holding = city_holding
 }
 1645={
-	holding = city_holding
+	holding = church_holding
 }
 1646={
 	culture = brythonic
@@ -519,7 +519,7 @@
 	holding = city_holding
 }
 1648={
-	holding = city_holding
+	holding = church_holding
 }
 8780={
 	holding = city_holding

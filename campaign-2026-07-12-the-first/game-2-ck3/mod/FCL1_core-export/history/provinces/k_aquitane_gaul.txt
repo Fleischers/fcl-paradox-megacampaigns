@@ -1,5 +1,5 @@
 2008={
-	holding = church_holding
+	holding = none
 }
 2009={
 	culture = basque
@@ -23,10 +23,10 @@
 	holding = none
 }
 2139={
-	holding = castle_holding
+	holding = none
 }
 2140={
-	holding = castle_holding
+	holding = none
 }
 2141={
 	holding = none
@@ -40,7 +40,7 @@
 	holding = none
 }
 2144={
-	holding = castle_holding
+	holding = none
 }
 2145={
 	holding = none
@@ -84,7 +84,7 @@
 	holding = city_holding
 }
 2198={
-	holding = castle_holding
+	holding = none
 }
 2199={
 	culture = basque
@@ -100,7 +100,7 @@
 	holding = castle_holding
 }
 2202={
-	holding = city_holding
+	holding = none
 }
 2203={
 	holding = none
@@ -115,7 +115,7 @@
 	holding = none
 }
 2207={
-	holding = church_holding
+	holding = none
 }
 2232={
 	culture = occitan
@@ -162,7 +162,7 @@
 	holding = none
 }
 2246={
-	holding = castle_holding
+	holding = none
 }
 2247={
 	holding = city_holding
@@ -212,5 +212,5 @@
 	holding = none
 }
 2462={
-	holding = castle_holding
+	holding = none
 }

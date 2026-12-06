@@ -171,7 +171,7 @@
 	holding = tribal_holding
 }
 2504={
-	holding = church_holding
+	holding = none
 }
 2505={
 	culture = venetic
@@ -195,7 +195,7 @@
 	holding = none
 }
 2510={
-	holding = city_holding
+	holding = none
 }
 2511={
 	holding = none
@@ -206,10 +206,10 @@
 	holding = tribal_holding
 }
 2513={
-	holding = church_holding
+	holding = none
 }
 2514={
-	holding = city_holding
+	holding = none
 }
 2515={
 	holding = castle_holding
@@ -296,10 +296,10 @@
 	holding = city_holding
 }
 2558={
-	holding = church_holding
+	holding = none
 }
 2559={
-	holding = church_holding
+	holding = none
 }
 2560={
 	culture = etruscan
@@ -313,7 +313,7 @@
 	holding = city_holding
 }
 2563={
-	holding = church_holding
+	holding = none
 }
 2564={
 	holding = city_holding
@@ -333,7 +333,7 @@
 	holding = none
 }
 2666={
-	holding = city_holding
+	holding = none
 }
 8760={
 	holding = city_holding
@@ -353,11 +353,11 @@
 	holding = none
 }
 8765={
-	holding = church_holding
+	holding = none
 }
 8766={
 	holding = none
 }
 8767={
-	holding = city_holding
+	holding = none
 }

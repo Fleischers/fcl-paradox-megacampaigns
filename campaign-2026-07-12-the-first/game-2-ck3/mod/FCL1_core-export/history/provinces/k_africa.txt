@@ -16,7 +16,7 @@
 	holding = none
 }
 4555={
-	holding = castle_holding
+	holding = none
 }
 4556={
 	culture = punic_iberian
@@ -29,13 +29,13 @@
 	holding = castle_holding
 }
 4558={
-	holding = castle_holding
+	holding = none
 }
 4559={
 	holding = none
 }
 4560={
-	holding = castle_holding
+	holding = none
 }
 4561={
 	culture = punic_iberian
@@ -97,10 +97,10 @@
 	holding = castle_holding
 }
 4576={
-	holding = castle_holding
+	holding = none
 }
 4577={
-	holding = castle_holding
+	holding = none
 }
 4578={
 	culture = vandal
@@ -167,7 +167,7 @@
 	holding = none
 }
 4593={
-	holding = castle_holding
+	holding = none
 }
 4594={
 	culture = punic_iberian

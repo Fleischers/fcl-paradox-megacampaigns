@@ -21,7 +21,7 @@
 	holding = castle_holding
 }
 2181={
-	holding = church_holding
+	holding = none
 }
 2183={
 	holding = none
@@ -67,7 +67,7 @@
 }
 2275={
 	culture = french
-	holding = castle_holding
+	holding = none
 }
 2276={
 	culture = french
@@ -113,7 +113,7 @@
 	holding = city_holding
 }
 2287={
-	holding = city_holding
+	holding = none
 }
 2302={
 	culture = gallic
@@ -208,7 +208,7 @@
 	holding = castle_holding
 }
 2332={
-	holding = city_holding
+	holding = none
 }
 2333={
 	culture = belgae
@@ -243,7 +243,7 @@
 }
 2341={
 	culture = french
-	holding = city_holding
+	holding = none
 }
 2342={
 	holding = none

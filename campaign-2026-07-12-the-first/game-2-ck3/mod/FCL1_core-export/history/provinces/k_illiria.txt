@@ -8,7 +8,7 @@
 	holding = none
 }
 460={
-	holding = castle_holding
+	holding = none
 }
 461={
 	culture = dalmatian
@@ -73,7 +73,7 @@
 	holding = tribal_holding
 }
 2519={
-	holding = city_holding
+	holding = none
 }
 2520={
 	holding = none
@@ -135,11 +135,11 @@
 }
 3505={
 	culture = bosnian
-	holding = castle_holding
+	holding = church_holding
 }
 3506={
 	culture = bosnian
-	holding = city_holding
+	holding = none
 }
 3507={
 	culture = bosnian
@@ -148,7 +148,7 @@
 }
 3508={
 	culture = bosnian
-	holding = city_holding
+	holding = none
 }
 3509={
 	culture = bosnian
@@ -191,7 +191,7 @@
 }
 3518={
 	culture = bosnian
-	holding = castle_holding
+	holding = none
 }
 3519={
 	culture = bosnian
@@ -229,7 +229,7 @@
 	holding = castle_holding
 }
 3528={
-	holding = castle_holding
+	holding = none
 }
 3529={
 	culture = dalmatian
@@ -240,7 +240,7 @@
 	holding = none
 }
 3531={
-	holding = castle_holding
+	holding = none
 }
 3532={
 	holding = none
@@ -273,7 +273,7 @@
 }
 3540={
 	culture = croatian
-	holding = city_holding
+	holding = none
 }
 3541={
 	culture = croatian
@@ -299,7 +299,7 @@
 	holding = none
 }
 3547={
-	holding = city_holding
+	holding = castle_holding
 }
 3548={
 	culture = dalmatian
@@ -390,7 +390,7 @@
 	holding = none
 }
 3574={
-	holding = city_holding
+	holding = church_holding
 }
 3575={
 	culture = albanian
@@ -398,7 +398,7 @@
 	holding = city_holding
 }
 3576={
-	holding = city_holding
+	holding = castle_holding
 }
 3577={
 	holding = none
@@ -501,7 +501,7 @@
 	holding = city_holding
 }
 3602={
-	holding = castle_holding
+	holding = church_holding
 }
 3603={
 	holding = none

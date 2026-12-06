@@ -34,11 +34,11 @@
 }
 1781={
 	culture = galician
-	holding = city_holding
+	holding = none
 }
 1782={
 	culture = galician
-	holding = church_holding
+	holding = none
 }
 1783={
 	culture = galician
@@ -98,7 +98,7 @@
 }
 1796={
 	culture = galician
-	holding = castle_holding
+	holding = none
 }
 1797={
 	culture = galician
@@ -146,7 +146,7 @@
 }
 1822={
 	culture = asturleonese
-	holding = castle_holding
+	holding = church_holding
 }
 1823={
 	culture = galician
@@ -171,11 +171,11 @@
 }
 1828={
 	culture = asturleonese
-	holding = city_holding
+	holding = none
 }
 1829={
 	culture = asturleonese
-	holding = city_holding
+	holding = none
 }
 1894={
 	culture = asturleonese
@@ -214,5 +214,5 @@
 }
 1921={
 	culture = asturleonese
-	holding = castle_holding
+	holding = church_holding
 }

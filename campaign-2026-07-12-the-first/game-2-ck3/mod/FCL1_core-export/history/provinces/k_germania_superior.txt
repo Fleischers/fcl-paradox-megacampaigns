@@ -17,7 +17,7 @@
 }
 2079={
 	culture = franconian
-	holding = castle_holding
+	holding = none
 }
 2080={
 	culture = franconian
@@ -61,11 +61,11 @@
 }
 2692={
 	culture = franconian
-	holding = church_holding
+	holding = none
 }
 2693={
 	culture = franconian
-	holding = church_holding
+	holding = none
 }
 2694={
 	culture = franconian
@@ -90,7 +90,7 @@
 }
 2703={
 	culture = franconian
-	holding = city_holding
+	holding = none
 }
 2704={
 	culture = franconian
@@ -212,7 +212,7 @@
 }
 2733={
 	culture = franconian
-	holding = city_holding
+	holding = none
 }
 2735={
 	culture = franconian
@@ -220,7 +220,7 @@
 }
 2736={
 	culture = franconian
-	holding = city_holding
+	holding = none
 }
 2737={
 	culture = franconian
@@ -250,7 +250,7 @@
 }
 2744={
 	culture = franconian
-	holding = city_holding
+	holding = none
 }
 2745={
 	culture = franconian
@@ -290,7 +290,7 @@
 }
 2753={
 	culture = franconian
-	holding = city_holding
+	holding = none
 }
 2755={
 	culture = franconian
@@ -307,7 +307,7 @@
 }
 2758={
 	culture = franconian
-	holding = castle_holding
+	holding = city_holding
 }
 2759={
 	culture = franconian
@@ -345,7 +345,7 @@
 }
 2767={
 	culture = franconian
-	holding = castle_holding
+	holding = church_holding
 }
 2768={
 	culture = franconian
@@ -392,7 +392,7 @@
 }
 2854={
 	culture = franconian
-	holding = church_holding
+	holding = city_holding
 }
 2855={
 	culture = franconian
@@ -465,7 +465,7 @@
 }
 2871={
 	culture = franconian
-	holding = castle_holding
+	holding = church_holding
 }
 2872={
 	culture = franconian
@@ -573,7 +573,7 @@
 }
 2926={
 	culture = franconian
-	holding = castle_holding
+	holding = city_holding
 }
 2927={
 	culture = franconian
@@ -590,7 +590,7 @@
 }
 2995={
 	culture = franconian
-	holding = castle_holding
+	holding = city_holding
 }
 2998={
 	culture = franconian
