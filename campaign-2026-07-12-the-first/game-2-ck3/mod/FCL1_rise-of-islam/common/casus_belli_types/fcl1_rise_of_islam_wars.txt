@@ -296,7 +296,7 @@ fcl1_caliphate_vassalize_cb = {
     attacker_allies_inherit = yes
     defender_allies_inherit = yes
     ai_score = {
-        value = 100000
+        value = 50
     }
     on_declaration = {
         on_declared_war = yes

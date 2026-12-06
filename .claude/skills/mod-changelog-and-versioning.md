@@ -1,4 +1,4 @@
-﻿---
+---
 name: mod-changelog-and-versioning
 description: Maintain per-mod CHANGELOG.md files, bump versions across descriptor.mod and the outer .mod, run pre-upload BOM/NBSP/brace checks, and write Steam Workshop release notes for the FCL1 CK3 mods.
 ---
@@ -44,7 +44,14 @@ Skip the changelog for internal docs (`.claude/handovers/`, `.claude/skills/`, `
    - Leave untouched mods' `descriptor.mod` and `CHANGELOG.md` alone, even if other mods are bumped.
 1. Finalize/promote the `## vX.Y.Z` section in `<mod>/CHANGELOG.md` (rename `[Unreleased]`).
 2. Set `version="X.Y.Z"` in `<mod>/descriptor.mod`. It must NOT contain a local `path=` line; preserve `remote_file_id`.
-3. Set `version="X.Y.Z"` in `Documents/Paradox Interactive/Crusader Kings III/mod/<mod>.mod` if accessible; otherwise remind the user.
+3. **Mandatory external launcher sync:** Update `version="X.Y.Z"` in `$env:USERPROFILE\Documents\Paradox Interactive\Crusader Kings III\mod\<mod>.mod` (`FCL1_core-export.mod`, `FCL1_bloodlines.mod`, or `FCL1_rise-of-islam.mod`)—Paradox Launcher reads the version shown in its Steam Workshop upload dialog from this external `.mod` file, not only `<mod>/descriptor.mod`.
+   - Use line-anchored replacement (`(?m)^version="[^"]+"`) so `supported_version="1.19.0.6"`, `path="..."`, and `remote_file_id="..."` are never overwritten:
+   ```powershell
+   $p = "$env:USERPROFILE\Documents\Paradox Interactive\Crusader Kings III\mod\<mod>.mod"
+   $t = [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8) -replace '(?m)^version="[^"]+"', 'version="X.Y.Z"'
+   [IO.File]::WriteAllText($p, $t, (New-Object System.Text.UTF8Encoding($false)))
+   ```
+   - If the external Documents folder is inaccessible in the current environment, explicitly remind the user to update `<mod>.mod` there.
 4. Run checks on modified `.txt` and `.yml` files:
    - `.yml` and Rise of Islam scripts keep a UTF-8 BOM (`EF BB BF`).
    - No NBSP (`\u00a0`) characters.

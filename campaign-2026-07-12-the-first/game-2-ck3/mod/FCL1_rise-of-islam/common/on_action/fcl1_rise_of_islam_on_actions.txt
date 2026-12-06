@@ -181,7 +181,9 @@ fcl1_rise_of_islam_yearly_pulse = {
                 }
             }
         }
-        # Conqueror AI sets ai_war_chance = -100 and relies on ai_start_best_war, so evaluate Caliphate Subjugation explicitly.
+        # Conqueror AI sets ai_war_chance = -100 and relies on ai_start_best_war.
+        # Keep Caliphate Subjugation low-weight (15% roll once war chest is full, behind Clan Invasion & Kingdom Holy War)
+        # so the Caliph primarily uses Clan Invasion and standard Conqueror CBs as before.
         if = {
             limit = { exists = title:h_islamic_caliphate.holder }
             title:h_islamic_caliphate.holder = {
@@ -191,14 +193,23 @@ fcl1_rise_of_islam_yearly_pulse = {
                         is_ai = yes
                         is_at_war = no
                         gold >= 0
+                        war_chest_gold >= war_chest_gold_maximum
                         has_trait = conqueror
                         NOT = { has_character_flag = conqueror_pacing_flag }
                     }
-                    ai_start_best_war = {
-                        cb = {
-                            fcl1_caliphate_vassalize_cb
-                        }
-                        is_valid = {
+                    random = {
+                        chance = 15
+                        ai_start_best_war = {
+                            cb = {
+                                clan_invasion_war
+                                major_religious_war
+                                fcl1_caliphate_vassalize_cb
+                            }
+                            is_valid = {
+                                scope:target_character = {
+                                    current_military_strength < root.current_military_strength
+                                }
+                            }
                         }
                     }
                 }
