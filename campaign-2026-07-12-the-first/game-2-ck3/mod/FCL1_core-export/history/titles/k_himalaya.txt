@@ -9,6 +9,7 @@ k_himalaya={
 	759.11.24 = { holder = irtock3_imperator242680_successor_6 }
 	811.11.24 = { holder = irtock3_imperator242680_successor_7 }
 	842.11.24 = { holder = irtock3_imperator242680_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 d_khasa={
 	890.1.1 = { liege = 0 }

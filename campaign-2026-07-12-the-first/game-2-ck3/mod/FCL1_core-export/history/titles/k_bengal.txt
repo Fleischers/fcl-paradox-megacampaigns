@@ -10,6 +10,7 @@ k_bengal={
 	785.8.17 = { holder = irtock3_imperator230497_successor_7 }
 	824.8.17 = { holder = irtock3_imperator230497_successor_8 }
 	868.8.17 = { holder = irtock3_imperator230497_successor_9 }
+	890.1.1 = { government = nomad_government }
 }
 d_gauda={
 	890.1.1 = { liege = 0 }

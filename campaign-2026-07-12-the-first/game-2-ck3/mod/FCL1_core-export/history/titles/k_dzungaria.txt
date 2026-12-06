@@ -2,6 +2,7 @@ k_dzungaria={
 	843.1.1 = { holder = 302970 government = feudal_government }
 	864.10.1 = { holder = 302972 }
 	875.1.1 = { holder = uyghur0086 }
+	890.1.1 = { government = nomad_government }
 }
 d_akaltay={
 	890.1.1 = { liege = 0 }
@@ -15,6 +16,7 @@ d_beshbalik={
 d_gurbantunggut={
 	866.10.1 = { holder = 302985 government = feudal_government liege = k_dzungaria }
 	879.1.23 = { holder = 302986 }
+	890.1.1 = { government = nomad_government }
 }
 d_kara_khoja={
 	866.6.1 = { holder = 302972 liege = k_dzungaria }
@@ -63,7 +65,7 @@ c_bugur={
 c_burgasutai={
 	850.1.1 = { government = feudal_government }
 	876.1.1 = { holder = uyghur0001 liege = k_dzungaria }
-	890.1.1 = { change_development_level = 0 }
+	890.1.1 = { government = nomad_government change_development_level = 0 }
 }
 c_burqin={
 	840.1.2 = { liege = e_kirghiz_khanate }
@@ -73,7 +75,7 @@ c_burqin={
 c_chamil={
 	850.1.1 = { government = feudal_government }
 	876.1.1 = { holder = uyghur0001 liege = k_dzungaria }
-	890.1.1 = { change_development_level = 0 }
+	890.1.1 = { government = nomad_government change_development_level = 0 }
 }
 c_hoboksar={
 	866.10.1 = { holder = 302985 liege = d_gurbantunggut }
