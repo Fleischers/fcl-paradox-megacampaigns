@@ -8,7 +8,7 @@
 	holding = none
 }
 917={
-	holding = castle_holding
+	holding = none
 }
 918={
 	holding = none
@@ -23,7 +23,7 @@
 	holding = city_holding
 }
 923={
-	holding = castle_holding
+	holding = none
 }
 924={
 	holding = city_holding
