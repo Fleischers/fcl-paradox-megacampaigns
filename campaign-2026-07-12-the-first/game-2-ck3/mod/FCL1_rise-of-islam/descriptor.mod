@@ -1,5 +1,5 @@
 name="FCL1 Rise of Islam"
-version="1.1.2"
+version="1.3.0"
 picture="thumbnail.png"
 tags={
 	"1.19 'Scribe'"

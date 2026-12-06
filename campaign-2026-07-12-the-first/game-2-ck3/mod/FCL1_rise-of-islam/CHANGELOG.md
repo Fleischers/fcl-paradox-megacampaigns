@@ -1,6 +1,6 @@
 # FCL1_rise-of-islam changes
 
-## v1.1.2
+## v1.3.0
 
 ### Added
 - Add repeatable player-only `Decolonize` decision (`fcl1_decolonize_decision`, costing `1,000` gold) that elevates every direct vassal outside your held de jure titles to a new titular title of the same tier as your primary title (preserving their Coat of Arms and map color, granting decolonized ruler `1,000` gold with a 10-year mutual truce, and awarding `25` Prestige per released county plus `+50` per Duke / `+100` per King / `+400` per Emperor).
