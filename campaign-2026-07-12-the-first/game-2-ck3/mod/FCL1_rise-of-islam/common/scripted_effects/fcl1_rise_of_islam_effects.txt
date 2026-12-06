@@ -388,6 +388,53 @@ fcl1_add_vassal_title_gold_effect = {
     }
 }
 
+# Flee to Germania: 1% of the surrendered/vassal title rates (Ashkenazi Escape keeps the full rates).
+fcl1_flee_surrendered_title_gold_effect = {
+    if = {
+        limit = { tier = tier_barony }
+        root = { add_gold = 0.5 }
+    }
+    else_if = {
+        limit = { tier = tier_county }
+        root = { add_gold = 2 }
+    }
+    else_if = {
+        limit = { tier = tier_duchy }
+        root = { add_gold = 6 }
+    }
+    else_if = {
+        limit = { tier = tier_kingdom }
+        root = { add_gold = 15 }
+    }
+    else_if = {
+        limit = { tier >= tier_empire }
+        root = { add_gold = 30 }
+    }
+}
+
+fcl1_flee_vassal_title_gold_effect = {
+    if = {
+        limit = { tier = tier_barony }
+        root = { add_gold = 0.1 }
+    }
+    else_if = {
+        limit = { tier = tier_county }
+        root = { add_gold = 0.4 }
+    }
+    else_if = {
+        limit = { tier = tier_duchy }
+        root = { add_gold = 1.2 }
+    }
+    else_if = {
+        limit = { tier = tier_kingdom }
+        root = { add_gold = 3 }
+    }
+    else_if = {
+        limit = { tier >= tier_empire }
+        root = { add_gold = 6 }
+    }
+}
+
 # Scope: destination duchy title. Converts tribal holdings in counties held by root to castles, keeping building level.
 fcl1_escape_tribal_to_castle_effect = {
     every_in_de_jure_hierarchy = {
@@ -635,10 +682,7 @@ fcl1_flee_to_germania_effect = {
             name = fcl1_flee_saved_legitimacy
             value = legitimacy
         }
-        if = {
-            limit = { exists = scope:fcl1_flee_target_county }
-            add_gold = 1000
-        }
+        add_gold = 1000
         if = {
             limit = { is_landed = yes }
             capital_county = { save_scope_as = fcl1_flee_origin_county }
@@ -651,12 +695,12 @@ fcl1_flee_to_germania_effect = {
             }
             every_vassal_or_below = {
                 every_held_title = {
-                    fcl1_add_vassal_title_gold_effect = yes
+                    fcl1_flee_vassal_title_gold_effect = yes
                 }
             }
-            # Pay out every directly held title (barony through empire) at the full rate.
+            # Pay out every directly held title (barony through empire) at 1% of the rate.
             every_held_title = {
-                fcl1_add_surrendered_title_gold_effect = yes
+                fcl1_flee_surrendered_title_gold_effect = yes
             }
             # Surrender each directly held county (its capital barony follows) to its own local ruler.
             # Titles inside the destination duchy are never surrendered.
