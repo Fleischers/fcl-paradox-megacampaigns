@@ -175,7 +175,7 @@
 	holding = none
 }
 8328={
-	holding = none
+	holding = city_holding
 }
 8329={
 	holding = none

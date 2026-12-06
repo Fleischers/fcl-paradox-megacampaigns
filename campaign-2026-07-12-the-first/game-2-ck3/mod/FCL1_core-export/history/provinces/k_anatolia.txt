@@ -264,7 +264,7 @@
 	holding = tribal_holding
 }
 5673={
-	holding = none
+	holding = church_holding
 }
 5674={
 	holding = none
@@ -273,7 +273,7 @@
 	holding = none
 }
 5676={
-	holding = none
+	holding = castle_holding
 }
 5677={
 	holding = none

@@ -5,11 +5,11 @@
 }
 1761={
 	culture = galician
-	holding = none
+	holding = city_holding
 }
 1762={
 	culture = galician
-	holding = none
+	holding = castle_holding
 }
 1763={
 	culture = galician

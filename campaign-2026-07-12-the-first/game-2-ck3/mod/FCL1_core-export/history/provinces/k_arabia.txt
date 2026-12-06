@@ -55,7 +55,7 @@
 6131={
 	culture = qahtanite
 	faith = celtic_pagan
-	holding = none
+	holding = castle_holding
 }
 6132={
 	holding = city_holding

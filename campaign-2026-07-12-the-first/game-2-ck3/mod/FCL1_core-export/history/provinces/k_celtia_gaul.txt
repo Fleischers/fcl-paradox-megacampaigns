@@ -299,7 +299,7 @@
 	holding = castle_holding
 }
 2355={
-	holding = none
+	holding = castle_holding
 }
 2356={
 	holding = none

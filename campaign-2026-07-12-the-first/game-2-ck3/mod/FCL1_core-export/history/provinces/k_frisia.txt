@@ -16,10 +16,10 @@
 	holding = none
 }
 2403={
-	holding = none
+	holding = castle_holding
 }
 2404={
-	holding = none
+	holding = castle_holding
 }
 2405={
 	culture = frisian
@@ -76,7 +76,7 @@
 	holding = tribal_holding
 }
 2419={
-	holding = none
+	holding = city_holding
 }
 2420={
 	holding = none
@@ -138,7 +138,7 @@
 	holding = none
 }
 2452={
-	holding = none
+	holding = castle_holding
 }
 2453={
 	holding = none

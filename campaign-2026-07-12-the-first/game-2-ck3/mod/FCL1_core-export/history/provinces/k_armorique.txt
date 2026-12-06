@@ -77,7 +77,7 @@
 	holding = none
 }
 2169={
-	holding = none
+	holding = castle_holding
 }
 2170={
 	culture = gallic

@@ -216,7 +216,7 @@
 }
 2735={
 	culture = franconian
-	holding = none
+	holding = city_holding
 }
 2736={
 	culture = franconian
@@ -242,7 +242,7 @@
 }
 2742={
 	culture = franconian
-	holding = none
+	holding = castle_holding
 }
 2743={
 	culture = franconian
@@ -294,7 +294,7 @@
 }
 2755={
 	culture = franconian
-	holding = none
+	holding = castle_holding
 }
 2756={
 	culture = franconian

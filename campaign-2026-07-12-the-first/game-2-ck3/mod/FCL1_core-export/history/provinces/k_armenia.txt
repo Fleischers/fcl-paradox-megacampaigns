@@ -113,7 +113,7 @@
 	holding = none
 }
 5728={
-	holding = none
+	holding = church_holding
 	304.1.1 = { special_building_slot = etchmiadzin_cathedral }
 }
 5729={

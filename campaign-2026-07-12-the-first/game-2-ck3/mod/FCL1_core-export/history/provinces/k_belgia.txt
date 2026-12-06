@@ -104,7 +104,7 @@
 }
 2111={
 	culture = frankish
-	holding = none
+	holding = castle_holding
 }
 2114={
 	culture = frankish

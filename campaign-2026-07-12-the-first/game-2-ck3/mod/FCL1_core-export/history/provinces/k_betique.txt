@@ -35,7 +35,7 @@
 	holding = none
 }
 1842={
-	holding = none
+	holding = castle_holding
 }
 1843={
 	culture = carthaginian
@@ -77,7 +77,7 @@
 	holding = none
 }
 1966={
-	holding = none
+	holding = castle_holding
 }
 1972={
 	culture = andalusian
@@ -111,7 +111,7 @@
 	holding = tribal_holding
 }
 1980={
-	holding = none
+	holding = church_holding
 }
 1981={
 	culture = non_indo_european_iberian
