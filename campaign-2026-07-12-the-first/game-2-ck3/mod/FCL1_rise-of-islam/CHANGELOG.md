@@ -6,6 +6,7 @@
 - Include Islamic Caliphate Hegemony (`h_islamic_caliphate`) heartland and active realm in the Rise of Islam Situation, applying Ash'ari ruler buffs and `-0.1` monthly prestige plus a `-20%` faith conversion cost bonus to non-Ash'ari participant rulers during active spread phases.
 - Add castle holding and Camelry (`camel_farms_01`) in `b_ad-dathina` (`c_subay`) and start `story_conqueror` for the starting Abbasid Caliph after lobby.
 - Add Caliph (`h_islamic_caliphate` holder) as a defender (`add_defender`) in ongoing external defensive wars and cancel active wars with the Caliphate inconclusively when submitting via `fcl1_submit_to_islamic_caliphate_decision` or AI Ash'ari submission.
+- Add `fcl1_caliphate_vassalize_cb` (Caliphate Subjugation) for the `h_islamic_caliphate` holder against bordering independent kingdom/empire-tier human players with high `ai_score`, usurping their highest-tier title(s) and vassalizing them on victory.
 
 ### Changed
 - Increase vassal opinion bonuses for Ash'ari rulers and switch starting Abbasid Caliph to `clan_government` (unlocking County/Duchy Conquest and Clan Invasion CBs).
