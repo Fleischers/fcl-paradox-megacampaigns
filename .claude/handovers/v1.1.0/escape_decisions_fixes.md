@@ -2,7 +2,7 @@
 
 ## Context
 In `campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_rise-of-islam`, two player relocation decisions allow escaping Caliphate expansion into Germania:
-1. **`fcl1_flee_to_germania_decision`** — available to human players through `1000.12.31` across 7 allowlisted kingdoms (`k_bohemia`, `k_germania_superior`, `k_belgia`, `k_frisia`, `k_saxony`, `k_denmark`, `k_central_germania`).
+1. **`fcl1_flee_to_germania_decision`** — visible to human players through `1000.12.31` and enabled (`is_valid`) once they either border an Islamic ruler (or their vassal) or have an Islamic liege (`fcl1_is_bordering_or_under_islamic_ruler_trigger`), relocating into one of 7 allowlisted kingdoms (`k_bohemia`, `k_germania_superior`, `k_belgia`, `k_frisia`, `k_saxony`, `k_denmark`, `k_central_germania`).
 2. **`fcl1_ashkenazi_escape_decision`** — available to the Rabbinic `k_israel` human player, transferring the old Israel realm to the Caliphate holder (or a newly spawned 20-year-old Abbasid) after relocating into Germania.
 
 Static script inspection and CK3 `1.19.0.6` `error.log` testing uncovered several bugs across:
@@ -10,6 +10,10 @@ Static script inspection and CK3 `1.19.0.6` `error.log` testing uncovered severa
 - `common/scripted_effects/fcl1_rise_of_islam_effects.txt`
 - `common/scripted_triggers/fcl1_rise_of_islam_triggers.txt`
 - `localization/english/fcl1_rise_of_islam_l_english.yml`
+
+> **Important Repo Invariants (Do Not Break):**
+> - **Preserve `fcl1_is_bordering_or_under_islamic_ruler_trigger`** (and its `custom_tooltip` `fcl1_flee_to_germania_islamic_border_or_liege_tt`) in `fcl1_flee_to_germania_decision`'s `is_valid`.
+> - **Preserve `clan_government` on the Caliph** in `fcl1_rise_of_islam_setup_effect` (`fcl1_rise_of_islam_effects.txt` lines 58–61); only the escaping player relocating to Germania should switch to `feudal_government`.
 
 ---
 
@@ -45,9 +49,10 @@ Static script inspection and CK3 `1.19.0.6` `error.log` testing uncovered severa
    - `fcl1_ashkenazi_escape_eligible_duchy_trigger` checks `any_in_de_jure_hierarchy = { tier = tier_county exists = holder }`, which passes even when all counties inside the duchy are held by vassal counts and the duke holds his personal county *outside* the duchy.
    - Then `fcl1_ashkenazi_escape_decision` only grants counties where `holder = scope:fcl1_escape_duke` — granting **0 counties** to the player, skipping `fcl1_escape_capital`, transferring all old Israel counties to `scope:caliph_recipient`, and causing an immediate game over!
    - **Fix:** Require in `fcl1_ashkenazi_escape_eligible_duchy_trigger` (using `save_temporary_scope_as = escape_duchy_check`) that `holder` personally holds at least one county in that duchy (`any_in_de_jure_hierarchy = { tier = tier_county holder = scope:escape_duchy_check.holder }`), OR if none is held by the duke, also grant an AI-held non-human/non-bloodline county inside the duchy so `root` is guaranteed `>= 1` county and a valid `scope:fcl1_escape_capital` before surrendering old titles.
-3. **Missing Feudal Government & Tribal-to-Castle Conversion:**
+3. **Missing Feudal Government, Tribal-to-Castle Conversion & Tooltip Contract Guard:**
    - Unlike `Flee to Germania`, `Ashkenazi Escape` never converts `tribal_holding` provinces in acquired counties to `castle_holding` (with building-level replacement) and never sets `change_government = feudal_government` + removes `tribal_authority_*` laws before applying `vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 0 }`.
-   - **Fix:** Apply the same tribal-to-castle province conversion, `change_government = feudal_government`, and tribal-authority cleanup used in `fcl1_flee_to_germania_effect`.
+   - Also, in **both** `fcl1_flee_to_germania_effect` and `fcl1_ashkenazi_escape_decision`, `vassal_contract_set_obligation_level` currently runs when hovering the decision tooltip while `is_independent_ruler = yes`, spamming `error.log`.
+   - **Fix:** Apply the same tribal-to-castle province conversion, `change_government = feudal_government`, and tribal-authority cleanup used in `fcl1_flee_to_germania_effect`, and guard `vassal_contract_set_obligation_level` behind `is_independent_ruler = no` and `government_has_flag = government_is_feudal` in both escape paths (matching `fcl1_submit_to_islamic_caliphate_decision`).
 4. **Missing Bloodline / Human-Dynasty / Germania-Liege Safeguards & Barony Dump:**
    - Add Bloodline (`fcl1_has_bloodline_trait_trigger`) and human / human-dynasty protections to `fcl1_ashkenazi_escape_fallback_county_eligible_trigger` (and check human-dynasty protection on the duke in `fcl1_ashkenazi_escape_eligible_duchy_trigger`, while still allowing human vassals inside the duchy if intended per README, or protecting their direct titles from seizure).
    - Require the target duchy/county to be under `title:e_germany.holder` or independent so foreign empires are not stripped of land.
@@ -56,12 +61,11 @@ Static script inspection and CK3 `1.19.0.6` `error.log` testing uncovered severa
 
 ---
 
-## 3. Decision Polish (`error.log` Cleanups) & Docs
-- Add `ai_check_interval = 0` to both player-only decisions (`fcl1_flee_to_germania_decision` and `fcl1_ashkenazi_escape_decision`).
-- Add a valid `picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }` (verify path against vanilla `game/gfx/interface/illustrations/decisions/`) to eliminate `Decision picture ... missing entries` in `error.log`.
-- Add `confirm_text = fcl1_ashkenazi_escape_decision_confirm` and localize `fcl1_ashkenazi_escape_decision_confirm` in `fcl1_rise_of_islam_l_english.yml`.
-- Fix stale wording in `FCL1_rise-of-islam/README.md` check #8 (which mistakenly says Ashkenazi Escape converts destination counties to Catholic instead of the player's culture and faith).
-- Maintain **UTF-8 with BOM**, standard ASCII spaces, and balanced braces `{}` across all modified `.txt` and `.yml` files, and update `FCL1_rise-of-islam/CHANGELOG.md`.
+## 3. Docs, Encoding & Changelog (`CLAUDE.md`)
+- Note: `picture`, `ai_check_interval = 0`, and `confirm_text` on both escape decisions were already added in an earlier `v1.1.0` commit — keep them intact.
+- Fix stale wording in `FCL1_rise-of-islam/README.md` check #8 (which mistakenly says `Ashkenazi Escape` converts destination counties to Catholic instead of the player's culture and faith, and update any stale `Flee to Germania` eligibility wording to mention the Islamic border/liege requirement).
+- **Critical UTF-8 BOM Warning:** File-editing tools strip the `EF BB BF` UTF-8 BOM header, and CK3's `localization_reader.cpp` **completely drops** `.yml` localization files without a UTF-8 BOM! After all edits, rewrite any BOM-less `.txt`/`.yml` gameplay files in `FCL1_rise-of-islam` using `New-Object System.Text.UTF8Encoding($true)` (`[IO.File]::WriteAllText($path, $text, $utf8Bom)`) and run the byte/NBSP/brace check in `.claude/skills/mod-changelog-and-versioning.md`.
+- Update `FCL1_rise-of-islam/CHANGELOG.md` under `## v1.1.0` (`### Changed` / `### Fixed`) following `CLAUDE.md`.
 
 ---
 
