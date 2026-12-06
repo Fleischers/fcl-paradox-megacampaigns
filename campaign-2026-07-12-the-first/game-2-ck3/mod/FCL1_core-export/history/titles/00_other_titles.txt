@@ -8377,6 +8377,7 @@ set_variable = { name = imperator_tag value = flag:AP3 }
 	756.3.23 = { holder = irtock3_imperator230331_successor_6 }
 	794.3.23 = { holder = irtock3_imperator230331_successor_7 }
 	831.3.23 = { holder = irtock3_imperator230331_successor_8 }
+	890.1.1 = { government = nomad_government }
 }
 k_IR_Turdetanian_Mosali={
 	398.1.1 = { holder = imperator222408 government = feudal_government }
