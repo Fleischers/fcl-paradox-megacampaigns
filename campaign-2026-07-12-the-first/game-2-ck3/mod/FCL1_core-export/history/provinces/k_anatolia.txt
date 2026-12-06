@@ -42,7 +42,7 @@
 	holding = tribal_holding
 }
 762={
-	holding = city_holding
+	holding = none
 }
 4895={
 	holding = none
@@ -134,7 +134,7 @@
 	holding = city_holding
 }
 5635={
-	holding = city_holding
+	holding = none
 }
 5636={
 	holding = none
@@ -154,7 +154,7 @@
 	holding = none
 }
 5641={
-	holding = city_holding
+	holding = none
 }
 5642={
 	culture = anatolian
@@ -165,10 +165,10 @@
 	holding = none
 }
 5644={
-	holding = city_holding
+	holding = none
 }
 5645={
-	holding = city_holding
+	holding = none
 }
 5646={
 	holding = none
@@ -227,10 +227,10 @@
 	holding = none
 }
 5662={
-	holding = city_holding
+	holding = none
 }
 5663={
-	holding = church_holding
+	holding = none
 }
 5664={
 	culture = luwian
@@ -253,7 +253,7 @@
 	holding = church_holding
 }
 5670={
-	holding = city_holding
+	holding = none
 }
 5671={
 	holding = none
@@ -264,10 +264,10 @@
 	holding = tribal_holding
 }
 5673={
-	holding = church_holding
+	holding = none
 }
 5674={
-	holding = city_holding
+	holding = none
 }
 5675={
 	holding = none
