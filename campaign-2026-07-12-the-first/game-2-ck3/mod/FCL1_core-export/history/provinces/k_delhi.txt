@@ -66,13 +66,13 @@
 	holding = none
 }
 3449={
-	holding = castle_holding
+	holding = city_holding
 }
 3450={
 	holding = none
 }
 3451={
-	holding = castle_holding
+	holding = church_holding
 }
 3452={
 	holding = none
@@ -81,7 +81,7 @@
 	holding = none
 }
 3454={
-	holding = castle_holding
+	holding = city_holding
 }
 3455={
 	holding = none
@@ -123,7 +123,7 @@
 	holding = city_holding
 }
 3468={
-	holding = castle_holding
+	holding = church_holding
 }
 3469={
 	holding = city_holding
