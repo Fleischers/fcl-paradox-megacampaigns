@@ -46,7 +46,7 @@
 	holding = city_holding
 }
 843={
-	holding = city_holding
+	holding = none
 }
 844={
 	holding = none
