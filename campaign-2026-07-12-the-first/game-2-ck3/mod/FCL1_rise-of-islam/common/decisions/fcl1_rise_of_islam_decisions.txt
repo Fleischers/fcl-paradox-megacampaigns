@@ -1,4 +1,4 @@
-fcl1_submit_to_islamic_caliphate_decision = {
+﻿fcl1_submit_to_islamic_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
     }
@@ -243,8 +243,10 @@ fcl1_ashkenazi_escape_decision = {
         exists = capital_county
         NOT = { this = title:e_germany.holder }
         NOT = { has_character_flag = fcl1_ashkenazi_escape_used }
-        OR = {
-            title:k_germania_superior = {
+        custom_tooltip = {
+            text = fcl1_ashkenazi_escape_destination_tt
+            OR = {
+                title:k_germania_superior = {
                 any_in_de_jure_hierarchy = {
                     fcl1_ashkenazi_escape_eligible_duchy_trigger = yes
                 }
@@ -275,6 +277,7 @@ fcl1_ashkenazi_escape_decision = {
                 }
             }
             fcl1_ashkenazi_escape_any_fallback_county_trigger = yes
+            }
         }
     }
     effect = {
