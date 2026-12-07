@@ -1,4 +1,4 @@
-fcl1_submit_to_islamic_caliphate_decision = {
+﻿fcl1_submit_to_islamic_caliphate_decision = {
     picture = {
         reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
     }
@@ -174,6 +174,7 @@ fcl1_decolonize_decision = {
     is_shown = {
         is_ai = no
         is_landed = yes
+        current_date <= 900.12.31
         primary_title.tier >= tier_duchy
         any_vassal = {
             fcl1_is_non_dejure_vassal_of_liege_trigger = { LIEGE = root }
@@ -182,6 +183,7 @@ fcl1_decolonize_decision = {
     is_valid = {
         is_ai = no
         is_at_war = no
+        current_date <= 900.12.31
         primary_title.tier >= tier_duchy
         custom_tooltip = {
             text = fcl1_decolonize_has_non_dejure_vassal_tt
