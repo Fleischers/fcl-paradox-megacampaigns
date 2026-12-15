@@ -2,14 +2,17 @@
 
 Розсадка. Країна - гравець.
 
+## звіт за 2026-12-12
+
+### Гравці 
+
 * **Numidia** —  @lugomortinsen4664 
 * **Albion** -- @Fleischer
 * Israel -- @Андрій+ kavavend
 * Macedonia -- @greenvlad
 * Tuscia @zuccini
 
-
-## звіт за 2026-12-12
+### Помічені події
 
 - Всі були вражені розповсюдженню Абасидів.
 - Israel та Albion були вимушені стати васалами Islamic Caliphate
