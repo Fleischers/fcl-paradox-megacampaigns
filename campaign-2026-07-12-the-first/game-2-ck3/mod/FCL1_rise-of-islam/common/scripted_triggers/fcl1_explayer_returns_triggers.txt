@@ -1,0 +1,186 @@
+﻿# Ex-Player Dynasty Return Invasion scripted triggers
+
+# Scope: character
+# True if this character is a human player or belongs to a dynasty with any living human player.
+fcl1_return_character_is_player_or_player_dynasty_trigger = {
+    OR = {
+        is_ai = no
+        AND = {
+            exists = dynasty
+            dynasty = {
+                any_dynasty_member = {
+                    is_alive = yes
+                    is_ai = no
+                }
+            }
+        }
+    }
+}
+
+# Scope: character (top liege of a county holder)
+fcl1_return_valid_defender_top_liege_trigger = {
+    is_alive = yes
+    NOT = { government_has_flag = government_is_mercenary }
+    NOT = { government_has_flag = government_is_holy_order }
+    NOT = { has_character_flag = fcl1_return_invader }
+    save_temporary_scope_as = fcl1_check_defender_top_liege
+    NOT = {
+        any_character_war = {
+            using_cb = fcl1_explayer_return_duchy_cb
+            OR = {
+                primary_defender = scope:fcl1_check_defender_top_liege
+                is_defender = scope:fcl1_check_defender_top_liege
+            }
+        }
+    }
+}
+
+# Scope: duchy title
+# Base validity: never steals any county or duchy held by a human player or a living human player's dynasty.
+# (AI non-player-dynasty vassals beneath a player top liege are permitted in fallback passes 4-5.)
+fcl1_return_duchy_base_valid_trigger = {
+    tier = tier_duchy
+    NOT = { has_variable = fcl1_return_active_war_target }
+    trigger_if = {
+        limit = { exists = holder }
+        holder = {
+            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+        }
+    }
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+        holder = {
+            is_alive = yes
+            top_liege = {
+                fcl1_return_valid_defender_top_liege_trigger = yes
+            }
+        }
+    }
+    NOT = {
+        any_in_de_jure_hierarchy = {
+            tier = tier_county
+            exists = holder
+            holder = {
+                fcl1_return_character_is_player_or_player_dynasty_trigger = yes
+            }
+        }
+    }
+}
+
+# Scope: duchy title
+# Preferred realm filter (passes 1-3): pure AI realm whose top liege does NOT hold h_islamic_caliphate.
+fcl1_return_duchy_non_caliphate_ai_realm_trigger = {
+    fcl1_return_duchy_base_valid_trigger = yes
+    NOT = {
+        any_in_de_jure_hierarchy = {
+            tier = tier_county
+            exists = holder
+            holder.top_liege = {
+                OR = {
+                    is_ai = no
+                    has_title = title:h_islamic_caliphate
+                }
+            }
+        }
+    }
+}
+
+# Scope: duchy title — Turdetania cultural preference
+fcl1_return_duchy_has_iberian_culture_trigger = {
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+        OR = {
+            culture = culture:non_indo_european_iberian
+            culture = { has_cultural_pillar = heritage_iberian }
+        }
+    }
+}
+
+# Scope: duchy title — Getia cultural preference
+fcl1_return_duchy_has_getian_culture_trigger = {
+    any_in_de_jure_hierarchy = {
+        tier = tier_county
+        exists = holder
+        OR = {
+            culture = culture:getian
+            culture = culture:daco_getian
+            culture = culture:zalmoxiani
+        }
+    }
+}
+
+# Scope: duchy title — Icenia East England priority sub-region
+fcl1_return_duchy_is_east_england_trigger = {
+    OR = {
+        this = title:d_norfolk
+        this = title:d_bedford
+        this = title:d_canterbury
+        this = title:d_york
+        this = title:d_northumberland
+    }
+}
+
+# Scope: duchy title — Kavaland primary homeland (Palestine + Rabbinism holy site duchies)
+fcl1_return_duchy_is_kavaland_primary_trigger = {
+    save_temporary_scope_as = fcl1_rabbinism_duchy_check
+    OR = {
+        kingdom = title:k_palestinia
+        this = title:d_palestine
+        this = title:d_urdunn
+        this = title:d_oultrejourdain
+        this = title:d_lesser_poland
+        this = title:d_yedisan
+        this = title:d_mora
+        faith:rabbinism = {
+            any_holy_site = {
+                exists = county
+                exists = county.duchy
+                county.duchy = scope:fcl1_rabbinism_duchy_check
+            }
+        }
+    }
+}
+
+# Scope: character — eligible existing living unlanded adult claimant
+fcl1_return_eligible_claimant_trigger = {
+    is_alive = yes
+    is_landed = no
+    is_ruler = no
+    is_ai = yes
+    is_adult = yes
+    is_imprisoned = no
+    is_incapable = no
+    is_clergy = no
+    NOT = { has_trait = devoted }
+    NOT = { has_trait = eunuch_1 }
+    NOT = { house ?= house:house_vaisali_kasake }
+}
+
+# Scope: dynasty — true if any valid member is currently landed OR played by a human
+# Always ignores house:house_vaisali_kasake (for Roxolania / dynn_irtock3_2596).
+fcl1_return_dynasty_is_landed_or_played_trigger = {
+    any_dynasty_member = {
+        is_alive = yes
+        NOT = { house ?= house:house_vaisali_kasake }
+        OR = {
+            is_landed = yes
+            is_ai = no
+        }
+    }
+}
+
+# Scope: dynasty — true if any valid member is already fighting an active return war
+fcl1_return_dynasty_has_active_return_war_trigger = {
+    any_dynasty_member = {
+        is_alive = yes
+        NOT = { house ?= house:house_vaisali_kasake }
+        OR = {
+            has_character_flag = fcl1_return_invader
+            any_character_war = {
+                using_cb = fcl1_explayer_return_duchy_cb
+            }
+        }
+    }
+}

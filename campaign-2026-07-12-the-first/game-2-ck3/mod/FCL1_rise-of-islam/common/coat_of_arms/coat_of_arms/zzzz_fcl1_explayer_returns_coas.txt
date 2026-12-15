@@ -1,0 +1,11 @@
+﻿k_fcl1_return_turdetania = e_spain
+k_fcl1_return_getia = k_IR_Dacia
+k_fcl1_return_roxolania = e_IR_Scythia
+k_fcl1_return_cromenia = e_armenia
+k_fcl1_return_icenia = k_IR_Albion
+k_fcl1_return_scandia = e_germany
+k_fcl1_return_etruria = e_IR_Tuscia
+k_fcl1_return_macedonia = k_IR_Macedon
+k_fcl1_return_kavaland = k_israel
+k_fcl1_return_numidia = k_IR_Numidia
+k_fcl1_return_remia = k_IR_Belgia

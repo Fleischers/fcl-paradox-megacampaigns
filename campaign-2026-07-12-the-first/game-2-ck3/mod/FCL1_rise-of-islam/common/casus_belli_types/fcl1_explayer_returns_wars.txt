@@ -1,0 +1,311 @@
+﻿fcl1_explayer_return_duchy_cb = {
+    icon = invasion
+    group = event
+    combine_into_one = yes
+    should_show_war_goal_subview = yes
+    mutually_exclusive_titles = { always = yes }
+    target_titles = all
+    target_title_tier = duchy
+    target_de_jure_regions_above = yes
+    ignore_effect = change_title_holder
+
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+
+    allowed_for_character = {
+        has_character_flag = fcl1_return_invader
+    }
+    allowed_against_character = {
+        always = yes
+    }
+    valid_to_start = {
+        has_character_flag = fcl1_return_invader
+    }
+    should_invalidate = {
+        OR = {
+            scope:defender.top_liege = scope:attacker.top_liege
+            NOT = {
+                any_in_list = {
+                    list = target_titles
+                    any_in_de_jure_hierarchy = {
+                        tier = tier_county
+                        exists = holder
+                        holder = {
+                            target_is_same_character_or_above = scope:defender
+                            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    on_invalidated_desc = msg_invasion_war_invalidated_message
+    cost = {}
+    war_name = "FCL1_EXPLAYER_RETURN_DUCHY_WAR_NAME"
+    cb_name = "FCL1_EXPLAYER_RETURN_DUCHY_CB_NAME"
+
+    on_declaration = {
+        on_declared_war = yes
+        scope:attacker = {
+            if = {
+                limit = {
+                    has_variable = fcl1_return_army_levies
+                    has_variable = fcl1_return_spawn_province
+                }
+                spawn_army = {
+                    levies = var:fcl1_return_army_levies
+                    men_at_arms = { type = light_footmen stacks = 3 }
+                    men_at_arms = { type = bowmen stacks = 3 }
+                    men_at_arms = { type = light_horsemen stacks = 2 }
+                    men_at_arms = { type = pikemen_unit stacks = 2 }
+                    location = var:fcl1_return_spawn_province
+                    war = scope:war
+                    inheritable = no
+                    name = fcl1_return_invasion_army
+                }
+            }
+        }
+    }
+
+    on_victory_desc = {
+        desc = fcl1_explayer_return_duchy_cb_victory_desc
+    }
+    on_defeat_desc = {
+        desc = fcl1_explayer_return_duchy_cb_defeat_desc
+    }
+    on_white_peace_desc = {
+        desc = fcl1_explayer_return_duchy_cb_white_peace_desc
+    }
+
+    on_victory = {
+        every_in_list = {
+            list = target_titles
+            remove_variable = fcl1_return_active_war_target
+        }
+
+        # Resolve titular kingdom before title transfers (in case set_destroy_on_gain_same_tier auto-destroys host title)
+        scope:attacker = {
+            if = {
+                limit = {
+                    has_variable = fcl1_return_titular_kingdom
+                    exists = var:fcl1_return_titular_kingdom
+                }
+                var:fcl1_return_titular_kingdom = {
+                    save_scope_as = fcl1_victory_titular_kingdom
+                }
+            }
+            else = {
+                every_held_title = {
+                    limit = {
+                        has_variable = fcl1_return_titular_kingdom
+                        exists = var:fcl1_return_titular_kingdom
+                    }
+                    var:fcl1_return_titular_kingdom = {
+                        save_scope_as = fcl1_victory_titular_kingdom
+                    }
+                }
+            }
+            if = {
+                limit = { NOT = { exists = scope:fcl1_victory_titular_kingdom } }
+                if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_2658 }
+                    title:k_fcl1_return_turdetania = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_83888118 }
+                    title:k_fcl1_return_getia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_2596 }
+                    title:k_fcl1_return_roxolania = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_16778938 }
+                    title:k_fcl1_return_cromenia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_1284 }
+                    title:k_fcl1_return_icenia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_2202 }
+                    title:k_fcl1_return_scandia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_16778358 }
+                    title:k_fcl1_return_etruria = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_16777221 }
+                    title:k_fcl1_return_macedonia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_16777252 }
+                    title:k_fcl1_return_kavaland = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_1592 }
+                    title:k_fcl1_return_numidia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+                else_if = {
+                    limit = { dynasty ?= dynasty:dynn_irtock3_1885 }
+                    title:k_fcl1_return_remia = { save_scope_as = fcl1_victory_titular_kingdom }
+                }
+            }
+        }
+
+        create_title_and_vassal_change = {
+            type = conquest
+            save_scope_as = fcl1_return_victory_change
+            add_claim_on_loss = yes
+        }
+
+        every_in_list = {
+            list = target_titles
+            save_scope_as = fcl1_conquered_duchy
+            every_in_de_jure_hierarchy = {
+                limit = {
+                    tier = tier_county
+                    exists = holder
+                    holder = {
+                        target_is_same_character_or_above = scope:defender
+                        fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                    }
+                }
+                change_title_holder = {
+                    holder = scope:attacker
+                    change = scope:fcl1_return_victory_change
+                    take_baronies = yes
+                }
+            }
+            if = {
+                limit = {
+                    OR = {
+                        NOT = { exists = holder }
+                        holder = {
+                            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                        }
+                    }
+                }
+                change_title_holder = {
+                    holder = scope:attacker
+                    change = scope:fcl1_return_victory_change
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                exists = scope:fcl1_victory_titular_kingdom
+                scope:fcl1_victory_titular_kingdom = {
+                    OR = {
+                        NOT = { exists = holder }
+                        holder = {
+                            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                        }
+                    }
+                }
+            }
+            scope:fcl1_victory_titular_kingdom = {
+                change_title_holder = {
+                    holder = scope:attacker
+                    change = scope:fcl1_return_victory_change
+                }
+            }
+        }
+
+        resolve_title_and_vassal_change = scope:fcl1_return_victory_change
+
+        scope:attacker = {
+            fcl1_ensure_return_feudal_realm_effect = yes
+
+            if = {
+                limit = {
+                    exists = scope:fcl1_victory_titular_kingdom
+                    has_title = scope:fcl1_victory_titular_kingdom
+                }
+                set_primary_title_to = scope:fcl1_victory_titular_kingdom
+            }
+
+            if = {
+                limit = {
+                    exists = scope:fcl1_conquered_duchy
+                    exists = scope:fcl1_conquered_duchy.title_capital_county
+                    scope:fcl1_conquered_duchy.title_capital_county = {
+                        holder = scope:attacker
+                    }
+                }
+                scope:fcl1_conquered_duchy.title_capital_county = {
+                    save_scope_as = fcl1_new_return_capital
+                }
+            }
+            else = {
+                random_held_title = {
+                    limit = { tier = tier_county }
+                    save_scope_as = fcl1_new_return_capital
+                }
+            }
+
+            if = {
+                limit = { exists = scope:fcl1_new_return_capital }
+                set_realm_capital = scope:fcl1_new_return_capital
+            }
+
+            fcl1_cleanup_explayer_return_attacker_effect = yes
+
+            if = {
+                limit = { exists = capital_province }
+                spawn_army = {
+                    levies = fcl1_return_garrison_levy_size
+                    men_at_arms = { type = pikemen_unit stacks = 2 }
+                    men_at_arms = { type = bowmen stacks = 2 }
+                    location = capital_province
+                    inheritable = no
+                    name = fcl1_return_garrison_army
+                }
+            }
+
+            add_gold = 250
+        }
+
+        add_truce_attacker_victory_effect = yes
+    }
+
+    on_white_peace = {
+        every_in_list = {
+            list = target_titles
+            remove_variable = fcl1_return_active_war_target
+        }
+        add_truce_white_peace_effect = yes
+        scope:attacker = {
+            fcl1_set_explayer_return_cooldown_for_attacker_effect = yes
+            fcl1_cleanup_explayer_return_attacker_effect = yes
+        }
+    }
+
+    on_defeat = {
+        every_in_list = {
+            list = target_titles
+            remove_variable = fcl1_return_active_war_target
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            fcl1_set_explayer_return_cooldown_for_attacker_effect = yes
+            fcl1_cleanup_explayer_return_attacker_effect = yes
+        }
+    }
+
+    on_invalidated = {
+        every_in_list = {
+            list = target_titles
+            remove_variable = fcl1_return_active_war_target
+        }
+        scope:attacker = {
+            fcl1_set_explayer_return_cooldown_for_attacker_effect = yes
+            fcl1_cleanup_explayer_return_attacker_effect = yes
+        }
+    }
+}

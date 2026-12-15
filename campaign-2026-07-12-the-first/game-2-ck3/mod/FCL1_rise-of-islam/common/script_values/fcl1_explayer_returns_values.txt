@@ -1,0 +1,25 @@
+﻿# Ex-Player Dynasty Return Invasion script values
+
+fcl1_return_unlanded_years_threshold = 2
+fcl1_return_cooldown_days = 5475
+fcl1_return_garrison_levy_size = 2500
+
+# Scope: defending top liege character
+# Scales invasion levy size to 135% of defender's current military strength, clamped to [4000, 35000].
+fcl1_return_invasion_levy_size = {
+    value = current_military_strength
+    multiply = 1.35
+    min = 4000
+    max = 35000
+    round = yes
+}
+
+# Scope: candidate character
+# Base candidate score (bloodline bonuses +100 / +50 are added per dynasty in ordered_in_list).
+fcl1_return_candidate_base_score = {
+    value = martial
+    if = {
+        limit = { age <= 45 }
+        add = 40
+    }
+}

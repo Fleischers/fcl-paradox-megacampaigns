@@ -1,0 +1,142 @@
+﻿k_fcl1_return_turdetania = {
+    color = { 216 184 15 }
+    capital = c_cordoba
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_getia = {
+    color = { 58 78 109 }
+    capital = c_giurgiu
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_roxolania = {
+    color = { 64 224 208 }
+    capital = c_cherkassy
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_cromenia = {
+    color = { 172 30 27 }
+    capital = c_hayk
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_icenia = {
+    color = { 197 200 229 }
+    capital = c_norfolk
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_scandia = {
+    color = { 84 118 116 }
+    capital = c_upland
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_etruria = {
+    color = { 22 33 120 }
+    capital = c_firenze
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_macedonia = {
+    color = { 0 25 186 }
+    capital = c_thessalonika
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_kavaland = {
+    color = { 35 139 150 }
+    capital = c_jerusalem
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_numidia = {
+    color = { 245 178 104 }
+    capital = c_marrakesh
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
+
+k_fcl1_return_remia = {
+    color = { 95 147 10 }
+    capital = c_brugge
+    landless = no
+    definite_form = no
+    ruler_uses_title_name = no
+    can_be_named_after_dynasty = no
+    can_use_nomadic_naming = no
+    can_create = {
+        always = no
+    }
+}
