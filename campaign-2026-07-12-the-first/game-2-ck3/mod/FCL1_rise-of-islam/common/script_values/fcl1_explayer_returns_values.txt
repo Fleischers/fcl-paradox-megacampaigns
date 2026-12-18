@@ -2,15 +2,51 @@
 
 fcl1_return_unlanded_years_threshold = 2
 fcl1_return_cooldown_days = 5475
-fcl1_return_garrison_levy_size = 2500
+fcl1_return_garrison_levy_size = 6000
 
 # Scope: defending top liege character
-# Scales invasion levy size to 135% of defender's current military strength, clamped to [4000, 35000].
+# Scales total invasion levy size to 200% of defender + living allies' peak military strength
+# (plus mercenary headroom for wealthy defenders), clamped to [10000, 120000].
 fcl1_return_invasion_levy_size = {
-    value = current_military_strength
-    multiply = 1.35
-    min = 4000
-    max = 35000
+    value = max_military_strength
+    if = {
+        limit = { current_military_strength > max_military_strength }
+        value = current_military_strength
+    }
+    every_ally = {
+        limit = { is_alive = yes }
+        if = {
+            limit = { current_military_strength > max_military_strength }
+            add = current_military_strength
+        }
+        else = {
+            add = max_military_strength
+        }
+    }
+    if = {
+        limit = { gold >= 500 }
+        add = 2500
+    }
+    if = {
+        limit = { gold >= 1500 }
+        add = 4000
+    }
+    if = {
+        limit = { gold >= 4000 }
+        add = 6000
+    }
+    multiply = 2.0
+    min = 10000
+    max = 120000
+    round = yes
+}
+
+# Half of total invasion levy size (spawned in each of the 2 supply-free invasion armies).
+fcl1_return_invasion_stack_levy_size = {
+    value = fcl1_return_invasion_levy_size
+    multiply = 0.5
+    min = 5000
+    max = 60000
     round = yes
 }
 

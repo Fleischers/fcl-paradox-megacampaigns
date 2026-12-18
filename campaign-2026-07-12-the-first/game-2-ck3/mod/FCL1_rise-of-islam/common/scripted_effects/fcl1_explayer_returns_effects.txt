@@ -722,8 +722,8 @@ fcl1_execute_explayer_return_for_nation_effect = {
                         dynasty_house = scope:fcl1_return_house
                         culture = culture:$CULTURE$
                         faith = scope:fcl1_return_faith
-                        martial = 14
-                        prowess = 12
+                        martial = 18
+                        prowess = 16
                         trait = education_martial_3
                         trait = brave
                         trait = ambitious
@@ -739,8 +739,8 @@ fcl1_execute_explayer_return_for_nation_effect = {
                         dynasty = dynasty:$DYNASTY$
                         culture = culture:$CULTURE$
                         faith = scope:fcl1_return_faith
-                        martial = 14
-                        prowess = 12
+                        martial = 18
+                        prowess = 16
                         trait = education_martial_3
                         trait = brave
                         trait = ambitious
@@ -797,8 +797,8 @@ fcl1_execute_explayer_return_for_nation_effect = {
                         marry = scope:fcl1_return_spouse
                     }
                 }
-                add_gold = 500
-                add_prestige = 500
+                add_gold = 1500
+                add_prestige = 1000
             }
 
             # 5. Create temporary landless dynamic duchy host title styled after the nation's titular kingdom
@@ -856,11 +856,37 @@ fcl1_execute_explayer_return_for_nation_effect = {
                 set_variable = { name = fcl1_return_nation_key value = flag:$KEY$ }
             }
 
-            # 6. Store invasion state and launch custom duchy war
+            # 6. Spawn 2 skilled commanders/knights in the host court, store invasion state, and launch custom duchy war
+            create_character = {
+                employer = scope:fcl1_return_claimant
+                location = scope:fcl1_return_target_capital.title_province
+                age = 28
+                gender_female_chance = 0
+                dynasty = generate
+                culture = culture:$CULTURE$
+                faith = scope:fcl1_return_faith
+                martial = 16
+                prowess = 16
+                trait = education_martial_3
+                trait = brave
+            }
+            create_character = {
+                employer = scope:fcl1_return_claimant
+                location = scope:fcl1_return_target_capital.title_province
+                age = 31
+                gender_female_chance = 0
+                dynasty = generate
+                culture = culture:$CULTURE$
+                faith = scope:fcl1_return_faith
+                martial = 16
+                prowess = 15
+                trait = education_martial_3
+                trait = diligent
+            }
             scope:fcl1_return_defender = {
                 save_scope_value_as = {
                     name = fcl1_return_levies_val
-                    value = fcl1_return_invasion_levy_size
+                    value = fcl1_return_invasion_stack_levy_size
                 }
             }
             scope:fcl1_return_claimant = {
