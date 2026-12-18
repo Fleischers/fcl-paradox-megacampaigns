@@ -9,10 +9,10 @@ description: Plan, implement, update, and verify FCL1 dynasty bloodline traits f
 
 - Give each player nation's ruling dynasty a primary and secondary, non-genetic fame trait.
 - On a new CK3 game, give both traits to every living member of that dynasty.
-- Traits inherited by later children use a 70% chance when only one parent has the trait and 100% when both parents have it.
+- Traits inherited by later children use an 80% chance when only one parent has the trait and 100% when both parents have it.
 - Each primary bloodline grants its nation-specific +1 skill, +0.1 monthly Prestige, and +1 direct-vassal Opinion.
-- Secondary bloodlines have a 50% inheritance chance (90% when both parents have the trait) and grant nation-specific character modifiers.
-- `Blood of the Winner` is a separate Tuscia-only fame trait. It grants +0.1 monthly Prestige, has 60% inheritance (100% when both parents have it), and has no Tuscia-specific name or description.
+- Secondary bloodlines have a 60% inheritance chance (90% when both parents have the trait) and grant nation-specific character modifiers.
+- `Blood of the Winner` is a separate Tuscia-only fame trait. It grants +0.1 monthly Prestige, has 70% inheritance (100% when both parents have it), and has no Tuscia-specific name or description.
 - Trait icons should represent the original country identity, so they remain recognizable if a character changes titles or tags. Each nation's stylized flag uses a 12-pixel transparent perimeter rather than a visible frame; `Blood of the Winner` uses an original abstract crown.
 
 ## Primary traits and current title mapping
