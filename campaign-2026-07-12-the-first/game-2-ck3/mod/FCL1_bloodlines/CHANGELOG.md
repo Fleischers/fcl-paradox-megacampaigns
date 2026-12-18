@@ -1,6 +1,6 @@
 # FCL1_bloodlines changes
 
-## v1.1.1
+## v1.2.0
 
 ### Changed
 - Lower primary bloodline single-parent inheritance chance (`inherit_chance`) from `90%` to `80%` across all 11 regional primary bloodline traits and `blood_of_muhammad` (two-parent inheritance remains `100%`, `blood_of_the_winner` remains `70%`, and `*_secondary` traits remain `60%`).
