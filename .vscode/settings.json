@@ -1,0 +1,14 @@
+{
+  "[yaml]": {
+    "files.encoding": "utf8bom"
+  },
+  "[plaintext]": {
+    "files.encoding": "utf8bom"
+  },
+  "[ck3]": {
+    "files.encoding": "utf8bom"
+  },
+  "[paradox]": {
+    "files.encoding": "utf8bom"
+  }
+}

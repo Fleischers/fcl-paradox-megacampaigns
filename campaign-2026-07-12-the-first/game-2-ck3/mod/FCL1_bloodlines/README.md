@@ -5,7 +5,7 @@ Enable both mods, with FCL1 Bloodlines after the export mod.
 
 The mod contains primary and secondary bloodline traits, English localization,
 flag and crown icons, and a new-game hook that grants traits to living members
-of the mapped ruling dynasties. Primary traits have a 90% inheritance chance
+of the mapped ruling dynasties. Primary traits have an 80% inheritance chance
 (70% for Blood of the Winner); secondary traits have a 60% chance (90% when
 both parents have the trait). Blood of Muhammad grants +1 Learning. Its secondary
 trait provides the Caliphate holder +1000% Development Growth in directly held

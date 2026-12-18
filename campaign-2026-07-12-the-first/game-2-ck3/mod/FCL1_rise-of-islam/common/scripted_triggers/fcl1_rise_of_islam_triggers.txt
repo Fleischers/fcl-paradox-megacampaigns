@@ -1,4 +1,4 @@
-fcl1_islamic_wave_target_trigger = {
+﻿fcl1_islamic_wave_target_trigger = {
     tier = tier_county
     exists = holder
     NOT = {

@@ -215,5 +215,6 @@ fcl1_rise_of_islam_yearly_pulse = {
                 }
             }
         }
+        fcl1_process_explayer_returns_effect = yes
     }
 }

@@ -1,5 +1,15 @@
 # FCL1_rise-of-islam changes
 
+## v2.0.0
+
+### Added
+- Add **Ex-Player Dynasty Return Invasions** for all 11 Imperator-era bloodline dynasties (`Turdetania`, `Getia`, `Roxolania`, `Cromenia`, `Icenia`, `Scandia`, `Etruria`, `Macedonia`, `Kavaland`, `Numidia`, and `Remia`): whenever an unplayed dynasty has zero landed living members for 2 consecutive yearly pulses (ignoring `house_vaisali_kasake` in India for Roxolania), a bloodline claimant (or revived 22-year-old scion with a fertile spouse) rallies a temporary landless host and launches `fcl1_explayer_return_duchy_cb` for a single duchy in its ancestral homeland or neighboring backup kingdoms, notifying all players via `fcl1_explayer_return.0001`.
+- Add 11 uncreatable permanent titular kingdoms (`k_fcl1_return_turdetania` through `k_fcl1_return_remia`) using each nation's original Imperator RGB map color and Coat of Arms (`common/landed_titles/fcl1_explayer_returns_titles.txt`, `common/coat_of_arms/coat_of_arms/zzzz_fcl1_explayer_returns_coas.txt`), granted on invasion victory alongside feudalization, a supply-free standing garrison (`6,000` levies plus armored footmen, pikemen, bowmen, and trebuchets), and `500` gold; invasion hosts spawn as two supply-free armies (`2.0x` combined defender + ally strength plus mercenary headroom, `10,000`–`120,000` total levies, heavy Men-at-Arms, trebuchets, `1,500` gold, and 2 commanders), and failed or invalidated return wars apply a 15-year per-dynasty cooldown.
+- Protect all counties and duchies held by human players or living human-player dynasties from return targeting and title transfers, exclude `d_latium` for Etruria, keep Kavaland strictly `rabbinism` (targeting Palestine and Rabbinism holy-site duchies first), and prefer pure AI non-Caliphate realms and ancestral county cultures before fallback targets.
+
+### Fixed
+- Restore missing UTF-8 BOM (`EF BB BF`) on `common/scripted_triggers/fcl1_rise_of_islam_triggers.txt` to eliminate CK3 lexer BOM warnings.
+
 ## v1.3.0
 
 ### Added

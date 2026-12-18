@@ -1,0 +1,1337 @@
+﻿# Ex-Player Dynasty Return Invasion scripted effects
+
+# Clears temporary lists and saved scopes between per-dynasty evaluations in the same yearly pulse.
+fcl1_clear_explayer_return_temp_state_effect = {
+    every_in_list = {
+        list = fcl1_return_pass_duchies
+        remove_from_list = fcl1_return_pass_duchies
+    }
+    every_in_list = {
+        list = fcl1_return_candidates
+        remove_from_list = fcl1_return_candidates
+    }
+    every_in_list = {
+        list = fcl1_return_houses
+        remove_from_list = fcl1_return_houses
+    }
+    clear_saved_scope = fcl1_return_target_duchy
+    clear_saved_scope = fcl1_return_defender
+    clear_saved_scope = fcl1_return_target_capital
+    clear_saved_scope = fcl1_return_faith
+    clear_saved_scope = fcl1_return_claimant
+    clear_saved_scope = fcl1_return_house
+    clear_saved_scope = fcl1_return_spouse
+    clear_saved_scope = fcl1_return_titular_kingdom
+    clear_saved_scope = fcl1_return_levies_val
+    clear_saved_scope = new_title
+}
+
+# Picks one random duchy from the current pass's list if no target duchy has been chosen yet, then clears the pass list.
+fcl1_pick_from_pass_duchies_effect = {
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        random_in_list = {
+            list = fcl1_return_pass_duchies
+            save_scope_as = fcl1_return_target_duchy
+        }
+    }
+    every_in_list = {
+        list = fcl1_return_pass_duchies
+        remove_from_list = fcl1_return_pass_duchies
+    }
+}
+
+# Helper: collect duchies in $KINGDOM$ matching $TRIGGER$
+fcl1_collect_kingdom_duchies_with_trigger_effect = {
+    title:$KINGDOM$ = {
+        every_in_de_jure_hierarchy = {
+            limit = {
+                tier = tier_duchy
+                $TRIGGER$ = yes
+            }
+            add_to_list = fcl1_return_pass_duchies
+        }
+    }
+}
+
+# Helper: collect duchies in $KINGDOM$ matching $TRIGGER$ while excluding title:d_latium (for Etruria)
+fcl1_collect_kingdom_duchies_no_latium_effect = {
+    title:$KINGDOM$ = {
+        every_in_de_jure_hierarchy = {
+            limit = {
+                tier = tier_duchy
+                NOT = { this = title:d_latium }
+                $TRIGGER$ = yes
+            }
+            add_to_list = fcl1_return_pass_duchies
+        }
+    }
+}
+
+# Helper: collect Kavaland primary homeland duchies (k_palestinia + Rabbinism holy site duchies + explicit duchies)
+fcl1_collect_kavaland_primary_duchies_effect = {
+    title:k_palestinia = {
+        every_in_de_jure_hierarchy = {
+            limit = {
+                tier = tier_duchy
+                $TRIGGER$ = yes
+            }
+            add_to_list = fcl1_return_pass_duchies
+        }
+    }
+    if = {
+        limit = { title:d_palestine = { $TRIGGER$ = yes } }
+        title:d_palestine = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_urdunn = { $TRIGGER$ = yes } }
+        title:d_urdunn = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_oultrejourdain = { $TRIGGER$ = yes } }
+        title:d_oultrejourdain = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_lesser_poland = { $TRIGGER$ = yes } }
+        title:d_lesser_poland = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_yedisan = { $TRIGGER$ = yes } }
+        title:d_yedisan = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_mora = { $TRIGGER$ = yes } }
+        title:d_mora = { add_to_list = fcl1_return_pass_duchies }
+    }
+    faith:rabbinism = {
+        every_holy_site = {
+            if = {
+                limit = {
+                    exists = county
+                    exists = county.duchy
+                    county.duchy = { $TRIGGER$ = yes }
+                }
+                county.duchy = { add_to_list = fcl1_return_pass_duchies }
+            }
+        }
+    }
+}
+
+# ==============================================================================
+# Tiered 5-Pass Target Duchy Selectors for All 11 Nations
+# ==============================================================================
+
+# 1. Turdetania (dynn_irtock3_2658)
+fcl1_select_return_target_turdetania_effect = {
+    # Pass 1: k_betique with Iberian-heritage county, pure AI non-Caliphate realm
+    title:k_betique = {
+        every_in_de_jure_hierarchy = {
+            limit = {
+                fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes
+                fcl1_return_duchy_has_iberian_culture_trigger = yes
+            }
+            add_to_list = fcl1_return_pass_duchies
+        }
+    }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 2: k_betique, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_betique TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_contestania TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_lusitania TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_tarragonaise TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_betique, any base-valid duchy (preferring Iberian culture first)
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        title:k_betique = {
+            every_in_de_jure_hierarchy = {
+                limit = {
+                    fcl1_return_duchy_base_valid_trigger = yes
+                    fcl1_return_duchy_has_iberian_culture_trigger = yes
+                }
+                add_to_list = fcl1_return_pass_duchies
+            }
+        }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_betique TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_contestania TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_lusitania TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_tarragonaise TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 2. Getia (dynn_irtock3_83888118)
+fcl1_select_return_target_getia_effect = {
+    # Pass 1: k_dacia with Getian/Daco-Getian/Zalmoxiani county, pure AI non-Caliphate realm
+    title:k_dacia = {
+        every_in_de_jure_hierarchy = {
+            limit = {
+                fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes
+                fcl1_return_duchy_has_getian_culture_trigger = yes
+            }
+            add_to_list = fcl1_return_pass_duchies
+        }
+    }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 2: k_dacia, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_dacia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_moldavia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_hungary TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_macedon TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_dacia, any base-valid duchy (preferring Getian/Daco-Getian/Zalmoxiani culture first)
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        title:k_dacia = {
+            every_in_de_jure_hierarchy = {
+                limit = {
+                    fcl1_return_duchy_base_valid_trigger = yes
+                    fcl1_return_duchy_has_getian_culture_trigger = yes
+                }
+                add_to_list = fcl1_return_pass_duchies
+            }
+        }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_dacia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_moldavia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_hungary TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_macedon TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 3. Roxolania (dynn_irtock3_2596)
+fcl1_select_return_target_roxolania_effect = {
+    # Pass 2: k_pontic_steppe, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_pontic_steppe TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_ruthenia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_caspian_steppe TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_moldavia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_pontic_steppe, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_pontic_steppe TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_ruthenia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_caspian_steppe TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_moldavia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 4. Cromenia (dynn_irtock3_16778938)
+fcl1_select_return_target_cromenia_effect = {
+    # Pass 2: k_armenia, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_armenia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_georgia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_pontus TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_jazira TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_anatolia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_armenia, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_armenia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_georgia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_pontus TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_jazira TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_anatolia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 5. Icenia (dynn_irtock3_1284)
+fcl1_select_return_target_icenia_effect = {
+    # Pass 1: East England duchies, pure AI non-Caliphate realm
+    if = {
+        limit = { title:d_norfolk = { fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes } }
+        title:d_norfolk = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_bedford = { fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes } }
+        title:d_bedford = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_canterbury = { fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes } }
+        title:d_canterbury = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_york = { fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes } }
+        title:d_york = { add_to_list = fcl1_return_pass_duchies }
+    }
+    if = {
+        limit = { title:d_northumberland = { fcl1_return_duchy_non_caliphate_ai_realm_trigger = yes } }
+        title:d_northumberland = { add_to_list = fcl1_return_pass_duchies }
+    }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 2: rest of k_england, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_england TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_wales TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_scotland TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_ireland TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: East England first, then rest of k_england, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        if = {
+            limit = { title:d_norfolk = { fcl1_return_duchy_base_valid_trigger = yes } }
+            title:d_norfolk = { add_to_list = fcl1_return_pass_duchies }
+        }
+        if = {
+            limit = { title:d_bedford = { fcl1_return_duchy_base_valid_trigger = yes } }
+            title:d_bedford = { add_to_list = fcl1_return_pass_duchies }
+        }
+        if = {
+            limit = { title:d_canterbury = { fcl1_return_duchy_base_valid_trigger = yes } }
+            title:d_canterbury = { add_to_list = fcl1_return_pass_duchies }
+        }
+        if = {
+            limit = { title:d_york = { fcl1_return_duchy_base_valid_trigger = yes } }
+            title:d_york = { add_to_list = fcl1_return_pass_duchies }
+        }
+        if = {
+            limit = { title:d_northumberland = { fcl1_return_duchy_base_valid_trigger = yes } }
+            title:d_northumberland = { add_to_list = fcl1_return_pass_duchies }
+        }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_england TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_wales TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_scotland TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_ireland TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 6. Scandia (dynn_irtock3_2202)
+fcl1_select_return_target_scandia_effect = {
+    # Pass 2: k_sweden, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_sweden TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_norway TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_denmark TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_finland TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_sweden, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_sweden TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_norway TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_denmark TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_finland TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 7. Etruria (dynn_irtock3_16778358) — ALWAYS excludes title:d_latium
+fcl1_select_return_target_etruria_effect = {
+    # Pass 2: k_north_italy + k_central_italy (excluding d_latium), pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_north_italy TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_central_italy TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms (excluding d_latium), pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_magna_graecia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_rhetia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_illiria TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_north_italy + k_central_italy (excluding d_latium), any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_north_italy TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_central_italy TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms (excluding d_latium), any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_magna_graecia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_rhetia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_no_latium_effect = { KINGDOM = k_illiria TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 8. Macedonia (dynn_irtock3_16777221)
+fcl1_select_return_target_macedonia_effect = {
+    # Pass 2: k_thessalonika + k_epirus, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_thessalonika TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_epirus TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_hellas TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_macedon TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_illiria TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_thessalonika + k_epirus, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_thessalonika TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_epirus TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_hellas TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_macedon TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_illiria TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 9. Kavaland / Israel (dynn_irtock3_16777252)
+fcl1_select_return_target_kavaland_effect = {
+    # Pass 2: k_palestinia + Rabbinism holy site duchies, pure AI non-Caliphate realm
+    fcl1_collect_kavaland_primary_duchies_effect = { TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_syria TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_egypt TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_arabia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_vistulia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_palestinia + Rabbinism holy site duchies, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kavaland_primary_duchies_effect = { TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_syria TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_egypt TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_arabia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_vistulia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 10. Numidia (dynn_irtock3_1592)
+fcl1_select_return_target_numidia_effect = {
+    # Pass 2: k_maghreb + k_tahert, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_maghreb TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_tahert TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_africa TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_betique TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_maghreb + k_tahert, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_maghreb TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_tahert TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_africa TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_betique TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# 11. Remia (dynn_irtock3_1885)
+fcl1_select_return_target_remia_effect = {
+    # Pass 2: k_IR_Belgia, pure AI non-Caliphate realm
+    fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_IR_Belgia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+    fcl1_pick_from_pass_duchies_effect = yes
+
+    # Pass 3: neighbor backup kingdoms, pure AI non-Caliphate realm
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_frisia TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_germania_superior TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_celtia_gaul TRIGGER = fcl1_return_duchy_non_caliphate_ai_realm_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 4: k_IR_Belgia, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_IR_Belgia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+
+    # Pass 5: neighbor backup kingdoms, any base-valid duchy
+    if = {
+        limit = { NOT = { exists = scope:fcl1_return_target_duchy } }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_frisia TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_germania_superior TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_collect_kingdom_duchies_with_trigger_effect = { KINGDOM = k_celtia_gaul TRIGGER = fcl1_return_duchy_base_valid_trigger }
+        fcl1_pick_from_pass_duchies_effect = yes
+    }
+}
+
+# ==============================================================================
+# Core Claimant Selection / Revival, Dynamic Host Setup, and War Launch
+# ==============================================================================
+
+fcl1_execute_explayer_return_for_nation_effect = {
+    if = {
+        limit = { exists = scope:fcl1_return_target_duchy }
+
+        # 1. Resolve defending top liege and target capital county
+        scope:fcl1_return_target_duchy = {
+            if = {
+                limit = {
+                    exists = title_capital_county
+                    exists = title_capital_county.holder
+                    title_capital_county.holder = {
+                        is_alive = yes
+                        fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                        top_liege = {
+                            fcl1_return_valid_defender_top_liege_trigger = yes
+                        }
+                    }
+                }
+                title_capital_county.holder.top_liege = {
+                    save_scope_as = fcl1_return_defender
+                }
+                title_capital_county = {
+                    save_scope_as = fcl1_return_target_capital
+                }
+            }
+            else = {
+                random_in_de_jure_hierarchy = {
+                    limit = {
+                        tier = tier_county
+                        exists = holder
+                        holder = {
+                            is_alive = yes
+                            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                            top_liege = {
+                                fcl1_return_valid_defender_top_liege_trigger = yes
+                            }
+                        }
+                    }
+                    holder.top_liege = {
+                        save_scope_as = fcl1_return_defender
+                    }
+                    save_scope_as = fcl1_return_target_capital
+                }
+                if = {
+                    limit = {
+                        exists = scope:fcl1_return_defender
+                        exists = title_capital_county
+                        exists = title_capital_county.holder
+                        title_capital_county.holder = {
+                            fcl1_return_character_is_player_or_player_dynasty_trigger = no
+                            top_liege = scope:fcl1_return_defender
+                        }
+                    }
+                    title_capital_county = {
+                        save_scope_as = fcl1_return_target_capital
+                    }
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                exists = scope:fcl1_return_defender
+                exists = scope:fcl1_return_target_capital
+            }
+
+            # 2. Resolve claimant faith (Kavaland ALWAYS uses faith:rabbinism; others adopt target capital's faith)
+            if = {
+                limit = { title:$TITULAR_KINGDOM$ = title:k_fcl1_return_kavaland }
+                faith:rabbinism = { save_scope_as = fcl1_return_faith }
+            }
+            else = {
+                scope:fcl1_return_target_capital.faith = { save_scope_as = fcl1_return_faith }
+            }
+
+            # 3. Select best living unlanded adult in dynasty (excluding house_vaisali_kasake) or revive dynasty
+            dynasty:$DYNASTY$ = {
+                every_dynasty_member = {
+                    limit = { fcl1_return_eligible_claimant_trigger = yes }
+                    add_to_list = fcl1_return_candidates
+                }
+            }
+            ordered_in_list = {
+                list = fcl1_return_candidates
+                order_by = {
+                    value = fcl1_return_candidate_base_score
+                    if = {
+                        limit = { has_trait = $PRIMARY_BLOODLINE$ }
+                        add = 100
+                    }
+                    if = {
+                        limit = { has_trait = $SECONDARY_BLOODLINE$ }
+                        add = 50
+                    }
+                }
+                position = 0
+                save_scope_as = fcl1_return_claimant
+            }
+
+            if = {
+                limit = { NOT = { exists = scope:fcl1_return_claimant } }
+                dynasty:$DYNASTY$ = {
+                    dynasty_founder ?= {
+                        house ?= {
+                            if = {
+                                limit = { NOT = { this = house:house_vaisali_kasake } }
+                                save_scope_as = fcl1_return_house
+                            }
+                        }
+                    }
+                    if = {
+                        limit = { NOT = { exists = scope:fcl1_return_house } }
+                        every_dynasty_house = {
+                            limit = { NOT = { this = house:house_vaisali_kasake } }
+                            add_to_list = fcl1_return_houses
+                        }
+                        random_in_list = {
+                            list = fcl1_return_houses
+                            save_scope_as = fcl1_return_house
+                        }
+                    }
+                }
+                if = {
+                    limit = { exists = scope:fcl1_return_house }
+                    create_character = {
+                        location = scope:fcl1_return_target_capital.title_province
+                        age = 22
+                        gender_female_chance = 0
+                        dynasty_house = scope:fcl1_return_house
+                        culture = culture:$CULTURE$
+                        faith = scope:fcl1_return_faith
+                        martial = 18
+                        prowess = 16
+                        trait = education_martial_3
+                        trait = brave
+                        trait = ambitious
+                        trait = stubborn
+                        save_scope_as = fcl1_return_claimant
+                    }
+                }
+                else = {
+                    create_character = {
+                        location = scope:fcl1_return_target_capital.title_province
+                        age = 22
+                        gender_female_chance = 0
+                        dynasty = dynasty:$DYNASTY$
+                        culture = culture:$CULTURE$
+                        faith = scope:fcl1_return_faith
+                        martial = 18
+                        prowess = 16
+                        trait = education_martial_3
+                        trait = brave
+                        trait = ambitious
+                        trait = stubborn
+                        save_scope_as = fcl1_return_claimant
+                    }
+                }
+            }
+
+            # 4. Standardize claimant culture, faith, bloodlines, fertile spouse, and war chest
+            scope:fcl1_return_claimant = {
+                set_culture = culture:$CULTURE$
+                set_character_faith = scope:fcl1_return_faith
+                if = {
+                    limit = { NOT = { has_trait = $PRIMARY_BLOODLINE$ } }
+                    add_trait = $PRIMARY_BLOODLINE$
+                }
+                if = {
+                    limit = { NOT = { has_trait = $SECONDARY_BLOODLINE$ } }
+                    add_trait = $SECONDARY_BLOODLINE$
+                }
+                if = {
+                    limit = {
+                        title:$TITULAR_KINGDOM$ = title:k_fcl1_return_etruria
+                        NOT = { has_trait = blood_of_the_winner }
+                    }
+                    add_trait = blood_of_the_winner
+                }
+                if = {
+                    limit = { is_married = no }
+                    if = {
+                        limit = { is_female = yes }
+                        create_character = {
+                            location = scope:fcl1_return_target_capital.title_province
+                            age = 20
+                            gender_female_chance = 0
+                            dynasty = generate
+                            culture = culture:$CULTURE$
+                            faith = scope:fcl1_return_faith
+                            save_scope_as = fcl1_return_spouse
+                        }
+                        marry_matrilineal = scope:fcl1_return_spouse
+                    }
+                    else = {
+                        create_character = {
+                            location = scope:fcl1_return_target_capital.title_province
+                            age = 20
+                            gender_female_chance = 100
+                            dynasty = generate
+                            culture = culture:$CULTURE$
+                            faith = scope:fcl1_return_faith
+                            save_scope_as = fcl1_return_spouse
+                        }
+                        marry = scope:fcl1_return_spouse
+                    }
+                }
+                add_gold = 1500
+                add_prestige = 1000
+            }
+
+            # 5. Create temporary landless dynamic duchy host title styled after the nation's titular kingdom
+            title:$TITULAR_KINGDOM$ = {
+                save_scope_as = fcl1_return_titular_kingdom
+            }
+            create_dynamic_title = {
+                tier = duchy
+                name = FCL1_EXPLAYER_RETURN_HOST_NAME
+                adj = FCL1_EXPLAYER_RETURN_HOST_ADJ
+            }
+            create_title_and_vassal_change = {
+                type = created
+                save_scope_as = fcl1_return_host_change
+                add_claim_on_loss = no
+            }
+            scope:new_title = {
+                set_capital_county = scope:fcl1_return_target_capital
+                set_landless_title = yes
+                set_destroy_if_invalid_heir = yes
+                set_destroy_on_gain_same_tier = yes
+                set_delete_on_destroy = yes
+                set_no_automatic_claims = yes
+                set_definitive_form = yes
+                set_can_be_named_after_dynasty = no
+                set_can_use_nomadic_naming = no
+                change_title_holder = {
+                    holder = scope:fcl1_return_claimant
+                    change = scope:fcl1_return_host_change
+                }
+            }
+            resolve_title_and_vassal_change = scope:fcl1_return_host_change
+
+            scope:fcl1_return_claimant = {
+                if = {
+                    limit = { is_independent_ruler = no }
+                    create_title_and_vassal_change = {
+                        type = independency
+                        save_scope_as = fcl1_return_host_indep_change
+                        add_claim_on_loss = no
+                    }
+                    becomes_independent = {
+                        change = scope:fcl1_return_host_indep_change
+                    }
+                    resolve_title_and_vassal_change = scope:fcl1_return_host_indep_change
+                }
+            }
+
+            scope:new_title = {
+                set_coa = title:$TITULAR_KINGDOM$
+                set_color_from_title = title:$TITULAR_KINGDOM$
+                set_variable = { name = temporary_title value = yes }
+                set_variable = { name = fcl1_return_host_marker value = yes }
+                set_variable = { name = fcl1_return_titular_kingdom value = title:$TITULAR_KINGDOM$ }
+                set_variable = { name = fcl1_return_nation_key value = flag:$KEY$ }
+            }
+
+            # 6. Spawn 2 skilled commanders/knights in the host court, store invasion state, and launch custom duchy war
+            create_character = {
+                employer = scope:fcl1_return_claimant
+                location = scope:fcl1_return_target_capital.title_province
+                age = 28
+                gender_female_chance = 0
+                dynasty = generate
+                culture = culture:$CULTURE$
+                faith = scope:fcl1_return_faith
+                martial = 16
+                prowess = 16
+                trait = education_martial_3
+                trait = brave
+            }
+            create_character = {
+                employer = scope:fcl1_return_claimant
+                location = scope:fcl1_return_target_capital.title_province
+                age = 31
+                gender_female_chance = 0
+                dynasty = generate
+                culture = culture:$CULTURE$
+                faith = scope:fcl1_return_faith
+                martial = 16
+                prowess = 15
+                trait = education_martial_3
+                trait = diligent
+            }
+            scope:fcl1_return_defender = {
+                save_scope_value_as = {
+                    name = fcl1_return_levies_val
+                    value = fcl1_return_invasion_stack_levy_size
+                }
+            }
+            scope:fcl1_return_claimant = {
+                set_variable = { name = fcl1_return_host_title value = scope:new_title }
+                set_variable = { name = fcl1_return_titular_kingdom value = title:$TITULAR_KINGDOM$ }
+                set_variable = { name = fcl1_return_spawn_province value = scope:fcl1_return_target_capital.title_province }
+                set_variable = { name = fcl1_return_army_levies value = scope:fcl1_return_levies_val }
+                set_variable = { name = fcl1_return_nation_key value = flag:$KEY$ }
+                add_character_flag = fcl1_return_invader
+                add_character_flag = fcl1_return_invader_$KEY$
+
+                start_war = {
+                    cb = fcl1_explayer_return_duchy_cb
+                    target = scope:fcl1_return_defender
+                    target_title = scope:fcl1_return_target_duchy
+                }
+            }
+
+            # 7. Post-start verification: notify players on success, or tear down host title if start_war failed
+            if = {
+                limit = {
+                    scope:fcl1_return_claimant = { is_at_war = no }
+                }
+                scope:fcl1_return_claimant = {
+                    fcl1_cleanup_explayer_return_attacker_effect = yes
+                }
+            }
+            else = {
+                scope:fcl1_return_target_duchy = {
+                    set_variable = {
+                        name = fcl1_return_active_war_target
+                        value = yes
+                        days = 3650
+                    }
+                }
+                set_global_variable = {
+                    name = fcl1_return_unlanded_years_$KEY$
+                    value = 0
+                }
+                every_player = {
+                    trigger_event = fcl1_explayer_return.0001
+                }
+            }
+        }
+    }
+}
+
+# ==============================================================================
+# Post-War Cleanup, Feudal Conversion, and Cooldown Helpers (used by CB)
+# ==============================================================================
+
+# Scope: attacker character. Sets 15-year (5,475 days) global cooldown for this dynasty on failed/invalidated war.
+fcl1_set_explayer_return_cooldown_for_attacker_effect = {
+    if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:turdetania }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:turdetania }
+                dynasty ?= dynasty:dynn_irtock3_2658
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_turdetania value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_turdetania value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:getia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:getia }
+                dynasty ?= dynasty:dynn_irtock3_83888118
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_getia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_getia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:roxolania }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:roxolania }
+                dynasty ?= dynasty:dynn_irtock3_2596
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_roxolania value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_roxolania value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:cromenia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:cromenia }
+                dynasty ?= dynasty:dynn_irtock3_16778938
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_cromenia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_cromenia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:icenia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:icenia }
+                dynasty ?= dynasty:dynn_irtock3_1284
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_icenia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_icenia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:scandia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:scandia }
+                dynasty ?= dynasty:dynn_irtock3_2202
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_scandia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_scandia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:etruria }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:etruria }
+                dynasty ?= dynasty:dynn_irtock3_16778358
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_etruria value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_etruria value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:macedonia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:macedonia }
+                dynasty ?= dynasty:dynn_irtock3_16777221
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_macedonia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_macedonia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:kavaland }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:kavaland }
+                dynasty ?= dynasty:dynn_irtock3_16777252
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_kavaland value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_kavaland value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:numidia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:numidia }
+                dynasty ?= dynasty:dynn_irtock3_1592
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_numidia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_numidia value = 0 }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                AND = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:remia }
+                any_held_title = { has_variable = fcl1_return_nation_key var:fcl1_return_nation_key = flag:remia }
+                dynasty ?= dynasty:dynn_irtock3_1885
+            }
+        }
+        set_global_variable = { name = fcl1_return_cooldown_remia value = yes days = 5475 }
+        set_global_variable = { name = fcl1_return_unlanded_years_remia value = 0 }
+    }
+}
+
+# Scope: attacker character. Destroys temporary dynamic host title (if still held) and clears invasion variables/flags.
+fcl1_cleanup_explayer_return_attacker_effect = {
+    save_temporary_scope_as = fcl1_cleanup_attacker
+    if = {
+        limit = {
+            has_variable = fcl1_return_host_title
+            exists = var:fcl1_return_host_title
+            var:fcl1_return_host_title = {
+                exists = holder
+                holder = scope:fcl1_cleanup_attacker
+            }
+        }
+        destroy_title = var:fcl1_return_host_title
+    }
+    every_held_title = {
+        limit = { has_variable = fcl1_return_host_marker }
+        save_temporary_scope_as = fcl1_held_host_to_destroy
+        scope:fcl1_cleanup_attacker = {
+            destroy_title = scope:fcl1_held_host_to_destroy
+        }
+    }
+    remove_variable = fcl1_return_host_title
+    remove_variable = fcl1_return_titular_kingdom
+    remove_variable = fcl1_return_spawn_province
+    remove_variable = fcl1_return_army_levies
+    remove_variable = fcl1_return_nation_key
+    remove_character_flag = fcl1_return_invader
+    remove_character_flag = fcl1_return_invader_turdetania
+    remove_character_flag = fcl1_return_invader_getia
+    remove_character_flag = fcl1_return_invader_roxolania
+    remove_character_flag = fcl1_return_invader_cromenia
+    remove_character_flag = fcl1_return_invader_icenia
+    remove_character_flag = fcl1_return_invader_scandia
+    remove_character_flag = fcl1_return_invader_etruria
+    remove_character_flag = fcl1_return_invader_macedonia
+    remove_character_flag = fcl1_return_invader_kavaland
+    remove_character_flag = fcl1_return_invader_numidia
+    remove_character_flag = fcl1_return_invader_remia
+}
+
+# Scope: victorious attacker character. Ensures feudal government and castle county capitals.
+fcl1_ensure_return_feudal_realm_effect = {
+    every_held_title = {
+        limit = { tier = tier_county }
+        title_province = {
+            if = {
+                limit = { has_holding_type = tribal_holding }
+                set_holding_type = castle_holding
+            }
+        }
+        every_county_province = {
+            limit = { has_holding_type = tribal_holding }
+            set_holding_type = castle_holding
+        }
+    }
+    if = {
+        limit = { NOT = { government_has_flag = government_is_feudal } }
+        change_government = feudal_government
+    }
+    if = {
+        limit = {
+            OR = {
+                has_realm_law = tribal_authority_0
+                has_realm_law = tribal_authority_1
+                has_realm_law = tribal_authority_2
+                has_realm_law = tribal_authority_3
+            }
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_0 }
+            remove_realm_law = tribal_authority_0
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_1 }
+            remove_realm_law = tribal_authority_1
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_2 }
+            remove_realm_law = tribal_authority_2
+        }
+        if = {
+            limit = { has_realm_law = tribal_authority_3 }
+            remove_realm_law = tribal_authority_3
+        }
+        if = {
+            limit = {
+                NOR = {
+                    has_realm_law = crown_authority_0
+                    has_realm_law = crown_authority_1
+                    has_realm_law = crown_authority_2
+                    has_realm_law = crown_authority_3
+                }
+            }
+            add_realm_law_skip_effects = crown_authority_0
+        }
+    }
+}
+
+# ==============================================================================
+# Yearly Pulse Dispatcher for All 11 Ex-Player Dynasties
+# ==============================================================================
+
+fcl1_process_single_explayer_dynasty_pulse_effect = {
+    if = {
+        limit = { exists = dynasty:$DYNASTY$ }
+        if = {
+            limit = {
+                dynasty:$DYNASTY$ = {
+                    fcl1_return_dynasty_is_landed_or_played_trigger = yes
+                }
+            }
+            set_global_variable = {
+                name = fcl1_return_unlanded_years_$KEY$
+                value = 0
+            }
+        }
+        else_if = {
+            limit = {
+                NOT = { has_global_variable = fcl1_return_cooldown_$KEY$ }
+                NOT = { any_ruler = { has_character_flag = fcl1_return_invader_$KEY$ } }
+                NOT = {
+                    dynasty:$DYNASTY$ = {
+                        fcl1_return_dynasty_has_active_return_war_trigger = yes
+                    }
+                }
+            }
+            if = {
+                limit = { NOT = { has_global_variable = fcl1_return_unlanded_years_$KEY$ } }
+                set_global_variable = {
+                    name = fcl1_return_unlanded_years_$KEY$
+                    value = 1
+                }
+            }
+            else = {
+                change_global_variable = {
+                    name = fcl1_return_unlanded_years_$KEY$
+                    add = 1
+                }
+            }
+
+            if = {
+                limit = {
+                    global_var:fcl1_return_unlanded_years_$KEY$ >= fcl1_return_unlanded_years_threshold
+                }
+                fcl1_clear_explayer_return_temp_state_effect = yes
+                $SELECT_TARGET_EFFECT$ = yes
+                fcl1_execute_explayer_return_for_nation_effect = {
+                    KEY = $KEY$
+                    DYNASTY = $DYNASTY$
+                    CULTURE = $CULTURE$
+                    TITULAR_KINGDOM = $TITULAR_KINGDOM$
+                    PRIMARY_BLOODLINE = $PRIMARY_BLOODLINE$
+                    SECONDARY_BLOODLINE = $SECONDARY_BLOODLINE$
+                }
+                fcl1_clear_explayer_return_temp_state_effect = yes
+            }
+        }
+    }
+}
+
+fcl1_process_explayer_returns_effect = {
+    # 1. Turdetania
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = turdetania
+        DYNASTY = dynn_irtock3_2658
+        CULTURE = non_indo_european_iberian
+        TITULAR_KINGDOM = k_fcl1_return_turdetania
+        PRIMARY_BLOODLINE = blood_of_greater_iberia
+        SECONDARY_BLOODLINE = blood_of_greater_iberia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_turdetania_effect
+    }
+    # 2. Getia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = getia
+        DYNASTY = dynn_irtock3_83888118
+        CULTURE = zalmoxiani
+        TITULAR_KINGDOM = k_fcl1_return_getia
+        PRIMARY_BLOODLINE = blood_of_dacia
+        SECONDARY_BLOODLINE = blood_of_dacia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_getia_effect
+    }
+    # 3. Roxolania (ignores house_vaisali_kasake)
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = roxolania
+        DYNASTY = dynn_irtock3_2596
+        CULTURE = sarmatian
+        TITULAR_KINGDOM = k_fcl1_return_roxolania
+        PRIMARY_BLOODLINE = blood_of_scythia
+        SECONDARY_BLOODLINE = blood_of_scythia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_roxolania_effect
+    }
+    # 4. Cromenia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = cromenia
+        DYNASTY = dynn_irtock3_16778938
+        CULTURE = armenian
+        TITULAR_KINGDOM = k_fcl1_return_cromenia
+        PRIMARY_BLOODLINE = blood_of_armenia
+        SECONDARY_BLOODLINE = blood_of_armenia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_cromenia_effect
+    }
+    # 5. Icenia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = icenia
+        DYNASTY = dynn_irtock3_1284
+        CULTURE = brythonic
+        TITULAR_KINGDOM = k_fcl1_return_icenia
+        PRIMARY_BLOODLINE = blood_of_albion
+        SECONDARY_BLOODLINE = blood_of_albion_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_icenia_effect
+    }
+    # 6. Scandia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = scandia
+        DYNASTY = dynn_irtock3_2202
+        CULTURE = norse
+        TITULAR_KINGDOM = k_fcl1_return_scandia
+        PRIMARY_BLOODLINE = blood_of_germania
+        SECONDARY_BLOODLINE = blood_of_germania_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_scandia_effect
+    }
+    # 7. Etruria (excludes d_latium; also grants blood_of_the_winner)
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = etruria
+        DYNASTY = dynn_irtock3_16778358
+        CULTURE = etruscan
+        TITULAR_KINGDOM = k_fcl1_return_etruria
+        PRIMARY_BLOODLINE = blood_of_tuscia
+        SECONDARY_BLOODLINE = blood_of_tuscia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_etruria_effect
+    }
+    # 8. Macedonia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = macedonia
+        DYNASTY = dynn_irtock3_16777221
+        CULTURE = macedonian
+        TITULAR_KINGDOM = k_fcl1_return_macedonia
+        PRIMARY_BLOODLINE = blood_of_macedon
+        SECONDARY_BLOODLINE = blood_of_macedon_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_macedonia_effect
+    }
+    # 9. Kavaland (Israel — always faith:rabbinism)
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = kavaland
+        DYNASTY = dynn_irtock3_16777252
+        CULTURE = hebrew
+        TITULAR_KINGDOM = k_fcl1_return_kavaland
+        PRIMARY_BLOODLINE = blood_of_israel
+        SECONDARY_BLOODLINE = blood_of_israel_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_kavaland_effect
+    }
+    # 10. Numidia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = numidia
+        DYNASTY = dynn_irtock3_1592
+        CULTURE = baranis
+        TITULAR_KINGDOM = k_fcl1_return_numidia
+        PRIMARY_BLOODLINE = blood_of_numidia
+        SECONDARY_BLOODLINE = blood_of_numidia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_numidia_effect
+    }
+    # 11. Remia
+    fcl1_process_single_explayer_dynasty_pulse_effect = {
+        KEY = remia
+        DYNASTY = dynn_irtock3_1885
+        CULTURE = belgae
+        TITULAR_KINGDOM = k_fcl1_return_remia
+        PRIMARY_BLOODLINE = blood_of_belgia
+        SECONDARY_BLOODLINE = blood_of_belgia_secondary
+        SELECT_TARGET_EFFECT = fcl1_select_return_target_remia_effect
+    }
+}

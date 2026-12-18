@@ -1,0 +1,21 @@
+﻿namespace = fcl1_explayer_return
+
+fcl1_explayer_return.0001 = {
+    type = character_event
+    title = fcl1_explayer_return.0001.t
+    desc = fcl1_explayer_return.0001.desc
+    theme = war
+    left_portrait = scope:fcl1_return_claimant
+    right_portrait = scope:fcl1_return_defender
+
+    option = {
+        name = {
+            trigger = { this = scope:fcl1_return_defender }
+            text = fcl1_explayer_return.0001.a_defender
+        }
+        name = {
+            trigger = { NOT = { this = scope:fcl1_return_defender } }
+            text = fcl1_explayer_return.0001.a
+        }
+    }
+}
