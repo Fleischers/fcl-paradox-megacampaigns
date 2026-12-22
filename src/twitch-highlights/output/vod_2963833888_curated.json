@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "vod_url": "https://www.twitch.tv/videos/2963833888",
+  "curated_by": "detect_highlights.py (audio spikes) + AI audio curation",
+  "highlights": [
+    {
+      "rank": 1,
+      "start_sec": 5328.0,
+      "end_sec": 5396.0,
+      "duration_sec": 68.0,
+      "peak_sec": 5378.0,
+      "start_ts": "01:28:48",
+      "end_ts": "01:29:56",
+      "peak_ts": "01:29:38",
+      "score": 9.8,
+      "suggested_title": "Macedonia Game Over в облозі 920 року і порятунок через Onomarchos",
+      "reason": "Емоційний момент облоги 920.1.17: загибель королеви Juliana та сина, паніка GreenVlad («game over, хлопці!») і пошук живого родича Onomarchos у Ouizinia."
+    },
+    {
+      "rank": 2,
+      "start_sec": 4318.0,
+      "end_sec": 4354.0,
+      "duration_sec": 36.0,
+      "peak_sec": 4335.0,
+      "start_ts": "01:11:58",
+      "end_ts": "01:12:34",
+      "peak_ts": "01:12:15",
+      "score": 9.2,
+      "suggested_title": "Гуджараті-Бритоніт і Кеніян Дварака",
+      "reason": "Вибух сміху Fleischer від проклятої гібридної культури «Гуджараті-Бритоніт» та назви країни «Ікеніян Дварака»."
+    },
+    {
+      "rank": 3,
+      "start_sec": 13684.0,
+      "end_sec": 13724.0,
+      "duration_sec": 40.0,
+      "peak_sec": 13703.0,
+      "start_ts": "03:48:04",
+      "end_ts": "03:48:44",
+      "peak_ts": "03:48:23",
+      "score": 8.7,
+      "suggested_title": "Вигнаний персонаж як бенефіціар Хрестового походу",
+      "reason": "Fleischer сміється, що його скинутий колишній персонаж-авантюрист досі живий і гра пропонує віддати йому ціле королівство за Хрестовий похід."
+    },
+    {
+      "rank": 4,
+      "start_sec": 1076.0,
+      "end_sec": 1128.0,
+      "duration_sec": 52.0,
+      "peak_sec": 1112.0,
+      "start_ts": "00:17:56",
+      "end_ts": "00:18:48",
+      "peak_ts": "00:18:32",
+      "score": 8.4,
+      "suggested_title": "План гри — чекати поки помре Халіф Абдалла",
+      "reason": "Усі в шоці від Аббасидів: «Не дивіться, скільки грошей у Халіфа Абдали! Хтось чіти нажав, у нього мільйон грошей і легендарний завойовник!»"
+    }
+  ]
+}
