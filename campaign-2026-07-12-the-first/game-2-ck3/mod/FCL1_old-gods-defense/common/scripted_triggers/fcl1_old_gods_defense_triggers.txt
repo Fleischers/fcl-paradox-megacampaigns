@@ -1,0 +1,117 @@
+﻿# Scope: character
+# Returns yes if the character holds any of the 23 Imperator: Rome bloodline traits
+# defined in FCL1_bloodlines/common/traits/00_bloodlines.txt (excludes blood_of_muhammad*).
+fcl1_ogd_has_imperator_bloodline_trigger = {
+	OR = {
+		has_trait = blood_of_albion
+		has_trait = blood_of_armenia
+		has_trait = blood_of_belgia
+		has_trait = blood_of_dacia
+		has_trait = blood_of_germania
+		has_trait = blood_of_greater_iberia
+		has_trait = blood_of_israel
+		has_trait = blood_of_macedon
+		has_trait = blood_of_numidia
+		has_trait = blood_of_scythia
+		has_trait = blood_of_tuscia
+		has_trait = blood_of_the_winner
+		has_trait = blood_of_albion_secondary
+		has_trait = blood_of_greater_iberia_secondary
+		has_trait = blood_of_tuscia_secondary
+		has_trait = blood_of_belgia_secondary
+		has_trait = blood_of_dacia_secondary
+		has_trait = blood_of_scythia_secondary
+		has_trait = blood_of_numidia_secondary
+		has_trait = blood_of_macedon_secondary
+		has_trait = blood_of_israel_secondary
+		has_trait = blood_of_germania_secondary
+		has_trait = blood_of_armenia_secondary
+	}
+}
+
+# Scope: character
+# Returns yes if the character's faith is an Imperator/ancient faith (including Rabbinism)
+# or a player-reformed/custom descendant faith (excludes Catholicism, Orthodoxy, and Ash'ari).
+# Note: In FCL1_core-export, Tuscia/Italic uses hellenic_pagan (no italic_pagan ID exists).
+fcl1_ogd_is_ancient_faith_trigger = {
+	NOR = {
+		faith = faith:catholic
+		faith = faith:orthodox
+		faith = faith:ashari
+	}
+	OR = {
+		# Verified explicit Imperator & ancient faiths
+		faith = faith:hellenic_pagan
+		faith = faith:eleusinian_mysteries
+		faith = faith:mithraic_mysteries
+		faith = faith:canaanite_pagan
+		faith = faith:rabbinism
+		faith = faith:briton_paganism
+		faith = faith:celtic_pagan
+		faith = faith:gallic_celtic
+		faith = faith:gaelic_paganism
+		faith = faith:celtiberian_paganism
+		faith = faith:dacian_pagan
+		faith = faith:illyrian_pagan
+		faith = faith:iberian_pagan
+		faith = faith:scythian_pagan
+		faith = faith:germanic_pagan
+		faith = faith:norse_pagan
+		faith = faith:anglo_pagan
+		faith = faith:egyptian_pagan
+		faith = faith:kushitism_pagan
+		faith = faith:anatolian_pagan
+		faith = faith:armenian_pagan
+		faith = faith:arabic_pagan
+		faith = faith:mesopotamian_pagan
+		faith = faith:berber_pagan
+		faith = faith:north_african_acham_pagan
+		faith = faith:basque_pagan
+		# Religion-level match covers player-reformed and custom-created descendant faiths
+		religion = religion:hellenism_religion
+		religion = religion:canaanite_religion
+		religion = religion:celtic_religion
+		religion = religion:paleo_balkan_religion
+		religion = religion:iberic_religion
+		religion = religion:scythian_religion
+		religion = religion:germanic_religion
+		religion = religion:judaism_religion
+		# Fallback for all other pagan-family faiths (and any reformed/custom pagan faiths)
+		faith.religion = { is_in_family = rf_pagan }
+	}
+}
+
+# Scope: war
+# Verified CK3 1.19 Great Holy War CB IDs (confirmed in FCL1_core-export war_on_actions.txt & 00_war.txt).
+fcl1_ogd_is_ghw_war_trigger = {
+	OR = {
+		using_cb = undirected_great_holy_war
+		using_cb = directed_great_holy_war
+	}
+}
+
+# Scope: character (potential invitee)
+# Requires scope:ghw_defender, scope:ghw_attacker, and scope:ghw_war to be saved.
+fcl1_ogd_is_eligible_call_in_ruler_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_county
+	is_imprisoned = no
+	NOT = { this = scope:ghw_defender }
+	NOT = { this = scope:ghw_attacker }
+	NOT = { faith = scope:ghw_attacker.faith }
+	NOT = { is_at_war_with = scope:ghw_defender }
+	NOT = { is_allied_to = scope:ghw_attacker }
+	in_diplomatic_range = scope:ghw_defender
+	scope:ghw_war = {
+		NOR = {
+			is_attacker = prev
+			is_defender = prev
+		}
+	}
+	OR = {
+		fcl1_ogd_is_ancient_faith_trigger = yes
+		fcl1_ogd_has_imperator_bloodline_trigger = yes
+	}
+}

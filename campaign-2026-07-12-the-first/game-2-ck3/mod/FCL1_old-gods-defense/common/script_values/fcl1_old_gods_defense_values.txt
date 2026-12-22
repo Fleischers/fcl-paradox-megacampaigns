@@ -1,0 +1,51 @@
+﻿# Expects scope:ghw_war to be saved by the caller.
+
+fcl1_ogd_attacker_coalition_strength = {
+	value = 0
+	if = {
+		limit = { exists = scope:ghw_war }
+		scope:ghw_war = {
+			every_war_attacker = {
+				limit = { is_alive = yes }
+				add = current_military_strength
+			}
+		}
+	}
+}
+
+fcl1_ogd_defender_coalition_strength = {
+	value = 0
+	if = {
+		limit = { exists = scope:ghw_war }
+		scope:ghw_war = {
+			every_war_defender = {
+				limit = { is_alive = yes }
+				add = current_military_strength
+			}
+		}
+	}
+}
+
+fcl1_ogd_attacker_surplus = {
+	value = fcl1_ogd_attacker_coalition_strength
+	subtract = fcl1_ogd_defender_coalition_strength
+	min = 0
+}
+
+# Human defenders: ~30% of attacker coalition surplus, clamped to [3000, 15000].
+fcl1_ogd_human_levy_size = {
+	value = fcl1_ogd_attacker_surplus
+	multiply = 0.30
+	min = 3000
+	max = 15000
+	round = yes
+}
+
+# AI defenders: toned-down 50% version (~15% of surplus), clamped to [2000, 7500].
+fcl1_ogd_ai_levy_size = {
+	value = fcl1_ogd_attacker_surplus
+	multiply = 0.15
+	min = 2000
+	max = 7500
+	round = yes
+}
