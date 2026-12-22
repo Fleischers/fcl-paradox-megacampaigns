@@ -1,0 +1,19 @@
+﻿namespace = fcl1_imperator_wonders
+
+# Notification event sent once to human players whose realm contains newly recognized Imperator Great Wonders.
+fcl1_imperator_wonders.0001 = {
+	type = character_event
+	title = fcl1_imperator_wonders.0001.t
+	desc = fcl1_imperator_wonders.0001.desc
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = fcl1_imperator_wonders.0001.a
+		add_prestige = 50
+	}
+}
