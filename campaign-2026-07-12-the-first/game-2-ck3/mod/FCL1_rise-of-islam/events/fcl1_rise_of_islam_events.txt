@@ -6,37 +6,70 @@ fcl1_islam.0001 = {
     desc = fcl1_islamic_defense.desc
     theme = faith
 
+    trigger = {
+        NOT = { has_character_flag = fcl1_christian_sanctuary_defense_used }
+    }
+
     immediate = {
+        add_character_flag = fcl1_christian_sanctuary_defense_used
         every_character_war = {
-            limit = { using_cb = fcl1_islamic_invasion_cb }
+            limit = {
+                primary_defender = root
+                using_cb = fcl1_islamic_invasion_cb
+            }
             save_scope_as = fcl1_defense_war
+        }
+        if = {
+            limit = {
+                NOT = { exists = scope:fcl1_defense_war }
+                exists = title:h_islamic_caliphate.holder
+            }
+            every_character_war = {
+                limit = {
+                    primary_defender = root
+                    primary_attacker = title:h_islamic_caliphate.holder
+                }
+                save_scope_as = fcl1_defense_war
+            }
         }
     }
 
     option = {
         name = fcl1_islamic_defense.catholic
         set_character_faith = faith:catholic
-        spawn_army = {
-            levies = 3500
-            men_at_arms = { type = bowmen stacks = 3 }
-            men_at_arms = { type = pikemen_unit stacks = 2 }
-            location = capital_province
-            war = scope:fcl1_defense_war
-            inheritable = no
-            name = fcl1_islamic_defense_army
+        if = {
+            limit = {
+                exists = scope:fcl1_defense_war
+                exists = capital_province
+            }
+            spawn_army = {
+                levies = 3500
+                men_at_arms = { type = bowmen stacks = 3 }
+                men_at_arms = { type = pikemen_unit stacks = 2 }
+                location = capital_province
+                war = scope:fcl1_defense_war
+                inheritable = no
+                name = fcl1_islamic_defense_army
+            }
         }
     }
     option = {
         name = fcl1_islamic_defense.orthodox
         set_character_faith = faith:orthodox
-        spawn_army = {
-            levies = 3500
-            men_at_arms = { type = bowmen stacks = 3 }
-            men_at_arms = { type = pikemen_unit stacks = 2 }
-            location = capital_province
-            war = scope:fcl1_defense_war
-            inheritable = no
-            name = fcl1_islamic_defense_army
+        if = {
+            limit = {
+                exists = scope:fcl1_defense_war
+                exists = capital_province
+            }
+            spawn_army = {
+                levies = 3500
+                men_at_arms = { type = bowmen stacks = 3 }
+                men_at_arms = { type = pikemen_unit stacks = 2 }
+                location = capital_province
+                war = scope:fcl1_defense_war
+                inheritable = no
+                name = fcl1_islamic_defense_army
+            }
         }
     }
 }

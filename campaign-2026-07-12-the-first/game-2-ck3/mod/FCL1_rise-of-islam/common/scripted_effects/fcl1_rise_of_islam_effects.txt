@@ -342,97 +342,103 @@ fcl1_caliphate_early_war_kickoff_effect = {
     }
 }
 
+# Unified escape gold helpers (shared by Ashkenazi Escape and Flee to Germania):
+# 1,000 flat gold + 10% title compensation (5/barony, 20/county, 75/duchy, 150/kingdom, 300/empire direct;
+# one-fifth for vassal/sub-vassal titles: 1/4/15/30/60), capped at 3,000 total gold.
+fcl1_accumulate_escape_gold_effect = {
+    root = {
+        if = {
+            limit = { NOT = { has_variable = fcl1_escape_gold_payout } }
+            set_variable = { name = fcl1_escape_gold_payout value = 1000 }
+        }
+        change_variable = { name = fcl1_escape_gold_payout add = $AMOUNT$ }
+    }
+}
+
+fcl1_grant_capped_escape_gold_effect = {
+    if = {
+        limit = { NOT = { has_variable = fcl1_escape_gold_payout } }
+        set_variable = { name = fcl1_escape_gold_payout value = 1000 }
+    }
+    if = {
+        limit = { var:fcl1_escape_gold_payout > 3000 }
+        set_variable = { name = fcl1_escape_gold_payout value = 3000 }
+    }
+    add_gold = var:fcl1_escape_gold_payout
+    remove_variable = fcl1_escape_gold_payout
+}
+
 fcl1_add_surrendered_title_gold_effect = {
     if = {
         limit = { tier = tier_barony }
-        root = { add_gold = 50 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 5 }
     }
     else_if = {
         limit = { tier = tier_county }
-        root = { add_gold = 200 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 20 }
     }
     else_if = {
         limit = { tier = tier_duchy }
-        root = { add_gold = 600 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 75 }
     }
     else_if = {
         limit = { tier = tier_kingdom }
-        root = { add_gold = 1500 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 150 }
     }
     else_if = {
         limit = { tier >= tier_empire }
-        root = { add_gold = 3000 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 300 }
     }
 }
 
 fcl1_add_vassal_title_gold_effect = {
     if = {
         limit = { tier = tier_barony }
-        root = { add_gold = 10 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 1 }
     }
     else_if = {
         limit = { tier = tier_county }
-        root = { add_gold = 40 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 4 }
     }
     else_if = {
         limit = { tier = tier_duchy }
-        root = { add_gold = 120 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 15 }
     }
     else_if = {
         limit = { tier = tier_kingdom }
-        root = { add_gold = 300 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 30 }
     }
     else_if = {
         limit = { tier >= tier_empire }
-        root = { add_gold = 600 }
+        fcl1_accumulate_escape_gold_effect = { AMOUNT = 60 }
     }
 }
 
-# Flee to Germania: 1% of the surrendered/vassal title rates (Ashkenazi Escape keeps the full rates).
+# Kept as delegating wrappers so both escape decisions share the unified capped payout formula.
 fcl1_flee_surrendered_title_gold_effect = {
-    if = {
-        limit = { tier = tier_barony }
-        root = { add_gold = 0.5 }
-    }
-    else_if = {
-        limit = { tier = tier_county }
-        root = { add_gold = 2 }
-    }
-    else_if = {
-        limit = { tier = tier_duchy }
-        root = { add_gold = 6 }
-    }
-    else_if = {
-        limit = { tier = tier_kingdom }
-        root = { add_gold = 15 }
-    }
-    else_if = {
-        limit = { tier >= tier_empire }
-        root = { add_gold = 30 }
-    }
+    fcl1_add_surrendered_title_gold_effect = yes
 }
 
 fcl1_flee_vassal_title_gold_effect = {
+    fcl1_add_vassal_title_gold_effect = yes
+}
+
+# Scope: decolonized vassal character. Grants 100 gold per sub-realm county, clamped to [200, 1000].
+fcl1_grant_decolonize_starter_gold_effect = {
+    set_variable = { name = fcl1_decolonize_gold value = 0 }
+    every_sub_realm_county = {
+        prev = { change_variable = { name = fcl1_decolonize_gold add = 100 } }
+    }
     if = {
-        limit = { tier = tier_barony }
-        root = { add_gold = 0.1 }
+        limit = { var:fcl1_decolonize_gold < 200 }
+        set_variable = { name = fcl1_decolonize_gold value = 200 }
     }
     else_if = {
-        limit = { tier = tier_county }
-        root = { add_gold = 0.4 }
+        limit = { var:fcl1_decolonize_gold > 1000 }
+        set_variable = { name = fcl1_decolonize_gold value = 1000 }
     }
-    else_if = {
-        limit = { tier = tier_duchy }
-        root = { add_gold = 1.2 }
-    }
-    else_if = {
-        limit = { tier = tier_kingdom }
-        root = { add_gold = 3 }
-    }
-    else_if = {
-        limit = { tier >= tier_empire }
-        root = { add_gold = 6 }
-    }
+    add_gold = var:fcl1_decolonize_gold
+    remove_variable = fcl1_decolonize_gold
 }
 
 # Scope: destination duchy title. Converts tribal holdings in counties held by root to castles, keeping building level.
@@ -682,7 +688,10 @@ fcl1_flee_to_germania_effect = {
             name = fcl1_flee_saved_legitimacy
             value = legitimacy
         }
-        add_gold = 1000
+        set_variable = {
+            name = fcl1_escape_gold_payout
+            value = 1000
+        }
         if = {
             limit = { is_landed = yes }
             capital_county = { save_scope_as = fcl1_flee_origin_county }
@@ -695,12 +704,12 @@ fcl1_flee_to_germania_effect = {
             }
             every_vassal_or_below = {
                 every_held_title = {
-                    fcl1_flee_vassal_title_gold_effect = yes
+                    fcl1_add_vassal_title_gold_effect = yes
                 }
             }
-            # Pay out every directly held title (barony through empire) at 1% of the rate.
+            # Accumulate every directly held title (barony through empire) at the unified 10% rate.
             every_held_title = {
-                fcl1_flee_surrendered_title_gold_effect = yes
+                fcl1_add_surrendered_title_gold_effect = yes
             }
             # Surrender each directly held county (its capital barony follows) to its own local ruler.
             # Titles inside the destination duchy are never surrendered.
@@ -789,6 +798,7 @@ fcl1_flee_to_germania_effect = {
                 resolve_title_and_vassal_change = scope:fcl1_flee_surrender_higher_change
             }
         }
+        fcl1_grant_capped_escape_gold_effect = yes
 
         create_title_and_vassal_change = {
             type = granted
