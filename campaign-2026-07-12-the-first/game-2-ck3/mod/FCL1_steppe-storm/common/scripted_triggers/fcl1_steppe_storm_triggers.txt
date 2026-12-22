@@ -1,0 +1,136 @@
+﻿fcl1_steppe_storm_is_horde_khan_trigger = {
+	is_alive = yes
+	is_landed = yes
+	OR = {
+		has_character_flag = fcl1_is_qalai_great_khan
+		AND = {
+			NOT = { has_global_variable = fcl1_steppe_storm_used_titular_horde }
+			has_title = title:e_IR_Qalai
+			is_ai = yes
+		}
+		AND = {
+			has_global_variable = fcl1_steppe_storm_used_titular_horde
+			has_title = title:e_fcl1_qalai_horde
+			is_ai = yes
+		}
+	}
+}
+
+fcl1_steppe_storm_is_in_horde_realm_trigger = {
+	is_landed = yes
+	OR = {
+		fcl1_steppe_storm_is_horde_khan_trigger = yes
+		top_liege ?= { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+	}
+}
+
+fcl1_steppe_storm_revival_county_eligible_trigger = {
+	tier = tier_county
+	exists = holder
+	holder = {
+		is_ai = yes
+		NOT = { has_title = title:e_IR_Qalai }
+		NOT = { has_title = title:e_IR_Scythia }
+		top_liege = {
+			is_ai = yes
+			NOT = { has_title = title:e_IR_Qalai }
+			NOT = { has_title = title:e_IR_Scythia }
+			NOT = { any_vassal_or_below = { is_ai = no } }
+		}
+	}
+	NOT = {
+		any_in_de_jure_hierarchy = {
+			tier = tier_barony
+			exists = holder
+			holder = { is_ai = no }
+		}
+	}
+}
+
+fcl1_steppe_storm_is_frontier_county_trigger = {
+	tier = tier_county
+	OR = {
+		kingdom = title:k_pontic_steppe
+		kingdom = title:k_caspian_steppe
+		kingdom = title:k_caucasus
+		kingdom = title:k_dacia
+		kingdom = title:k_oghuz_il
+		kingdom = title:k_dzungaria
+		empire = title:e_persia
+		empire = title:e_rus
+		empire = title:e_carpathia
+		any_neighboring_county = {
+			exists = holder
+			holder.top_liege ?= { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+		}
+	}
+}
+
+fcl1_steppe_storm_bordering_or_frontier_trigger = {
+	is_landed = yes
+	OR = {
+		any_realm_county = {
+			fcl1_steppe_storm_is_frontier_county_trigger = yes
+		}
+		any_realm_county = {
+			any_neighboring_county = {
+				exists = holder
+				holder.top_liege ?= { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_is_bordering_or_at_war_with_horde_trigger = {
+	save_temporary_scope_as = fcl1_horde_check_ruler
+	any_ruler = {
+		fcl1_steppe_storm_is_horde_khan_trigger = yes
+		save_temporary_scope_as = fcl1_horde_khan_check
+	}
+	exists = scope:fcl1_horde_khan_check
+	NOT = { scope:fcl1_horde_check_ruler = scope:fcl1_horde_khan_check }
+	OR = {
+		is_at_war_with = scope:fcl1_horde_khan_check
+		any_character_war = {
+			OR = {
+				primary_attacker = { target_is_same_character_or_above = scope:fcl1_horde_khan_check }
+				primary_defender = { target_is_same_character_or_above = scope:fcl1_horde_khan_check }
+			}
+		}
+		any_realm_county = {
+			any_neighboring_county = {
+				exists = holder
+				holder.top_liege = scope:fcl1_horde_khan_check
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_is_defending_against_horde_trigger = {
+	save_temporary_scope_as = fcl1_defend_check_ruler
+	any_character_war = {
+		OR = {
+			primary_defender = scope:fcl1_defend_check_ruler
+			is_defender = scope:fcl1_defend_check_ruler
+		}
+		OR = {
+			using_cb = fcl1_qalai_steppe_conquest_cb
+			primary_attacker = { fcl1_steppe_storm_is_in_horde_realm_trigger = yes }
+		}
+	}
+}
+
+fcl1_steppe_storm_target_kingdom_westward_trigger = {
+	tier = tier_kingdom
+	OR = {
+		this = title:k_pontic_steppe
+		this = title:k_caspian_steppe
+		this = title:k_caucasus
+		this = title:k_dacia
+		this = title:k_oghuz_il
+		empire = title:e_IR_Scythia
+		empire = title:e_persia
+		empire = title:e_rus
+		empire = title:e_carpathia
+	}
+}

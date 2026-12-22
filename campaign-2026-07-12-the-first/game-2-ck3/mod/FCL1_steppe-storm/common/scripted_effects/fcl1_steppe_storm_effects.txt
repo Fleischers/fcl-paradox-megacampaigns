@@ -1,0 +1,529 @@
+﻿fcl1_steppe_storm_spawn_horde_effect = {
+	if = {
+		limit = { exists = capital_province }
+		if = {
+			limit = { has_mpo_dlc_trigger = yes }
+			spawn_army = {
+				name = fcl1_qalai_horde_army
+				levies = 12000
+				men_at_arms = { type = nomadic_riders stacks = 15 }
+				men_at_arms = { type = heavy_horse_archers stacks = 5 }
+				men_at_arms = { type = horse_archers stacks = 10 }
+				location = capital_province
+				uses_supply = no
+				inheritable = no
+			}
+			spawn_army = {
+				name = fcl1_qalai_horde_army
+				levies = 12000
+				men_at_arms = { type = nomadic_riders stacks = 15 }
+				men_at_arms = { type = heavy_horse_archers stacks = 5 }
+				men_at_arms = { type = horse_archers stacks = 10 }
+				location = capital_province
+				uses_supply = no
+				inheritable = no
+			}
+		}
+		else = {
+			spawn_army = {
+				name = fcl1_qalai_horde_army
+				levies = 12000
+				men_at_arms = { type = horse_archers stacks = 20 }
+				men_at_arms = { type = light_horsemen stacks = 10 }
+				location = capital_province
+				uses_supply = no
+				inheritable = no
+			}
+			spawn_army = {
+				name = fcl1_qalai_horde_army
+				levies = 12000
+				men_at_arms = { type = horse_archers stacks = 20 }
+				men_at_arms = { type = light_horsemen stacks = 10 }
+				location = capital_province
+				uses_supply = no
+				inheritable = no
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_elevate_khan_effect = {
+	add_character_flag = fcl1_is_qalai_great_khan
+	if = {
+		limit = { NOT = { has_trait = blood_of_scythia } }
+		add_trait = blood_of_scythia
+	}
+	if = {
+		limit = { NOT = { has_trait = blood_of_scythia_secondary } }
+		add_trait = blood_of_scythia_secondary
+	}
+	if = {
+		limit = { NOT = { has_trait = fcl1_great_khan_of_qalai } }
+		add_trait = fcl1_great_khan_of_qalai
+	}
+	if = {
+		limit = {
+			NOT = { has_game_rule = no_conquerors_frequency }
+			NOT = { has_trait = conqueror }
+		}
+		add_trait = conqueror
+	}
+	if = {
+		limit = {
+			has_trait = conqueror
+			NOT = { has_game_rule = no_conquerors_frequency }
+			NOT = { any_owned_story = { story_type = story_conqueror } }
+		}
+		create_story = story_conqueror
+	}
+	if = {
+		limit = { NOT = { has_trait = education_martial_4 } }
+		add_trait = education_martial_4
+	}
+	if = {
+		limit = { NOT = { has_trait = brave } }
+		add_trait = brave
+	}
+	if = {
+		limit = { NOT = { has_trait = ambitious } }
+		add_trait = ambitious
+	}
+	add_martial_skill = 6
+	add_prowess_skill = 6
+	add_gold = 5000
+	add_prestige = 5000
+	while = {
+		limit = { legitimacy_level < 5 }
+		add_legitimacy = 300
+	}
+	while = {
+		limit = { prestige_level < 4 }
+		add_prestige_level = 1
+	}
+	if = {
+		limit = {
+			has_mpo_dlc_trigger = yes
+			NOT = { government_has_flag = government_is_nomadic }
+		}
+		change_government = nomad_government
+	}
+	fcl1_steppe_storm_spawn_horde_effect = yes
+}
+
+fcl1_steppe_storm_find_revival_county_effect = {
+	title:k_dzungaria = {
+		random_in_de_jure_hierarchy = {
+			limit = { fcl1_steppe_storm_revival_county_eligible_trigger = yes }
+			save_scope_as = fcl1_revival_county
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:fcl1_revival_county } }
+		title:k_oghuz_il = {
+			random_in_de_jure_hierarchy = {
+				limit = { fcl1_steppe_storm_revival_county_eligible_trigger = yes }
+				save_scope_as = fcl1_revival_county
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:fcl1_revival_county } }
+		title:k_caspian_steppe = {
+			random_in_de_jure_hierarchy = {
+				limit = { fcl1_steppe_storm_revival_county_eligible_trigger = yes }
+				save_scope_as = fcl1_revival_county
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_start_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = fcl1_steppe_storm_started } }
+		set_global_variable = { name = fcl1_steppe_storm_started value = yes }
+		set_global_variable = { name = fcl1_steppe_storm_khan_deaths value = 0 }
+		set_global_variable = { name = fcl1_steppe_storm_khan_defeats value = 0 }
+		set_global_variable = { name = fcl1_steppe_storm_gathering_timer value = yes days = 2190 }
+
+		# Path A: e_IR_Qalai exists and is AI-controlled
+		if = {
+			limit = {
+				exists = title:e_IR_Qalai.holder
+				title:e_IR_Qalai.holder = {
+					is_alive = yes
+					is_ai = yes
+				}
+			}
+			title:e_IR_Qalai.holder = {
+				save_scope_as = fcl1_great_khan
+				fcl1_steppe_storm_elevate_khan_effect = yes
+			}
+		}
+		# Path B: e_IR_Qalai is destroyed or human-controlled -> revive a house_vaisali_kasake warlord on AI eastern steppe frontier
+		else = {
+			fcl1_steppe_storm_find_revival_county_effect = yes
+			if = {
+				limit = { exists = scope:fcl1_revival_county }
+				create_character = {
+					location = scope:fcl1_revival_county.title_province
+					age = 26
+					gender_female_chance = 0
+					dynasty_house = house:house_vaisali_kasake
+					culture = culture:sarmatian
+					faith = faith:scythian_pagan
+					trait = education_martial_4
+					trait = brave
+					trait = ambitious
+					save_scope_as = fcl1_great_khan
+				}
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = fcl1_revival_change
+					add_claim_on_loss = no
+				}
+				scope:fcl1_revival_county = {
+					change_title_holder = {
+						holder = scope:fcl1_great_khan
+						change = scope:fcl1_revival_change
+					}
+				}
+				# Never usurp e_IR_Qalai from a human player (Rules 2.16-2.17): use titular e_fcl1_qalai_horde when player-held
+				if = {
+					limit = {
+						exists = title:e_IR_Qalai.holder
+						title:e_IR_Qalai.holder = { is_ai = no }
+					}
+					set_global_variable = { name = fcl1_steppe_storm_used_titular_horde value = yes }
+					title:e_fcl1_qalai_horde = {
+						change_title_holder = {
+							holder = scope:fcl1_great_khan
+							change = scope:fcl1_revival_change
+						}
+					}
+				}
+				else = {
+					title:e_IR_Qalai = {
+						change_title_holder = {
+							holder = scope:fcl1_great_khan
+							change = scope:fcl1_revival_change
+						}
+					}
+				}
+				resolve_title_and_vassal_change = scope:fcl1_revival_change
+				scope:fcl1_great_khan = {
+					set_realm_capital = scope:fcl1_revival_county
+					if = {
+						limit = { has_global_variable = fcl1_steppe_storm_used_titular_horde }
+						set_primary_title_to = title:e_fcl1_qalai_horde
+					}
+					else = {
+						set_primary_title_to = title:e_IR_Qalai
+					}
+					fcl1_steppe_storm_elevate_khan_effect = yes
+				}
+			}
+		}
+
+		if = {
+			limit = { NOT = { exists = situation:fcl1_steppe_storm } }
+			start_situation = {
+				type = fcl1_steppe_storm
+				start_phase = situation_fcl1_steppe_storm_gathering
+			}
+		}
+
+		every_player = {
+			limit = { is_alive = yes }
+			trigger_event = fcl1_steppe_storm.0001
+		}
+	}
+}
+
+fcl1_steppe_storm_monthly_maintenance_effect = {
+	every_ruler = {
+		limit = { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+		save_scope_as = fcl1_active_khan
+	}
+	if = {
+		limit = { exists = scope:fcl1_active_khan }
+		situation:fcl1_steppe_storm ?= {
+			situation_sub_region:steppe_storm_corridor = {
+				add_character_realm_to_sub_region = scope:fcl1_active_khan
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_enter_tide_effect = {
+	situation:fcl1_steppe_storm ?= {
+		situation_sub_region:steppe_storm_corridor = {
+			if = {
+				limit = { sub_region_current_phase = situation_fcl1_steppe_storm_gathering }
+				change_phase = { phase = situation_fcl1_steppe_storm_tide }
+			}
+		}
+	}
+	every_ruler = {
+		limit = { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+		save_scope_as = fcl1_great_khan
+	}
+	if = {
+		limit = { exists = scope:fcl1_great_khan }
+		scope:fcl1_great_khan = {
+			if = {
+				limit = { NOT = { has_trait = fcl1_great_khan_of_qalai } }
+				add_trait = fcl1_great_khan_of_qalai
+			}
+			if = {
+				limit = {
+					NOT = { has_game_rule = no_conquerors_frequency }
+					NOT = { has_trait = conqueror }
+				}
+				add_trait = conqueror
+			}
+			if = {
+				limit = {
+					has_trait = conqueror
+					NOT = { has_game_rule = no_conquerors_frequency }
+					NOT = { any_owned_story = { story_type = story_conqueror } }
+				}
+				create_story = story_conqueror
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_variable = fcl1_steppe_storm_tide_announced } }
+		set_global_variable = { name = fcl1_steppe_storm_tide_announced value = yes }
+		every_player = {
+			limit = { is_alive = yes }
+			trigger_event = fcl1_steppe_storm.0002
+		}
+	}
+}
+
+fcl1_steppe_storm_enter_fragmentation_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = fcl1_steppe_storm_fragmented } }
+		set_global_variable = { name = fcl1_steppe_storm_fragmented value = yes }
+		situation:fcl1_steppe_storm ?= {
+			situation_sub_region:steppe_storm_corridor = {
+				change_phase = { phase = situation_fcl1_steppe_storm_fragmentation }
+			}
+		}
+		every_ruler = {
+			limit = { fcl1_steppe_storm_is_horde_khan_trigger = yes }
+			save_scope_as = fcl1_great_khan
+		}
+		if = {
+			limit = { exists = scope:fcl1_great_khan }
+			scope:fcl1_great_khan = {
+				if = {
+					limit = { has_trait = fcl1_great_khan_of_qalai }
+					remove_trait = fcl1_great_khan_of_qalai
+				}
+				add_character_modifier = {
+					modifier = fcl1_horde_fragmenting_modifier
+					years = 30
+				}
+				# Break away up to 4 powerful non-capital AI direct vassals into rival successor khanates
+				every_vassal = {
+					limit = {
+						is_ai = yes
+						is_landed = yes
+						primary_title.tier >= tier_duchy
+						NOT = { primary_title = scope:fcl1_great_khan.primary_title }
+						NOT = {
+							any_held_title = { this = scope:fcl1_great_khan.capital_county }
+						}
+					}
+					add_to_list = fcl1_fragmenting_candidates
+				}
+				ordered_in_list = {
+					list = fcl1_fragmenting_candidates
+					order_by = sub_realm_size
+					max = 4
+					create_title_and_vassal_change = {
+						type = independency
+						save_scope_as = fcl1_fragment_change
+						add_claim_on_loss = no
+					}
+					becomes_independent = {
+						change = scope:fcl1_fragment_change
+					}
+					resolve_title_and_vassal_change = scope:fcl1_fragment_change
+					add_truce_both_ways = {
+						character = scope:fcl1_great_khan
+						days = 1825
+						name = TRUCE_GRANT_INDEPENDENCE
+					}
+				}
+			}
+		}
+		every_player = {
+			limit = { is_alive = yes }
+			trigger_event = fcl1_steppe_storm.0003
+		}
+	}
+}
+
+fcl1_steppe_storm_update_phase_effect = {
+	if = {
+		limit = { exists = situation:fcl1_steppe_storm }
+		if = {
+			limit = { current_date >= 1300.1.1 }
+			situation:fcl1_steppe_storm = {
+				end_situation = yes
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = fcl1_steppe_storm_fragmented }
+				OR = {
+					current_date >= 1270.1.1
+					AND = {
+						has_global_variable = fcl1_steppe_storm_khan_deaths
+						global_var:fcl1_steppe_storm_khan_deaths >= 3
+					}
+					AND = {
+						has_global_variable = fcl1_steppe_storm_khan_defeats
+						global_var:fcl1_steppe_storm_khan_defeats >= 2
+					}
+				}
+			}
+			fcl1_steppe_storm_enter_fragmentation_effect = yes
+		}
+		else_if = {
+			limit = {
+				situation:fcl1_steppe_storm = {
+					situation_sub_region:steppe_storm_corridor = {
+						sub_region_current_phase = situation_fcl1_steppe_storm_gathering
+					}
+				}
+				OR = {
+					NOT = { has_global_variable = fcl1_steppe_storm_gathering_timer }
+					current_date >= 1216.1.1
+				}
+			}
+			fcl1_steppe_storm_enter_tide_effect = yes
+		}
+	}
+}
+
+fcl1_steppe_storm_ai_war_pulse_effect = {
+	if = {
+		limit = {
+			exists = situation:fcl1_steppe_storm
+			situation:fcl1_steppe_storm = {
+				situation_sub_region:steppe_storm_corridor = {
+					sub_region_current_phase = situation_fcl1_steppe_storm_tide
+				}
+			}
+		}
+		every_ruler = {
+			limit = {
+				fcl1_steppe_storm_is_horde_khan_trigger = yes
+				is_ai = yes
+				is_at_war = no
+				NOT = { has_character_flag = conqueror_pacing_flag }
+			}
+			ai_start_best_war = {
+				cb = {
+					fcl1_qalai_steppe_conquest_cb
+				}
+				is_valid = {
+					scope:target_character = {
+						current_military_strength < root.current_military_strength
+					}
+				}
+			}
+		}
+	}
+}
+
+fcl1_steppe_storm_handle_khan_death_effect = {
+	if = {
+		limit = {
+			exists = situation:fcl1_steppe_storm
+			NOT = { has_global_variable = fcl1_steppe_storm_fragmented }
+			has_character_flag = fcl1_is_qalai_great_khan
+		}
+		if = {
+			limit = { NOT = { has_global_variable = fcl1_steppe_storm_khan_deaths } }
+			set_global_variable = { name = fcl1_steppe_storm_khan_deaths value = 0 }
+		}
+		if = {
+			limit = {
+				exists = scope:killer
+				scope:killer = { is_ai = no }
+			}
+			change_global_variable = { name = fcl1_steppe_storm_khan_deaths add = 2 }
+			scope:killer = {
+				save_scope_as = fcl1_khan_slayer
+				add_prestige = 1500
+				trigger_event = fcl1_steppe_storm.0004
+			}
+		}
+		else = {
+			change_global_variable = { name = fcl1_steppe_storm_khan_deaths add = 1 }
+		}
+		remove_character_flag = fcl1_is_qalai_great_khan
+		primary_heir ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ai = yes
+				}
+				add_character_flag = fcl1_is_qalai_great_khan
+				if = {
+					limit = { NOT = { has_trait = fcl1_great_khan_of_qalai } }
+					add_trait = fcl1_great_khan_of_qalai
+				}
+			}
+		}
+		if = {
+			limit = { global_var:fcl1_steppe_storm_khan_deaths >= 3 }
+			fcl1_steppe_storm_enter_fragmentation_effect = yes
+		}
+	}
+}
+
+fcl1_steppe_storm_handle_khan_battle_defeat_effect = {
+	if = {
+		limit = {
+			exists = situation:fcl1_steppe_storm
+			NOT = { has_global_variable = fcl1_steppe_storm_fragmented }
+			exists = root.enemy_side.side_commander
+			root.enemy_side.side_commander = { has_character_flag = fcl1_is_qalai_great_khan }
+			OR = {
+				root.side_commander ?= { is_ai = no }
+				root.side_primary_participant ?= { is_ai = no }
+			}
+		}
+		root.enemy_side.side_commander = {
+			save_scope_as = fcl1_defeated_khan
+		}
+		if = {
+			limit = { NOT = { scope:fcl1_defeated_khan = { has_character_flag = fcl1_khan_defeat_counted_recently } } }
+			scope:fcl1_defeated_khan = {
+				add_character_flag = { flag = fcl1_khan_defeat_counted_recently days = 365 }
+			}
+			if = {
+				limit = { NOT = { has_global_variable = fcl1_steppe_storm_khan_defeats } }
+				set_global_variable = { name = fcl1_steppe_storm_khan_defeats value = 0 }
+			}
+			change_global_variable = { name = fcl1_steppe_storm_khan_defeats add = 1 }
+			root.side_primary_participant ?= {
+				if = {
+					limit = { is_ai = no }
+					save_scope_as = fcl1_khan_slayer
+					add_prestige = 1000
+					trigger_event = fcl1_steppe_storm.0004
+				}
+			}
+			if = {
+				limit = { global_var:fcl1_steppe_storm_khan_defeats >= 2 }
+				fcl1_steppe_storm_enter_fragmentation_effect = yes
+			}
+		}
+	}
+}

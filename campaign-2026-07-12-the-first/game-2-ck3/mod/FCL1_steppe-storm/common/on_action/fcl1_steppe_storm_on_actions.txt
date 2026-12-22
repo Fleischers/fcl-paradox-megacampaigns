@@ -1,0 +1,52 @@
+﻿yearly_global_pulse = {
+	on_actions = {
+		fcl1_steppe_storm_yearly_pulse
+	}
+}
+
+fcl1_steppe_storm_yearly_pulse = {
+	effect = {
+		if = {
+			limit = {
+				current_date >= 1200.1.1
+				NOT = { has_global_variable = fcl1_steppe_storm_started }
+			}
+			if = {
+				limit = { current_date >= 1210.1.1 }
+				fcl1_steppe_storm_start_effect = yes
+			}
+			else = {
+				random = {
+					chance = 15
+					fcl1_steppe_storm_start_effect = yes
+				}
+			}
+		}
+		fcl1_steppe_storm_update_phase_effect = yes
+		fcl1_steppe_storm_ai_war_pulse_effect = yes
+	}
+}
+
+on_death = {
+	on_actions = {
+		fcl1_steppe_storm_on_death
+	}
+}
+
+fcl1_steppe_storm_on_death = {
+	effect = {
+		fcl1_steppe_storm_handle_khan_death_effect = yes
+	}
+}
+
+on_combat_end_winner = {
+	on_actions = {
+		fcl1_steppe_storm_on_combat_end_winner
+	}
+}
+
+fcl1_steppe_storm_on_combat_end_winner = {
+	effect = {
+		fcl1_steppe_storm_handle_khan_battle_defeat_effect = yes
+	}
+}
