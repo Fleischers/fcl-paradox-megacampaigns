@@ -1,0 +1,145 @@
+﻿fcl1_refresh_dusk_of_feudalism_sub_region_effect = {
+    if = {
+        limit = { exists = situation:fcl1_dusk_of_feudalism }
+        situation:fcl1_dusk_of_feudalism = {
+            situation_sub_region:known_world = {
+                save_scope_as = fcl1_dusk_region
+            }
+        }
+        every_independent_ruler = {
+            limit = { is_landed = yes }
+            save_temporary_scope_as = fcl1_ind_ruler
+            scope:fcl1_dusk_region = {
+                add_character_realm_to_sub_region = scope:fcl1_ind_ruler
+            }
+        }
+    }
+}
+
+fcl1_ensure_dusk_of_feudalism_situation_effect = {
+    if = {
+        limit = {
+            current_date >= 1380.1.1
+            current_date < 1445.1.1
+            NOT = { exists = situation:fcl1_dusk_of_feudalism }
+        }
+        if = {
+            limit = { current_date >= 1420.1.1 }
+            start_situation = {
+                type = fcl1_dusk_of_feudalism
+                start_phase = situation_fcl1_dusk_eve_of_modernity
+            }
+        }
+        else = {
+            start_situation = {
+                type = fcl1_dusk_of_feudalism
+                start_phase = situation_fcl1_dusk_centralization
+            }
+        }
+    }
+}
+
+fcl1_update_dusk_of_feudalism_situation_phase_effect = {
+    if = {
+        limit = { exists = situation:fcl1_dusk_of_feudalism }
+        if = {
+            limit = { current_date >= 1445.1.1 }
+            fcl1_clear_all_imperial_overextension_effect = yes
+            situation:fcl1_dusk_of_feudalism = {
+                end_situation = yes
+            }
+        }
+        else_if = {
+            limit = { current_date >= 1420.1.1 }
+            situation:fcl1_dusk_of_feudalism = {
+                situation_sub_region:known_world = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                sub_region_current_phase = situation_fcl1_dusk_eve_of_modernity
+                            }
+                        }
+                        change_phase = { phase = situation_fcl1_dusk_eve_of_modernity }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fcl1_sync_imperial_overextension_for_character_effect = {
+    if = {
+        limit = {
+            fcl1_eu4_bridge_phase_2_active_trigger = yes
+            is_landed = yes
+            is_independent_ruler = yes
+            realm_size >= 250
+        }
+        if = {
+            limit = { NOT = { has_character_modifier = fcl1_imperial_overextension_modifier } }
+            add_character_modifier = {
+                modifier = fcl1_imperial_overextension_modifier
+            }
+        }
+    }
+    else_if = {
+        limit = { has_character_modifier = fcl1_imperial_overextension_modifier }
+        remove_character_modifier = fcl1_imperial_overextension_modifier
+    }
+}
+
+fcl1_sync_imperial_overextension_effect = {
+    every_ruler = {
+        limit = {
+            OR = {
+                AND = {
+                    is_landed = yes
+                    is_independent_ruler = yes
+                    realm_size >= 250
+                }
+                has_character_modifier = fcl1_imperial_overextension_modifier
+            }
+        }
+        fcl1_sync_imperial_overextension_for_character_effect = yes
+    }
+}
+
+fcl1_clear_all_imperial_overextension_effect = {
+    every_ruler = {
+        limit = { has_character_modifier = fcl1_imperial_overextension_modifier }
+        remove_character_modifier = fcl1_imperial_overextension_modifier
+    }
+}
+
+fcl1_fire_eu4_bridge_narrative_events_effect = {
+    if = {
+        limit = {
+            current_date >= 1420.1.1
+            current_date < 1443.1.1
+            NOT = { has_global_variable = fcl1_dusk_phase_2_event_fired }
+        }
+        set_global_variable = {
+            name = fcl1_dusk_phase_2_event_fired
+            value = yes
+        }
+        every_player = {
+            limit = { is_alive = yes }
+            trigger_event = fcl1_eu4_bridge.0001
+        }
+    }
+    if = {
+        limit = {
+            current_date >= 1443.1.1
+            current_date < 1445.1.1
+            NOT = { has_global_variable = fcl1_dusk_1443_health_check_fired }
+        }
+        set_global_variable = {
+            name = fcl1_dusk_1443_health_check_fired
+            value = yes
+        }
+        every_player = {
+            limit = { is_alive = yes }
+            trigger_event = fcl1_eu4_bridge.0002
+        }
+    }
+}

@@ -1,0 +1,44 @@
+﻿namespace = fcl1_eu4_bridge
+
+fcl1_eu4_bridge.0001 = {
+    type = character_event
+    title = fcl1_eu4_bridge.0001.t
+    desc = {
+        desc = fcl1_eu4_bridge.0001.desc
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    is_independent_ruler = yes
+                    realm_size >= 250
+                }
+                desc = fcl1_eu4_bridge.0001.desc_overextended
+            }
+        }
+    }
+    theme = realm
+    left_portrait = {
+        character = root
+        animation = steward
+    }
+
+    option = {
+        name = fcl1_eu4_bridge.0001.a
+        add_prestige = 100
+    }
+}
+
+fcl1_eu4_bridge.0002 = {
+    type = character_event
+    title = fcl1_eu4_bridge.0002.t
+    desc = fcl1_eu4_bridge.0002.desc
+    theme = realm
+    left_portrait = {
+        character = root
+        animation = personality_rational
+    }
+
+    option = {
+        name = fcl1_eu4_bridge.0002.a
+        custom_tooltip = fcl1_eu4_bridge.0002.a.tt
+    }
+}

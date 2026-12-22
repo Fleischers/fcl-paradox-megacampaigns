@@ -1,0 +1,28 @@
+﻿fcl1_eu4_bridge_phase_2_active_trigger = {
+    exists = situation:fcl1_dusk_of_feudalism
+    current_date >= 1420.1.1
+    situation:fcl1_dusk_of_feudalism = {
+        situation_sub_region:known_world = {
+            sub_region_current_phase = situation_fcl1_dusk_eve_of_modernity
+        }
+    }
+}
+
+fcl1_eu4_bridge_non_dejure_vassal_trigger = {
+    is_ai = yes
+    is_landed = yes
+    primary_title.tier >= tier_county
+    primary_title.tier < $LIEGE$.primary_title.tier
+    NOT = { government_has_flag = government_is_herder }
+    trigger_if = {
+        limit = { exists = $LIEGE$.diarch }
+        NOT = { this = $LIEGE$.diarch }
+    }
+    NOT = {
+        primary_title = {
+            any_this_title_or_de_jure_above = {
+                holder = $LIEGE$
+            }
+        }
+    }
+}
