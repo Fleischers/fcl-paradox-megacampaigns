@@ -1,0 +1,288 @@
+﻿fcl1_caliphate_liberation_cb = {
+    icon = independence_faction_war
+    group = independence
+    ai_only_against_neighbors = yes
+    combine_into_one = yes
+    should_show_war_goal_subview = yes
+    target_titles = none
+    target_top_liege_if_outside_realm = no
+    allow_hostages = no
+
+    attacker_score_from_occupation_scale = 150
+    attacker_score_from_battles_scale = 150
+    defender_score_from_battles_scale = 150
+    max_defender_score_from_occupation = 150
+    max_attacker_score_from_occupation = 150
+    ticking_war_score_targets_entire_realm = yes
+    attacker_ticking_warscore = 0
+    attacker_wargoal_percentage = 0.8
+
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+
+    allowed_for_character = {
+        is_ai = no
+        has_character_flag = fcl1_liberation_compact_member
+        fcl1_liberation_compact_time_window_trigger = yes
+    }
+    allowed_against_character = {
+        has_title = title:h_islamic_caliphate
+        scope:attacker = {
+            is_vassal_or_below_of = scope:defender
+        }
+    }
+    valid_to_start = {
+        fcl1_liberation_compact_time_window_trigger = yes
+        scope:defender = {
+            has_title = title:h_islamic_caliphate
+        }
+        scope:attacker = {
+            has_character_flag = fcl1_liberation_compact_member
+            is_vassal_or_below_of = scope:defender
+        }
+    }
+    should_invalidate = {
+        OR = {
+            NOT = { scope:defender = { has_title = title:h_islamic_caliphate } }
+            NOT = { scope:attacker = { is_vassal_or_below_of = scope:defender } }
+        }
+    }
+
+    on_invalidated_desc = msg_invalidate_war_title
+    cost = {}
+    war_name = "FCL1_CALIPHATE_LIBERATION_WAR_NAME"
+    cb_name = "FCL1_CALIPHATE_LIBERATION_CB_NAME"
+    interface_priority = 130
+
+    ai_score = {
+        value = 0
+    }
+
+    on_declaration = {
+        on_declared_war = yes
+    }
+
+    on_victory_desc = {
+        desc = fcl1_caliphate_liberation_cb_victory_desc
+    }
+    on_defeat_desc = {
+        desc = fcl1_caliphate_liberation_cb_defeat_desc
+    }
+    on_white_peace_desc = {
+        desc = fcl1_caliphate_liberation_cb_white_peace_desc
+    }
+
+    on_victory = {
+        scope:attacker = { show_pow_release_message_effect = yes }
+
+        # Count attacking vassals BEFORE freeing them so external allies don't inflate the shatter threshold
+        scope:attacker = {
+            set_variable = {
+                name = fcl1_liberation_human_vassal_count
+                value = 0
+            }
+            set_variable = {
+                name = fcl1_liberation_total_vassal_count
+                value = 0
+            }
+        }
+        root.war = {
+            every_war_attacker = {
+                limit = {
+                    is_vassal_or_below_of = scope:defender
+                }
+                add_to_temporary_list = fcl1_liberation_rebel_vassals
+                scope:attacker = {
+                    change_variable = {
+                        name = fcl1_liberation_total_vassal_count
+                        add = 1
+                    }
+                }
+                if = {
+                    limit = { is_ai = no }
+                    scope:attacker = {
+                        change_variable = {
+                            name = fcl1_liberation_human_vassal_count
+                            add = 1
+                        }
+                    }
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        var:fcl1_liberation_human_vassal_count >= 2
+                        var:fcl1_liberation_total_vassal_count >= 4
+                    }
+                }
+            }
+            scope:attacker = {
+                add_character_flag = fcl1_liberation_shatter_caliphate_flag
+            }
+        }
+
+        scope:attacker = {
+            remove_variable = fcl1_liberation_human_vassal_count
+            remove_variable = fcl1_liberation_total_vassal_count
+        }
+
+        # Free every attacking vassal while preserving their titles
+        create_title_and_vassal_change = {
+            type = independency
+            save_scope_as = fcl1_liberation_independence_change
+            add_claim_on_loss = no
+        }
+        every_in_list = {
+            list = fcl1_liberation_rebel_vassals
+            becomes_independent = {
+                change = scope:fcl1_liberation_independence_change
+            }
+            hidden_effect = {
+                add_truce_both_ways = {
+                    character = scope:defender
+                    days = 3650
+                    war = root.war
+                    result = victory
+                }
+            }
+        }
+        resolve_title_and_vassal_change = scope:fcl1_liberation_independence_change
+
+        # Ensure primary attacker has truce even if scope changed during war
+        scope:attacker = {
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_truce = scope:defender } }
+                    add_truce_both_ways = {
+                        character = scope:defender
+                        days = 3650
+                        war = root.war
+                        result = victory
+                    }
+                }
+            }
+            add_prestige = major_prestige_value
+        }
+
+        # Shatter the Caliphate if >= 2 human vassals or >= 4 total vassals joined
+        if = {
+            limit = {
+                scope:attacker = { has_character_flag = fcl1_liberation_shatter_caliphate_flag }
+                scope:defender = { has_title = title:h_islamic_caliphate }
+            }
+            scope:attacker = {
+                remove_character_flag = fcl1_liberation_shatter_caliphate_flag
+            }
+            scope:defender = {
+                create_title_and_vassal_change = {
+                    type = independency
+                    save_scope_as = fcl1_liberation_dissolve_change
+                    add_claim_on_loss = no
+                }
+                every_vassal = {
+                    becomes_independent = {
+                        change = scope:fcl1_liberation_dissolve_change
+                    }
+                }
+                resolve_title_and_vassal_change = scope:fcl1_liberation_dissolve_change
+                destroy_title = title:h_islamic_caliphate
+                add_prestige = {
+                    value = major_prestige_value
+                    multiply = -1
+                }
+            }
+            if = {
+                limit = { exists = situation:fcl1_great_fitna }
+                set_global_variable = {
+                    name = fcl1_great_fitna_concluded
+                    value = yes
+                }
+                situation:fcl1_great_fitna = {
+                    end_situation = yes
+                }
+            }
+            every_player = {
+                remove_character_flag = fcl1_liberation_compact_member
+                trigger_event = fcl1_great_fitna.0003
+            }
+        }
+        else = {
+            scope:attacker = {
+                remove_character_flag = fcl1_liberation_shatter_caliphate_flag
+            }
+            fcl1_clear_liberation_compact_flags_in_war_effect = yes
+        }
+    }
+
+    on_white_peace = {
+        scope:attacker = { show_pow_release_message_effect = yes }
+        root.war = {
+            every_war_attacker = {
+                limit = { is_vassal_or_below_of = scope:defender }
+                hidden_effect = {
+                    add_truce_both_ways = {
+                        character = scope:defender
+                        days = 1825
+                        war = root.war
+                        result = white_peace
+                    }
+                }
+            }
+        }
+        fcl1_clear_liberation_compact_flags_in_war_effect = yes
+        add_truce_white_peace_effect = yes
+    }
+
+    on_defeat = {
+        # Rule 2.15: never imprison, revoke titles, or unland players on defeat — reparations + 10-year truce only
+        scope:attacker = { show_pow_release_message_effect = yes }
+        scope:defender = {
+            add_prestige_war_defender_effect = {
+                PRESTIGE_VALUE = medium_prestige_value
+            }
+        }
+        scope:attacker = {
+            pay_short_term_gold_reparations_effect = {
+                GOLD_VALUE = 3
+            }
+            hidden_effect = {
+                add_truce_both_ways = {
+                    character = scope:defender
+                    days = 3650
+                    war = root.war
+                    result = defeat
+                }
+            }
+        }
+        root.war = {
+            every_war_attacker = {
+                limit = {
+                    NOT = { this = scope:attacker }
+                    is_vassal_or_below_of = scope:defender
+                }
+                pay_short_term_gold_reparations_effect = {
+                    GOLD_VALUE = 2
+                }
+                hidden_effect = {
+                    add_truce_both_ways = {
+                        character = scope:defender
+                        days = 3650
+                        war = root.war
+                        result = defeat
+                    }
+                }
+            }
+        }
+        fcl1_clear_liberation_compact_flags_in_war_effect = yes
+    }
+
+    on_invalidated = {
+        fcl1_clear_liberation_compact_flags_in_war_effect = yes
+    }
+}

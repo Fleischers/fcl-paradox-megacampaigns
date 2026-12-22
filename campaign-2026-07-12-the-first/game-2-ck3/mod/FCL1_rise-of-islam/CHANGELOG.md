@@ -1,5 +1,12 @@
 # FCL1_rise-of-islam changes
 
+## [Unreleased]
+
+### Added
+- Add **The Great Fitna** Situation (`fcl1_great_fitna`, active `1050`–`1150`) starting automatically on `yearly_global_pulse` when `h_islamic_caliphate` exists with `realm_size >= 150` and ending if destroyed, below `80` counties, or on `1150.1.1` (mid-campaign save compatible). Applies Overextension penalties to `caliph_loyalists` (`-20` vassal opinion, `-15%` vassal levy contribution, `+20%` mercenary hire cost) and grants `caliphate_dissidents` `+10%` levy reinforcement and access to Liberation Compact decisions.
+- Add **Liberation Compact** decision chain (`fcl1_join_liberation_compact_decision` for `250` prestige and `fcl1_launch_liberation_war_decision`, available from `1025.1.1` or during the Great Fitna) and custom `fcl1_caliphate_liberation_cb` (`group = independence`). Calls fellow Compact members, willing disgruntled AI duke/king+ vassals (`opinion < 0`, excluding zealous Ash'ari), and notifies external rival/bordering human players (`fcl1_great_fitna.0002`) to join or send `250` gold.
+- On Liberation War victory, all attacking vassals gain independence with titles intact, and if at least `2` human vassals or `4` total vassals joined, remaining direct vassals are freed and `h_islamic_caliphate` is destroyed (`fcl1_great_fitna.0003`); on defeat, rebels pay war reparations with a 10-year truce without imprisonment or unlanding (Rule 2.15).
+
 ## v2.0.0
 
 ### Added

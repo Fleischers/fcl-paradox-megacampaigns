@@ -1,0 +1,80 @@
+﻿namespace = fcl1_great_fitna
+
+# Notify fellow human vassals of the Caliphate when a player joins the Liberation Compact
+fcl1_great_fitna.0001 = {
+    type = character_event
+    title = fcl1_great_fitna.0001.t
+    desc = fcl1_great_fitna.0001.desc
+    theme = intrigue
+    left_portrait = scope:fcl1_compact_joiner
+    right_portrait = scope:fcl1_fitna_caliph
+
+    option = {
+        name = fcl1_great_fitna.0001.a
+    }
+}
+
+# Invite external rival/bordering human players to support the Liberation War
+fcl1_great_fitna.0002 = {
+    type = character_event
+    title = fcl1_great_fitna.0002.t
+    desc = fcl1_great_fitna.0002.desc
+    theme = war
+    left_portrait = scope:fcl1_liberation_leader
+    right_portrait = scope:fcl1_fitna_caliph
+
+    option = {
+        name = fcl1_great_fitna.0002.join
+        trigger = {
+            is_alive = yes
+            is_imprisoned = no
+            NOT = { is_allied_to = scope:fcl1_fitna_caliph }
+            NOT = { is_at_war_with = scope:fcl1_fitna_caliph }
+            exists = scope:fcl1_liberation_war
+            scope:fcl1_liberation_leader = {
+                any_character_war = {
+                    this = scope:fcl1_liberation_war
+                }
+            }
+        }
+        scope:fcl1_liberation_war = {
+            add_attacker = root
+        }
+    }
+
+    option = {
+        name = fcl1_great_fitna.0002.gold
+        trigger = {
+            gold >= 250
+        }
+        pay_short_term_gold = {
+            target = scope:fcl1_liberation_leader
+            gold = 250
+        }
+        scope:fcl1_liberation_leader = {
+            add_opinion = {
+                target = root
+                modifier = grateful_opinion
+                opinion = 25
+            }
+        }
+    }
+
+    option = {
+        name = fcl1_great_fitna.0002.decline
+    }
+}
+
+# Notify all players when the Liberation War shatters the Islamic Caliphate
+fcl1_great_fitna.0003 = {
+    type = character_event
+    title = fcl1_great_fitna.0003.t
+    desc = fcl1_great_fitna.0003.desc
+    theme = war
+    left_portrait = scope:attacker
+    right_portrait = scope:defender
+
+    option = {
+        name = fcl1_great_fitna.0003.a
+    }
+}

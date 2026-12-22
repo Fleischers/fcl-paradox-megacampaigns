@@ -1,0 +1,63 @@
+﻿# Triggered inside situation scope (fcl1_great_fitna) or global scope
+fcl1_great_fitna_should_start_trigger = {
+    current_date >= 1050.1.1
+    current_date < 1150.1.1
+    NOT = { exists = situation:fcl1_great_fitna }
+    NOT = { has_global_variable = fcl1_great_fitna_concluded }
+    exists = title:h_islamic_caliphate.holder
+    title:h_islamic_caliphate.holder = {
+        is_alive = yes
+        realm_size >= 150
+    }
+}
+
+fcl1_great_fitna_should_end_trigger = {
+    OR = {
+        NOT = { exists = title:h_islamic_caliphate.holder }
+        title:h_islamic_caliphate.holder = {
+            realm_size < 80
+        }
+        current_date >= 1150.1.1
+    }
+}
+
+# Scope: character
+fcl1_liberation_compact_time_window_trigger = {
+    OR = {
+        current_date >= 1025.1.1
+        exists = situation:fcl1_great_fitna
+    }
+}
+
+# Scope: character (potential vassal conspirator)
+fcl1_can_join_liberation_compact_trigger = {
+    is_ai = no
+    is_landed = yes
+    exists = title:h_islamic_caliphate.holder
+    title:h_islamic_caliphate.holder = { is_alive = yes }
+    NOT = { this = title:h_islamic_caliphate.holder }
+    is_vassal_or_below_of = title:h_islamic_caliphate.holder
+    NOT = { has_character_flag = fcl1_liberation_compact_member }
+}
+
+# Scope: character (AI vassal eligible to be rallied when Liberation War launches)
+fcl1_ai_willing_liberation_vassal_trigger = {
+    is_ai = yes
+    is_landed = yes
+    is_alive = yes
+    is_adult = yes
+    is_imprisoned = no
+    highest_held_title_tier >= tier_duchy
+    NOT = { has_character_flag = fcl1_liberation_compact_member }
+    opinion = {
+        target = scope:fcl1_fitna_caliph
+        value < 0
+    }
+    NAND = {
+        faith = faith:ashari
+        has_trait = zealous
+    }
+    NOT = { is_allied_to = scope:fcl1_fitna_caliph }
+    NOT = { is_at_war_with = scope:fcl1_fitna_caliph }
+    NOT = { has_truce = scope:fcl1_fitna_caliph }
+}
