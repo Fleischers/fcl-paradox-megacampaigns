@@ -84,6 +84,7 @@
                 limit = {
                     is_ai = no
                     faith.religion = { is_in_family = rf_pagan }
+                    NOT = { has_character_flag = fcl1_christian_sanctuary_defense_used }
                 }
                 trigger_event = fcl1_islam.0001
             }
