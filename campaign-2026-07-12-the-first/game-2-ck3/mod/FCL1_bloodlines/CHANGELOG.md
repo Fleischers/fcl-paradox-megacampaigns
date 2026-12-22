@@ -1,5 +1,11 @@
 # FCL1_bloodlines changes
 
+## [Unreleased]
+
+### Changed
+- Rebalance `blood_of_muhammad` (`direct_vassal_opinion`: `30` -> `10`) and `blood_of_muhammad_secondary` (`different_culture_opinion`: `50` -> `10`, `different_faith_opinion`: `50` -> `10`) to reduce permanent Caliphate opinion stacking and close the marriage inheritance exploit.
+- Lower `blood_of_muhammad_development_modifier` `development_growth_factor` from `10.0` (`+1000%`) to `2.0` (`+200%`) and update its localization descriptions to reflect the new rate and the `1050` cutoff / capital-and-Mecca scope managed by `FCL1_rise-of-islam`.
+
 ## v1.2.0
 
 ### Changed

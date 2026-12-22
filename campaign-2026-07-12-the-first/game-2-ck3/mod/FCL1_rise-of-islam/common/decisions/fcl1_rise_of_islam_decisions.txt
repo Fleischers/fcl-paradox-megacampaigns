@@ -885,15 +885,11 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         NOT = { faith = faith:ashari }
         NOT = { has_character_flag = fcl1_dismantle_hegemony_war_started }
         current_date >= 1000.1.1
-        any_character_situation = { situation_type = fcl1_rise_of_islam }
-        situation:fcl1_rise_of_islam = {
-            situation_sub_region:ashari_spread = {
-                sub_region_current_phase = situation_fcl1_rise_of_islam_1100_consolidation
-            }
-        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
+        NOT = { has_truce = title:h_islamic_caliphate.holder }
+        NOT = { is_allied_to = title:h_islamic_caliphate.holder }
         is_at_war = no
     }
     is_valid = {
@@ -904,15 +900,11 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         realm_size >= 100
         NOT = { faith = faith:ashari }
         current_date >= 1000.1.1
-        any_character_situation = { situation_type = fcl1_rise_of_islam }
-        situation:fcl1_rise_of_islam = {
-            situation_sub_region:ashari_spread = {
-                sub_region_current_phase = situation_fcl1_rise_of_islam_1100_consolidation
-            }
-        }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
+        NOT = { has_truce = title:h_islamic_caliphate.holder }
+        NOT = { is_allied_to = title:h_islamic_caliphate.holder }
         is_at_war = no
     }
     effect = {

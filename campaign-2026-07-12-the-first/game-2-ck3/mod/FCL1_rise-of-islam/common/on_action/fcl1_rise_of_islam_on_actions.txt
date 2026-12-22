@@ -24,7 +24,7 @@ fcl1_rise_of_islam_after_lobby = {
                 create_story = story_conqueror
             }
         }
-        # Runs after FCL1_bloodlines grants blood_of_muhammad_secondary so c_subay gets +1000% Development Growth on Day 1.
+        # Runs after FCL1_bloodlines grants blood_of_muhammad_secondary so the capital county (and Mecca if held) gets +200% Development Growth on Day 1.
         fcl1_ensure_muhammad_development_bloodline_effect = yes
     }
 }

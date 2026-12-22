@@ -124,7 +124,7 @@
             spawn_army = {
                 levies = 20000
                 location = capital_province
-                inheritable = yes
+                inheritable = no
                 name = fcl1_caliphate_bonus_army
             }
             add_character_flag = fcl1_caliphate_bonus_troops_granted
@@ -137,7 +137,7 @@
             spawn_army = {
                 levies = 10000
                 location = capital_province
-                inheritable = yes
+                inheritable = no
                 name = fcl1_caliphate_reinforcement_army
             }
             add_character_flag = fcl1_caliphate_reinforcement_troops_granted
@@ -265,20 +265,46 @@ fcl1_ensure_caliphate_war_drive_effect = {
 
 fcl1_ensure_muhammad_development_bloodline_effect = {
     # Traits are granted once at new-game start in FCL1_bloodlines (IRToCK3_game_start.txt).
-    # Refresh the county-scoped development modifier on counties directly held by the Caliph.
+    # Restrict the county-scoped development modifier (+200% Development Growth) to before 1050.1.1
+    # and only to the Caliph's capital county (plus Mecca if directly held), removing it elsewhere.
     title:h_islamic_caliphate.holder ?= {
         if = {
             limit = {
                 is_alive = yes
                 has_title = title:h_islamic_caliphate
                 has_trait = blood_of_muhammad_secondary
+                current_date < 1050.1.1
             }
             every_held_title = {
                 limit = { tier = tier_county }
-                add_county_modifier = {
-                    modifier = blood_of_muhammad_development_modifier
-                    days = 120
+                if = {
+                    limit = {
+                        OR = {
+                            AND = {
+                                exists = prev.capital_county
+                                this = prev.capital_county
+                            }
+                            this = title:c_mecca
+                        }
+                    }
+                    add_county_modifier = {
+                        modifier = blood_of_muhammad_development_modifier
+                        days = 120
+                    }
                 }
+                else_if = {
+                    limit = { has_county_modifier = blood_of_muhammad_development_modifier }
+                    remove_county_modifier = blood_of_muhammad_development_modifier
+                }
+            }
+        }
+        else = {
+            every_held_title = {
+                limit = {
+                    tier = tier_county
+                    has_county_modifier = blood_of_muhammad_development_modifier
+                }
+                remove_county_modifier = blood_of_muhammad_development_modifier
             }
         }
     }
@@ -983,7 +1009,7 @@ fcl1_notify_ashari_region_landowners_effect = {
 }
 
 fcl1_process_ashari_900_burst_effect = {
-    # Grant the Abbasid Caliphate one additional 50,000-levy event army when the 900 phase begins.
+    # Grant the Abbasid Caliphate one additional 35,000-levy non-inheritable event army when the 900 phase begins.
     # Keep this guard independent from the spread guard so existing saves can receive it once as well.
     if = {
         limit = {
@@ -998,9 +1024,9 @@ fcl1_process_ashari_900_burst_effect = {
         }
         title:h_islamic_caliphate.holder = {
             spawn_army = {
-                levies = 50000
+                levies = 35000
                 location = capital_province
-                inheritable = yes
+                inheritable = no
                 name = fcl1_caliphate_900_phase_army
             }
             add_character_flag = fcl1_caliphate_900_phase_troops_granted
