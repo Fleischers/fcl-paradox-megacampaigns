@@ -1,0 +1,82 @@
+﻿# Rule 1.6 — Advisory 6-Month RP War Ultimatum between human players
+
+fcl1_rp_ultimatum_interaction = {
+	category = interaction_category_diplomacy
+	desc = fcl1_rp_ultimatum_interaction_desc
+	icon = scroll_scales
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+		}
+		scope:recipient = {
+			is_ai = no
+			this != scope:actor
+		}
+	}
+
+	is_valid = {
+		scope:actor = {
+			custom_tooltip = {
+				text = fcl1_rp_ultimatum_not_active_tt
+				NOT = {
+					is_target_in_variable_list = {
+						name = fcl1_active_ultimatum_targets
+						target = scope:recipient
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			save_scope_as = fcl1_ultimatum_sender
+		}
+		scope:recipient = {
+			save_scope_as = fcl1_ultimatum_target
+		}
+		scope:actor = {
+			add_to_variable_list = {
+				name = fcl1_active_ultimatum_targets
+				target = scope:recipient
+				days = 545
+			}
+			set_variable = {
+				name = fcl1_last_ultimatum_target
+				value = scope:recipient
+				days = 545
+			}
+			add_character_modifier = {
+				modifier = fcl1_ultimatum_waiting
+				days = 180
+			}
+			custom_tooltip = fcl1_rp_ultimatum_sent_tt
+			trigger_event = {
+				id = fcl1_mp_rules.0003
+				days = 180
+			}
+		}
+		scope:recipient = {
+			trigger_event = {
+				id = fcl1_mp_rules.0001
+			}
+		}
+		every_player = {
+			limit = {
+				this != scope:actor
+				this != scope:recipient
+			}
+			trigger_event = {
+				id = fcl1_mp_rules.0002
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

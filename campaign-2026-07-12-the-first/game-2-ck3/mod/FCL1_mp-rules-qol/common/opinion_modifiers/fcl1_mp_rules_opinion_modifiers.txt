@@ -1,0 +1,5 @@
+﻿fcl1_rome_guard_papal_outrage_opinion = {
+	opinion = -60
+	decaying = yes
+	years = 15
+}

@@ -1,0 +1,132 @@
+﻿# FCL1 MP Rules & RP QoL on_action hooks (additive only — no vanilla file overwrites)
+
+# Rule 1.8 — Catholic Rome Guard
+on_war_started = {
+	on_actions = {
+		fcl1_mp_rules_rome_guard_on_war_started
+	}
+}
+
+fcl1_mp_rules_rome_guard_on_war_started = {
+	trigger = {
+		exists = scope:war
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			is_ai = no
+			faith = faith:catholic
+			NOT = { has_title = title:c_roma }
+		}
+		scope:war = {
+			using_civil_war_cb_trigger = no
+			NOR = {
+				using_cb = undirected_great_holy_war
+				using_cb = directed_great_holy_war
+			}
+			fcl1_war_directly_targets_roma_trigger = yes
+		}
+	}
+	effect = {
+		scope:war = { save_scope_as = fcl1_rome_war }
+		scope:attacker = { save_scope_as = fcl1_rome_attacker }
+		scope:defender = { save_scope_as = fcl1_rome_defender }
+		scope:attacker = {
+			# 1-day delay ensures the war object is fully initialized before white-peace cancellation.
+			trigger_event = {
+				id = fcl1_mp_rules.0010
+				days = 1
+			}
+		}
+	}
+}
+
+# Rules 2.13–2.14 — Anti-Murder / Small-Dynasty Protection
+# NOTE: CK3 1.19 has no on_scheme_added on_action. We combine quarterly_playable_pulse
+# with on_scheme_discovered to avoid overwriting vanilla 00_scheme_triggers.txt.
+quarterly_playable_pulse = {
+	on_actions = {
+		fcl1_mp_rules_anti_murder_quarterly_pulse
+	}
+}
+
+fcl1_mp_rules_anti_murder_quarterly_pulse = {
+	trigger = {
+		is_alive = yes
+		any_scheme = {
+			scheme_type = murder
+			exists = scheme_target_character
+			scheme_target_character = {
+				fcl1_target_protected_from_murder_trigger = yes
+			}
+		}
+	}
+	effect = {
+		every_scheme = {
+			limit = {
+				scheme_type = murder
+				exists = scheme_target_character
+				scheme_target_character = {
+					fcl1_target_protected_from_murder_trigger = yes
+				}
+			}
+			save_scope_as = fcl1_blocked_scheme
+			scheme_target_character = {
+				save_scope_as = fcl1_blocked_target
+			}
+			if = {
+				limit = {
+					scheme_owner = {
+						is_ai = no
+					}
+				}
+				scheme_owner = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = fcl1_murder_scheme_blocked_title
+						desc = fcl1_murder_scheme_blocked_desc
+						left_icon = scope:fcl1_blocked_target
+					}
+				}
+			}
+			end_scheme = yes
+		}
+	}
+}
+
+# Root is the discovered scheme
+on_scheme_discovered = {
+	on_actions = {
+		fcl1_mp_rules_anti_murder_on_scheme_discovered
+	}
+}
+
+fcl1_mp_rules_anti_murder_on_scheme_discovered = {
+	trigger = {
+		scheme_type = murder
+		exists = scheme_target_character
+		scheme_target_character = {
+			fcl1_target_protected_from_murder_trigger = yes
+		}
+	}
+	effect = {
+		scheme_target_character = {
+			save_scope_as = fcl1_blocked_target
+		}
+		if = {
+			limit = {
+				scheme_owner = {
+					is_ai = no
+				}
+			}
+			scheme_owner = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = fcl1_murder_scheme_blocked_title
+					desc = fcl1_murder_scheme_blocked_desc
+					left_icon = scope:fcl1_blocked_target
+				}
+			}
+		}
+		end_scheme = yes
+	}
+}

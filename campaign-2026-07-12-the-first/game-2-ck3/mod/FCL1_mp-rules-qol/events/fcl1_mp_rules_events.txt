@@ -1,0 +1,177 @@
+﻿namespace = fcl1_mp_rules
+
+# Rule 1.6 — Immediate event sent to the target player receiving an RP war ultimatum
+fcl1_mp_rules.0001 = {
+	type = character_event
+	title = fcl1_mp_rules.0001.t
+	desc = fcl1_mp_rules.0001.desc
+	theme = diplomacy
+	left_portrait = scope:fcl1_ultimatum_sender
+	right_portrait = scope:fcl1_ultimatum_target
+
+	option = {
+		name = fcl1_mp_rules.0001.a
+		custom_tooltip = fcl1_mp_rules.0001.a.tt
+	}
+}
+
+# Rule 1.6 — World notice broadcast to all other human players
+fcl1_mp_rules.0002 = {
+	type = character_event
+	title = fcl1_mp_rules.0002.t
+	desc = fcl1_mp_rules.0002.desc
+	theme = diplomacy
+	left_portrait = scope:fcl1_ultimatum_sender
+	right_portrait = scope:fcl1_ultimatum_target
+
+	option = {
+		name = fcl1_mp_rules.0002.a
+	}
+}
+
+# Rule 1.6 — Delayed event fired on sender after 180 days (matures ultimatum to ready)
+fcl1_mp_rules.0003 = {
+	type = character_event
+	title = fcl1_mp_rules.0003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:fcl1_ultimatum_target
+					scope:fcl1_ultimatum_target = { is_alive = yes }
+				}
+				desc = fcl1_mp_rules.0003.desc
+			}
+			desc = fcl1_mp_rules.0003.desc.no_target
+		}
+	}
+	theme = war
+	left_portrait = root
+	right_portrait = {
+		character = scope:fcl1_ultimatum_target
+		trigger = {
+			exists = scope:fcl1_ultimatum_target
+			scope:fcl1_ultimatum_target = { is_alive = yes }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			modifier = fcl1_ultimatum_ready
+			days = 365
+		}
+		if = {
+			limit = {
+				exists = scope:fcl1_ultimatum_target
+				scope:fcl1_ultimatum_target = {
+					is_alive = yes
+					is_ai = no
+				}
+			}
+			save_scope_as = fcl1_ultimatum_sender
+			scope:fcl1_ultimatum_target = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = fcl1_ultimatum_matured_toast_title
+					desc = fcl1_ultimatum_matured_toast_desc
+					left_icon = scope:fcl1_ultimatum_sender
+				}
+			}
+		}
+	}
+
+	option = {
+		name = fcl1_mp_rules.0003.a
+		custom_tooltip = fcl1_mp_rules.0003.a.tt
+	}
+}
+
+# Rule 1.8 — Catholic Rome Guard alert fired on attacker 1 day after declaring war on Rome
+fcl1_mp_rules.0010 = {
+	type = character_event
+	title = fcl1_mp_rules.0010.t
+	desc = fcl1_mp_rules.0010.desc
+	theme = faith
+	left_portrait = root
+	right_portrait = scope:fcl1_rome_defender
+
+	# Option A: Honor Rule 1.8 and stand down via white peace
+	option = {
+		name = fcl1_mp_rules.0010.a
+		if = {
+			limit = { exists = scope:fcl1_rome_war }
+			scope:fcl1_rome_war = {
+				end_war = white_peace
+			}
+		}
+		custom_tooltip = fcl1_mp_rules.0010.a.tt
+	}
+
+	# Option B: Override Rule 1.8 with heavy piety loss, Papal outrage, and world notice
+	option = {
+		name = fcl1_mp_rules.0010.b
+		add_piety = -1000
+		add_character_modifier = {
+			modifier = fcl1_rome_violation_modifier
+			days = 3650
+		}
+		if = {
+			limit = {
+				exists = faith:catholic.religious_head
+				faith:catholic.religious_head != root
+			}
+			faith:catholic.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = fcl1_rome_guard_papal_outrage_opinion
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = title:k_papal_state.holder
+				title:k_papal_state.holder != root
+			}
+			title:k_papal_state.holder = {
+				add_opinion = {
+					target = root
+					modifier = fcl1_rome_guard_papal_outrage_opinion
+				}
+			}
+		}
+		every_player = {
+			limit = { this != root }
+			trigger_event = {
+				id = fcl1_mp_rules.0011
+			}
+		}
+		custom_tooltip = fcl1_mp_rules.0010.b.tt
+	}
+}
+
+# Rule 1.8 — World alert when a Catholic player overrides the Rome Guard
+fcl1_mp_rules.0011 = {
+	type = character_event
+	title = fcl1_mp_rules.0011.t
+	desc = fcl1_mp_rules.0011.desc
+	theme = faith
+	left_portrait = scope:fcl1_rome_attacker
+	right_portrait = scope:fcl1_rome_defender
+
+	option = {
+		name = fcl1_mp_rules.0011.a
+	}
+}
+
+# Rule 2.18 — World notice when a player invokes Exile Sanctuary
+fcl1_mp_rules.0020 = {
+	type = character_event
+	title = fcl1_mp_rules.0020.t
+	desc = fcl1_mp_rules.0020.desc
+	theme = diplomacy
+	left_portrait = scope:fcl1_sanctuary_ruler
+
+	option = {
+		name = fcl1_mp_rules.0020.a
+	}
+}
