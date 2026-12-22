@@ -5,9 +5,8 @@ fcl1_return_cooldown_days = 5475
 fcl1_return_garrison_levy_size = 6000
 
 # Scope: defending top liege character
-# Scales total invasion levy size to 200% of defender + living allies' peak military strength
-# (plus mercenary headroom for wealthy defenders), clamped to [10000, 120000].
-fcl1_return_invasion_levy_size = {
+# Combined peak military strength of defender + living allies (plus mercenary headroom for wealthy defenders).
+fcl1_return_defender_combined_strength = {
     value = max_military_strength
     if = {
         limit = { current_military_strength > max_military_strength }
@@ -35,9 +34,25 @@ fcl1_return_invasion_levy_size = {
         limit = { gold >= 4000 }
         add = 6000
     }
-    multiply = 2.0
-    min = 10000
-    max = 120000
+    round = yes
+}
+
+# Scope: defending top liege character
+# AI defenders: 200% of combined strength, clamped to [10000, 120000].
+# Human defenders (fallback Passes 4-5): softer 125% multiplier, clamped to [6000, 40000].
+fcl1_return_invasion_levy_size = {
+    value = fcl1_return_defender_combined_strength
+    if = {
+        limit = { is_ai = no }
+        multiply = 1.25
+        min = 6000
+        max = 40000
+    }
+    else = {
+        multiply = 2.0
+        min = 10000
+        max = 120000
+    }
     round = yes
 }
 
@@ -45,9 +60,37 @@ fcl1_return_invasion_levy_size = {
 fcl1_return_invasion_stack_levy_size = {
     value = fcl1_return_invasion_levy_size
     multiply = 0.5
-    min = 5000
-    max = 60000
+    if = {
+        limit = { is_ai = no }
+        min = 3000
+        max = 20000
+    }
+    else = {
+        min = 5000
+        max = 60000
+    }
     round = yes
+}
+
+# Scope: defending top liege character
+# MaA tier for invasion armies: 1 = Small (<5k), 2 = Medium (5k-20k), 3 = Large (>20k).
+# Human defenders step down one tier (min 1) so fallback Passes 4-5 stay fair and winnable.
+fcl1_return_maa_tier = {
+    value = 1
+    if = {
+        limit = { fcl1_return_defender_combined_strength >= 5000 }
+        add = 1
+    }
+    if = {
+        limit = { fcl1_return_defender_combined_strength > 20000 }
+        add = 1
+    }
+    if = {
+        limit = { is_ai = no }
+        subtract = 1
+    }
+    min = 1
+    max = 3
 }
 
 # Scope: candidate character

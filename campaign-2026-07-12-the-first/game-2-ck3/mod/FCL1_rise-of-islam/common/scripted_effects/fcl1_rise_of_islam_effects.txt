@@ -1071,6 +1071,20 @@ fcl1_force_independent_ashari_ai_vassalization_effect = {
                 is_independent_ruler = yes
                 faith = faith:ashari
                 NOT = { this = scope:fcl1_caliph_liege }
+                NOR = {
+                    has_character_flag = fcl1_return_independence_shield
+                    has_title = title:k_fcl1_return_turdetania
+                    has_title = title:k_fcl1_return_getia
+                    has_title = title:k_fcl1_return_roxolania
+                    has_title = title:k_fcl1_return_cromenia
+                    has_title = title:k_fcl1_return_icenia
+                    has_title = title:k_fcl1_return_scandia
+                    has_title = title:k_fcl1_return_etruria
+                    has_title = title:k_fcl1_return_macedonia
+                    has_title = title:k_fcl1_return_kavaland
+                    has_title = title:k_fcl1_return_numidia
+                    has_title = title:k_fcl1_return_remia
+                }
             }
             save_scope_as = fcl1_submitting_ruler
             every_character_war = {

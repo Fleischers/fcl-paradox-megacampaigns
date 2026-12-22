@@ -55,31 +55,98 @@
                     has_variable = fcl1_return_army_levies
                     has_variable = fcl1_return_spawn_province
                 }
-                spawn_army = {
-                    uses_supply = no
-                    levies = var:fcl1_return_army_levies
-                    men_at_arms = { type = armored_footmen stacks = 8 }
-                    men_at_arms = { type = armored_horsemen stacks = 5 }
-                    men_at_arms = { type = bowmen stacks = 8 }
-                    men_at_arms = { type = pikemen_unit stacks = 6 }
-                    men_at_arms = { type = trebuchet stacks = 6 }
-                    location = var:fcl1_return_spawn_province
-                    war = scope:war
-                    inheritable = no
-                    name = fcl1_return_invasion_army
+                if = {
+                    limit = {
+                        scope:defender = { fcl1_return_maa_tier >= 3 }
+                    }
+                    # Tier 3 (Large: >20k AI defenders) — 46 total MaA stacks (6 trebuchets)
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 6 }
+                        men_at_arms = { type = armored_horsemen stacks = 3 }
+                        men_at_arms = { type = bowmen stacks = 6 }
+                        men_at_arms = { type = pikemen_unit stacks = 5 }
+                        men_at_arms = { type = trebuchet stacks = 3 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 6 }
+                        men_at_arms = { type = light_horsemen stacks = 3 }
+                        men_at_arms = { type = bowmen stacks = 6 }
+                        men_at_arms = { type = pikemen_unit stacks = 5 }
+                        men_at_arms = { type = trebuchet stacks = 3 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
                 }
-                spawn_army = {
-                    uses_supply = no
-                    levies = var:fcl1_return_army_levies
-                    men_at_arms = { type = armored_footmen stacks = 8 }
-                    men_at_arms = { type = light_horsemen stacks = 6 }
-                    men_at_arms = { type = bowmen stacks = 8 }
-                    men_at_arms = { type = pikemen_unit stacks = 6 }
-                    men_at_arms = { type = trebuchet stacks = 6 }
-                    location = var:fcl1_return_spawn_province
-                    war = scope:war
-                    inheritable = no
-                    name = fcl1_return_invasion_army
+                else_if = {
+                    limit = {
+                        scope:defender = { fcl1_return_maa_tier >= 2 }
+                    }
+                    # Tier 2 (Medium: 5k-20k AI, or >20k human defenders) — 30 total MaA stacks (4 trebuchets)
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 4 }
+                        men_at_arms = { type = armored_horsemen stacks = 2 }
+                        men_at_arms = { type = bowmen stacks = 4 }
+                        men_at_arms = { type = pikemen_unit stacks = 3 }
+                        men_at_arms = { type = trebuchet stacks = 2 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 4 }
+                        men_at_arms = { type = light_horsemen stacks = 2 }
+                        men_at_arms = { type = bowmen stacks = 4 }
+                        men_at_arms = { type = pikemen_unit stacks = 3 }
+                        men_at_arms = { type = trebuchet stacks = 2 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
+                }
+                else = {
+                    # Tier 1 (Small: <5k AI, or <=20k human defenders) — 16 total MaA stacks (2 trebuchets)
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 2 }
+                        men_at_arms = { type = armored_horsemen stacks = 1 }
+                        men_at_arms = { type = bowmen stacks = 2 }
+                        men_at_arms = { type = pikemen_unit stacks = 2 }
+                        men_at_arms = { type = trebuchet stacks = 1 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
+                    spawn_army = {
+                        uses_supply = no
+                        levies = var:fcl1_return_army_levies
+                        men_at_arms = { type = armored_footmen stacks = 2 }
+                        men_at_arms = { type = light_horsemen stacks = 1 }
+                        men_at_arms = { type = bowmen stacks = 2 }
+                        men_at_arms = { type = pikemen_unit stacks = 2 }
+                        men_at_arms = { type = trebuchet stacks = 1 }
+                        location = var:fcl1_return_spawn_province
+                        war = scope:war
+                        inheritable = no
+                        name = fcl1_return_invasion_army
+                    }
                 }
             }
         }
@@ -287,6 +354,14 @@
             }
 
             add_gold = 500
+            add_character_flag = {
+                flag = fcl1_return_independence_shield
+                days = 10950
+            }
+            add_character_modifier = {
+                modifier = fcl1_ancestral_restoration_modifier
+                years = 25
+            }
         }
 
         add_truce_attacker_victory_effect = yes

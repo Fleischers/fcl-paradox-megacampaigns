@@ -1,0 +1,7 @@
+﻿fcl1_ancestral_restoration_modifier = {
+    icon = stewardship_positive
+    monthly_county_control_growth_factor = 0.5
+    county_opinion_add = 15
+    different_culture_opinion = 10
+    different_faith_opinion = 10
+}

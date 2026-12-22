@@ -926,6 +926,10 @@ fcl1_execute_explayer_return_for_nation_effect = {
                     name = fcl1_return_unlanded_years_$KEY$
                     value = 0
                 }
+                set_global_variable = {
+                    name = fcl1_return_launched_this_year
+                    value = yes
+                }
                 every_player = {
                     trigger_event = fcl1_explayer_return.0001
                 }
@@ -1205,6 +1209,7 @@ fcl1_process_single_explayer_dynasty_pulse_effect = {
 
             if = {
                 limit = {
+                    NOT = { has_global_variable = fcl1_return_launched_this_year }
                     global_var:fcl1_return_unlanded_years_$KEY$ >= fcl1_return_unlanded_years_threshold
                 }
                 fcl1_clear_explayer_return_temp_state_effect = yes
@@ -1224,6 +1229,10 @@ fcl1_process_single_explayer_dynasty_pulse_effect = {
 }
 
 fcl1_process_explayer_returns_effect = {
+    if = {
+        limit = { has_global_variable = fcl1_return_launched_this_year }
+        remove_global_variable = fcl1_return_launched_this_year
+    }
     # 1. Turdetania
     fcl1_process_single_explayer_dynasty_pulse_effect = {
         KEY = turdetania
@@ -1333,5 +1342,9 @@ fcl1_process_explayer_returns_effect = {
         PRIMARY_BLOODLINE = blood_of_belgia
         SECONDARY_BLOODLINE = blood_of_belgia_secondary
         SELECT_TARGET_EFFECT = fcl1_select_return_target_remia_effect
+    }
+    if = {
+        limit = { has_global_variable = fcl1_return_launched_this_year }
+        remove_global_variable = fcl1_return_launched_this_year
     }
 }
