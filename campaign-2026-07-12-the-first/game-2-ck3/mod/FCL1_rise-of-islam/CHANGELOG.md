@@ -1,5 +1,17 @@
 # FCL1_rise-of-islam changes
 
+## [Unreleased]
+
+### Added
+- Add 30-year `fcl1_return_independence_shield` character flag and permanent `k_fcl1_return_*` exclusions inside `fcl1_force_independent_ashari_ai_vassalization_effect` so newly returned ex-player kingdoms are not immediately auto-vassalized into the Caliphate during `900`–`1000`.
+- Add 25-year `fcl1_ancestral_restoration_modifier` (`+50%` monthly county control growth, `+15` popular opinion, `+10` different culture opinion, `+10` different faith opinion) granted on `fcl1_explayer_return_duchy_cb` victory to stabilize newly restored realms.
+- Add interactive options to `fcl1_explayer_return.0001` for non-defender players: keep Acknowledge (no cost), add Secretly fund their restoration (`-250` gold; claimant gains `+350` gold and `+50` mutual decaying opinion; hidden when `<250` gold or allied to defender), and Denounce the upstart pretender (`+75` prestige, `-25` claimant opinion, `+15` defender opinion).
+
+### Changed
+- Replace hardcoded 67 Men-at-Arms invasion stacks in `fcl1_explayer_return_duchy_cb` with three defender-strength tiers (Small `<5k`: 16 stacks / 2 trebuchets, Medium `5k`–`20k`: 30 stacks / 4 trebuchets, Large `>20k`: 46 stacks / 6 trebuchets) via `fcl1_return_defender_combined_strength` and `fcl1_return_maa_tier`.
+- Soften invasion scaling when `scope:defender` is a human player in fallback Passes 4–5: levy multiplier reduced from `2.0x` (cap `120,000`, floor `10,000`) to `1.25x` (cap `40,000`, floor `6,000`), and Men-at-Arms tier stepped down by one (minimum Small).
+- Throttle `fcl1_process_explayer_returns_effect` to launch at most 1 ex-player return invasion per yearly pulse; other eligible dynasties stay at or above threshold and fire on subsequent years (and failed target lookups do not consume the yearly slot).
+
 ## v2.0.0
 
 ### Added

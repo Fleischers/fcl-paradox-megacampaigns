@@ -17,5 +17,72 @@ fcl1_explayer_return.0001 = {
             trigger = { NOT = { this = scope:fcl1_return_defender } }
             text = fcl1_explayer_return.0001.a
         }
+        ai_chance = {
+            base = 100
+        }
+    }
+
+    option = {
+        name = fcl1_explayer_return.0001.b
+        trigger = {
+            NOT = { this = scope:fcl1_return_defender }
+            gold >= 250
+            exists = scope:fcl1_return_claimant
+            scope:fcl1_return_claimant = { is_alive = yes }
+            trigger_if = {
+                limit = { exists = scope:fcl1_return_defender }
+                NOT = { is_allied_to = scope:fcl1_return_defender }
+            }
+        }
+        remove_short_term_gold = 250
+        scope:fcl1_return_claimant = {
+            add_gold = 350
+            add_opinion = {
+                target = root
+                modifier = fcl1_return_secretly_funded_opinion
+            }
+        }
+        add_opinion = {
+            target = scope:fcl1_return_claimant
+            modifier = fcl1_return_secretly_funded_opinion
+        }
+        ai_chance = {
+            base = 0
+        }
+    }
+
+    option = {
+        name = fcl1_explayer_return.0001.c
+        trigger = {
+            NOT = { this = scope:fcl1_return_defender }
+        }
+        add_prestige = 75
+        if = {
+            limit = {
+                exists = scope:fcl1_return_claimant
+                scope:fcl1_return_claimant = { is_alive = yes }
+            }
+            scope:fcl1_return_claimant = {
+                add_opinion = {
+                    target = root
+                    modifier = fcl1_return_denounced_claimant_opinion
+                }
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:fcl1_return_defender
+                scope:fcl1_return_defender = { is_alive = yes }
+            }
+            scope:fcl1_return_defender = {
+                add_opinion = {
+                    target = root
+                    modifier = fcl1_return_denounced_support_opinion
+                }
+            }
+        }
+        ai_chance = {
+            base = 0
+        }
     }
 }

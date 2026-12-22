@@ -1,0 +1,17 @@
+﻿fcl1_return_secretly_funded_opinion = {
+    opinion = 50
+    years = 20
+    decaying = yes
+}
+
+fcl1_return_denounced_claimant_opinion = {
+    opinion = -25
+    years = 15
+    decaying = yes
+}
+
+fcl1_return_denounced_support_opinion = {
+    opinion = 15
+    years = 15
+    decaying = yes
+}
