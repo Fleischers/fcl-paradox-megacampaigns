@@ -33,7 +33,7 @@ Mods (under `campaign-2026-07-12-the-first/game-2-ck3/mod/`): `FCL1_core-export`
 - Initial mod upload to Steam Workshop
 ```
 
-Skip the changelog for internal docs (`.claude/handovers/`, `.claude/skills/`, `EVENTS.md`) and read-only audits.
+Skip the changelog for internal docs (`.agents/handovers/`, `.agents/skills/`, `EVENTS.md`) and read-only audits.
 
 ## Version bump checklist (e.g. 1.1.0 -> 1.1.1)
 
