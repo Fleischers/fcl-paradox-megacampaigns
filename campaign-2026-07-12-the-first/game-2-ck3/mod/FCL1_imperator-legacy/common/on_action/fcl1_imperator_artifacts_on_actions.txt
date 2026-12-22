@@ -1,0 +1,23 @@
+﻿on_game_start_after_lobby = {
+	on_actions = {
+		fcl1_imperator_artifacts_after_lobby
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		fcl1_imperator_artifacts_yearly_pulse
+	}
+}
+
+fcl1_imperator_artifacts_after_lobby = {
+	effect = {
+		fcl1_ia_spawn_all_artifacts_effect = yes
+	}
+}
+
+fcl1_imperator_artifacts_yearly_pulse = {
+	effect = {
+		fcl1_ia_spawn_all_artifacts_effect = yes
+	}
+}
