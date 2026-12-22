@@ -1,0 +1,121 @@
+﻿fcl1_great_fitna = {
+    icon = "gfx/interface/icons/faith/sunni.dds"
+    illustration = "gfx/interface/illustrations/event_story/fp3_struggle_start.dds"
+    window = situation
+    gui_window_name = "window_situation"
+    gui_tooltip_group_focused = yes
+    map_mode = participant_groups
+    situation_group_type = major
+
+    is_unique = yes
+    keep_full_history = yes
+
+    sub_regions = {
+        caliphate_crisis = {
+            map_color = { 176 62 56 }
+        }
+    }
+
+    participant_groups = {
+        caliph_loyalists = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            auto_add_landless_rulers = no
+            is_character_valid = {
+                is_landed = yes
+                exists = title:h_islamic_caliphate.holder
+                OR = {
+                    this = title:h_islamic_caliphate.holder
+                    AND = {
+                        faith = faith:ashari
+                        is_vassal_or_below_of = title:h_islamic_caliphate.holder
+                    }
+                }
+            }
+            map_color = { 46 118 89 }
+        }
+        caliphate_dissidents = {
+            icon = "gfx/interface/icons/faith/catholic.dds"
+            auto_add_landless_rulers = no
+            is_character_valid = {
+                is_landed = yes
+                exists = title:h_islamic_caliphate.holder
+                NOT = { this = title:h_islamic_caliphate.holder }
+                OR = {
+                    AND = {
+                        NOT = { faith = faith:ashari }
+                        is_vassal_or_below_of = title:h_islamic_caliphate.holder
+                    }
+                    AND = {
+                        is_independent_ruler = yes
+                        any_realm_county = {
+                            any_neighboring_county = {
+                                exists = holder
+                                holder.top_liege = title:h_islamic_caliphate.holder
+                            }
+                        }
+                    }
+                }
+            }
+            map_color = { 176 62 56 }
+        }
+    }
+
+    start_phase = situation_fcl1_great_fitna_crisis
+
+    on_start = {
+        root.situation_sub_region:caliphate_crisis = {
+            add_dejure_title_to_sub_region = title:h_islamic_caliphate
+        }
+        fcl1_great_fitna_sync_sub_region_effect = yes
+    }
+
+    on_monthly = {
+        if = {
+            limit = { exists = title:h_islamic_caliphate.holder }
+            situation_sub_region:caliphate_crisis = {
+                add_character_realm_to_sub_region = title:h_islamic_caliphate.holder
+            }
+        }
+    }
+
+    on_yearly = {
+        if = {
+            limit = { fcl1_great_fitna_should_end_trigger = yes }
+            set_global_variable = {
+                name = fcl1_great_fitna_concluded
+                value = yes
+            }
+            end_situation = yes
+        }
+        else = {
+            fcl1_great_fitna_sync_sub_region_effect = yes
+        }
+    }
+
+    phases = {
+        situation_fcl1_great_fitna_crisis = {
+            icon = "gfx/interface/icons/faith/sunni.dds"
+            max_duration = { days = 36500 }
+            modifier_sets = {
+                fcl1_great_fitna_effects = {
+                    icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+                    caliph_loyalists = {
+                        character_modifier = {
+                            vassal_opinion = -20
+                            vassal_levy_contribution_mult = -0.15
+                            mercenary_hire_cost_mult = 0.20
+                        }
+                    }
+                    caliphate_dissidents = {
+                        character_modifier = {
+                            levy_reinforcement_rate = 0.10
+                        }
+                        parameters = {
+                            fcl1_liberation_compact_unlocked = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

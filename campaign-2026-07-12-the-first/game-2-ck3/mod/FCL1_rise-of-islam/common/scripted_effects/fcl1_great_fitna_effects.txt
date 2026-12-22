@@ -1,0 +1,79 @@
+﻿# Scope: fcl1_great_fitna situation
+fcl1_great_fitna_sync_sub_region_effect = {
+    if = {
+        limit = { exists = title:h_islamic_caliphate.holder }
+        title:h_islamic_caliphate.holder = {
+            save_temporary_scope_as = fcl1_fitna_caliph
+        }
+        situation_sub_region:caliphate_crisis = {
+            add_character_realm_to_sub_region = scope:fcl1_fitna_caliph
+        }
+        scope:fcl1_fitna_caliph = {
+            every_realm_county = {
+                every_neighboring_county = {
+                    limit = {
+                        exists = holder
+                        NOT = { holder.top_liege = scope:fcl1_fitna_caliph }
+                    }
+                    holder.top_liege = {
+                        add_to_temporary_list = fcl1_fitna_border_rulers
+                    }
+                }
+            }
+        }
+        every_in_list = {
+            list = fcl1_fitna_border_rulers
+            save_temporary_scope_as = fcl1_fitna_border_ruler
+            situation_sub_region:caliphate_crisis = {
+                add_character_realm_to_sub_region = scope:fcl1_fitna_border_ruler
+            }
+        }
+    }
+}
+
+# Scope: global (called from yearly_global_pulse)
+fcl1_update_great_fitna_situation_effect = {
+    if = {
+        limit = { exists = situation:fcl1_great_fitna }
+        if = {
+            limit = { fcl1_great_fitna_should_end_trigger = yes }
+            set_global_variable = {
+                name = fcl1_great_fitna_concluded
+                value = yes
+            }
+            situation:fcl1_great_fitna = {
+                end_situation = yes
+            }
+            if = {
+                limit = { NOT = { exists = title:h_islamic_caliphate.holder } }
+                every_player = {
+                    remove_character_flag = fcl1_liberation_compact_member
+                }
+            }
+        }
+        else = {
+            situation:fcl1_great_fitna = {
+                fcl1_great_fitna_sync_sub_region_effect = yes
+            }
+        }
+    }
+    else_if = {
+        limit = { fcl1_great_fitna_should_start_trigger = yes }
+        start_situation = {
+            type = fcl1_great_fitna
+            start_phase = situation_fcl1_great_fitna_crisis
+        }
+    }
+}
+
+# Scope: CB outcome scope (called from fcl1_caliphate_liberation_cb)
+fcl1_clear_liberation_compact_flags_in_war_effect = {
+    root.war ?= {
+        every_war_attacker = {
+            remove_character_flag = fcl1_liberation_compact_member
+        }
+    }
+    scope:attacker = {
+        remove_character_flag = fcl1_liberation_compact_member
+    }
+}
