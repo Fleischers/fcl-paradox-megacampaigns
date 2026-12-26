@@ -1,0 +1,19 @@
+﻿fcl1_great_khan_of_qalai = {
+	category = fame
+	icon = brave.dds
+	martial = 6
+	prowess = 4
+	ai_boldness = dominant_positive_ai_value
+	ai_energy = dominant_positive_ai_value
+	ai_greed = high_positive_ai_value
+	ai_war_chance = 10
+	ai_war_cooldown = -1.5
+	archer_cavalry_damage_mult = 0.15
+	light_cavalry_damage_mult = 0.15
+	movement_speed = 0.15
+	dread_baseline_add = 25
+	genetic = no
+	desc = {
+		desc = trait_fcl1_great_khan_of_qalai_desc
+	}
+}

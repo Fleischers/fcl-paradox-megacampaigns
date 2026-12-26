@@ -1,0 +1,12 @@
+﻿e_fcl1_qalai_horde = {
+	color = { 4 254 74 }
+	capital = c_kara_khoja
+	landless = no
+	definite_form = no
+	ruler_uses_title_name = no
+	can_be_named_after_dynasty = no
+	can_use_nomadic_naming = no
+	can_create = {
+		always = no
+	}
+}

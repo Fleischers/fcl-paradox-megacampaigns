@@ -1,0 +1,190 @@
+﻿fcl1_steppe_storm = {
+	icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+	illustration = "gfx/interface/illustrations/event_story/fp3_struggle_start.dds"
+	window = situation
+	gui_window_name = "window_situation"
+	gui_tooltip_group_focused = yes
+	map_mode = participant_groups
+	situation_group_type = major
+
+	is_unique = yes
+	keep_full_history = yes
+
+	sub_regions = {
+		steppe_storm_corridor = {
+			map_color = { 4 254 74 }
+		}
+	}
+
+	participant_groups = {
+		qalai_horde = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			auto_add_landless_rulers = no
+			is_character_valid = {
+				fcl1_steppe_storm_is_in_horde_realm_trigger = yes
+			}
+			map_color = { 4 254 74 }
+		}
+		eastern_nomads = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			auto_add_landless_rulers = no
+			is_character_valid = {
+				is_landed = yes
+				fcl1_steppe_storm_is_in_horde_realm_trigger = no
+				OR = {
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+			}
+			map_color = { 196 118 27 }
+		}
+		frontier_defenders = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			auto_add_landless_rulers = no
+			is_character_valid = {
+				is_landed = yes
+				fcl1_steppe_storm_is_in_horde_realm_trigger = no
+				NOR = {
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+			}
+			map_color = { 85 115 160 }
+		}
+	}
+
+	start_phase = situation_fcl1_steppe_storm_gathering
+
+	on_start = {
+		root.situation_sub_region:steppe_storm_corridor = {
+			add_dejure_title_to_sub_region = title:e_IR_Qalai
+			add_dejure_title_to_sub_region = title:e_IR_Scythia
+			add_dejure_title_to_sub_region = title:k_dzungaria
+			add_dejure_title_to_sub_region = title:k_oghuz_il
+			add_dejure_title_to_sub_region = title:k_caspian_steppe
+			add_dejure_title_to_sub_region = title:k_pontic_steppe
+			add_dejure_title_to_sub_region = title:e_persia
+			add_dejure_title_to_sub_region = title:e_rus
+			add_dejure_title_to_sub_region = title:e_carpathia
+			if = {
+				limit = { exists = title:e_IR_Qalai.holder }
+				add_character_realm_to_sub_region = title:e_IR_Qalai.holder
+			}
+			if = {
+				limit = { exists = title:e_fcl1_qalai_horde.holder }
+				add_character_realm_to_sub_region = title:e_fcl1_qalai_horde.holder
+			}
+		}
+	}
+
+	on_monthly = {
+		fcl1_steppe_storm_monthly_maintenance_effect = yes
+	}
+
+	on_yearly = {
+		fcl1_steppe_storm_update_phase_effect = yes
+	}
+
+	phases = {
+		situation_fcl1_steppe_storm_gathering = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			max_duration = { days = 3650 }
+			max_duration_next_phase = random_non_takeover
+			future_phases = {
+				situation_fcl1_steppe_storm_tide = { }
+			}
+			modifier_sets = {
+				fcl1_steppe_storm_phase_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					qalai_horde = {
+						character_modifier = {
+							archer_cavalry_damage_mult = 0.10
+							light_cavalry_damage_mult = 0.10
+							movement_speed = 0.10
+							vassal_opinion = 20
+						}
+					}
+					eastern_nomads = {
+						character_modifier = {
+							movement_speed = 0.10
+							light_cavalry_damage_mult = 0.05
+						}
+					}
+					frontier_defenders = {
+						character_modifier = {
+							monthly_prestige = 0.05
+						}
+						parameters = {
+							fcl1_steppe_storm_fortify_unlocked = yes
+						}
+					}
+				}
+			}
+		}
+		situation_fcl1_steppe_storm_tide = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			max_duration = { days = 21900 }
+			max_duration_next_phase = random_non_takeover
+			future_phases = {
+				situation_fcl1_steppe_storm_fragmentation = { }
+			}
+			modifier_sets = {
+				fcl1_steppe_storm_phase_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					qalai_horde = {
+						character_modifier = {
+							archer_cavalry_damage_mult = 0.25
+							light_cavalry_damage_mult = 0.20
+							movement_speed = 0.15
+							vassal_opinion = 15
+							dread_baseline_add = 20
+						}
+						parameters = {
+							fcl1_steppe_storm_conquest_unlocked = yes
+						}
+					}
+					eastern_nomads = {
+						character_modifier = {
+							movement_speed = 0.10
+							archer_cavalry_damage_mult = 0.10
+						}
+					}
+					frontier_defenders = {
+						character_modifier = {
+							defender_advantage = 2
+						}
+						parameters = {
+							fcl1_steppe_storm_bulwark_unlocked = yes
+							fcl1_steppe_storm_fortify_unlocked = yes
+						}
+					}
+				}
+			}
+		}
+		situation_fcl1_steppe_storm_fragmentation = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			max_duration = { days = 10950 }
+			modifier_sets = {
+				fcl1_steppe_storm_phase_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					qalai_horde = {
+						character_modifier = {
+							vassal_opinion = -25
+							monthly_prestige = -0.5
+							dread_gain_mult = -0.25
+						}
+						parameters = {
+							fcl1_steppe_storm_fragmented = yes
+						}
+					}
+					frontier_defenders = {
+						character_modifier = {
+							defender_advantage = 3
+							levy_reinforcement_rate = 0.10
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,1 @@
+﻿e_fcl1_qalai_horde = e_IR_Qalai
