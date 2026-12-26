@@ -1,0 +1,1626 @@
+﻿# FCL1 Imperator: Rome Great Wonders imported as CK3 1.19 Special Buildings
+# Generated from final Imperator save: FCL1-2026-11-21-OBSERVER-1229-EDITED-1.rome
+# All script/loc/building/event files prefixed fcl1_imperator_wonders_* to share FCL1_imperator-legacy cleanly with Handover 05.
+
+# Big Powerful Ben | Imperator: gw_2022_0 (prov 2022, T4, builder ICE, owner ICE) -> c_middlesex/b_woxbrigge (1528)
+fcl1_gw_big_ben_londinium = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+		levy_size = 0.1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Monument of the Haters of Tuscia | Imperator: gw_2048_0 (prov 2048, T4, builder ICE, owner ICE) -> c_gloucestershire/b_gloucester (1580)
+fcl1_gw_haters_of_tuscia = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		vassal_opinion = 5
+		diplomatic_range_mult = 0.15
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Monument of the Conquerors of Armorica | Imperator: gw_2011_0 (prov 2011, T4, builder ICE, owner ICE) -> c_wiltshire/b_wilton (1562)
+fcl1_gw_conquerors_of_armorica = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Governor's Estate of Vindomis | Imperator: gw_2042_0 (prov 2042, T3, builder ICE, owner ICE) -> c_hampton/b_southampton (1545)
+fcl1_gw_governors_estate_vindomis = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.4
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Great Port Tower of Dover | Imperator: gw_2021_0 (prov 2021, T2, builder ICE, owner ICE) -> c_kent/b_dover (1502)
+fcl1_gw_port_of_dover = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.6
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+		embarkation_cost_mult = -0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Theatre of Hastings | Imperator: gw_2020_0 (prov 2020, T2, builder ICE, owner ICE) -> c_sussex/b_lewes (1506)
+fcl1_gw_theatre_of_hastings = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_colosseum.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.4
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.25
+		monthly_piety = 0.15
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Ancient Library near Cambridge | Imperator: gw_2035_0 (prov 2035, T2, builder ICE, owner ICE) -> c_cambridgeshire/b_radfield (1535)
+fcl1_gw_library_near_cambridge = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_house_of_wisdom.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_university_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.4
+		build_gold_cost = -0.05
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Monument of the Colonizers of Cyprus | Imperator: gw_2028_0 (prov 2028, T2, builder ICE, owner ICE) -> c_essex/b_colchester (1514)
+fcl1_gw_colonizers_of_cyprus = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.5
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+		county_opinion_add = 3
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.03
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Tomb of Sveshtari | Imperator: tomb_of_sveshtari_gw (prov 4252, T1, builder GTE, owner cid:1456) -> c_dorostorum/b_dorostorum (508)
+fcl1_gw_tomb_of_sveshtari = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	next_building = fcl1_gw_tomb_of_sveshtari_02
+	province_modifier = {
+		monthly_income = 0.3
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.25
+		monthly_piety = 0.2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Bastion-Edifice of Piephigiana | Imperator: gw_4810_0 (prov 4810, T4, builder GTE, owner cid:1623) -> c_giurgiu/b_giurgiu (4990)
+fcl1_gw_edifice_of_piephigiana = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_walls_of_benin.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_castle_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		fort_level = 2
+		garrison_size = 0.2
+		levy_size = 0.1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		monthly_martial_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Great Mausoleum of Napuca | Imperator: gw_4816_0 (prov 4816, T4, builder GTE, owner cid:1623) -> c_torda/b_torda (3924)
+fcl1_gw_mausoleum_of_napuca = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_piety = 0.25
+		army_maintenance_mult = -0.03
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Mausoleum of Sornus | Imperator: gw_4811_0 (prov 4811, T4, builder GTE, owner cid:1275) -> c_campulung/b_targoviste (515)
+fcl1_gw_mausoleum_of_sornus = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.9
+		levy_size = 0.1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		siege_phase_time = -0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Memorial of Buridava | Imperator: gw_4273_0 (prov 4273, T3, builder GTE, owner cid:1341) -> c_craiova/b_craiova (4985)
+fcl1_gw_memorial_of_buridava = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.35
+		embarkation_cost_mult = -0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# The Ciln of Borysthenia | Imperator: gw_6144_0 (prov 6144, T4, builder ROX, owner cid:1619) -> c_oleshye/b_oleshye (558)
+fcl1_gw_ciln_of_borysthenia = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Fortress-Kiln of Kimmeria | Imperator: gw_4548_0 (prov 4548, T4, builder cid:874, owner cid:1619) -> c_tmutarakan/b_tmutarakan (598)
+fcl1_gw_ciln_of_kimmeria = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_walls_of_benin.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_castle_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		fort_level = 2
+		garrison_size = 0.15
+		supply_limit_mult = 0.15
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		siege_phase_time = -0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Spire of Tanais | Imperator: gw_4557_0 (prov 4557, T4, builder cid:874, owner cid:1619) -> c_kerch/b_theodosia (561)
+fcl1_gw_spire_of_tanais = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.9
+		levy_size = 0.1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		knight_effectiveness_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Beacon of Cimus | Imperator: gw_4545_0 (prov 4545, T4, builder cid:874, owner cid:1619) -> c_kherson/b_kherson (5269)
+fcl1_gw_beacon_of_cimus = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+		build_gold_cost = -0.05
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		diplomatic_range_mult = 0.15
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Spire of Phanagoria | Imperator: gw_4563_0 (prov 4563, T4, builder cid:874, owner cid:1619) -> c_khumar/b_yaseni (599)
+fcl1_gw_spire_of_phanagoria = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Temple of Astarte | Imperator: temple_astarte (prov 1407, T4, builder CRM, owner CRE) -> c_badajoz/b_badajoz (1835)
+fcl1_gw_temple_of_astarte = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_piety = 0.4
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Tomb of Canine I Kar | Imperator: gw_1356_0 (prov 1356, T4, builder CRM, owner CRE) -> c_sevilla/b_sevilla (1981)
+fcl1_gw_tomb_of_canine = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+		supply_limit_mult = 0.15
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		army_maintenance_mult = -0.04
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Lighthouse of Argant | Imperator: gw_1341_0 (prov 1341, T3, builder CRM, owner CRE) -> c_cadiz/b_cadiz (1843)
+fcl1_gw_lighthouse_of_argant = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.9
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.35
+		embarkation_cost_mult = -0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Pyramid of Menesthei Portus | Imperator: gw_1342_0 (prov 1342, T4, builder CRM, owner CRE) -> c_cadiz/b_jerez (1842)
+fcl1_gw_pyramid_of_menesthei = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		naval_movement_speed_mult = 0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Lighthouse of Malako | Imperator: gw_1362_0 (prov 1362, T1, builder CRM, owner CRE) -> c_malaga/b_malaga (1846)
+fcl1_gw_lighthouse_of_malako = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.3
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Lighthouse of Olisipo | Imperator: gw_1319_0 (prov 1319, T1, builder CRM, owner cid:1332) -> c_lisboa/b_lisboa (1754)
+fcl1_gw_lighthouse_of_olisipo = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 500
+	province_modifier = {
+		monthly_income = 0.4
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.05
+	}
+	character_modifier = {
+		monthly_prestige = 0.2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Grand Library of Carmo | Imperator: gw_1374_0 (prov 1374, T4, builder CRM, owner CRE) -> c_niebla/b_niebla (1991)
+fcl1_gw_library_of_carmo = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_house_of_wisdom.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_university_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		cultural_head_fascination_mult = 0.05
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Monolith of Corduba | Imperator: gw_1377_0 (prov 1377, T4, builder CRM, owner CRE) -> c_granada/b_granada (1978)
+fcl1_gw_monolith_of_corduba = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+		monthly_county_control_growth_add = 0.2
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_piety = 0.25
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Edifice of Astigi | Imperator: gw_1371_0 (prov 1371, T4, builder CRM, owner CRE) -> c_merida/b_merida (1834)
+fcl1_gw_edifice_of_astigi = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+		build_gold_cost = -0.05
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		diplomatic_range_mult = 0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Temple of Praesidium | Imperator: gw_1339_0 (prov 1339, T3, builder CRM, owner CRE) -> c_granada/b_guadiz (1975)
+fcl1_gw_temple_of_praesidium = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.6
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.35
+		monthly_piety = 0.3
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Etruscan Monument of Populonium | Imperator: gw_126_0 (prov 126, T4, builder cid:962, owner cid:962) -> c_pisa/b_piombino (2561)
+fcl1_gw_edifice_of_populonium = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+		levy_size = 0.1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_martial_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Etruscan Spire of Volcii | Imperator: gw_21_0 (prov 21, T4, builder cid:962, owner cid:962) -> c_orbetello/b_orbetello (2569)
+fcl1_gw_edifice_of_volcii = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_tower_of_london.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Acropolis of Rhodes | Imperator: rhodes_acropolis (prov 266, T4, builder historical, owner ICE) -> c_rhodos/b_rhodos (483)
+fcl1_gw_rhodes_acropolis = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		naval_movement_speed_mult = 0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Palace of Knossos | Imperator: knossos_palace (prov 358, T4, builder historical, owner ICE) -> c_chandax/b_iraklio (480)
+fcl1_gw_knossos_palace = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		court_grandeur_baseline_add = 2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Punic Royal Tomb of Melita | Imperator: punic_tomb (prov 1471, T4, builder historical, owner ICE) -> c_malta/b_malta (2646)
+fcl1_gw_punic_tomb_melita = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_piety = 0.2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Argead Palace of Aigeai | Imperator: argead_palace (prov 428, T4, builder historical, owner MAC) -> c_veria/b_veria (3784)
+fcl1_gw_argead_palace = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.7
+		court_grandeur_baseline_add = 3
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Acropolis of Athens | Imperator: athenian_acropolis (prov 416, T4, builder historical, owner cid:1518) -> c_attica/b_megara (3731)
+fcl1_gw_athenian_acropolis = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.2
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		cultural_head_fascination_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Temple of Zeus at Olympia | Imperator: temple_of_zeus (prov 439, T4, builder historical, owner cid:1488) -> c_achaia/b_kalavryta (3738)
+fcl1_gw_temple_of_zeus_olympia = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		monthly_piety = 0.3
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Sanctuary of Asklepios at Epidauros | Imperator: asklepion_epidauros (prov 441, T4, builder historical, owner cid:1518) -> c_korinthos/b_argos (3798)
+fcl1_gw_asklepion_epidauros = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.7
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		health = 0.2
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Acropolis of Pergamon | Imperator: pergamon_acropolis (prov 278, T4, builder historical, owner cid:1496) -> c_aeolis/b_pergamon (5530)
+fcl1_gw_pergamon_acropolis = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_house_of_wisdom.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_university_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.55
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Temple of Artemis at Ephesus | Imperator: temple_of_artemis (prov 290, T4, builder historical, owner cid:1184) -> c_ionia/b_ephesos (746)
+fcl1_gw_temple_of_artemis = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		monthly_piety = 0.3
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Mausoleum at Halicarnassus | Imperator: halicarnassus_mausoleum (prov 1981, T4, builder historical, owner cid:1241) -> c_ionia/b_halikarnassos (747)
+fcl1_gw_halicarnassus_mausoleum = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.65
+		court_grandeur_baseline_add = 2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Palace of Aeetes at Phasis | Imperator: aeetes_palace (prov 1720, T4, builder COL, owner cid:944) -> c_odishi/b_kutaisi (601)
+fcl1_gw_aeetes_palace = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.55
+		different_culture_opinion = 5
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Cothon of Kition | Imperator: kition_kothon (prov 332, T4, builder A0I, owner cid:1115) -> c_famagusta/b_famagusta (757)
+fcl1_gw_kition_kothon = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		embarkation_cost_mult = -0.15
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Cothon of Carthage | Imperator: carthage_cothon (prov 3256, T4, builder historical, owner CRM) -> c_tunis/b_nabeul (4584)
+fcl1_gw_carthage_cothon = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_lighthouse.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_tower_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.4
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.55
+		naval_movement_speed_mult = 0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Fire Sanctuary of Ecbatana | Imperator: ecbatana_temple (prov 1595, T4, builder historical, owner cid:1274) -> c_hamadan/b_rudhrawar (4331)
+fcl1_gw_ecbatana_fire_temple = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.9
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_piety = 0.35
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Alexandria on the Oxus | Imperator: ay_khanum (prov 6694, T4, builder historical, owner cid:1647) -> c_badakhshan/b_rustaq (4353)
+fcl1_gw_ay_khanum = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.55
+		different_culture_opinion = 5
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Ancient Seat of Taxila | Imperator: taxila_university (prov 7314, T4, builder historical, owner cid:1295) -> c_udabhanda/b_mankiala (3439)
+fcl1_gw_taxila_university = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_house_of_wisdom.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_university_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.0
+	}
+	county_modifier = {
+		development_growth_factor = 0.2
+	}
+	character_modifier = {
+		monthly_prestige = 0.5
+		monthly_learning_lifestyle_xp_gain_mult = 0.08
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Great Temple of Abu Simbel | Imperator: abu_simbel (prov 600, T4, builder historical, owner A2D) -> c_qasr_ibrim/b_qasr_ibrim (6334)
+fcl1_gw_abu_simbel = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_parthenon.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.7
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		monthly_piety = 0.3
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Terraces of Babylon | Imperator: hanging_gardens_of_babylon (prov 918, T4, builder historical, owner cid:1521) -> c_iskaf/b_iskaf (4797)
+fcl1_gw_gardens_of_babylon = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+	}
+	county_modifier = {
+		development_growth_factor = 0.2
+		county_opinion_add = 5
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		health = 0.1
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Great Ziggurat of Ur | Imperator: ur_ziggurat (prov 7723, T4, builder historical, owner cid:1274) -> c_basra/b_basra (6022)
+fcl1_gw_ur_ziggurat = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_the_pyramids.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_special_pyramids_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 0.8
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+	}
+	character_modifier = {
+		monthly_prestige = 0.55
+		monthly_piety = 0.35
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Apadana of Susa | Imperator: apadana_susa (prov 946, T4, builder historical, owner cid:1274) -> c_ahvaz/b_huwaiza (6012)
+fcl1_gw_apadana_susa = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_palace_of_aachen.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_western_palace_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		always = no
+	}
+	cost_gold = 1000
+	province_modifier = {
+		monthly_income = 1.2
+	}
+	county_modifier = {
+		development_growth_factor = 0.15
+	}
+	character_modifier = {
+		monthly_prestige = 0.6
+		court_grandeur_baseline_add = 2
+	}
+	ai_value = {
+		base = 100
+	}
+}
+
+# Restored Tomb of Sveshtari II — upgradeable CK3 gold sink honoring Dacia's EVENTS.md monument
+fcl1_gw_tomb_of_sveshtari_02 = {
+	construction_time = slow_construction_time
+	type_icon = "icon_structure_mausoleum_of_halicarnassus.dds"
+	asset = {
+		type = pdxmesh
+		name = "building_mediterranean_temple_01_mesh"
+	}
+	type = special
+	is_enabled = {
+		always = yes
+	}
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+	cost_gold = 600
+	province_modifier = {
+		monthly_income = 0.6
+		fort_level = 1
+	}
+	county_modifier = {
+		development_growth_factor = 0.1
+		county_opinion_add = 8
+	}
+	character_modifier = {
+		monthly_prestige = 0.45
+		monthly_piety = 0.35
+	}
+	ai_value = {
+		base = 100
+	}
+}
