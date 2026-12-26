@@ -1,0 +1,29 @@
+﻿on_game_start_after_lobby = {
+    on_actions = {
+        fcl1_eu4_bridge_after_lobby
+    }
+}
+
+fcl1_eu4_bridge_after_lobby = {
+    effect = {
+        fcl1_ensure_dusk_of_feudalism_situation_effect = yes
+        fcl1_update_dusk_of_feudalism_situation_phase_effect = yes
+        fcl1_sync_imperial_overextension_effect = yes
+        fcl1_fire_eu4_bridge_narrative_events_effect = yes
+    }
+}
+
+yearly_global_pulse = {
+    on_actions = {
+        fcl1_eu4_bridge_yearly_pulse
+    }
+}
+
+fcl1_eu4_bridge_yearly_pulse = {
+    effect = {
+        fcl1_ensure_dusk_of_feudalism_situation_effect = yes
+        fcl1_update_dusk_of_feudalism_situation_phase_effect = yes
+        fcl1_sync_imperial_overextension_effect = yes
+        fcl1_fire_eu4_bridge_narrative_events_effect = yes
+    }
+}
