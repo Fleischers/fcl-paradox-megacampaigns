@@ -172,3 +172,23 @@ fcl1_islam.0021 = {
         add_piety = 100
     }
 }
+
+fcl1_islam.0030 = {
+    type = character_event
+    title = fcl1_islam.0030.t
+    desc = fcl1_islam.0030.desc
+    theme = war
+    left_portrait = scope:fcl1_abbasid_claimant
+    right_portrait = scope:fcl1_abbasid_defender
+
+    option = {
+        name = {
+            trigger = { this = scope:fcl1_abbasid_defender }
+            text = fcl1_islam.0030.a_defender
+        }
+        name = {
+            trigger = { NOT = { this = scope:fcl1_abbasid_defender } }
+            text = fcl1_islam.0030.a
+        }
+    }
+}

@@ -1,0 +1,39 @@
+﻿on_birth_child = {
+    on_actions = {
+        fcl1_bloodlines_on_birth_child
+    }
+}
+
+fcl1_bloodlines_on_birth_child = {
+    effect = {
+        # Ensure only AI Abbasids (dynasty of house_fcl1_abbasid) can inherit Blood of Muhammad traits.
+        # Existing living non-Abbasids in ongoing saves are untouched, but future newborns outside the AI Abbasid dynasty lose them at birth.
+        if = {
+            limit = {
+                OR = {
+                    has_trait = blood_of_muhammad
+                    has_trait = blood_of_muhammad_secondary
+                }
+                OR = {
+                    NOT = { exists = dynasty }
+                    NOT = { dynasty ?= house:house_fcl1_abbasid.dynasty }
+                    is_ai = no
+                    dynasty = {
+                        any_dynasty_member = {
+                            is_alive = yes
+                            is_ai = no
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = { has_trait = blood_of_muhammad }
+                remove_trait = blood_of_muhammad
+            }
+            if = {
+                limit = { has_trait = blood_of_muhammad_secondary }
+                remove_trait = blood_of_muhammad_secondary
+            }
+        }
+    }
+}

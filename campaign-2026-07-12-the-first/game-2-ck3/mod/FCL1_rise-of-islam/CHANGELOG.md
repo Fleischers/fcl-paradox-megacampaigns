@@ -1,5 +1,21 @@
 # FCL1_rise-of-islam changes
 
+## [Unreleased]
+
+### Added
+- Add a one-time `30,000`-levy non-inheritable Year 1000 event army (`fcl1_caliphate_1000_phase_army` via `fcl1_process_ashari_1000_phase_troops_effect`) for the living `h_islamic_caliphate` holder at `current_date >= 1000.1.1`.
+- Add pre-1000 **Abbasid Caliphate Resurrection** (`fcl1_process_abbasid_resurrection_effect`, `fcl1_abbasid_resurrection_cb`, and player alert event `fcl1_islam.0030`): if `h_islamic_caliphate` ceases to exist before `1000.1.1`, an Abbasid bloodline claimant (or newly spawned 24-year-old `house_fcl1_abbasid` scion) rallies a temporary landless host and attacks the holder of Mecca (`title:d_mecca`) with scaled supply-free armies (minimum `30,000` levies + Men-at-Arms), restoring `h_islamic_caliphate` as a Clan hegemony centered in Mecca on victory (5-year cooldown on defeat/white peace/invalidation).
+
+### Changed
+- Curb inheritable Caliphate event levies for new games / ungranted saves: keep only the first starting `20,000`-levy stack (`fcl1_caliphate_starting_army`) inheritable, change the other `30,000` starting levies (`fcl1_caliphate_bonus_army` + `fcl1_caliphate_reinforcement_army`) to `inheritable = no`, and reduce the 900-phase army (`fcl1_caliphate_900_phase_army`) from `50,000` inheritable levies to `35,000` non-inheritable levies (existing mid-campaign armies are untouched).
+- Keep `fcl1_ensure_muhammad_development_bloodline_effect` applying across all Caliph-held counties with no `1050` cutoff (paired with `FCL1_bloodlines` adding flat `+1.0`/month alongside `+1000%` Development Growth).
+- Unlock `fcl1_dismantle_islamic_hegemony_cb` directly in the Declare War UI (`group = invasion`, `500` base Prestige cost for players) for independent non-Ash'ari human players (`highest_held_title_tier >= tier_kingdom`, `current_date >= 1000.1.1`, bordering the Caliphate or `realm_size >= 40`, visible greyed-out via `*_display_regardless` when unmet), restricting the target title to `h_islamic_caliphate`, tuning warscore for a continental Hegemony (`max_attacker_score_from_battles = 100`, `attacker_score_from_occupation_scale = 200`, `attacker_wargoal_percentage = 0.25`, `attacker_ticking_warscore = 0.05`, 24-month defender ticking delay), setting `ai_score = 0` so AI continues using the decision, and keeping it available after `1050.1.1`.
+- Keep `fcl1_ai_dismantle_islamic_hegemony_decision` functional after `1050.1.1` while adding diplomatic range (`in_diplomatic_range`), military strength (`>= 15,000`, bordering or matching the Caliph), truce, and alliance guards.
+- Update Rise of Islam Situation phase/parameter localization and add CB, army, and Abbasid resurrection localization keys.
+
+### Fixed
+- Add missing `on_white_peace` and `on_defeat` outcomes (plus prestige changes and `add_truce_attacker_victory_effect` on victory), invalidate if attacker and defender share a `top_liege`, and batch `on_victory` vassal independence into a single baron-safe (`highest_held_title_tier >= tier_county`) transaction in `fcl1_dismantle_islamic_hegemony_cb`.
+
 ## v2.0.1
 
 ### Fixed
