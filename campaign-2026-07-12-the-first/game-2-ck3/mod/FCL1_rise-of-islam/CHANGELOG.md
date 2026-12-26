@@ -3,14 +3,18 @@
 ## [Unreleased]
 
 ### Changed
-- Restrict `fcl1_ensure_muhammad_development_bloodline_effect` (`blood_of_muhammad_development_modifier`, now `+200%` in `FCL1_bloodlines`) to `current_date < 1050.1.1` and only to the Caliph's `capital_county` (and `title:c_mecca` if directly held), actively removing the modifier from non-eligible directly held counties and from all held counties after `1050.1.1`.
 - Curb inheritable Caliphate event levies for new games / ungranted saves: keep only the first starting `20,000`-levy stack (`fcl1_caliphate_starting_army`) inheritable, change the other `30,000` starting levies (`fcl1_caliphate_bonus_army` + `fcl1_caliphate_reinforcement_army`) to `inheritable = no`, and reduce the 900-phase army (`fcl1_caliphate_900_phase_army`) from `50,000` inheritable levies to `35,000` non-inheritable levies (existing mid-campaign armies are untouched).
 - Unlock `fcl1_dismantle_islamic_hegemony_cb` directly in the Declare War UI for independent non-Ash'ari human players (`highest_held_title_tier >= tier_kingdom`, `current_date >= 1000.1.1`, bordering the Caliphate or `realm_size >= 40`), restricting the target title to `h_islamic_caliphate`, adding realm-wide warscore and inheritance settings, setting `ai_score = 0` so AI continues using the decision, and keeping it available after `1050.1.1`.
 - Keep `fcl1_ai_dismantle_islamic_hegemony_decision` functional after `1050.1.1` by removing the Rise of Islam Situation phase gate (retaining `current_date >= 1000.1.1`) and adding truce and alliance guards.
-- Update Rise of Islam Situation phase/parameter localization and add `fcl1_dismantle_islamic_hegemony_cb` and `fcl1_dismantle_hegemony_border_or_realm_size_tt` keys; update the `on_game_start_after_lobby` comment for the new `+200%` development rate.
+- Update Rise of Islam Situation phase/parameter localization and add `fcl1_dismantle_islamic_hegemony_cb` and `fcl1_dismantle_hegemony_border_or_realm_size_tt` keys.
 
 ### Fixed
 - Add missing `on_white_peace` and `on_defeat` outcomes (plus prestige changes and `add_truce_attacker_victory_effect` on victory) to `fcl1_dismantle_islamic_hegemony_cb`.
+
+## v2.0.1
+
+### Fixed
+- Fix invalid `title:$TITULAR_KINGDOM$ = title:...` trigger comparisons in `fcl1_execute_explayer_return_for_nation_effect` (`common/scripted_effects/fcl1_explayer_returns_effects.txt`) that left `limit` blocks empty and caused non-Kavaland returning dynasties to receive `faith:rabbinism` (instead of their target duchy's local faith) and non-Etruria returning claimants to receive `blood_of_the_winner`.
 
 ## v2.0.0
 
