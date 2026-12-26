@@ -1,0 +1,6 @@
+﻿fcl1_bulwark_of_the_old_gods_modifier = {
+	icon = piety_positive
+	monthly_piety = 1.0
+	same_faith_opinion = 10
+	monthly_prestige = 1.0
+}

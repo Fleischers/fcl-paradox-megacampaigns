@@ -1,0 +1,55 @@
+﻿on_war_won_defender = {
+	on_actions = {
+		fcl1_ogd_on_war_won_defender
+	}
+}
+
+fcl1_ogd_on_war_won_defender = {
+	trigger = {
+		scope:war = {
+			fcl1_ogd_is_ghw_war_trigger = yes
+		}
+		scope:defender = {
+			is_alive = yes
+			fcl1_ogd_is_ancient_faith_trigger = yes
+		}
+	}
+
+	effect = {
+		scope:defender = { save_scope_as = ghw_defender }
+		scope:attacker = { save_scope_as = ghw_attacker }
+		scope:war = { save_scope_as = ghw_war }
+
+		scope:ghw_defender = {
+			add_character_modifier = {
+				modifier = fcl1_bulwark_of_the_old_gods_modifier
+				years = 20
+			}
+			trigger_event = fcl1_ogd.0002
+		}
+
+		# Broadcast the chronicle event to all other living war defenders and players.
+		scope:ghw_war = {
+			every_war_defender = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:ghw_defender }
+					NOT = { is_in_list = fcl1_ogd_chronicle_recipients }
+				}
+				add_to_list = fcl1_ogd_chronicle_recipients
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:ghw_defender }
+				NOT = { is_in_list = fcl1_ogd_chronicle_recipients }
+			}
+			add_to_list = fcl1_ogd_chronicle_recipients
+		}
+		every_in_list = {
+			list = fcl1_ogd_chronicle_recipients
+			trigger_event = fcl1_ogd.0003
+		}
+	}
+}

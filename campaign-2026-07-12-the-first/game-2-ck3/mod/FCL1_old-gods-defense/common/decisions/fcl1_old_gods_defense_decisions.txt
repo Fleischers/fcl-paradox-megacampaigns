@@ -1,0 +1,99 @@
+﻿fcl1_call_defenders_ancient_faith_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = major
+	desc = fcl1_call_defenders_ancient_faith_decision_desc
+	selection_tooltip = fcl1_call_defenders_ancient_faith_decision_tooltip
+	confirm_text = fcl1_call_defenders_ancient_faith_decision_confirm
+	ai_check_interval = 12
+
+	is_shown = {
+		is_landed = yes
+		is_alive = yes
+		fcl1_ogd_is_ancient_faith_trigger = yes
+		any_character_war = {
+			fcl1_ogd_is_ghw_war_trigger = yes
+			primary_defender = root
+			NOT = { has_variable = fcl1_ogd_defenders_called }
+		}
+	}
+
+	is_valid = {
+		is_landed = yes
+		is_alive = yes
+		exists = capital_province
+		custom_tooltip = {
+			text = fcl1_ogd_active_ghw_tt
+			any_character_war = {
+				fcl1_ogd_is_ghw_war_trigger = yes
+				primary_defender = root
+				NOT = { has_variable = fcl1_ogd_defenders_called }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { piety >= 250 }
+			add_piety = -250
+		}
+		else = {
+			custom_tooltip = fcl1_ogd_piety_waived_tt
+		}
+
+		save_scope_as = ghw_defender
+		random_character_war = {
+			limit = {
+				fcl1_ogd_is_ghw_war_trigger = yes
+				primary_defender = root
+				NOT = { has_variable = fcl1_ogd_defenders_called }
+			}
+			save_scope_as = ghw_war
+			primary_attacker = {
+				save_scope_as = ghw_attacker
+			}
+			set_variable = {
+				name = fcl1_ogd_defenders_called
+				value = yes
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:ghw_war
+				exists = scope:ghw_attacker
+			}
+			custom_tooltip = fcl1_ogd_spawn_host_tt
+			hidden_effect = {
+				fcl1_ogd_spawn_defense_host_effect = yes
+			}
+			custom_tooltip = fcl1_ogd_send_pact_invites_tt
+			hidden_effect = {
+				every_independent_ruler = {
+					limit = { fcl1_ogd_is_eligible_call_in_ruler_trigger = yes }
+					trigger_event = {
+						id = fcl1_ogd.0001
+						days = { 1 5 }
+					}
+				}
+			}
+		}
+	}
+
+	ai_potential = {
+		is_landed = yes
+		is_alive = yes
+		exists = capital_province
+		fcl1_ogd_is_ancient_faith_trigger = yes
+		any_character_war = {
+			fcl1_ogd_is_ghw_war_trigger = yes
+			primary_defender = root
+			NOT = { has_variable = fcl1_ogd_defenders_called }
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

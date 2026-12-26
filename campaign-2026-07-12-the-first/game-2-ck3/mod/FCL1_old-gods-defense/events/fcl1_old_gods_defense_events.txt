@@ -1,0 +1,232 @@
+﻿namespace = fcl1_ogd
+
+# Pact of the Old Gods — Defensive Call-In Event
+fcl1_ogd.0001 = {
+	type = character_event
+	title = fcl1_ogd.0001.t
+	desc = fcl1_ogd.0001.desc
+	theme = war
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = anger
+	}
+
+	trigger = {
+		exists = scope:ghw_war
+		exists = scope:ghw_defender
+		exists = scope:ghw_attacker
+		scope:ghw_defender = {
+			is_alive = yes
+			any_character_war = {
+				this = scope:ghw_war
+			}
+		}
+		fcl1_ogd_is_eligible_call_in_ruler_trigger = yes
+	}
+
+	# Join the Defense!
+	option = {
+		name = fcl1_ogd.0001.a
+		if = {
+			limit = {
+				scope:ghw_war = {
+					NOR = {
+						is_attacker = root
+						is_defender = root
+					}
+				}
+			}
+			scope:ghw_war = {
+				hidden_effect = {
+					set_called_to = root
+				}
+				add_defender = root
+			}
+		}
+		add_piety = 250
+		add_opinion = {
+			target = scope:ghw_defender
+			modifier = fcl1_old_gods_joined_defense_opinion
+		}
+		reverse_add_opinion = {
+			target = scope:ghw_defender
+			modifier = fcl1_old_gods_joined_defense_opinion
+		}
+		save_scope_as = ghw_invitee
+		scope:ghw_defender = {
+			send_interface_toast = {
+				title = fcl1_ogd.0001.joined_toast.t
+				left_icon = scope:ghw_invitee
+				custom_tooltip = fcl1_ogd.0001.joined_toast.desc
+			}
+		}
+
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 50
+				faith = scope:ghw_defender.faith
+			}
+			modifier = {
+				add = 20
+				NOT = { faith = scope:ghw_defender.faith }
+				fcl1_ogd_is_ancient_faith_trigger = yes
+			}
+			modifier = {
+				add = 20
+				fcl1_ogd_has_imperator_bloodline_trigger = yes
+			}
+			modifier = {
+				add = 25
+				opinion = {
+					target = scope:ghw_defender
+					value >= 25
+				}
+			}
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = zealous
+					has_trait = brave
+				}
+			}
+			modifier = {
+				add = -40
+				has_trait = craven
+			}
+			modifier = {
+				add = -25
+				has_trait = cynical
+			}
+			modifier = {
+				add = -60
+				is_at_war = yes
+			}
+			modifier = {
+				add = -50
+				opinion = {
+					target = scope:ghw_defender
+					value <= -25
+				}
+			}
+		}
+	}
+
+	# Send Secret Subsidies
+	option = {
+		name = fcl1_ogd.0001.b
+		trigger = {
+			gold >= 200
+		}
+		save_scope_as = ghw_invitee
+		add_gold = -200
+		scope:ghw_defender = {
+			add_gold = 200
+			send_interface_toast = {
+				title = fcl1_ogd.0001.subsidies_toast.t
+				left_icon = scope:ghw_invitee
+				custom_tooltip = fcl1_ogd.0001.subsidies_toast.desc
+			}
+		}
+		reverse_add_opinion = {
+			target = scope:ghw_defender
+			modifier = fcl1_old_gods_subsidies_opinion
+		}
+
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 30
+				gold >= 500
+			}
+			modifier = {
+				add = 20
+				faith = scope:ghw_defender.faith
+			}
+			modifier = {
+				add = 20
+				opinion = {
+					target = scope:ghw_defender
+					value >= 15
+				}
+			}
+			modifier = {
+				add = -30
+				has_trait = greedy
+			}
+		}
+	}
+
+	# Stay Neutral
+	option = {
+		name = fcl1_ogd.0001.c
+		custom_tooltip = fcl1_ogd.0001.c.tt
+
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 25
+				NOT = { faith = scope:ghw_defender.faith }
+			}
+			modifier = {
+				add = 30
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# Bulwark of the Old Gods — Victor Chronicle Event
+fcl1_ogd.0002 = {
+	type = character_event
+	title = fcl1_ogd.0002.t
+	desc = fcl1_ogd.0002.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = shame
+	}
+
+	option = {
+		name = fcl1_ogd.0002.a
+		custom_tooltip = fcl1_ogd.0002.a.tt
+	}
+}
+
+# Triumph of the Old Gods — World / Ally Chronicle Broadcast
+fcl1_ogd.0003 = {
+	type = character_event
+	title = fcl1_ogd.0003.t
+	desc = fcl1_ogd.0003.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = grief
+	}
+
+	option = {
+		name = fcl1_ogd.0003.a
+		trigger = {
+			fcl1_ogd_is_ancient_faith_trigger = yes
+		}
+	}
+
+	option = {
+		name = fcl1_ogd.0003.b
+		trigger = {
+			fcl1_ogd_is_ancient_faith_trigger = no
+		}
+	}
+}
