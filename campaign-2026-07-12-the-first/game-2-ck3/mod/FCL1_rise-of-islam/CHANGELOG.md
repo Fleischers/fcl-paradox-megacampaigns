@@ -1,5 +1,10 @@
 # FCL1_rise-of-islam changes
 
+## v2.0.1
+
+### Fixed
+- Fix invalid `title:$TITULAR_KINGDOM$ = title:...` trigger comparisons in `fcl1_execute_explayer_return_for_nation_effect` (`common/scripted_effects/fcl1_explayer_returns_effects.txt`) that left `limit` blocks empty and caused non-Kavaland returning dynasties to receive `faith:rabbinism` (instead of their target duchy's local faith) and non-Etruria returning claimants to receive `blood_of_the_winner`.
+
 ## v2.0.0
 
 ### Added

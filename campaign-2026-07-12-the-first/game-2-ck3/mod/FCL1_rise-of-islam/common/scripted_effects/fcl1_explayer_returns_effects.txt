@@ -659,7 +659,9 @@ fcl1_execute_explayer_return_for_nation_effect = {
 
             # 2. Resolve claimant faith (Kavaland ALWAYS uses faith:rabbinism; others adopt target capital's faith)
             if = {
-                limit = { title:$TITULAR_KINGDOM$ = title:k_fcl1_return_kavaland }
+                limit = {
+                    title:$TITULAR_KINGDOM$ = { this = title:k_fcl1_return_kavaland }
+                }
                 faith:rabbinism = { save_scope_as = fcl1_return_faith }
             }
             else = {
@@ -764,7 +766,7 @@ fcl1_execute_explayer_return_for_nation_effect = {
                 }
                 if = {
                     limit = {
-                        title:$TITULAR_KINGDOM$ = title:k_fcl1_return_etruria
+                        title:$TITULAR_KINGDOM$ = { this = title:k_fcl1_return_etruria }
                         NOT = { has_trait = blood_of_the_winner }
                     }
                     add_trait = blood_of_the_winner
