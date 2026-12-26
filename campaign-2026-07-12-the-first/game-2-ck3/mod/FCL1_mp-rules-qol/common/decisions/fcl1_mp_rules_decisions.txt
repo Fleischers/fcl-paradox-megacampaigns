@@ -1,0 +1,84 @@
+﻿# FCL1 MP Rules & RP QoL decisions
+
+# Session Ledger Logger — zero cost, no cooldown, player-only
+fcl1_export_session_ledger_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	ai_check_interval = 0
+	decision_group_type = realm
+
+	is_shown = {
+		is_ai = no
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		fcl1_log_session_ledger_effect = yes
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = fcl1_export_session_ledger_toast_title
+			desc = fcl1_export_session_ledger_toast_desc
+			left_icon = root
+		}
+		custom_tooltip = fcl1_export_session_ledger_tt
+	}
+}
+
+# Rule 2.18 — Emergency Exile Sanctuary (pre-1444 anti-unlanding safety net)
+fcl1_exile_sanctuary_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+	ai_check_interval = 0
+	decision_group_type = major
+	cooldown = { years = 5 }
+
+	is_shown = {
+		is_ai = no
+		current_date < 1444.1.1
+		is_landed = yes
+		sub_realm_size <= 1
+		any_character_war = {
+			primary_defender = root
+			attacker_war_score >= 25
+		}
+	}
+
+	is_valid = {
+		current_date < 1444.1.1
+		is_landed = yes
+		sub_realm_size <= 1
+		any_character_war = {
+			primary_defender = root
+			attacker_war_score >= 25
+		}
+	}
+
+	effect = {
+		save_scope_as = fcl1_sanctuary_ruler
+		every_character_war = {
+			limit = {
+				primary_defender = root
+				attacker_war_score >= 25
+			}
+			end_war = white_peace
+		}
+		add_character_modifier = {
+			modifier = fcl1_exile_sanctuary_modifier
+			days = 1825
+		}
+		custom_tooltip = fcl1_exile_sanctuary_tt
+		every_player = {
+			limit = {
+				this != root
+			}
+			trigger_event = {
+				id = fcl1_mp_rules.0020
+			}
+		}
+	}
+}

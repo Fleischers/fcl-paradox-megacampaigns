@@ -1,0 +1,52 @@
+﻿# FCL1 MP Rules & RP QoL scripted triggers
+
+# Scope: character — true if this character is protected from murder schemes under Rules 2.13–2.14:
+#   - Is a human player
+#   - Is close family of any living human player
+#   - Belongs to a dynasty with a living human player AND fewer than 10 living members
+fcl1_target_protected_from_murder_trigger = {
+	OR = {
+		is_ai = no
+		any_player = {
+			is_alive = yes
+			is_close_family_of = prev
+		}
+		AND = {
+			exists = dynasty
+			dynasty = {
+				any_dynasty_member = {
+					is_alive = yes
+					is_ai = no
+				}
+				any_dynasty_member = {
+					is_alive = yes
+					count < 10
+				}
+			}
+		}
+	}
+}
+
+# Scope: war — true if the war's casus belli directly targets c_roma
+# (or d_latium when the primary defender currently holds c_roma).
+fcl1_war_directly_targets_roma_trigger = {
+	exists = casus_belli
+	exists = primary_defender
+	primary_defender = {
+		save_temporary_scope_as = fcl1_war_defender
+	}
+	casus_belli = {
+		any_in_list = {
+			list = target_titles
+			OR = {
+				this = title:c_roma
+				AND = {
+					this = title:d_latium
+					scope:fcl1_war_defender = {
+						has_title = title:c_roma
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,78 @@
+﻿l_english:
+ # Character Interaction — Rule 1.6 (6-Month RP War Ultimatum)
+ fcl1_rp_ultimatum_interaction: "Deliver RP War Ultimatum"
+ fcl1_rp_ultimatum_interaction_desc: "Issue a formal 6-month diplomatic ultimatum to [recipient.GetShortUINameNoTooltip] under FCL1 Rule 1.6. This broadcasts an in-game notice to all players and starts an advisory 180-day countdown before hostilities."
+ fcl1_rp_ultimatum_not_active_tt: "You do not already have an active ultimatum issued against [recipient.GetShortUINameNoTooltip]."
+ fcl1_rp_ultimatum_sent_tt: "A formal 6-month RP war notice has been sent to [recipient.GetShortUINameNoTooltip] and announced to the realm of players."
+
+ # Modifiers
+ fcl1_ultimatum_waiting: "RP War Ultimatum Sent"
+ fcl1_ultimatum_waiting_desc: "A formal diplomatic ultimatum has been delivered under FCL1 Rule 1.6. The advisory 180-day waiting period is currently underway."
+ fcl1_ultimatum_ready: "RP War Ultimatum Matured"
+ fcl1_ultimatum_ready_desc: "Six months have elapsed since this ruler delivered a formal RP war notice under FCL1 Rule 1.6."
+ fcl1_rome_violation_modifier: "Defier of the See of Rome"
+ fcl1_rome_violation_modifier_desc: "This Catholic ruler marched on Rome in defiance of FCL1 Rule 1.8, drawing the wrath of the clergy and the Holy See."
+ fcl1_exile_sanctuary_modifier: "Exile Sanctuary"
+ fcl1_exile_sanctuary_modifier_desc: "Under FCL1 Rule 2.18, this ruler received emergency sanctuary to preserve their realm before 1444."
+
+ # Opinion Modifiers
+ fcl1_rome_guard_papal_outrage_opinion: "Marched on Rome"
+
+ # Events — Rule 1.6
+ fcl1_mp_rules.0001.t: "Diplomatic Ultimatum Received"
+ fcl1_mp_rules.0001.desc: "Envoys bearing the seal of [fcl1_ultimatum_sender.GetTitledFirstNameNoTooltip] have arrived at your court with a stern parchment. In accordance with Rule 1.6, formal notice is hereby served: six months remain before steel may answer diplomacy."
+ fcl1_mp_rules.0001.a: "Prepare the realm."
+ fcl1_mp_rules.0001.a.tt: "The advisory 180-day countdown begins today."
+
+ fcl1_mp_rules.0002.t: "War Notice Across the Realms"
+ fcl1_mp_rules.0002.desc: "Word spreads between courts that [fcl1_ultimatum_sender.GetTitledFirstNameNoTooltip] has delivered a formal 6-month RP war ultimatum to [fcl1_ultimatum_target.GetTitledFirstNameNoTooltip] in accordance with Rule 1.6."
+ fcl1_mp_rules.0002.a: "Noted."
+
+ fcl1_mp_rules.0003.t: "Ultimatum Period Elapsed"
+ fcl1_mp_rules.0003.desc: "Six full months have passed since your envoys delivered the ultimatum to [fcl1_ultimatum_target.GetTitledFirstNameNoTooltip]. Your formal notice under Rule 1.6 has now matured."
+ fcl1_mp_rules.0003.desc.no_target: "Six full months have passed since your envoys delivered your diplomatic ultimatum. Your formal notice under Rule 1.6 has now matured."
+ fcl1_mp_rules.0003.a: "So be it."
+ fcl1_mp_rules.0003.a.tt: "You hold the advisory matured ultimatum modifier for 365 days."
+
+ fcl1_ultimatum_matured_toast_title: "RP Ultimatum Matured"
+ fcl1_ultimatum_matured_toast_desc: "The 180-day notice issued by [fcl1_ultimatum_sender.GetShortUINameNoTooltip] has expired."
+
+ # Events — Rule 1.8 (Catholic Rome Guard)
+ fcl1_mp_rules.0010.t: "Guard of the Eternal City"
+ fcl1_mp_rules.0010.desc: "Your banners march toward Rome, seat of Saint Peter. Under FCL1 Rule 1.8, Catholics are forbidden from seizing the Eternal City. Will you withdraw your host at once, or defy the Holy See and face severe consequences?"
+ fcl1_mp_rules.0010.a: "Recall the banners and honor Rule 1.8."
+ fcl1_mp_rules.0010.a.tt: "The war targeting Rome ends immediately in a white peace."
+ fcl1_mp_rules.0010.b: "Defy the Holy See and press onward."
+ fcl1_mp_rules.0010.b.tt: "You suffer heavy Piety and clergy penalties, Papal outrage, and all other players are notified."
+
+ fcl1_mp_rules.0011.t: "Catholic Host Marches on Rome!"
+ fcl1_mp_rules.0011.desc: "Shock echoes through Christendom: [fcl1_rome_attacker.GetTitledFirstNameNoTooltip] has defied FCL1 Rule 1.8 and continues an offensive war directly targeting Rome against [fcl1_rome_defender.GetTitledFirstNameNoTooltip]!"
+ fcl1_mp_rules.0011.a: "Sacrilege!"
+
+ # Events — Rule 2.18 (Exile Sanctuary)
+ fcl1_mp_rules.0020.t: "Exile Sanctuary Invoked"
+ fcl1_mp_rules.0020.desc: "Facing imminent loss of their final county before 1444, [fcl1_sanctuary_ruler.GetTitledFirstNameNoTooltip] has invoked the emergency Exile Sanctuary decision under FCL1 Rule 2.18. Their losing defensive wars have been halted in white peace."
+ fcl1_mp_rules.0020.a: "Understood."
+
+ # Anti-Murder Protection — Rules 2.13–2.14
+ fcl1_murder_scheme_blocked_title: "Murder Scheme Invalidated"
+ fcl1_murder_scheme_blocked_desc: "Your murder scheme against [fcl1_blocked_target.GetShortUINameNoTooltip] was ended automatically under FCL1 Rules 2.13–2.14 (protection of players, close family, and dynasties under 10 living members)."
+
+ # Decisions
+ fcl1_export_session_ledger_decision: "Export Session Ledger"
+ fcl1_export_session_ledger_decision_desc: "Write a structured snapshot of every human player's realm size, gold, monthly income, military strength, faith, culture, and living dynasty count to CK3's debug.log."
+ fcl1_export_session_ledger_decision_tooltip: "Logs one [FCL1_LEDGER] line per human player to debug.log at zero cost."
+ fcl1_export_session_ledger_decision_confirm: "Export Ledger"
+ fcl1_export_session_ledger_tt: "Check Documents\\Paradox Interactive\\Crusader Kings III\\logs\\debug.log for [FCL1_LEDGER] lines."
+ fcl1_export_session_ledger_toast_title: "Session Ledger Exported"
+ fcl1_export_session_ledger_toast_desc: "Structured [FCL1_LEDGER] entries have been written to debug.log."
+
+ fcl1_exile_sanctuary_decision: "Invoke Exile Sanctuary"
+ fcl1_exile_sanctuary_decision_desc: "Emergency Rule 2.18 safeguard: when reduced to your final county in a losing defensive war before 1444, halt the war in white peace and notify all players so your dynasty survives to EU4."
+ fcl1_exile_sanctuary_decision_tooltip: "Ends all losing primary defensive wars in white peace, grants 5 years of protection, and notifies all players."
+ fcl1_exile_sanctuary_decision_confirm: "Claim Sanctuary"
+ fcl1_exile_sanctuary_tt: "All losing primary defensive wars end in white peace and all players are informed."
+
+ # Session Ledger Log Format (debug_log)
+ fcl1_ledger_header_log: "[FCL1_LEDGER] --- BEGIN SESSION LEDGER SNAPSHOT ---"
+ fcl1_ledger_entry_log: "[FCL1_LEDGER] Year=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_year').GetValue|0] | Name=[fcl1_ledger_player.GetShortUINameNoTooltip] | Title=[fcl1_ledger_player.GetPrimaryTitle.GetNameNoTooltip] | RealmSize=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_realm_size').GetValue|0] | Gold=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_gold').GetValue|0] | Income=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_income').GetValue|1] | Troops=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_troops').GetValue|0] | Faith=[fcl1_ledger_player.GetFaith.GetNameNoTooltip] | Culture=[fcl1_ledger_player.GetCulture.GetNameNoTooltip] | DynastyLiving=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_dynasty_living').GetValue|0]"

@@ -1,0 +1,11 @@
+# FCL1_mp-rules-qol changes
+
+## v1.0.0
+
+### Added
+- Add **6-Month RP War Ultimatum** targeted character interaction (`fcl1_rp_ultimatum_interaction`, Rule 1.6) between human players: broadcasts an in-game notice to the recipient and all other players, applies the advisory 180-day `fcl1_ultimatum_waiting` modifier, and transitions after 180 days to the 365-day `fcl1_ultimatum_ready` modifier (does not hard-block war declarations).
+- Add **Catholic Rome Guard** (`on_war_started` hook, Rule 1.8) without overwriting any vanilla Casus Belli files: detects Catholic human-player offensive wars targeting `title:c_roma` (or `title:d_latium` against the holder of `c_roma`) and fires `fcl1_mp_rules.0010` 1 day after declaration with Option A (cleanly call off the war via white peace) and Option B (override with `-1,000` Piety, 10-year `fcl1_rome_violation_modifier`, `-60` Papal opinion, and a world alert to other players).
+- Add **Anti-Murder & Small-Dynasty Protection** (`quarterly_playable_pulse` + `on_scheme_discovered` hooks, Rules 2.13–2.14) without overwriting `00_scheme_triggers.txt`: automatically invalidates active murder schemes targeting human players, their close family members, or members of human dynasties with fewer than `10` living members.
+- Add **Exile Sanctuary** emergency player decision (`fcl1_exile_sanctuary_decision`, Rule 2.18) available before `1444.1.1` when a landed human player is reduced to 1 county (`sub_realm_size <= 1`) while losing a defensive war (`attacker_war_score >= 25`): ends losing defensive wars via white peace, grants the 5-year `fcl1_exile_sanctuary_modifier`, and notifies all human players (5-year cooldown).
+- Add zero-cost repeatable **Export Session Ledger** player decision (`fcl1_export_session_ledger_decision`) logging structured `[FCL1_LEDGER]` entries for every human player (`Year`, `Name`, `Title`, `RealmSize`, `Gold`, `Income`, `Troops`, `Faith`, `Culture`, `DynastyLiving`) to CK3's `debug.log` via `debug_log`, cleaning up all temporary variables immediately to avoid save bloat.
+- Add complete English localization (`localization/english/fcl1_mp_rules_qol_l_english.yml`) and `README.md` with log extraction and launcher installation instructions.
