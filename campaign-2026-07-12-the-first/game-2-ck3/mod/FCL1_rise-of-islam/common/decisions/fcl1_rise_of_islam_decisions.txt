@@ -888,6 +888,17 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
+        in_diplomatic_range = title:h_islamic_caliphate.holder
+        current_military_strength >= 15000
+        OR = {
+            any_realm_county = {
+                any_neighboring_county = {
+                    exists = holder
+                    holder.top_liege = title:h_islamic_caliphate.holder
+                }
+            }
+            current_military_strength >= title:h_islamic_caliphate.holder.current_military_strength
+        }
         NOT = { has_truce = title:h_islamic_caliphate.holder }
         NOT = { is_allied_to = title:h_islamic_caliphate.holder }
         is_at_war = no
@@ -903,6 +914,17 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
+        in_diplomatic_range = title:h_islamic_caliphate.holder
+        current_military_strength >= 15000
+        OR = {
+            any_realm_county = {
+                any_neighboring_county = {
+                    exists = holder
+                    holder.top_liege = title:h_islamic_caliphate.holder
+                }
+            }
+            current_military_strength >= title:h_islamic_caliphate.holder.current_military_strength
+        }
         NOT = { has_truce = title:h_islamic_caliphate.holder }
         NOT = { is_allied_to = title:h_islamic_caliphate.holder }
         is_at_war = no

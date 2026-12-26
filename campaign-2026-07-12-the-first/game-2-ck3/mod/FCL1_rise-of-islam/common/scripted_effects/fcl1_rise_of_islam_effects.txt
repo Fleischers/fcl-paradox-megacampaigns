@@ -265,46 +265,20 @@ fcl1_ensure_caliphate_war_drive_effect = {
 
 fcl1_ensure_muhammad_development_bloodline_effect = {
     # Traits are granted once at new-game start in FCL1_bloodlines (IRToCK3_game_start.txt).
-    # Restrict the county-scoped development modifier (+200% Development Growth) to before 1050.1.1
-    # and only to the Caliph's capital county (plus Mecca if directly held), removing it elsewhere.
+    # Refresh the county-scoped development modifier (+1.0 flat and +1000% Development Growth) on counties directly held by the Caliph.
     title:h_islamic_caliphate.holder ?= {
         if = {
             limit = {
                 is_alive = yes
                 has_title = title:h_islamic_caliphate
                 has_trait = blood_of_muhammad_secondary
-                current_date < 1050.1.1
             }
             every_held_title = {
                 limit = { tier = tier_county }
-                if = {
-                    limit = {
-                        OR = {
-                            AND = {
-                                exists = prev.capital_county
-                                this = prev.capital_county
-                            }
-                            this = title:c_mecca
-                        }
-                    }
-                    add_county_modifier = {
-                        modifier = blood_of_muhammad_development_modifier
-                        days = 120
-                    }
+                add_county_modifier = {
+                    modifier = blood_of_muhammad_development_modifier
+                    days = 120
                 }
-                else_if = {
-                    limit = { has_county_modifier = blood_of_muhammad_development_modifier }
-                    remove_county_modifier = blood_of_muhammad_development_modifier
-                }
-            }
-        }
-        else = {
-            every_held_title = {
-                limit = {
-                    tier = tier_county
-                    has_county_modifier = blood_of_muhammad_development_modifier
-                }
-                remove_county_modifier = blood_of_muhammad_development_modifier
             }
         }
     }
@@ -1338,5 +1312,315 @@ fcl1_launch_islamic_wave_effect = {
             limit = { has_variable = fcl1_wave_strength }
             remove_variable = fcl1_wave_strength
         }
+    }
+}
+
+fcl1_process_ashari_1000_phase_troops_effect = {
+    # Grant the Abbasid Caliphate one additional 30,000-levy non-inheritable event army when the 1000 phase begins.
+    if = {
+        limit = {
+            current_date >= 1000.1.1
+            NOT = { has_global_variable = fcl1_caliphate_1000_phase_troops_granted }
+            exists = title:h_islamic_caliphate.holder
+            title:h_islamic_caliphate.holder = {
+                is_alive = yes
+                has_title = title:h_islamic_caliphate
+                exists = capital_province
+            }
+        }
+        set_global_variable = { name = fcl1_caliphate_1000_phase_troops_granted value = yes }
+        title:h_islamic_caliphate.holder = {
+            spawn_army = {
+                levies = 30000
+                location = capital_province
+                inheritable = no
+                name = fcl1_caliphate_1000_phase_army
+            }
+        }
+    }
+}
+
+# Scope: attacker character. Destroys temporary dynamic host title (if still held) and clears resurrection state.
+fcl1_cleanup_abbasid_resurrection_attacker_effect = {
+    save_temporary_scope_as = fcl1_abbasid_cleanup_attacker
+    if = {
+        limit = {
+            has_variable = fcl1_abbasid_resurrection_host_title
+            exists = var:fcl1_abbasid_resurrection_host_title
+            var:fcl1_abbasid_resurrection_host_title = {
+                exists = holder
+                holder = scope:fcl1_abbasid_cleanup_attacker
+            }
+        }
+        destroy_title = var:fcl1_abbasid_resurrection_host_title
+    }
+    every_held_title = {
+        limit = { has_variable = fcl1_abbasid_resurrection_host_marker }
+        save_temporary_scope_as = fcl1_abbasid_host_to_destroy
+        scope:fcl1_abbasid_cleanup_attacker = {
+            destroy_title = scope:fcl1_abbasid_host_to_destroy
+        }
+    }
+    remove_variable = fcl1_abbasid_resurrection_host_title
+    remove_variable = fcl1_abbasid_resurrection_spawn_province
+    remove_variable = fcl1_abbasid_resurrection_army_levies
+    remove_character_flag = fcl1_abbasid_resurrection_invader
+}
+
+# If the Islamic Caliphate (h_islamic_caliphate) ceases to exist before 1000.1.1,
+# resurrect an Abbasid claimant with a temporary landless host targeting Mecca (d_mecca).
+fcl1_process_abbasid_resurrection_effect = {
+    if = {
+        limit = {
+            current_date < 1000.1.1
+            OR = {
+                NOT = { exists = title:h_islamic_caliphate.holder }
+                title:h_islamic_caliphate.holder = { is_alive = no }
+            }
+            NOT = { has_global_variable = fcl1_abbasid_resurrection_cooldown }
+            NOT = { any_ruler = { has_character_flag = fcl1_abbasid_resurrection_invader } }
+            exists = title:c_mecca.holder
+            title:c_mecca.holder = {
+                is_alive = yes
+                top_liege = {
+                    is_alive = yes
+                    NOT = { government_has_flag = government_is_mercenary }
+                    NOT = { government_has_flag = government_is_holy_order }
+                    NOT = { has_character_flag = fcl1_return_invader }
+                    NOT = { has_character_flag = fcl1_abbasid_resurrection_invader }
+                    NOT = {
+                        any_character_war = {
+                            using_cb = fcl1_abbasid_resurrection_cb
+                        }
+                    }
+                }
+            }
+        }
+
+        title:c_mecca.holder.top_liege = {
+            save_scope_as = fcl1_abbasid_defender
+        }
+
+        # 1. Select best living eligible unlanded adult Abbasid (excluding close family/allies of defender) or spawn a new scion
+        house:house_fcl1_abbasid ?= {
+            dynasty ?= {
+                every_dynasty_member = {
+                    limit = {
+                        fcl1_return_eligible_claimant_trigger = yes
+                        NOT = { this = scope:fcl1_abbasid_defender }
+                        NOT = { is_close_family_of = scope:fcl1_abbasid_defender }
+                        NOT = { is_allied_to = scope:fcl1_abbasid_defender }
+                    }
+                    add_to_list = fcl1_abbasid_resurrection_candidates
+                }
+            }
+        }
+        ordered_in_list = {
+            list = fcl1_abbasid_resurrection_candidates
+            order_by = {
+                value = fcl1_return_candidate_base_score
+                if = {
+                    limit = { has_trait = blood_of_muhammad }
+                    add = 100
+                }
+                if = {
+                    limit = { has_trait = blood_of_muhammad_secondary }
+                    add = 50
+                }
+            }
+            position = 0
+            save_scope_as = fcl1_abbasid_claimant
+        }
+        every_in_list = {
+            list = fcl1_abbasid_resurrection_candidates
+            remove_from_list = fcl1_abbasid_resurrection_candidates
+        }
+
+        if = {
+            limit = { NOT = { exists = scope:fcl1_abbasid_claimant } }
+            create_character = {
+                location = title:c_mecca.title_province
+                age = 24
+                gender_female_chance = 0
+                dynasty_house = house:house_fcl1_abbasid
+                culture = culture:adnanite
+                faith = faith:ashari
+                martial = 20
+                prowess = 18
+                diplomacy = 14
+                stewardship = 14
+                trait = education_martial_4
+                trait = brave
+                trait = ambitious
+                trait = zealous
+                save_scope_as = fcl1_abbasid_claimant
+            }
+        }
+
+        # 2. Standardize claimant culture, faith, bloodlines, spouse, and war chest
+        scope:fcl1_abbasid_claimant = {
+            set_culture = culture:adnanite
+            set_character_faith = faith:ashari
+            if = {
+                limit = { NOT = { has_trait = blood_of_muhammad } }
+                add_trait = blood_of_muhammad
+            }
+            if = {
+                limit = { NOT = { has_trait = blood_of_muhammad_secondary } }
+                add_trait = blood_of_muhammad_secondary
+            }
+            fcl1_ensure_caliphate_war_drive_effect = yes
+            if = {
+                limit = { is_married = no }
+                if = {
+                    limit = { is_female = yes }
+                    create_character = {
+                        location = title:c_mecca.title_province
+                        age = 20
+                        gender_female_chance = 0
+                        dynasty = generate
+                        culture = culture:adnanite
+                        faith = faith:ashari
+                        save_scope_as = fcl1_abbasid_spouse
+                    }
+                    marry_matrilineal = scope:fcl1_abbasid_spouse
+                }
+                else = {
+                    create_character = {
+                        location = title:c_mecca.title_province
+                        age = 20
+                        gender_female_chance = 100
+                        dynasty = generate
+                        culture = culture:adnanite
+                        faith = faith:ashari
+                        save_scope_as = fcl1_abbasid_spouse
+                    }
+                    marry = scope:fcl1_abbasid_spouse
+                }
+            }
+            add_gold = 2000
+            add_prestige = 1500
+            add_piety = 1000
+        }
+
+        # 3. Create temporary landless dynamic duchy host title styled after the Islamic Caliphate
+        create_dynamic_title = {
+            tier = duchy
+            name = FCL1_ABBASID_RESURRECTION_HOST_NAME
+            adj = FCL1_ABBASID_RESURRECTION_HOST_ADJ
+        }
+        create_title_and_vassal_change = {
+            type = created
+            save_scope_as = fcl1_abbasid_host_change
+            add_claim_on_loss = no
+        }
+        scope:new_title = {
+            set_capital_county = title:c_mecca
+            set_landless_title = yes
+            set_destroy_if_invalid_heir = yes
+            set_destroy_on_gain_same_tier = yes
+            set_delete_on_destroy = yes
+            set_no_automatic_claims = yes
+            set_definitive_form = yes
+            set_can_be_named_after_dynasty = no
+            set_can_use_nomadic_naming = no
+            change_title_holder = {
+                holder = scope:fcl1_abbasid_claimant
+                change = scope:fcl1_abbasid_host_change
+            }
+        }
+        resolve_title_and_vassal_change = scope:fcl1_abbasid_host_change
+
+        scope:fcl1_abbasid_claimant = {
+            if = {
+                limit = { is_independent_ruler = no }
+                create_title_and_vassal_change = {
+                    type = independency
+                    save_scope_as = fcl1_abbasid_host_indep_change
+                    add_claim_on_loss = no
+                }
+                becomes_independent = {
+                    change = scope:fcl1_abbasid_host_indep_change
+                }
+                resolve_title_and_vassal_change = scope:fcl1_abbasid_host_indep_change
+            }
+        }
+
+        scope:new_title = {
+            set_coa = title:h_islamic_caliphate
+            set_color_from_title = title:h_islamic_caliphate
+            set_variable = { name = temporary_title value = yes }
+            set_variable = { name = fcl1_abbasid_resurrection_host_marker value = yes }
+        }
+
+        # 4. Spawn 2 skilled commanders/knights, compute army strength (at least 15k per stack = 30k total), and declare war for Mecca
+        create_character = {
+            employer = scope:fcl1_abbasid_claimant
+            location = title:c_mecca.title_province
+            age = 28
+            gender_female_chance = 0
+            dynasty = generate
+            culture = culture:adnanite
+            faith = faith:ashari
+            martial = 18
+            prowess = 16
+            trait = education_martial_4
+            trait = brave
+        }
+        create_character = {
+            employer = scope:fcl1_abbasid_claimant
+            location = title:c_mecca.title_province
+            age = 31
+            gender_female_chance = 0
+            dynasty = generate
+            culture = culture:adnanite
+            faith = faith:ashari
+            martial = 17
+            prowess = 16
+            trait = education_martial_3
+            trait = zealous
+        }
+        scope:fcl1_abbasid_defender = {
+            save_scope_value_as = {
+                name = fcl1_abbasid_levies_val
+                value = {
+                    value = fcl1_return_invasion_stack_levy_size
+                    min = 15000
+                }
+            }
+        }
+        scope:fcl1_abbasid_claimant = {
+            set_variable = { name = fcl1_abbasid_resurrection_host_title value = scope:new_title }
+            set_variable = { name = fcl1_abbasid_resurrection_spawn_province value = title:c_mecca.title_province }
+            set_variable = { name = fcl1_abbasid_resurrection_army_levies value = scope:fcl1_abbasid_levies_val }
+            add_character_flag = fcl1_abbasid_resurrection_invader
+
+            start_war = {
+                cb = fcl1_abbasid_resurrection_cb
+                target = scope:fcl1_abbasid_defender
+                target_title = title:d_mecca
+            }
+        }
+
+        # 5. Post-start verification: notify players on success, or tear down host title if start_war failed
+        if = {
+            limit = {
+                scope:fcl1_abbasid_claimant = { is_at_war = no }
+            }
+            scope:fcl1_abbasid_claimant = {
+                fcl1_cleanup_abbasid_resurrection_attacker_effect = yes
+            }
+        }
+        else = {
+            every_player = {
+                trigger_event = fcl1_islam.0030
+            }
+        }
+
+        clear_saved_scope = fcl1_abbasid_defender
+        clear_saved_scope = fcl1_abbasid_claimant
+        clear_saved_scope = fcl1_abbasid_spouse
+        clear_saved_scope = fcl1_abbasid_levies_val
+        clear_saved_scope = new_title
     }
 }
