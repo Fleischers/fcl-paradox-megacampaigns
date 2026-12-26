@@ -1,0 +1,98 @@
+﻿l_english:
+ # Notification Event
+ fcl1_imperator_artifacts.0001.t: "Heirlooms of the Ancient World"
+ fcl1_imperator_artifacts.0001.desc: "Archivists and vault-keepers have finished cataloging ancient treasures carried down from the fallen empires of antiquity. [ROOT.MakeScope.Var('fcl1_ia_received_count').GetValue|0] storied relics tied to your ancestors' realm now rest within your treasury, linking your court directly to the deeds of the ancient age."
+ fcl1_imperator_artifacts.0001.a: "Guard these heirlooms well."
+ fcl1_imperator_artifacts.0001.a.tt: "Inspect your Inventory and Royal Court to view and equip your recovered Imperator: Rome treasures and campaign relics."
+
+ # Tuscia / Etruria
+ fcl1_ia_apollo_of_veii_name: "Apollo of Veii"
+ fcl1_ia_apollo_of_veii_desc: "A famed terracotta statue of the striding god, venerated in the ancient Etruscan sanctuaries of Tuscia long after Rome itself was reduced to memory."
+ fcl1_ia_chimera_of_arritim_name: "Chimera of Arritim"
+ fcl1_ia_chimera_of_arritim_desc: "A fierce bronze beast cast by ancient Tuscan masters, kept in the sacred halls of Arritim as a symbol of dread and civic pride."
+ fcl1_ia_mars_of_todi_name: "Mars of Todi"
+ fcl1_ia_mars_of_todi_desc: "A gleaming bronze warrior statue offered to the god of war in the heartlands of Tuscia."
+ fcl1_ia_crown_italic_victor_name: "Crown of the Italic Victor"
+ fcl1_ia_crown_italic_victor_desc: "Forged to commemorate the Etruscan triumph that erased the Roman Republic from Italy and forged the ascendant realm of Tuscia."
+
+ # Greater Iberia / Tartessia
+ fcl1_ia_stelae_baal_hammon_name: "Stelae of Baal Hammon"
+ fcl1_ia_stelae_baal_hammon_desc: "Carved votive stone inscriptions captured and enshrined by Greater Iberia in its western Mediterranean sanctuaries."
+ fcl1_ia_lion_headed_tanit_name: "Lion-Headed Tanit"
+ fcl1_ia_lion_headed_tanit_desc: "A revered Punic cult statue preserved within the Iberian imperial domains after the ruin of Carthage."
+ fcl1_ia_splinter_of_the_argo_name: "Splinter of the Argo"
+ fcl1_ia_splinter_of_the_argo_desc: "A weathered timber said to come from the legendary vessel of the Argonauts, prized by navigators of the Atlantic and Mediterranean."
+ fcl1_ia_spoils_carthage_iberia_name: "Spoils of Carthage"
+ fcl1_ia_spoils_carthage_iberia_desc: "A gilded coffer of Punic tribute seized during the bloody coalition wars when Greater Iberia and Mauretania broke the might of Carthage."
+
+ # Dacia / Getia
+ fcl1_ia_ishtar_gate_name: "Relief of the Ishtar Gate"
+ fcl1_ia_ishtar_gate_desc: "Glazed cobalt bricks bearing dragons and bulls, transported from Babylon and enshrined within Dacia's eastern sanctuaries."
+ fcl1_ia_mask_of_sargon_name: "Mask of Sargon"
+ fcl1_ia_mask_of_sargon_desc: "An ancient bronze royal likeness from Mesopotamia, kept by Dacian rulers as a grim emblem of sovereign authority."
+ fcl1_ia_crown_amisos_name: "Crown of Amisos"
+ fcl1_ia_crown_amisos_desc: "A refined Black Sea diadem once worn by Anatolian kings and preserved inside the treasury of Dacia."
+ fcl1_ia_sveshtari_gold_name: "Sveshtari Burial Gold"
+ fcl1_ia_sveshtari_gold_desc: "Funerary ornaments wrought in memory of the Tomb of Sveshtari I, the proud wonder raised by Dacia in Hetis."
+
+ # Macedonia
+ fcl1_ia_statue_of_nike_name: "Statue of Nike"
+ fcl1_ia_statue_of_nike_desc: "A winged bronze figure of Victory guarded directly within the royal reliquary of Macedonia through centuries of war."
+ fcl1_ia_mask_of_agamemnon_name: "Mask of Agamemnon"
+ fcl1_ia_mask_of_agamemnon_desc: "A hammered gold funerary mask from ancient Mycenae, cherished by Macedonian monarchs as a token of heroic lineage."
+ fcl1_ia_history_of_animals_name: "History of Animals"
+ fcl1_ia_history_of_animals_desc: "A prized copy of Aristotle's great natural treatise, safeguarded directly in the royal reliquary of Macedonia."
+ fcl1_ia_argead_diadem_name: "Argead Diadem"
+ fcl1_ia_argead_diadem_desc: "A royal headband symbolizing Macedonia's restoration after the Antigonid wars and its unbroken claim over Hellenic sovereignty."
+
+ # Scythia / Roxolania
+ fcl1_ia_golden_plough_name: "Golden Plough of the Skythians"
+ fcl1_ia_golden_plough_desc: "One of the sacred golden emblems said by Herodotus to have fallen from the heavens onto the Pontic steppe."
+ fcl1_ia_statue_of_mithra_name: "Statue of Mithra"
+ fcl1_ia_statue_of_mithra_desc: "A stone cult image revered across the vast eastern marches of the Scythian realm."
+ fcl1_ia_milinda_panha_name: "Questions of Milinda"
+ fcl1_ia_milinda_panha_desc: "Scrolls recording philosophical dialogues carried across the trade roads between India and Scythia."
+
+ # Belgia / Remia
+ fcl1_ia_santones_helmet_name: "Santones Ceremonial Helmet"
+ fcl1_ia_santones_helmet_desc: "An ornate Gallic war-helm forged from iron and bronze, preserved in the sanctuaries of Belgia."
+ fcl1_ia_veneti_horse_name: "Bronze Horse of the Veneti"
+ fcl1_ia_veneti_horse_desc: "A finely cast votive steed honoring Gallic horsemanship and the united tribes of Belgia."
+
+ # Greater Armenia / Cromenia
+ fcl1_ia_statue_of_anahit_name: "Golden Statue of Anahit"
+ fcl1_ia_statue_of_anahit_desc: "A celebrated golden image of the guardian goddess of Armenia, kept in the highland temples of the realm."
+ fcl1_ia_cauldron_of_shivini_name: "Bronze Cauldron of Shivini"
+ fcl1_ia_cauldron_of_shivini_desc: "A massive ceremonial Urartian vessel dedicated to the ancient sun god of the Armenian highlands."
+ fcl1_ia_derafsh_name: "Derafsh Banner"
+ fcl1_ia_derafsh_desc: "A famed royal battle standard claimed by Greater Armenia as its eastern empire expanded across the mountains and plains."
+
+ # Albion / Icenia
+ fcl1_ia_albion_throne_name: "Throne of Albion"
+ fcl1_ia_albion_throne_desc: "The ancestral seat of power uniting the tribes of Pritania under the sovereign crown of Albion."
+ fcl1_ia_icenia_shield_name: "Iceni La Tène Shield"
+ fcl1_ia_icenia_shield_desc: "A swirling bronze-plated war shield carried down from the first days of Icenia before the Isles were unified."
+ fcl1_ia_alexander_panoply_name: "Panoply of Alexander"
+ fcl1_ia_alexander_panoply_desc: "The storied armor of the Macedonian conqueror, remarkably enshrined within Albion's royal sanctuaries by the close of antiquity."
+ fcl1_ia_covenant_albion_name: "Albion–Israel Covenant of Eternal Friendship"
+ fcl1_ia_covenant_albion_desc: "Albion's twin parchment copy of the historic oath signed when Israel won its independence, pledging friendship forever."
+
+ # Germania / Scandia
+ fcl1_ia_germania_ring_name: "Ring of Germania"
+ fcl1_ia_germania_ring_desc: "A heavy oath-ring passed down among northern chieftains as a pledge of kinship and martial honor."
+ fcl1_ia_fetters_of_woden_name: "Fetters of Woden"
+ fcl1_ia_fetters_of_woden_desc: "A grim iron relic venerated in the cold northern sanctuaries of Germania and Scandia."
+
+ # Israel / Kavaland
+ fcl1_ia_samaritan_menorah_name: "Samaritan Menorah"
+ fcl1_ia_samaritan_menorah_desc: "A sacred seven-branched lampstand preserved within the Levantine sanctuaries of Israel."
+ fcl1_ia_gordian_knot_name: "The Gordian Knot"
+ fcl1_ia_gordian_knot_desc: "A relic of ancient Anatolian legend, held within Israel's eastern shrines as a riddle of destiny and conquest."
+ fcl1_ia_covenant_israel_name: "Israel–Albion Covenant of Eternal Friendship"
+ fcl1_ia_covenant_israel_desc: "Israel's twin sealed scroll commemorating its negotiated independence from Albion and their promise of friendship forever."
+
+ # Numidia / Mauretania (Bespoke campaign relics; 0 save-verified treasures in final save)
+ fcl1_ia_spoils_carthage_numidia_name: "Spoils of Carthage"
+ fcl1_ia_spoils_carthage_numidia_desc: "A chest of Punic war-tribute seized when Mauretania and its allies broke Carthaginian dominion over North Africa."
+ fcl1_ia_seal_canaanite_rite_name: "Seal of the Canaanite Rite"
+ fcl1_ia_seal_canaanite_rite_desc: "A silver medallion recalling Mauretania's adoption of the Canaanite faith — and the legendary diplomatic mix-up between Carthage and Mauretania."

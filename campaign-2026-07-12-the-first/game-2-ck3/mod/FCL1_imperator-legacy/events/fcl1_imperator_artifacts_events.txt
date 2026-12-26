@@ -1,0 +1,18 @@
+﻿namespace = fcl1_imperator_artifacts
+
+fcl1_imperator_artifacts.0001 = {
+	type = character_event
+	title = fcl1_imperator_artifacts.0001.t
+	desc = fcl1_imperator_artifacts.0001.desc
+	theme = realm
+	left_portrait = root
+
+	option = {
+		name = fcl1_imperator_artifacts.0001.a
+		custom_tooltip = fcl1_imperator_artifacts.0001.a.tt
+	}
+
+	after = {
+		remove_variable = fcl1_ia_notify_pending
+	}
+}

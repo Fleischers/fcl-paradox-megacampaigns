@@ -1,0 +1,578 @@
+﻿# ==============================================================================
+# FCL1 Imperator Legacy — Artifact Spawning Effects (CK3 1.19)
+# Mid-campaign save compatible: guarded by global_var:fcl1_imperator_artifacts_spawned
+# ==============================================================================
+
+# Resolves scope:fcl1_ia_recipient for a former Imperator player dynasty.
+# Priority:
+#   1. Living human player of the dynasty (including landless adventurers)
+#   2. Living landed dynasty head
+#   3. Highest-tier living landed dynasty member
+#   4. Current holder of ancestral kingdom ($KINGDOM$)
+#   5. Current holder of ancestral capital county ($CAPITAL$)
+fcl1_ia_resolve_recipient_effect = {
+	clear_saved_scope = fcl1_ia_recipient
+
+	# 1. Prefer living human player of this dynasty
+	if = {
+		limit = { exists = dynasty:$DYNASTY$ }
+		random_player = {
+			limit = {
+				is_alive = yes
+				dynasty ?= dynasty:$DYNASTY$
+			}
+			save_scope_as = fcl1_ia_recipient
+		}
+	}
+
+	# 2. Otherwise living landed dynasty head (exclude house_vaisali_kasake if Scythia)
+	if = {
+		limit = {
+			NOT = { exists = scope:fcl1_ia_recipient }
+			exists = dynasty:$DYNASTY$
+			exists = dynasty:$DYNASTY$.dynasty_head
+		}
+		dynasty:$DYNASTY$.dynasty_head = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { house ?= house:house_vaisali_kasake }
+				}
+				save_scope_as = fcl1_ia_recipient
+			}
+		}
+	}
+
+	# 3. Otherwise highest-tier living landed dynasty member
+	if = {
+		limit = {
+			NOT = { exists = scope:fcl1_ia_recipient }
+			exists = dynasty:$DYNASTY$
+		}
+		dynasty:$DYNASTY$ = {
+			ordered_dynasty_member = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { house ?= house:house_vaisali_kasake }
+				}
+				order_by = highest_held_title_tier
+				position = 0
+				save_scope_as = fcl1_ia_recipient
+			}
+		}
+	}
+
+	# 4. Fallback: current holder of ancestral kingdom
+	if = {
+		limit = {
+			NOT = { exists = scope:fcl1_ia_recipient }
+			exists = title:$KINGDOM$.holder
+			title:$KINGDOM$.holder = { is_alive = yes }
+		}
+		title:$KINGDOM$.holder = {
+			save_scope_as = fcl1_ia_recipient
+		}
+	}
+
+	# 5. Fallback: current holder of ancestral capital county
+	if = {
+		limit = {
+			NOT = { exists = scope:fcl1_ia_recipient }
+			exists = title:$CAPITAL$.holder
+			title:$CAPITAL$.holder = { is_alive = yes }
+		}
+		title:$CAPITAL$.holder = {
+			save_scope_as = fcl1_ia_recipient
+		}
+	}
+}
+
+# Creates a single Imperator Legacy artifact in scope:fcl1_ia_recipient's inventory/court
+# and tracks human-player notification count.
+fcl1_ia_create_artifact_effect = {
+	if = {
+		limit = { exists = scope:fcl1_ia_recipient }
+		scope:fcl1_ia_recipient = {
+			create_artifact = {
+				name = $NAME$
+				description = $DESC$
+				type = $TYPE$
+				visuals = $VISUALS$
+				wealth = $RARITY_VAL$
+				quality = $RARITY_VAL$
+				modifier = $MODIFIER$
+				history = {
+					type = created_before_history
+				}
+				save_scope_as = fcl1_ia_new_artifact
+				decaying = no
+			}
+			if = {
+				limit = { exists = scope:fcl1_ia_new_artifact }
+				scope:fcl1_ia_new_artifact = {
+					set_variable = {
+						name = fcl1_ia_origin_realm
+						value = flag:$REALM$
+					}
+				}
+			}
+			if = {
+				limit = { is_ai = no }
+				set_variable = {
+					name = fcl1_ia_notify_pending
+					value = yes
+				}
+				if = {
+					limit = { NOT = { has_variable = fcl1_ia_received_count } }
+					set_variable = {
+						name = fcl1_ia_received_count
+						value = 1
+					}
+				}
+				else = {
+					change_variable = {
+						name = fcl1_ia_received_count
+						add = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+# Master one-shot spawner called by on_game_start_after_lobby and yearly_global_pulse.
+fcl1_ia_spawn_all_artifacts_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = fcl1_imperator_artifacts_spawned } }
+		# Set guard immediately so reloads or re-entrant calls never duplicate artifacts.
+		set_global_variable = {
+			name = fcl1_imperator_artifacts_spawned
+			value = yes
+		}
+
+		# ----------------------------------------------------------------------
+		# 1. Tuscia / Etruria (A64 / hist ETR) — 3 real + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_16778358
+			KINGDOM = k_central_italy
+			CAPITAL = c_roma
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = tuscia
+			NAME = fcl1_ia_apollo_of_veii_name
+			DESC = fcl1_ia_apollo_of_veii_desc
+			TYPE = sculpture
+			VISUALS = statue
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_apollo_of_veii_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = tuscia
+			NAME = fcl1_ia_chimera_of_arritim_name
+			DESC = fcl1_ia_chimera_of_arritim_desc
+			TYPE = sculpture
+			VISUALS = statue
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_chimera_of_arritim_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = tuscia
+			NAME = fcl1_ia_mars_of_todi_name
+			DESC = fcl1_ia_mars_of_todi_desc
+			TYPE = pedestal
+			VISUALS = statue_mena
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_mars_of_todi_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = tuscia
+			NAME = fcl1_ia_crown_italic_victor_name
+			DESC = fcl1_ia_crown_italic_victor_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_crown_italic_victor_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 2. Greater Iberia / Tartessia (CRM / hist HBR) — 3 real + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_2658
+			KINGDOM = k_betique
+			CAPITAL = c_cordoba
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = iberia
+			NAME = fcl1_ia_stelae_baal_hammon_name
+			DESC = fcl1_ia_stelae_baal_hammon_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_stelae_baal_hammon_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = iberia
+			NAME = fcl1_ia_lion_headed_tanit_name
+			DESC = fcl1_ia_lion_headed_tanit_desc
+			TYPE = pedestal
+			VISUALS = statue_mena
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_lion_headed_tanit_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = iberia
+			NAME = fcl1_ia_splinter_of_the_argo_name
+			DESC = fcl1_ia_splinter_of_the_argo_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 30
+			MODIFIER = fcl1_ia_splinter_of_the_argo_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = iberia
+			NAME = fcl1_ia_spoils_carthage_iberia_name
+			DESC = fcl1_ia_spoils_carthage_iberia_desc
+			TYPE = sculpture
+			VISUALS = chest
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_spoils_carthage_iberia_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 3. Dacia / Getia (AHL / hist DAC) — 3 real + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_83888118
+			KINGDOM = k_dacia
+			CAPITAL = c_campulung
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = dacia
+			NAME = fcl1_ia_ishtar_gate_name
+			DESC = fcl1_ia_ishtar_gate_desc
+			TYPE = wall_big
+			VISUALS = tapestry
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_ishtar_gate_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = dacia
+			NAME = fcl1_ia_mask_of_sargon_name
+			DESC = fcl1_ia_mask_of_sargon_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_mask_of_sargon_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = dacia
+			NAME = fcl1_ia_crown_amisos_name
+			DESC = fcl1_ia_crown_amisos_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 30
+			MODIFIER = fcl1_ia_crown_amisos_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = dacia
+			NAME = fcl1_ia_sveshtari_gold_name
+			DESC = fcl1_ia_sveshtari_gold_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_sveshtari_gold_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 4. Macedonia (MAC / hist MAC) — 3 real (2 reliquary) + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_16777221
+			KINGDOM = k_thessalonika
+			CAPITAL = c_byzantion
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = macedonia
+			NAME = fcl1_ia_statue_of_nike_name
+			DESC = fcl1_ia_statue_of_nike_desc
+			TYPE = sculpture
+			VISUALS = statue
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_statue_of_nike_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = macedonia
+			NAME = fcl1_ia_mask_of_agamemnon_name
+			DESC = fcl1_ia_mask_of_agamemnon_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_mask_of_agamemnon_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = macedonia
+			NAME = fcl1_ia_history_of_animals_name
+			DESC = fcl1_ia_history_of_animals_desc
+			TYPE = chronicle
+			VISUALS = pocket_book
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_history_of_animals_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = macedonia
+			NAME = fcl1_ia_argead_diadem_name
+			DESC = fcl1_ia_argead_diadem_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_argead_diadem_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 5. Scythia / Roxolania (A3O / hist SCY) — 3 real
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_2596
+			KINGDOM = k_pontic_steppe
+			CAPITAL = c_odessa
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = scythia
+			NAME = fcl1_ia_golden_plough_name
+			DESC = fcl1_ia_golden_plough_desc
+			TYPE = pedestal
+			VISUALS = urn
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_golden_plough_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = scythia
+			NAME = fcl1_ia_statue_of_mithra_name
+			DESC = fcl1_ia_statue_of_mithra_desc
+			TYPE = pedestal
+			VISUALS = statue_mena
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_statue_of_mithra_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = scythia
+			NAME = fcl1_ia_milinda_panha_name
+			DESC = fcl1_ia_milinda_panha_desc
+			TYPE = pedestal
+			VISUALS = scroll
+			RARITY_VAL = 30
+			MODIFIER = fcl1_ia_milinda_panha_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 6. Belgia / Remia (RMI / hist BGG) — 2 real
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_1885
+			KINGDOM = k_IR_Belgia
+			CAPITAL = c_thiers
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = belgia
+			NAME = fcl1_ia_santones_helmet_name
+			DESC = fcl1_ia_santones_helmet_desc
+			TYPE = helmet_simple
+			VISUALS = crown
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_santones_helmet_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = belgia
+			NAME = fcl1_ia_veneti_horse_name
+			DESC = fcl1_ia_veneti_horse_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 30
+			MODIFIER = fcl1_ia_veneti_horse_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 7. Greater Armenia / Cromenia (AFE / hist ARM) — 3 real
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_16778938
+			KINGDOM = k_armenia
+			CAPITAL = c_hayk
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = armenia
+			NAME = fcl1_ia_statue_of_anahit_name
+			DESC = fcl1_ia_statue_of_anahit_desc
+			TYPE = pedestal
+			VISUALS = statue_mena
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_statue_of_anahit_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = armenia
+			NAME = fcl1_ia_cauldron_of_shivini_name
+			DESC = fcl1_ia_cauldron_of_shivini_desc
+			TYPE = pedestal
+			VISUALS = urn
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_cauldron_of_shivini_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = armenia
+			NAME = fcl1_ia_derafsh_name
+			DESC = fcl1_ia_derafsh_desc
+			TYPE = wall_big
+			VISUALS = wall_banner_kaviani
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_derafsh_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 8. Albion / Icenia (ICE / hist AIO) — 3 real + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_1284
+			KINGDOM = k_england
+			CAPITAL = c_middlesex
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = albion
+			NAME = fcl1_ia_albion_throne_name
+			DESC = fcl1_ia_albion_throne_desc
+			TYPE = throne_special
+			VISUALS = throne
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_albion_throne_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = albion
+			NAME = fcl1_ia_icenia_shield_name
+			DESC = fcl1_ia_icenia_shield_desc
+			TYPE = wall_small
+			VISUALS = wall_shield
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_icenia_shield_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = albion
+			NAME = fcl1_ia_alexander_panoply_name
+			DESC = fcl1_ia_alexander_panoply_desc
+			TYPE = pedestal
+			VISUALS = pedestal_alexander_armor
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_alexander_panoply_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = albion
+			NAME = fcl1_ia_covenant_albion_name
+			DESC = fcl1_ia_covenant_albion_desc
+			TYPE = pedestal
+			VISUALS = scroll
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_covenant_albion_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 9. Germania / Scandia (SWE / hist GEE) — 2 real
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_2202
+			KINGDOM = k_sweden
+			CAPITAL = c_upland
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = scandia
+			NAME = fcl1_ia_germania_ring_name
+			DESC = fcl1_ia_germania_ring_desc
+			TYPE = miscellaneous
+			VISUALS = ring
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_germania_ring_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = scandia
+			NAME = fcl1_ia_fetters_of_woden_name
+			DESC = fcl1_ia_fetters_of_woden_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_fetters_of_woden_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 10. Israel / Kavaland (SMA / hist ISR) — 2 real + 1 campaign relic
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_16777252
+			KINGDOM = k_palestinia
+			CAPITAL = c_jerusalem
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = israel
+			NAME = fcl1_ia_samaritan_menorah_name
+			DESC = fcl1_ia_samaritan_menorah_desc
+			TYPE = pedestal
+			VISUALS = pedestal_david_harp
+			RARITY_VAL = 100
+			MODIFIER = fcl1_ia_samaritan_menorah_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = israel
+			NAME = fcl1_ia_gordian_knot_name
+			DESC = fcl1_ia_gordian_knot_desc
+			TYPE = pedestal
+			VISUALS = small_box
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_gordian_knot_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = israel
+			NAME = fcl1_ia_covenant_israel_name
+			DESC = fcl1_ia_covenant_israel_desc
+			TYPE = pedestal
+			VISUALS = scroll
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_covenant_israel_modifier
+		}
+
+		# ----------------------------------------------------------------------
+		# 11. Numidia / Mauretania (MAU / hist NUM) — 0 real in save; 2 campaign relics
+		# ----------------------------------------------------------------------
+		fcl1_ia_resolve_recipient_effect = {
+			DYNASTY = dynn_irtock3_1592
+			KINGDOM = k_maghreb
+			CAPITAL = c_marrakesh
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = numidia
+			NAME = fcl1_ia_spoils_carthage_numidia_name
+			DESC = fcl1_ia_spoils_carthage_numidia_desc
+			TYPE = sculpture
+			VISUALS = chest
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_spoils_carthage_numidia_modifier
+		}
+		fcl1_ia_create_artifact_effect = {
+			REALM = numidia
+			NAME = fcl1_ia_seal_canaanite_rite_name
+			DESC = fcl1_ia_seal_canaanite_rite_desc
+			TYPE = miscellaneous
+			VISUALS = medallion
+			RARITY_VAL = 70
+			MODIFIER = fcl1_ia_seal_canaanite_rite_modifier
+		}
+
+		clear_saved_scope = fcl1_ia_recipient
+		clear_saved_scope = fcl1_ia_new_artifact
+
+		# Notify every human player who received one or more ancient relics.
+		every_player = {
+			limit = { has_variable = fcl1_ia_notify_pending }
+			trigger_event = fcl1_imperator_artifacts.0001
+		}
+	}
+}

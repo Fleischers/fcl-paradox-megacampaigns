@@ -1,0 +1,255 @@
+﻿# ==============================================================================
+# FCL1 Imperator Legacy — Balanced Artifact Modifiers (CK3 1.19)
+# Scaled to vanilla masterwork / famed / illustrious artifact power levels.
+# ==============================================================================
+
+# --- Tuscia (Etruria) — Real Save-Verified ---
+fcl1_ia_apollo_of_veii_modifier = {
+	monthly_piety = 0.4
+	court_grandeur_baseline_add = 3
+	clergy_opinion = 4
+	learning = 1
+}
+
+fcl1_ia_chimera_of_arritim_modifier = {
+	monthly_prestige = 0.3
+	court_grandeur_baseline_add = 2
+	dread_gain_mult = 0.1
+	prowess_no_portrait = 2
+}
+
+fcl1_ia_mars_of_todi_modifier = {
+	monthly_prestige = 0.2
+	martial = 1
+	controlled_province_advantage = 2
+	monthly_martial_lifestyle_xp_gain_mult = 0.05
+}
+
+# --- Greater Iberia (Tartessia) — Real Save-Verified ---
+fcl1_ia_stelae_baal_hammon_modifier = {
+	monthly_piety = 0.3
+	court_grandeur_baseline_add = 2
+	development_growth = 0.06
+}
+
+fcl1_ia_lion_headed_tanit_modifier = {
+	monthly_piety = 0.2
+	monthly_prestige = 0.2
+	court_grandeur_baseline_add = 2
+	stewardship = 1
+}
+
+fcl1_ia_splinter_of_the_argo_modifier = {
+	monthly_prestige = 0.15
+	character_travel_safety = 5
+	character_travel_speed = 5
+	owned_legend_spread_mult = 0.05
+}
+
+# --- Dacia (Getia) — Real Save-Verified ---
+fcl1_ia_ishtar_gate_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 4
+	diplomacy = 1
+	development_growth = 0.06
+}
+
+fcl1_ia_mask_of_sargon_modifier = {
+	monthly_prestige = 0.3
+	martial = 1
+	dread_gain_mult = 0.1
+	glory_hound_opinion = 3
+}
+
+fcl1_ia_crown_amisos_modifier = {
+	monthly_prestige = 0.2
+	court_grandeur_baseline_add = 1
+	courtly_opinion = 2
+}
+
+# --- Macedonia — Real Save-Verified ---
+fcl1_ia_statue_of_nike_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 3
+	knight_effectiveness_mult = 0.05
+	controlled_province_advantage = 2
+}
+
+fcl1_ia_mask_of_agamemnon_modifier = {
+	monthly_prestige = 0.3
+	dynasty_opinion = 2
+	monthly_dynasty_prestige_mult = 0.04
+	martial = 1
+}
+
+fcl1_ia_history_of_animals_modifier = {
+	learning = 1
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+	court_grandeur_baseline_add = 2
+}
+
+# --- Scythia (Roxolania) — Real Save-Verified ---
+fcl1_ia_golden_plough_modifier = {
+	monthly_prestige = 0.2
+	court_grandeur_baseline_add = 2
+	county_fertility_growth_mult = 0.04
+	herd_gain_mult = 0.05
+}
+
+fcl1_ia_statue_of_mithra_modifier = {
+	monthly_piety = 0.3
+	prowess_no_portrait = 2
+	same_faith_opinion = 4
+}
+
+fcl1_ia_milinda_panha_modifier = {
+	learning = 1
+	monthly_learning_lifestyle_xp_gain_mult = 0.05
+	courtier_and_guest_opinion = 2
+}
+
+# --- Belgia (Remia) — Real Save-Verified ---
+fcl1_ia_santones_helmet_modifier = {
+	monthly_prestige = 0.2
+	prowess_no_portrait = 2
+	martial = 1
+	legitimacy_gain_mult = 0.04
+}
+
+fcl1_ia_veneti_horse_modifier = {
+	monthly_prestige = 0.15
+	character_travel_speed = 5
+	controlled_province_advantage = 1
+}
+
+# --- Greater Armenia (Cromenia) — Real Save-Verified ---
+fcl1_ia_statue_of_anahit_modifier = {
+	monthly_piety = 0.4
+	court_grandeur_baseline_add = 3
+	domain_tax_mult = 0.04
+	same_faith_opinion = 3
+}
+
+fcl1_ia_cauldron_of_shivini_modifier = {
+	monthly_prestige = 0.2
+	monthly_piety = 0.2
+	epidemic_resistance = 2
+	stewardship = 1
+}
+
+fcl1_ia_derafsh_modifier = {
+	monthly_prestige = 0.3
+	court_grandeur_baseline_add = 2
+	knight_effectiveness_mult = 0.05
+	knight_limit = 1
+}
+
+# --- Albion (Icenia) — Real Save-Verified ---
+fcl1_ia_albion_throne_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 4
+	diplomacy = 1
+	legitimacy_gain_mult = 0.04
+}
+
+fcl1_ia_icenia_shield_modifier = {
+	monthly_prestige = 0.2
+	prowess_no_portrait = 3
+	controlled_province_advantage = 2
+}
+
+fcl1_ia_alexander_panoply_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 3
+	martial = 1
+	knight_effectiveness_mult = 0.04
+}
+
+# --- Germania / Scandia (Suionia) — Real Save-Verified ---
+fcl1_ia_germania_ring_modifier = {
+	monthly_prestige = 0.2
+	diplomacy = 1
+	dynasty_opinion = 4
+	monthly_dynasty_prestige = 0.04
+}
+
+fcl1_ia_fetters_of_woden_modifier = {
+	monthly_piety = 0.3
+	prowess_no_portrait = 2
+	winter_advantage = 1
+	winter_movement_speed = 0.1
+}
+
+# --- Israel (Kavaland) — Real Save-Verified ---
+fcl1_ia_samaritan_menorah_modifier = {
+	monthly_piety = 0.5
+	court_grandeur_baseline_add = 3
+	same_faith_opinion = 5
+	clergy_opinion = 4
+}
+
+fcl1_ia_gordian_knot_modifier = {
+	monthly_prestige = 0.2
+	martial = 1
+	intrigue = 1
+	monthly_martial_lifestyle_xp_gain_mult = 0.05
+}
+
+# --- Bespoke FCL1 Campaign Relics (EVENTS.md) ---
+fcl1_ia_crown_italic_victor_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 3
+	martial = 1
+	legitimacy_gain_mult = 0.04
+	controlled_province_advantage = 2
+}
+
+fcl1_ia_covenant_albion_modifier = {
+	monthly_prestige = 0.25
+	diplomacy = 1
+	independent_ruler_opinion = 4
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
+}
+
+fcl1_ia_covenant_israel_modifier = {
+	monthly_prestige = 0.25
+	monthly_piety = 0.2
+	diplomacy = 1
+	independent_ruler_opinion = 4
+}
+
+fcl1_ia_spoils_carthage_iberia_modifier = {
+	monthly_prestige = 0.3
+	monthly_income_mult = 0.03
+	court_grandeur_baseline_add = 2
+	stewardship = 1
+}
+
+fcl1_ia_spoils_carthage_numidia_modifier = {
+	monthly_prestige = 0.3
+	monthly_income_mult = 0.03
+	court_grandeur_baseline_add = 2
+	martial = 1
+}
+
+fcl1_ia_seal_canaanite_rite_modifier = {
+	monthly_piety = 0.3
+	diplomacy = 1
+	courtier_and_guest_opinion = 3
+	monthly_dynasty_prestige_mult = 0.04
+}
+
+fcl1_ia_argead_diadem_modifier = {
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 3
+	diplomacy = 1
+	monthly_dynasty_prestige_mult = 0.04
+	knight_effectiveness_mult = 0.04
+}
+
+fcl1_ia_sveshtari_gold_modifier = {
+	monthly_prestige = 0.3
+	monthly_piety = 0.2
+	court_grandeur_baseline_add = 2
+	development_growth = 0.04
+}
