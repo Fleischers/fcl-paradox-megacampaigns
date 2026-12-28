@@ -11,7 +11,7 @@ Use when the user asks to summarize a CK3 session, diff `.ck3` saves, update `EV
 
 - Saves: `campaign-2026-07-12-the-first/game-2-ck3/save-games/*.ck3`
 - Session log: `campaign-2026-07-12-the-first/game-2-ck3/EVENTS.md`
-- CK3 save parser: `src/ck3-parser/parse_ck3.py` (outputs to `src/ck3-parser/output/`)
+- CK3 save parser: `src/ck3-parser/parse_ck3.py` (outputs archived per session in `src/ck3-parser/output/YYYY-MM-DD/`)
 - Twitch/video toolkit: `src/twitch-highlights/` (`fetch_twitch_markers.py`, `detect_highlights.py`, `cut_clips.py`, `merge_session_context.py`)
 - Discord playbook & templates: `campaign-2026-07-12-the-first/game-2-ck3/discord/WEEKLY_PLAYBOOK.md`, `TEMPLATES.md`
 - Discord target channels on FCL: `#хроніки-мегакампанії-1` (chronicles, maps, nominations, public Rule 1.6 ultimatums & IC letters) + forum thread `глобальні-кампанії` → `Мегакампанія #1: Середньовіччя` (OOC chat, save files, memes, Thu/Fri polls) + `Команда тестування моду...` (mod/balance feedback) + `Diplomacy 1x1` voice.
@@ -23,12 +23,13 @@ Use when the user asks to summarize a CK3 session, diff `.ck3` saves, update `EV
 Find the two newest `.ck3` saves in `campaign-2026-07-12-the-first/game-2-ck3/save-games/` (or use the paths the user provides) and run:
 
 ```powershell
-python src\ck3-parser\parse_ck3.py <prev.ck3> <curr.ck3> --out-dir src\ck3-parser\output
+python src\ck3-parser\parse_ck3.py <prev.ck3> <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD
 ```
 
-- Single-save inspection: `python src\ck3-parser\parse_ck3.py <curr.ck3>`
+- Always write to a dated subfolder (`--out-dir src\ck3-parser\output\YYYY-MM-DD`) so previous session snapshots stay archived in git instead of being overwritten.
+- Single-save inspection: `python src\ck3-parser\parse_ck3.py <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD`
 - Optional flags: `--include-inactive` (include absent/dropped players), `--include-medium-memories` (include marriages, firstborns, rivalries, allied wars), `--loc-dir <path>` (mod `*_l_english.yml` localization is auto-discovered relative to the save).
-- Read `src/ck3-parser/output/session_report.md` and `session_diff.json`. Verify there are no unresolved numeric IDs.
+- Read `src/ck3-parser/output/YYYY-MM-DD/session_report.md` and `session_diff.json`. Verify there are no unresolved numeric IDs.
 
 ### 2. Optional: Twitch markers, highlight detection & clip cutting
 
@@ -56,7 +57,7 @@ Run only when the user provides a Twitch VOD URL, local video/audio file, Twitch
      ```
   6. **Merge CK3 save-diff + Twitch context into one bundle**:
      ```powershell
-     python src\twitch-highlights\merge_session_context.py --save-diff src\ck3-parser\output\session_diff.json --highlights src\twitch-highlights\output\curated_highlights.json --markers <markers.json> --transcript <vod.srt> --output src\twitch-highlights\output\session_bundle.md
+     python src\twitch-highlights\merge_session_context.py --save-diff src\ck3-parser\output\YYYY-MM-DD\session_diff.json --highlights src\twitch-highlights\output\curated_highlights.json --markers <markers.json> --transcript <vod.srt> --output src\twitch-highlights\output\session_bundle.md
      ```
 
 ### 3. Update `EVENTS.md` (when requested)
@@ -71,6 +72,7 @@ Run only when the user provides a Twitch VOD URL, local video/audio file, Twitch
 - Write to `campaign-2026-07-12-the-first/game-2-ck3/discord/ISSUE_YYYY-MM-DD_DRAFT.md` (or reply directly if the user only asked for chat text).
 - **Discord formatting rules:**
   - Do NOT use Markdown pipe tables (`| a | b |`) inside copy-paste Discord blocks — Discord does not render them. Use emoji bullet cards or narrow (`<=46` char) fenced `text` codeblocks.
+  - Do NOT tag/ping players with `@` in Discord posts (write plain player names without `@`, e.g. `FrankoUA` instead of `@FrankoUA`, so members aren't notified).
   - Keep native Discord Poll options under 55 characters.
   - Reference `#хроніки-мегакампанії-1` as the single chronicle channel.
 

@@ -1,0 +1,3279 @@
+{
+  "meta": {
+    "prev_save": "campaign-2026-07-12-the-first\\game-2-ck3\\save-games\\FCL1-2026-12-20-Lugo.ck3",
+    "curr_save": "campaign-2026-07-12-the-first\\game-2-ck3\\save-games\\Andrii-FCL1-2026-12_26.ck3",
+    "prev_date": "948.3.26",
+    "curr_date": "964.1.1",
+    "years_elapsed": 15.8,
+    "game_version": "1.19.0.6",
+    "parse_seconds": 3.94
+  },
+  "players": [
+    {
+      "player_name": "Zucchini0",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "Zucchini0",
+        "active": true,
+        "character_id": 67289,
+        "alive": false,
+        "ruler_name": "Larthuza",
+        "nickname": "",
+        "age": 53,
+        "female": false,
+        "dynasty_id": 398,
+        "dynasty_name": "Upsiis",
+        "house_name": "Upsiis",
+        "faith": "Hellenic Pagan",
+        "culture": "Romano-Etruscan",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17146,
+        "primary_title_key": "e_IR_Tuscia",
+        "primary_title": "Tuscia",
+        "tier": "e",
+        "tier_uk": "Імперія",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 0,
+        "realm_size": 0,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 0.0,
+        "income": 0.0,
+        "prestige": 0.0,
+        "piety": 0.0,
+        "dread": 0.0,
+        "military_strength": 0,
+        "living_dynasty_members": 20,
+        "wars_offensive_total": 2,
+        "wars_defensive_total": 1,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 2
+      },
+      "current": {
+        "player_name": "Zucchini0",
+        "active": true,
+        "character_id": 33641731,
+        "alive": true,
+        "ruler_name": "Petru",
+        "nickname": "the Prince of Fashion",
+        "age": 25,
+        "female": false,
+        "dynasty_id": 398,
+        "dynasty_name": "Upsiis",
+        "house_name": "Upsiis",
+        "faith": "Rabbinism",
+        "culture": "Romano-Etruscan",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 176,
+        "primary_title_key": "k_central_italy",
+        "primary_title": "Central Italy",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 5,
+        "realm_size": 29,
+        "avg_domain_dev": 16.2,
+        "avg_realm_dev": 18.9,
+        "gold": 105.3,
+        "income": 12.14,
+        "prestige": 3023.7,
+        "piety": 123.2,
+        "dread": 1.0,
+        "military_strength": 1069,
+        "living_dynasty_members": 13,
+        "wars_offensive_total": 15,
+        "wars_defensive_total": 16,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 4
+      },
+      "deltas": {
+        "held_counties": 5,
+        "realm_size": 29,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 105.3,
+        "income": 12.14,
+        "prestige": 3023.7,
+        "piety": 123.2,
+        "dread": 1.0,
+        "military_strength": 1069,
+        "living_dynasty_members": -7,
+        "wars_offensive": 13,
+        "wars_defensive": 15,
+        "title_changed": true,
+        "faith_changed": true,
+        "culture_changed": false,
+        "status_changed": false
+      },
+      "session_wars_won": 13,
+      "session_wars_lost": 0
+    },
+    {
+      "player_name": "FrankoUA",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "FrankoUA",
+        "active": true,
+        "character_id": 16840562,
+        "alive": true,
+        "ruler_name": "Eutychides",
+        "nickname": "the Unworthy",
+        "age": 39,
+        "female": false,
+        "dynasty_id": 1043,
+        "dynasty_name": "Alketides",
+        "house_name": "Alketides",
+        "faith": "Zalmoxian",
+        "culture": "Zalmoxiani",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17592,
+        "primary_title_key": "k_IR_Dacia",
+        "primary_title": "Dacia",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "tributary",
+          "status_uk": "Данник",
+          "liege_char_id": 33613137,
+          "liege_name": "Brincazis",
+          "liege_title": "Oghuz il",
+          "top_liege_title": null,
+          "contract_group": "tributary_settled"
+        },
+        "held_counties": 1,
+        "realm_size": 17,
+        "avg_domain_dev": 28.0,
+        "avg_realm_dev": 21.9,
+        "gold": 403.2,
+        "income": 7.46,
+        "prestige": 585.0,
+        "piety": 464.1,
+        "dread": 0.0,
+        "military_strength": 3932,
+        "living_dynasty_members": 18,
+        "wars_offensive_total": 4,
+        "wars_defensive_total": 11,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "current": {
+        "player_name": "FrankoUA",
+        "active": true,
+        "character_id": 16840562,
+        "alive": true,
+        "ruler_name": "Eutychides",
+        "nickname": "the Unworthy",
+        "age": 54,
+        "female": false,
+        "dynasty_id": 1043,
+        "dynasty_name": "Alketides",
+        "house_name": "Alketides",
+        "faith": "Zalmoxian",
+        "culture": "Zalmoxiani",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17592,
+        "primary_title_key": "k_IR_Dacia",
+        "primary_title": "Dacia",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 6,
+        "realm_size": 23,
+        "avg_domain_dev": 22.3,
+        "avg_realm_dev": 22.0,
+        "gold": 527.7,
+        "income": 16.32,
+        "prestige": 3711.9,
+        "piety": 64.5,
+        "dread": 0.5,
+        "military_strength": 3871,
+        "living_dynasty_members": 18,
+        "wars_offensive_total": 6,
+        "wars_defensive_total": 12,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "deltas": {
+        "held_counties": 5,
+        "realm_size": 6,
+        "avg_domain_dev": -5.7,
+        "avg_realm_dev": 0.1,
+        "gold": 124.5,
+        "income": 8.86,
+        "prestige": 3126.9,
+        "piety": -399.6,
+        "dread": 0.5,
+        "military_strength": -61,
+        "living_dynasty_members": 0,
+        "wars_offensive": 2,
+        "wars_defensive": 1,
+        "title_changed": false,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 3,
+      "session_wars_lost": 0
+    },
+    {
+      "player_name": "kavavend",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "kavavend",
+        "active": true,
+        "character_id": 33614207,
+        "alive": true,
+        "ruler_name": "Levi",
+        "nickname": "",
+        "age": 37,
+        "female": false,
+        "dynasty_id": 383,
+        "dynasty_name": "Babli",
+        "house_name": "Babli",
+        "faith": "Rabbinism",
+        "culture": "Hebrew",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 7191,
+        "primary_title_key": "k_israel",
+        "primary_title": "Israel",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 33594443,
+          "liege_name": "Mahdi",
+          "liege_title": "Islamic Caliphate",
+          "top_liege_title": null
+        },
+        "held_counties": 1,
+        "realm_size": 3,
+        "avg_domain_dev": 23.0,
+        "avg_realm_dev": 25.0,
+        "gold": 78.3,
+        "income": 6.97,
+        "prestige": 144.2,
+        "piety": 1281.2,
+        "dread": 0.0,
+        "military_strength": 1030,
+        "living_dynasty_members": 18,
+        "wars_offensive_total": 12,
+        "wars_defensive_total": 4,
+        "provinces_traversed": 11,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "current": {
+        "player_name": "kavavend",
+        "active": true,
+        "character_id": 33614207,
+        "alive": true,
+        "ruler_name": "Levi",
+        "nickname": "",
+        "age": 53,
+        "female": false,
+        "dynasty_id": 383,
+        "dynasty_name": "—",
+        "house_name": "—",
+        "faith": "Rabbinism",
+        "culture": "Hebrew",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 7191,
+        "primary_title_key": "k_israel",
+        "primary_title": "Israel",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 5,
+        "realm_size": 15,
+        "avg_domain_dev": 24.6,
+        "avg_realm_dev": 23.7,
+        "gold": 93.9,
+        "income": 9.08,
+        "prestige": 574.2,
+        "piety": 234.3,
+        "dread": 19.9,
+        "military_strength": 2050,
+        "living_dynasty_members": 22,
+        "wars_offensive_total": 13,
+        "wars_defensive_total": 4,
+        "provinces_traversed": 49,
+        "adventurer": null,
+        "legacy_count": 1
+      },
+      "deltas": {
+        "held_counties": 4,
+        "realm_size": 12,
+        "avg_domain_dev": 1.6,
+        "avg_realm_dev": -1.3,
+        "gold": 15.6,
+        "income": 2.11,
+        "prestige": 430.0,
+        "piety": -1046.9,
+        "dread": 19.9,
+        "military_strength": 1020,
+        "living_dynasty_members": 4,
+        "wars_offensive": 1,
+        "wars_defensive": 0,
+        "title_changed": false,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 6,
+      "session_wars_lost": 0
+    },
+    {
+      "player_name": "GreenVlad",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "GreenVlad",
+        "active": true,
+        "character_id": 33562063,
+        "alive": true,
+        "ruler_name": "Onomarchos",
+        "nickname": "",
+        "age": 52,
+        "female": false,
+        "dynasty_id": 381,
+        "dynasty_name": "Argead",
+        "house_name": "Argead",
+        "faith": "Orthodox",
+        "culture": "Macedonian",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17742,
+        "primary_title_key": "d_IR_Ouizinia",
+        "primary_title": "Ouizinia",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 5,
+        "realm_size": 10,
+        "avg_domain_dev": 17.8,
+        "avg_realm_dev": 18.3,
+        "gold": 73.5,
+        "income": 9.54,
+        "prestige": 3314.5,
+        "piety": 622.7,
+        "dread": 15.0,
+        "military_strength": 2846,
+        "living_dynasty_members": 23,
+        "wars_offensive_total": 9,
+        "wars_defensive_total": 6,
+        "provinces_traversed": 74,
+        "adventurer": null,
+        "legacy_count": 6
+      },
+      "current": {
+        "player_name": "GreenVlad",
+        "active": true,
+        "character_id": 33605106,
+        "alive": true,
+        "ruler_name": "Diomedes",
+        "nickname": "",
+        "age": 31,
+        "female": false,
+        "dynasty_id": 381,
+        "dynasty_name": "Argead",
+        "house_name": "Argead",
+        "faith": "Orthodox",
+        "culture": "Macedonian",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 2432,
+        "primary_title_key": "d_epirus",
+        "primary_title": "Epirus",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 4,
+        "realm_size": 15,
+        "avg_domain_dev": 16.5,
+        "avg_realm_dev": 19.4,
+        "gold": 146.3,
+        "income": 9.23,
+        "prestige": 372.2,
+        "piety": 590.1,
+        "dread": 0.5,
+        "military_strength": 2854,
+        "living_dynasty_members": 32,
+        "wars_offensive_total": 14,
+        "wars_defensive_total": 6,
+        "provinces_traversed": 21,
+        "adventurer": null,
+        "legacy_count": 7
+      },
+      "deltas": {
+        "held_counties": -1,
+        "realm_size": 5,
+        "avg_domain_dev": -1.3,
+        "avg_realm_dev": 1.1,
+        "gold": 72.8,
+        "income": -0.31,
+        "prestige": -2942.3,
+        "piety": -32.6,
+        "dread": -14.5,
+        "military_strength": 8,
+        "living_dynasty_members": 9,
+        "wars_offensive": 5,
+        "wars_defensive": 0,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": false
+      },
+      "session_wars_won": 5,
+      "session_wars_lost": 0
+    },
+    {
+      "player_name": "Fleischer",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "Fleischer",
+        "active": true,
+        "character_id": 16804516,
+        "alive": true,
+        "ruler_name": "Buite",
+        "nickname": "",
+        "age": 54,
+        "female": false,
+        "dynasty_id": 341,
+        "dynasty_name": "Galbus",
+        "house_name": "Divicid",
+        "faith": "Catholic",
+        "culture": "Brythonic",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 1164,
+        "primary_title_key": "d_bedford",
+        "primary_title": "Essex",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 33615736,
+          "liege_name": "Buite",
+          "liege_title": "Wales",
+          "top_liege_title": null
+        },
+        "held_counties": 3,
+        "realm_size": 12,
+        "avg_domain_dev": 28.0,
+        "avg_realm_dev": 26.9,
+        "gold": 173.7,
+        "income": 6.45,
+        "prestige": 321.1,
+        "piety": 108.3,
+        "dread": 0.5,
+        "military_strength": 588,
+        "living_dynasty_members": 44,
+        "wars_offensive_total": 4,
+        "wars_defensive_total": 27,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 4
+      },
+      "current": {
+        "player_name": "Fleischer",
+        "active": true,
+        "character_id": 16835665,
+        "alive": true,
+        "ruler_name": "Якусь",
+        "nickname": "",
+        "age": 51,
+        "female": false,
+        "dynasty_id": 341,
+        "dynasty_name": "Galbus",
+        "house_name": "Galbus",
+        "faith": "Catholic",
+        "culture": "Brythonic",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 1274,
+        "primary_title_key": "c_staffordshire",
+        "primary_title": "Staffordshire",
+        "tier": "c",
+        "tier_uk": "Графство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 16862476,
+          "liege_name": "Berisades",
+          "liege_title": "Mercia",
+          "top_liege_title": "England"
+        },
+        "held_counties": 1,
+        "realm_size": 1,
+        "avg_domain_dev": 31.0,
+        "avg_realm_dev": 31.0,
+        "gold": 303.9,
+        "income": 3.06,
+        "prestige": 458.1,
+        "piety": 865.0,
+        "dread": 0.0,
+        "military_strength": 370,
+        "living_dynasty_members": 70,
+        "wars_offensive_total": 12,
+        "wars_defensive_total": 25,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 6
+      },
+      "deltas": {
+        "held_counties": -2,
+        "realm_size": -11,
+        "avg_domain_dev": 3.0,
+        "avg_realm_dev": 4.1,
+        "gold": 130.2,
+        "income": -3.39,
+        "prestige": 137.0,
+        "piety": 756.7,
+        "dread": -0.5,
+        "military_strength": -218,
+        "living_dynasty_members": 26,
+        "wars_offensive": 8,
+        "wars_defensive": -2,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 0,
+      "session_wars_lost": 0
+    },
+    {
+      "player_name": "Lugo Mortinsen",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "Lugo Mortinsen",
+        "active": true,
+        "character_id": 33608380,
+        "alive": true,
+        "ruler_name": "Iija",
+        "nickname": "the Righteous",
+        "age": 31,
+        "female": true,
+        "dynasty_id": 380,
+        "dynasty_name": "Setnid",
+        "house_name": "Setnid",
+        "faith": "Canaanite",
+        "culture": "Baranis",
+        "government": "landless_adventurer_government",
+        "government_uk": "Авантюрист",
+        "primary_title_id": 67128461,
+        "primary_title_key": "x_d_laamp_2550",
+        "primary_title": "Marrakesh Riders",
+        "tier": "adventurer",
+        "tier_uk": "Авантюрист",
+        "is_adventurer": true,
+        "political_status": {
+          "status": "adventurer",
+          "status_uk": "Авантюрист",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 0,
+        "realm_size": 0,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 42.6,
+        "income": 0.11,
+        "prestige": 1562.4,
+        "piety": 990.9,
+        "dread": 1.0,
+        "military_strength": 306,
+        "living_dynasty_members": 48,
+        "wars_offensive_total": 9,
+        "wars_defensive_total": 10,
+        "provinces_traversed": 487,
+        "adventurer": {
+          "camp_name": "Marrakesh Riders",
+          "camp_purpose": "camp_purpose_scholars",
+          "camp_purpose_uk": "Вчені",
+          "camp_tier": 2,
+          "provisions": 1700.5,
+          "contracts_completed": 3,
+          "contracts_noncrim": 3,
+          "contracts_crim": 0,
+          "provinces_traversed": 487
+        },
+        "legacy_count": 6
+      },
+      "current": {
+        "player_name": "Lugo Mortinsen",
+        "active": true,
+        "character_id": 33608380,
+        "alive": true,
+        "ruler_name": "Iija",
+        "nickname": "the Righteous",
+        "age": 47,
+        "female": true,
+        "dynasty_id": 380,
+        "dynasty_name": "Setnid",
+        "house_name": "Setnid",
+        "faith": "Canaanite",
+        "culture": "Baranis",
+        "government": "",
+        "government_uk": "",
+        "primary_title_id": null,
+        "primary_title_key": "",
+        "primary_title": "—",
+        "tier": "c",
+        "tier_uk": "Графство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 0,
+        "realm_size": 0,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 15.9,
+        "income": 0.0,
+        "prestige": 1941.2,
+        "piety": 1612.3,
+        "dread": 0.0,
+        "military_strength": 0,
+        "living_dynasty_members": 47,
+        "wars_offensive_total": 9,
+        "wars_defensive_total": 12,
+        "provinces_traversed": 487,
+        "adventurer": null,
+        "legacy_count": 6
+      },
+      "deltas": {
+        "held_counties": 0,
+        "realm_size": 0,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": -26.7,
+        "income": -0.11,
+        "prestige": 378.8,
+        "piety": 621.4,
+        "dread": -1.0,
+        "military_strength": -306,
+        "living_dynasty_members": -1,
+        "wars_offensive": 0,
+        "wars_defensive": 2,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 1,
+      "session_wars_lost": 1
+    }
+  ],
+  "events": [
+    {
+      "date": "948.3.26",
+      "date_sort": [
+        948,
+        3,
+        26
+      ],
+      "category": "character_switch",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "summary_uk": "Зміна персонажа: **Buite** → **Arverus (Galbus)**"
+    },
+    {
+      "date": "948.3.26",
+      "date_sort": [
+        948,
+        3,
+        26
+      ],
+      "category": "character_switch",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "summary_uk": "Зміна персонажа: **Larthuza** → **Husi (Upsiis)**"
+    },
+    {
+      "date": "948.4.12",
+      "date_sort": [
+        948,
+        4,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "spouse_died",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "dead_relation": {
+          "id": 16858941,
+          "name": "Galussa (Setnid)"
+        }
+      },
+      "summary_uk": "Помер(ла) чоловік/дружина **Iija** — Galussa (Setnid)"
+    },
+    {
+      "date": "948.4.25",
+      "date_sort": [
+        948,
+        4,
+        25
+      ],
+      "category": "memory",
+      "memory_type": "married",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "spouse": {
+          "id": 33630378,
+          "name": "Porfi (Volan)"
+        }
+      },
+      "summary_uk": "**Iija** уклала шлюб із Porfi (Volan)"
+    },
+    {
+      "date": "948.5.11",
+      "date_sort": [
+        948,
+        5,
+        11
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "loser": {
+          "id": 33629200,
+          "name": "Arnbjörn"
+        },
+        "winner": {
+          "id": 33608380,
+          "name": "Iija (Setnid)"
+        }
+      },
+      "summary_uk": "**Iija** виграла війну проти Arnbjörn"
+    },
+    {
+      "date": "948.5.11",
+      "date_sort": [
+        948,
+        5,
+        11
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 2322,
+      "title_key": "c_dresden",
+      "title_name": "Dresden",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Dresden** (Графство) перейшов від Arnbjörn до Iija (Setnid) (завоювання)"
+    },
+    {
+      "date": "948.5.11",
+      "date_sort": [
+        948,
+        5,
+        11
+      ],
+      "category": "title_change",
+      "change_type": "destroyed",
+      "title_id": 67128461,
+      "title_key": "x_d_laamp_2550",
+      "title_name": "Marrakesh Riders",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Знищено титул **Marrakesh Riders** (Авантюрист)"
+    },
+    {
+      "date": "948.7.4",
+      "date_sort": [
+        948,
+        7,
+        4
+      ],
+      "category": "memory",
+      "memory_type": "conquest_oath_memory",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {},
+      "summary_uk": "**Eutychides** склав присягу завоювання"
+    },
+    {
+      "date": "948.7.15",
+      "date_sort": [
+        948,
+        7,
+        15
+      ],
+      "category": "memory",
+      "memory_type": "became_rivals",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "rival": {
+          "id": 33557614,
+          "name": "Grigoli"
+        }
+      },
+      "summary_uk": "**Eutychides** став суперником з Grigoli"
+    },
+    {
+      "date": "948.9.18",
+      "date_sort": [
+        948,
+        9,
+        18
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 1396,
+      "title_key": "c_glamorgan",
+      "title_name": "Morgannwg",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Morgannwg** (Графство) перейшов від Lugotorix до Buite (Divicid) (завоювання за претензією)"
+    },
+    {
+      "date": "948.9.24",
+      "date_sort": [
+        948,
+        9,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 94409,
+          "name": "Irmgard (Skammijaz)"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Irmgard (Skammijaz)"
+    },
+    {
+      "date": "948.12.23",
+      "date_sort": [
+        948,
+        12,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 94409,
+          "name": "Irmgard (Skammijaz)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Irmgard (Skammijaz)"
+    },
+    {
+      "date": "949.1.10",
+      "date_sort": [
+        949,
+        1,
+        10
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 152,
+      "title_key": "c_lucca",
+      "title_name": "Lucca",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Lucca** (Графство) перейшов від Irmgard (Skammijaz) до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "949.1.28",
+      "date_sort": [
+        949,
+        1,
+        28
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 16832404,
+          "name": "Velthur (Campane)"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Velthur (Campane)"
+    },
+    {
+      "date": "949.2.23",
+      "date_sort": [
+        949,
+        2,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "winner": {
+          "id": 67142257,
+          "name": "Donát (Cseszneky)"
+        },
+        "loser": {
+          "id": 33608380,
+          "name": "Iija (Setnid)"
+        }
+      },
+      "summary_uk": "**Iija** програла війну проти Donát (Cseszneky)"
+    },
+    {
+      "date": "949.2.23",
+      "date_sort": [
+        949,
+        2,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 2322,
+      "title_key": "c_dresden",
+      "title_name": "Dresden",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Dresden** (Графство) перейшов від Iija (Setnid) до Donát (Cseszneky) (завоювання)"
+    },
+    {
+      "date": "949.2.24",
+      "date_sort": [
+        949,
+        2,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "lost_title_memory",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "new_holder": {
+          "id": 67142257,
+          "name": "Donát (Cseszneky)"
+        }
+      },
+      "summary_uk": "**Iija** втратила титул на користь Donát (Cseszneky)"
+    },
+    {
+      "date": "949.5.10",
+      "date_sort": [
+        949,
+        5,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 16832404,
+          "name": "Velthur (Campane)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Velthur (Campane)"
+    },
+    {
+      "date": "949.5.21",
+      "date_sort": [
+        949,
+        5,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 165,
+      "title_key": "c_orbetello",
+      "title_name": "Orbetello",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Orbetello** (Графство) перейшов від Velthur (Campane) до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "949.9.24",
+      "date_sort": [
+        949,
+        9,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 77659,
+          "name": "Obeko (Uxentus)"
+        }
+      },
+      "summary_uk": "**Husi** розпочав наступальну війну проти Obeko (Uxentus) (за Central Italy)"
+    },
+    {
+      "date": "949.10.21",
+      "date_sort": [
+        949,
+        10,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Machatas (Kephisodotides) (за Thessalia)"
+    },
+    {
+      "date": "949.10.21",
+      "date_sort": [
+        949,
+        10,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 684,
+      "title_key": "c_thessalia",
+      "title_name": "Thessalia",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Thessalia** (Графство) перейшов від Tudert до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "949.11.23",
+      "date_sort": [
+        949,
+        11,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 33566181,
+          "name": "Milkiram"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Milkiram (за Lebanon)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 77659,
+          "name": "Obeko (Uxentus)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Obeko (Uxentus) (за Central Italy)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 178,
+      "title_key": "c_ravenna",
+      "title_name": "Ravenna",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Ravenna** (Графство) перейшов від Korribilo до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 187,
+      "title_key": "c_ferrara",
+      "title_name": "Ferrara",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Ferrara** (Графство) перейшов від Korribilo до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 191,
+      "title_key": "c_casentino",
+      "title_name": "Casentino",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Casentino** (Графство) перейшов від Korribilo до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 201,
+      "title_key": "c_urbino",
+      "title_name": "Urbino",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Urbino** (Графство) перейшов від Obeko (Uxentus) до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 205,
+      "title_key": "c_fermo",
+      "title_name": "Fermo",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Fermo** (Графство) перейшов від Obeko (Uxentus) до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 210,
+      "title_key": "c_spoleto",
+      "title_name": "Spoleto",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Spoleto** (Графство) перейшов від Léonard до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 220,
+      "title_key": "c_lanciano",
+      "title_name": "Lanciano",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Lanciano** (Графство) перейшов від Léonard до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 224,
+      "title_key": "c_abruzzi",
+      "title_name": "Abruzzi",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Abruzzi** (Графство) перейшов від Léonard до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 235,
+      "title_key": "c_viterbo",
+      "title_name": "Viterbo",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Viterbo** (Графство) перейшов від Obeko (Uxentus) до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 239,
+      "title_key": "c_tivoli",
+      "title_name": "Tivoli",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Tivoli** (Графство) перейшов від Obeko (Uxentus) до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "950.2.13",
+      "date_sort": [
+        950,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "destroyed",
+      "title_id": 176,
+      "title_key": "k_central_italy",
+      "title_name": "Central Italy",
+      "player": "Світ",
+      "summary_uk": "Знищено титул **Central Italy** (Королівство)"
+    },
+    {
+      "date": "950.4.22",
+      "date_sort": [
+        950,
+        4,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 16870206,
+          "name": "Amadocus (Komozus)"
+        }
+      },
+      "summary_uk": "**Husi** розпочав наступальну війну проти Amadocus (Komozus) (за Apulia)"
+    },
+    {
+      "date": "951.4.13",
+      "date_sort": [
+        951,
+        4,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "joined_allys_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "ally": {
+          "id": 33614207,
+          "name": "Levi"
+        },
+        "enemy": {
+          "id": 33566181,
+          "name": "Milkiram"
+        }
+      },
+      "summary_uk": "**Onomarchos** вступив у війну на боці союзника Levi проти Milkiram"
+    },
+    {
+      "date": "951.9.19",
+      "date_sort": [
+        951,
+        9,
+        19
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 16870206,
+          "name": "Amadocus (Komozus)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Amadocus (Komozus) (за Apulia)"
+    },
+    {
+      "date": "951.9.19",
+      "date_sort": [
+        951,
+        9,
+        19
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 291,
+      "title_key": "c_bari",
+      "title_name": "Bari",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Bari** (Графство) перейшов від Sinna до Husi (Upsiis) (священна війна)"
+    },
+    {
+      "date": "951.10.10",
+      "date_sort": [
+        951,
+        10,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 76435,
+          "name": "Ricart"
+        }
+      },
+      "summary_uk": "**Husi** розпочав наступальну війну проти Ricart (за Tuscany)"
+    },
+    {
+      "date": "952.1.22",
+      "date_sort": [
+        952,
+        1,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "married",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "spouse": {
+          "id": 16871053,
+          "name": "Oriza (Alketides)"
+        }
+      },
+      "summary_uk": "**Levi** уклав шлюб із Oriza (Alketides)"
+    },
+    {
+      "date": "952.6.13",
+      "date_sort": [
+        952,
+        6,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 33566181,
+          "name": "Milkiram"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Milkiram (за Lebanon)"
+    },
+    {
+      "date": "952.6.13",
+      "date_sort": [
+        952,
+        6,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16642,
+      "title_key": "c_tripoli",
+      "title_name": "Tripoli",
+      "player": "kavavend",
+      "summary_uk": "Титул **Tripoli** (Графство) перейшов від Milkiram до Levi (священна війна)"
+    },
+    {
+      "date": "952.6.18",
+      "date_sort": [
+        952,
+        6,
+        18
+      ],
+      "category": "succession",
+      "player": "Fleischer",
+      "character_id": 16835665,
+      "summary_uk": "Зміна правителя: **Arverus** помер (Pneumonic) → новий правитель **Якусь (Galbus)**"
+    },
+    {
+      "date": "952.10.19",
+      "date_sort": [
+        952,
+        10,
+        19
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 16839303,
+          "name": "Antso"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Antso"
+    },
+    {
+      "date": "952.11.18",
+      "date_sort": [
+        952,
+        11,
+        18
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 1400,
+      "title_key": "c_monmouthshire",
+      "title_name": "Gwent",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Gwent** (Графство) перейшов від Bricussa до Buite (Divicid) (завоювання за претензією)"
+    },
+    {
+      "date": "953.2.6",
+      "date_sort": [
+        953,
+        2,
+        6
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 16839303,
+          "name": "Antso"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Antso"
+    },
+    {
+      "date": "953.2.9",
+      "date_sort": [
+        953,
+        2,
+        9
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 183,
+      "title_key": "c_bologna",
+      "title_name": "Bologna",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Bologna** (Графство) перейшов від Antso до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "953.2.20",
+      "date_sort": [
+        953,
+        2,
+        20
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 76435,
+          "name": "Ricart"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Ricart (за Tuscany)"
+    },
+    {
+      "date": "953.2.20",
+      "date_sort": [
+        953,
+        2,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 147,
+      "title_key": "c_firenze",
+      "title_name": "Firenze",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Firenze** (Графство) перейшов від Irmgard (Skammijaz) до Husi (Upsiis) (завоювання)"
+    },
+    {
+      "date": "953.2.20",
+      "date_sort": [
+        953,
+        2,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 160,
+      "title_key": "c_siena",
+      "title_name": "Siena",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Siena** (Графство) перейшов від Irmgard (Skammijaz) до Husi (Upsiis) (завоювання)"
+    },
+    {
+      "date": "953.3.25",
+      "date_sort": [
+        953,
+        3,
+        25
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 33628805,
+          "name": "Aula"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Aula (за Nicopolis)"
+    },
+    {
+      "date": "953.3.25",
+      "date_sort": [
+        953,
+        3,
+        25
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 16799860,
+          "name": "Adalbert (Jaca)"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Adalbert (Jaca)"
+    },
+    {
+      "date": "953.7.8",
+      "date_sort": [
+        953,
+        7,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 16799860,
+          "name": "Adalbert (Jaca)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Adalbert (Jaca)"
+    },
+    {
+      "date": "953.7.19",
+      "date_sort": [
+        953,
+        7,
+        19
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 217,
+      "title_key": "c_teramo",
+      "title_name": "Teramo",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Teramo** (Графство) перейшов від Adelgrima до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "953.7.23",
+      "date_sort": [
+        953,
+        7,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 196,
+      "title_key": "c_ancona",
+      "title_name": "Ancona",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Ancona** (Графство) перейшов від Adalbert (Jaca) до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "953.8.23",
+      "date_sort": [
+        953,
+        8,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "loser": {
+          "id": 16789261,
+          "name": "Smbat (Gnuni)"
+        },
+        "winner": {
+          "id": 16840562,
+          "name": "Eutychides (Alketides)"
+        }
+      },
+      "summary_uk": "**Eutychides** виграв війну проти Smbat (Gnuni)"
+    },
+    {
+      "date": "953.8.23",
+      "date_sort": [
+        953,
+        8,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 830,
+      "title_key": "c_hayk",
+      "title_name": "Hayk",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Hayk** (Графство) перейшов від Ivane до Eutychides (Alketides) (завоювання)"
+    },
+    {
+      "date": "953.8.23",
+      "date_sort": [
+        953,
+        8,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 836,
+      "title_key": "c_bagrewand",
+      "title_name": "Bagrewand",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Bagrewand** (Графство) перейшов від Ivane до Eutychides (Alketides) (завоювання)"
+    },
+    {
+      "date": "953.8.23",
+      "date_sort": [
+        953,
+        8,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 841,
+      "title_key": "c_vanand",
+      "title_name": "Vanand",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Vanand** (Графство) перейшов від Smbat (Gnuni) до Eutychides (Alketides) (завоювання)"
+    },
+    {
+      "date": "953.8.23",
+      "date_sort": [
+        953,
+        8,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 856,
+      "title_key": "c_dvin",
+      "title_name": "Dvin",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Dvin** (Графство) перейшов від Ivane до Eutychides (Alketides) (завоювання)"
+    },
+    {
+      "date": "953.9.2",
+      "date_sort": [
+        953,
+        9,
+        2
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 86194,
+          "name": "Cocaeus (Dizid)"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Cocaeus (Dizid)"
+    },
+    {
+      "date": "953.9.3",
+      "date_sort": [
+        953,
+        9,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 16665,
+      "title_key": "c_jaffa",
+      "title_name": "Jaffa",
+      "player": "kavavend",
+      "summary_uk": "Титул **Jaffa** (Графство) перейшов від Delayahu до Levi (відкликання титулу)"
+    },
+    {
+      "date": "953.12.31",
+      "date_sort": [
+        953,
+        12,
+        31
+      ],
+      "category": "memory",
+      "memory_type": "first_born",
+      "player": "Fleischer",
+      "character_id": 16835665,
+      "participants": {
+        "child": {
+          "id": 110515,
+          "name": "Якусь (Galbus)"
+        }
+      },
+      "summary_uk": "У **Якусь** народився первісток — Якусь (Galbus)"
+    },
+    {
+      "date": "954.1.17",
+      "date_sort": [
+        954,
+        1,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 86194,
+          "name": "Cocaeus (Dizid)"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Cocaeus (Dizid)"
+    },
+    {
+      "date": "954.1.25",
+      "date_sort": [
+        954,
+        1,
+        25
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 286,
+      "title_key": "c_apulia",
+      "title_name": "Apulia",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Apulia** (Графство) перейшов від Cocaeus (Dizid) до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "954.2.23",
+      "date_sort": [
+        954,
+        2,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 50335865,
+          "name": "Cetriporis"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Cetriporis"
+    },
+    {
+      "date": "954.3.23",
+      "date_sort": [
+        954,
+        3,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "other_party": {
+          "id": 110843,
+          "name": "Amulius"
+        }
+      },
+      "summary_uk": "**Husi** став ціллю нападу з боку Amulius"
+    },
+    {
+      "date": "954.11.21",
+      "date_sort": [
+        954,
+        11,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 50389362,
+          "name": "Lucer"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Lucer"
+    },
+    {
+      "date": "954.11.21",
+      "date_sort": [
+        954,
+        11,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2433,
+      "title_key": "c_nicopolis",
+      "title_name": "Nicopolis",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Nicopolis** (Графство) перейшов від Lucer до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "955.1.2",
+      "date_sort": [
+        955,
+        1,
+        2
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 50335865,
+          "name": "Cetriporis"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Cetriporis"
+    },
+    {
+      "date": "955.1.23",
+      "date_sort": [
+        955,
+        1,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 295,
+      "title_key": "c_lecce",
+      "title_name": "Lecce",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Lecce** (Графство) перейшов від Cetriporis до Husi (Upsiis) (відкликання титулу)"
+    },
+    {
+      "date": "955.3.7",
+      "date_sort": [
+        955,
+        3,
+        7
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 16791342,
+      "participants": {
+        "loser": {
+          "id": 110843,
+          "name": "Amulius"
+        },
+        "winner": {
+          "id": 16791342,
+          "name": "Husi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Husi** виграв війну проти Amulius"
+    },
+    {
+      "date": "955.6.26",
+      "date_sort": [
+        955,
+        6,
+        26
+      ],
+      "category": "succession",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "summary_uk": "Зміна правителя: **Onomarchos** помер (Wounded 2) → новий правитель **Diomedes (Argead)**"
+    },
+    {
+      "date": "955.6.26",
+      "date_sort": [
+        955,
+        6,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 2792,
+      "title_key": "d_bulgaria",
+      "title_name": "Bulgaria",
+      "player": "GreenVlad",
+      "summary_uk": "Створено титул **Bulgaria** (Герцогство) — власник Onomarchos (Argead)"
+    },
+    {
+      "date": "955.8.17",
+      "date_sort": [
+        955,
+        8,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "other_party": {
+          "id": 50370341,
+          "name": "Leonidas (Argead)"
+        }
+      },
+      "summary_uk": "**Diomedes** розпочав наступальну війну проти Leonidas (Argead) (за Bulgaria)"
+    },
+    {
+      "date": "955.9.13",
+      "date_sort": [
+        955,
+        9,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "married",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "spouse": {
+          "id": 16827472,
+          "name": "Vipi (Upsiis)"
+        }
+      },
+      "summary_uk": "**Levi** уклав шлюб із Vipi (Upsiis)"
+    },
+    {
+      "date": "955.12.23",
+      "date_sort": [
+        955,
+        12,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "other_party": {
+          "id": 100743636,
+          "name": "Abas"
+        }
+      },
+      "summary_uk": "**Eutychides** став ціллю нападу з боку Abas (за Dvin)"
+    },
+    {
+      "date": "956.1.8",
+      "date_sort": [
+        956,
+        1,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Fleischer",
+      "character_id": 16835665,
+      "participants": {
+        "other_party": {
+          "id": 33634063,
+          "name": "Richer (Moeniacoeptus)"
+        }
+      },
+      "summary_uk": "**Якусь** розпочав наступальну війну проти Richer (Moeniacoeptus) (за Blendia)"
+    },
+    {
+      "date": "956.4.19",
+      "date_sort": [
+        956,
+        4,
+        19
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "loser": {
+          "id": 100743636,
+          "name": "Abas"
+        },
+        "winner": {
+          "id": 16840562,
+          "name": "Eutychides (Alketides)"
+        }
+      },
+      "summary_uk": "**Eutychides** виграв війну проти Abas (за Dvin)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1164,
+      "title_key": "d_bedford",
+      "title_name": "Essex",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Essex** (Герцогство) перейшов від Buite (Divicid) до Epatticus (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1165,
+      "title_key": "c_middlesex",
+      "title_name": "Middlesex",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Middlesex** (Графство) перейшов від Buite (Divicid) до Epatticus (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1329,
+      "title_key": "d_somerset",
+      "title_name": "Wessex",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Wessex** (Герцогство) перейшов від Buite (Divicid) до Talorc (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1343,
+      "title_key": "c_somerset",
+      "title_name": "Somerset",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Somerset** (Графство) перейшов від Buite (Divicid) до Talorc (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1349,
+      "title_key": "c_devon",
+      "title_name": "Devon",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Devon** (Графство) перейшов від Buite (Divicid) до Epatticus (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1396,
+      "title_key": "c_glamorgan",
+      "title_name": "Morgannwg",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Morgannwg** (Графство) перейшов від Buite (Divicid) до Elitovius (Divicid) (зречення)"
+    },
+    {
+      "date": "956.6.3",
+      "date_sort": [
+        956,
+        6,
+        3
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 17726,
+      "title_key": "d_IR_Crete_region",
+      "title_name": "Crete",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Crete** (Герцогство) перейшов від Buite (Divicid) до Epatticus (Divicid) (зречення)"
+    },
+    {
+      "date": "956.8.8",
+      "date_sort": [
+        956,
+        8,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "loser": {
+          "id": 50370341,
+          "name": "Leonidas (Argead)"
+        },
+        "winner": {
+          "id": 33605106,
+          "name": "Diomedes (Argead)"
+        }
+      },
+      "summary_uk": "**Diomedes** виграв війну проти Leonidas (Argead) (за Bulgaria)"
+    },
+    {
+      "date": "956.8.8",
+      "date_sort": [
+        956,
+        8,
+        8
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2792,
+      "title_key": "d_bulgaria",
+      "title_name": "Bulgaria",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Bulgaria** (Герцогство) перейшов від Leonidas (Argead) до Diomedes (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "956.12.13",
+      "date_sort": [
+        956,
+        12,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "other_party": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        }
+      },
+      "summary_uk": "**Diomedes** розпочав наступальну війну проти Machatas (Kephisodotides) (за Bulgaria)"
+    },
+    {
+      "date": "957.10.13",
+      "date_sort": [
+        957,
+        10,
+        13
+      ],
+      "category": "succession",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "summary_uk": "Зміна правителя: **Husi** помер (старість) → новий правитель **Petru (Upsiis)**"
+    },
+    {
+      "date": "958.4.22",
+      "date_sort": [
+        958,
+        4,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "joined_allys_war",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "ally": {
+          "id": 83923807,
+          "name": "Brogimāros (Hrothingaz)"
+        },
+        "enemy": {
+          "id": 33594217,
+          "name": "Blekulf (Merjaz)"
+        }
+      },
+      "summary_uk": "**Petru** вступив у війну на боці союзника Brogimāros (Hrothingaz) проти Blekulf (Merjaz)"
+    },
+    {
+      "date": "958.5.12",
+      "date_sort": [
+        958,
+        5,
+        12
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 1164,
+      "title_key": "d_bedford",
+      "title_name": "Essex",
+      "player": "Світ",
+      "summary_uk": "Титул **Essex** (Герцогство) перейшов від Epatticus (Divicid) до Buite (зречення)"
+    },
+    {
+      "date": "958.5.12",
+      "date_sort": [
+        958,
+        5,
+        12
+      ],
+      "category": "title_change",
+      "change_type": "abdication",
+      "title_id": 17726,
+      "title_key": "d_IR_Crete_region",
+      "title_name": "Crete",
+      "player": "Світ",
+      "summary_uk": "Титул **Crete** (Герцогство) перейшов від Epatticus (Divicid) до Buite (зречення)"
+    },
+    {
+      "date": "958.8.3",
+      "date_sort": [
+        958,
+        8,
+        3
+      ],
+      "category": "memory",
+      "memory_type": "married",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "spouse": {
+          "id": 50409376,
+          "name": "Saaman"
+        }
+      },
+      "summary_uk": "**Eutychides** уклав шлюб із Saaman"
+    },
+    {
+      "date": "958.9.9",
+      "date_sort": [
+        958,
+        9,
+        9
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Fleischer",
+      "character_id": 16835665,
+      "participants": {
+        "other_party": {
+          "id": 33594443,
+          "name": "Mahdi"
+        }
+      },
+      "summary_uk": "**Якусь** розпочав наступальну війну проти Mahdi"
+    },
+    {
+      "date": "958.9.20",
+      "date_sort": [
+        958,
+        9,
+        20
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "loser": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        },
+        "winner": {
+          "id": 33605106,
+          "name": "Diomedes (Argead)"
+        }
+      },
+      "summary_uk": "**Diomedes** виграв війну проти Machatas (Kephisodotides) (за Bulgaria)"
+    },
+    {
+      "date": "958.9.20",
+      "date_sort": [
+        958,
+        9,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 2810,
+      "title_key": "c_strumica",
+      "title_name": "Strumica",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Strumica** (Графство) перейшов від Machatas (Kephisodotides) до Diomedes (Argead) (завоювання)"
+    },
+    {
+      "date": "958.11.22",
+      "date_sort": [
+        958,
+        11,
+        22
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 176,
+      "title_key": "k_central_italy",
+      "title_name": "Central Italy",
+      "player": "Zucchini0",
+      "summary_uk": "Створено титул **Central Italy** (Королівство) — власник Petru (Upsiis)"
+    },
+    {
+      "date": "958.12.27",
+      "date_sort": [
+        958,
+        12,
+        27
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 102995,
+          "name": "Yashhurmalik"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Yashhurmalik (за Jilat)"
+    },
+    {
+      "date": "959.3.13",
+      "date_sort": [
+        959,
+        3,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 2792,
+      "title_key": "d_bulgaria",
+      "title_name": "Bulgaria",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Bulgaria** (Герцогство) перейшов від Diomedes (Argead) до Silva (повстання популістів)"
+    },
+    {
+      "date": "959.3.14",
+      "date_sort": [
+        959,
+        3,
+        14
+      ],
+      "category": "memory",
+      "memory_type": "lost_title_memory",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "new_holder": {
+          "id": 114672,
+          "name": "Silva"
+        }
+      },
+      "summary_uk": "**Diomedes** втратив титул на користь Silva"
+    },
+    {
+      "date": "960.2.8",
+      "date_sort": [
+        960,
+        2,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "first_born",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "child": {
+          "id": 33649693,
+          "name": "Publia (Upsiis)"
+        }
+      },
+      "summary_uk": "У **Petru** народився первісток — Publia (Upsiis)"
+    },
+    {
+      "date": "960.5.5",
+      "date_sort": [
+        960,
+        5,
+        5
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "other_party": {
+          "id": 114672,
+          "name": "Silva"
+        }
+      },
+      "summary_uk": "**Diomedes** розпочав наступальну війну проти Silva (за Bulgaria)"
+    },
+    {
+      "date": "960.8.21",
+      "date_sort": [
+        960,
+        8,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 102995,
+          "name": "Yashhurmalik"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Yashhurmalik (за Jilat)"
+    },
+    {
+      "date": "960.8.21",
+      "date_sort": [
+        960,
+        8,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 7215,
+      "title_key": "c_jilat",
+      "title_name": "Jilat",
+      "player": "kavavend",
+      "summary_uk": "Титул **Jilat** (Графство) перейшов від Yashhurmalik до Levi (завоювання за претензією)"
+    },
+    {
+      "date": "960.8.24",
+      "date_sort": [
+        960,
+        8,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "conquest_oath_memory",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {},
+      "summary_uk": "**Petru** склав присягу завоювання"
+    },
+    {
+      "date": "960.9.26",
+      "date_sort": [
+        960,
+        9,
+        26
+      ],
+      "category": "memory",
+      "memory_type": "held_a_coronation_memory",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "coronator": {
+          "id": 86342,
+          "name": "Keinan"
+        }
+      },
+      "summary_uk": "**Petru** провів коронацію (коронував: Keinan)"
+    },
+    {
+      "date": "960.11.8",
+      "date_sort": [
+        960,
+        11,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 100744108,
+          "name": "Muttunbaal (Magoid)"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Muttunbaal (Magoid) (за Homs)"
+    },
+    {
+      "date": "960.11.28",
+      "date_sort": [
+        960,
+        11,
+        28
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "other_party": {
+          "id": 100726169,
+          "name": "Alo (Theoderisian)"
+        }
+      },
+      "summary_uk": "**Petru** став ціллю нападу з боку Alo (Theoderisian) (за Apulia)"
+    },
+    {
+      "date": "960.12.23",
+      "date_sort": [
+        960,
+        12,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33605106,
+      "participants": {
+        "loser": {
+          "id": 114672,
+          "name": "Silva"
+        },
+        "winner": {
+          "id": 33605106,
+          "name": "Diomedes (Argead)"
+        }
+      },
+      "summary_uk": "**Diomedes** виграв війну проти Silva (за Bulgaria)"
+    },
+    {
+      "date": "960.12.23",
+      "date_sort": [
+        960,
+        12,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2792,
+      "title_key": "d_bulgaria",
+      "title_name": "Bulgaria",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Bulgaria** (Герцогство) перейшов від Silva до Diomedes (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "961.2.1",
+      "date_sort": [
+        961,
+        2,
+        1
+      ],
+      "category": "memory",
+      "memory_type": "spouse_died",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "dead_relation": {
+          "id": 33630378,
+          "name": "Porfi (Volan)"
+        }
+      },
+      "summary_uk": "Помер(ла) чоловік/дружина **Iija** — Porfi (Volan)"
+    },
+    {
+      "date": "961.3.27",
+      "date_sort": [
+        961,
+        3,
+        27
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "other_party": {
+          "id": 113263,
+          "name": "Tzitzis"
+        }
+      },
+      "summary_uk": "**Eutychides** розпочав наступальну війну проти Tzitzis (за Călărași)"
+    },
+    {
+      "date": "961.7.1",
+      "date_sort": [
+        961,
+        7,
+        1
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "loser": {
+          "id": 100726169,
+          "name": "Alo (Theoderisian)"
+        },
+        "winner": {
+          "id": 33641731,
+          "name": "Petru (Upsiis)"
+        }
+      },
+      "summary_uk": "**Petru** виграв війну проти Alo (Theoderisian) (за Apulia)"
+    },
+    {
+      "date": "961.7.15",
+      "date_sort": [
+        961,
+        7,
+        15
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 100744108,
+          "name": "Muttunbaal (Magoid)"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Muttunbaal (Magoid) (за Homs)"
+    },
+    {
+      "date": "961.7.15",
+      "date_sort": [
+        961,
+        7,
+        15
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16712,
+      "title_key": "c_homs",
+      "title_name": "Homs",
+      "player": "kavavend",
+      "summary_uk": "Титул **Homs** (Графство) перейшов від Muttunbaal (Magoid) до Levi (священна війна)"
+    },
+    {
+      "date": "961.9.7",
+      "date_sort": [
+        961,
+        9,
+        7
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "other_party": {
+          "id": 16864709,
+          "name": "Olorīx"
+        }
+      },
+      "summary_uk": "**Petru** розпочав наступальну війну проти Olorīx (за Verona)"
+    },
+    {
+      "date": "961.11.24",
+      "date_sort": [
+        961,
+        11,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 2815,
+      "title_key": "c_skopje",
+      "title_name": "Skopje",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Skopje** (Графство) перейшов від Mika (Argead) до Diomedes (Argead) (відкликання титулу)"
+    },
+    {
+      "date": "961.12.29",
+      "date_sort": [
+        961,
+        12,
+        29
+      ],
+      "category": "memory",
+      "memory_type": "twins_born",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "child": {
+          "id": 116859,
+          "name": "Petru (Upsiis)"
+        },
+        "child_2": {
+          "id": 116860,
+          "name": "Decius (Upsiis)"
+        }
+      },
+      "summary_uk": "У **Petru** народилися близнюки — Petru (Upsiis) та Decius (Upsiis)"
+    },
+    {
+      "date": "962.3.29",
+      "date_sort": [
+        962,
+        3,
+        29
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 33654962,
+          "name": "Wardat-Aššur (Bit Azari)"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Wardat-Aššur (Bit Azari) (за Aleppo)"
+    },
+    {
+      "date": "962.4.7",
+      "date_sort": [
+        962,
+        4,
+        7
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "other_party": {
+          "id": 33628805,
+          "name": "Aula"
+        }
+      },
+      "summary_uk": "**Petru** розпочав наступальну війну проти Aula (за Benevento)"
+    },
+    {
+      "date": "962.4.21",
+      "date_sort": [
+        962,
+        4,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "loser": {
+          "id": 16864709,
+          "name": "Olorīx"
+        },
+        "winner": {
+          "id": 33641731,
+          "name": "Petru (Upsiis)"
+        }
+      },
+      "summary_uk": "**Petru** виграв війну проти Olorīx (за Verona)"
+    },
+    {
+      "date": "962.4.21",
+      "date_sort": [
+        962,
+        4,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 56,
+      "title_key": "c_verona",
+      "title_name": "Verona",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Verona** (Графство) перейшов від Olorīx до Petru (Upsiis) (священна війна)"
+    },
+    {
+      "date": "962.9.10",
+      "date_sort": [
+        962,
+        9,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "loser": {
+          "id": 113263,
+          "name": "Tzitzis"
+        },
+        "winner": {
+          "id": 16840562,
+          "name": "Eutychides (Alketides)"
+        }
+      },
+      "summary_uk": "**Eutychides** виграв війну проти Tzitzis (за Călărași)"
+    },
+    {
+      "date": "962.9.10",
+      "date_sort": [
+        962,
+        9,
+        10
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 6059,
+      "title_key": "c_calarasi",
+      "title_name": "Călărași",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Călărași** (Графство) перейшов від Tzitzis до Eutychides (Alketides) (завоювання за претензією)"
+    },
+    {
+      "date": "962.10.24",
+      "date_sort": [
+        962,
+        10,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 33654962,
+          "name": "Wardat-Aššur (Bit Azari)"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Wardat-Aššur (Bit Azari) (за Aleppo)"
+    },
+    {
+      "date": "962.10.24",
+      "date_sort": [
+        962,
+        10,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "became_rivals",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "rival": {
+          "id": 33654962,
+          "name": "Wardat-Aššur (Bit Azari)"
+        }
+      },
+      "summary_uk": "**Levi** став суперником з Wardat-Aššur (Bit Azari)"
+    },
+    {
+      "date": "962.10.24",
+      "date_sort": [
+        962,
+        10,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16679,
+      "title_key": "c_aleppo",
+      "title_name": "Aleppo",
+      "player": "kavavend",
+      "summary_uk": "Титул **Aleppo** (Графство) перейшов від Wardat-Aššur (Bit Azari) до Levi (священна війна)"
+    },
+    {
+      "date": "962.10.24",
+      "date_sort": [
+        962,
+        10,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16685,
+      "title_key": "c_suriya",
+      "title_name": "Suriya",
+      "player": "kavavend",
+      "summary_uk": "Титул **Suriya** (Графство) перейшов від Wardat-Aššur (Bit Azari) до Levi (священна війна)"
+    },
+    {
+      "date": "962.10.24",
+      "date_sort": [
+        962,
+        10,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16688,
+      "title_key": "c_syrrusafa",
+      "title_name": "Syrrusafa",
+      "player": "kavavend",
+      "summary_uk": "Титул **Syrrusafa** (Графство) перейшов від Wardat-Aššur (Bit Azari) до Levi (священна війна)"
+    },
+    {
+      "date": "963.4.2",
+      "date_sort": [
+        963,
+        4,
+        2
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Zucchini0",
+      "character_id": 33641731,
+      "participants": {
+        "loser": {
+          "id": 33628805,
+          "name": "Aula"
+        },
+        "winner": {
+          "id": 33641731,
+          "name": "Petru (Upsiis)"
+        }
+      },
+      "summary_uk": "**Petru** виграв війну проти Aula (за Benevento)"
+    },
+    {
+      "date": "963.4.2",
+      "date_sort": [
+        963,
+        4,
+        2
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 272,
+      "title_key": "c_foggia",
+      "title_name": "Foggia",
+      "player": "Zucchini0",
+      "summary_uk": "Титул **Foggia** (Графство) перейшов від Aula до Petru (Upsiis) (священна війна)"
+    },
+    {
+      "date": "963.4.8",
+      "date_sort": [
+        963,
+        4,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 100694557,
+          "name": "Chayuta"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Chayuta (за Antioch)"
+    },
+    {
+      "date": "963.7.27",
+      "date_sort": [
+        963,
+        7,
+        27
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1164,
+      "title_key": "d_bedford",
+      "title_name": "Essex",
+      "player": "Світ",
+      "summary_uk": "Титул **Essex** (Герцогство) перейшов від Buite до Це якийсь Iccius (відкликання титулу)"
+    },
+    {
+      "date": "963.8.16",
+      "date_sort": [
+        963,
+        8,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 67187690,
+          "name": "Bardo"
+        }
+      },
+      "summary_uk": "**Levi** став ціллю нападу з боку Bardo (за Aleppo)"
+    },
+    {
+      "date": "963.8.26",
+      "date_sort": [
+        963,
+        8,
+        26
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 100694557,
+          "name": "Chayuta"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Chayuta (за Antioch)"
+    },
+    {
+      "date": "963.8.26",
+      "date_sort": [
+        963,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16629,
+      "title_key": "c_antiocheia",
+      "title_name": "Antiocheia",
+      "player": "kavavend",
+      "summary_uk": "Титул **Antiocheia** (Графство) перейшов від Chayuta до Levi (священна війна)"
+    },
+    {
+      "date": "963.8.26",
+      "date_sort": [
+        963,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 16634,
+      "title_key": "c_alexandretta",
+      "title_name": "Alexandretta",
+      "player": "kavavend",
+      "summary_uk": "Титул **Alexandretta** (Графство) перейшов від Chayuta до Levi (священна війна)"
+    },
+    {
+      "date": "963.8.31",
+      "date_sort": [
+        963,
+        8,
+        31
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 796,
+      "title_key": "k_armenia",
+      "title_name": "Armenia",
+      "player": "FrankoUA",
+      "summary_uk": "Створено титул **Armenia** (Королівство) — власник Eutychides (Alketides)"
+    },
+    {
+      "date": "963.9.28",
+      "date_sort": [
+        963,
+        9,
+        28
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "participants": {
+        "other_party": {
+          "id": 16856040,
+          "name": "Sahag (Stainingaz)"
+        }
+      },
+      "summary_uk": "**Eutychides** розпочав наступальну війну проти Sahag (Stainingaz) (за Vaspurakan)"
+    },
+    {
+      "date": "963.12.26",
+      "date_sort": [
+        963,
+        12,
+        26
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 67187690,
+          "name": "Bardo"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Bardo (за Aleppo)"
+    }
+  ]
+}

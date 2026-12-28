@@ -20,11 +20,12 @@ Fast, zero-dependency Python 3 CLI tool for inspecting CK3 multiplayer saves and
 
 ```powershell
 python src\ck3-parser\parse_ck3.py `
-  campaign-2026-07-12-the-first\game-2-ck3\save-games\Lugo-FCL1-2026-12-12.ck3 `
-  campaign-2026-07-12-the-first\game-2-ck3\save-games\Lugo-FCL1-2026-12-20.ck3
+  campaign-2026-07-12-the-first\game-2-ck3\save-games\FCL1-2026-12-20-Lugo.ck3 `
+  campaign-2026-07-12-the-first\game-2-ck3\save-games\Andrii-FCL1-2026-12_26.ck3 `
+  --out-dir src\ck3-parser\output\2026-12-26
 ```
 
-Результати зберігаються у `src\ck3-parser\output\` (або в папку `--out-dir`):
+Рекомендується завжди вказувати `--out-dir src\ck3-parser\output\YYYY-MM-DD`, щоб зберігати окремий архів для кожної сесії без перезапису попередніх звітів:
 - `session_diff.json` — структуровані дані для подальшої автоматизації (Twitch/Discord боти, графіки).
 - `session_report.md` — готовий Markdown-блок українською для вставки в `EVENTS.md`.
 
@@ -32,7 +33,8 @@ python src\ck3-parser\parse_ck3.py `
 
 ```powershell
 python src\ck3-parser\parse_ck3.py `
-  campaign-2026-07-12-the-first\game-2-ck3\save-games\Lugo-FCL1-2026-12-20.ck3
+  campaign-2026-07-12-the-first\game-2-ck3\save-games\Andrii-FCL1-2026-12_26.ck3 `
+  --out-dir src\ck3-parser\output\2026-12-26
 ```
 
 Створює `save_summary.json` та `save_report.md`.

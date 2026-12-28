@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 CK3 Multiplayer Save Parser & Session-Diff CLI Tool.
+v2
 
 Fast, Python 3 stdlib-only parser for Crusader Kings III `.ck3` save files.
 Supports single-save inspection and two-save session diffs, producing
