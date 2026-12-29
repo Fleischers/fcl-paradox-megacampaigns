@@ -34,17 +34,23 @@ fcl1_explayer_return.0001 = {
                 NOT = { is_allied_to = scope:fcl1_return_defender }
             }
         }
-        remove_short_term_gold = 250
-        scope:fcl1_return_claimant = {
-            add_gold = 350
+        if = {
+            limit = {
+                exists = scope:fcl1_return_claimant
+                scope:fcl1_return_claimant = { is_alive = yes }
+            }
+            remove_short_term_gold = 250
+            scope:fcl1_return_claimant = {
+                add_gold = 350
+                add_opinion = {
+                    target = root
+                    modifier = fcl1_return_secretly_funded_opinion
+                }
+            }
             add_opinion = {
-                target = root
+                target = scope:fcl1_return_claimant
                 modifier = fcl1_return_secretly_funded_opinion
             }
-        }
-        add_opinion = {
-            target = scope:fcl1_return_claimant
-            modifier = fcl1_return_secretly_funded_opinion
         }
         ai_chance = {
             base = 0
