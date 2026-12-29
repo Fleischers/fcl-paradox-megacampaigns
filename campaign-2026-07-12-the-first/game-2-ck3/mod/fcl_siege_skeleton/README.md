@@ -51,8 +51,8 @@ To edit or rebuild the assets:
 CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX exclusively from `.bank` files in `sound/banks/` (loose `.wav` files are not played directly).
 
 ### Out-of-the-box behavior
-- Until you compile the FMOD `.bank`, `fcl_siege_skeleton.asset` triggers vanilla `event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege` so your `error.log` stays **completely clean** with zero missing-event errors.
-- A synthesized, royalty-free 2.833 s loopable placeholder WAV is already generated at `tools/audio/fcl_siege_skeleton_besiege.wav` (gravelly skeletal war-cry + dry bone rattle + wooden/iron shield bangs synced to `infantry_01_besiege.anim`'s exact hit frames at **0.75 s**, **1.23 s**, and **2.14 s**).
+- Compiled additive FMOD 2.02 banks (`sound/banks/A_fcl_siege_skeleton.bank` + `sound/banks/A_fcl_siege_skeleton.strings.bank`, binary header `FMT=(142, compat=140)` matching CK3 1.19's `Animation.bank`) are **pre-built and active out of the box** (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`).
+- The bundled audio is a synthesized, royalty-free 2.833 s loopable WAV (`tools/audio/fcl_siege_skeleton_besiege.wav`) featuring a gravelly skeletal war-cry + bone rattle + wooden/iron shield bangs synced to `infantry_01_besiege.anim`'s exact hit frames at **0.75 s**, **1.23 s**, and **2.14 s**.
 
 ### How to swap in your own `.wav` and build the FMOD bank
 1. *(Optional)* Drop your own `.wav` recording (48 kHz mono recommended, ~2.83 s loop) into:

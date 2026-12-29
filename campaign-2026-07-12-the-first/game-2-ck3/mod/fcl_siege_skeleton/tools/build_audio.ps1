@@ -62,35 +62,35 @@ if ($customWavs.Count -gt 0) {
     Copy-Item $synthWav $fmodAssetWav -Force
 }
 
-# 2. Locate FMOD Studio 2.02.x CLI (`fmodstudio.exe`)
+# 2. Locate FMOD Studio 2.02.x CLI (`fmodstudiocl.exe` preferred for headless build)
 if (-not $FmodStudioExe) {
     $candidates = @(
-        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.11\fmodstudio.exe",
-        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.24\fmodstudio.exe",
-        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.22\fmodstudio.exe",
-        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.15\fmodstudio.exe"
+        "E:\Programs\FMOD Studio\fmodstudiocl.exe",
+        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.26\fmodstudiocl.exe",
+        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.11\fmodstudiocl.exe",
+        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.24\fmodstudiocl.exe",
+        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.22\fmodstudiocl.exe",
+        "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.15\fmodstudiocl.exe"
     )
-    $globbed = Get-ChildItem "C:\Program Files\FMOD SoundSystem" -Filter "fmodstudio.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
-    foreach ($c in ($candidates + $globbed)) {
+    $globbed = Get-ChildItem "C:\Program Files\FMOD SoundSystem" -Filter "fmodstudiocl.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+    $running = Get-Process | Where-Object { $_.ProcessName -match 'fmod' -and $_.Path } | ForEach-Object { Join-Path (Split-Path $_.Path -Parent) "fmodstudiocl.exe" }
+    foreach ($c in ($candidates + $running + $globbed)) {
         if ($c -and (Test-Path $c)) { $FmodStudioExe = $c; break }
     }
 }
 
 if (-not $FmodStudioExe -or -not (Test-Path $FmodStudioExe)) {
-    Write-Warning "FMOD Studio 2.02.x was not found on this PC."
-    Write-Host "Install FMOD Studio 2.02.11 (exact match for CK3 1.19's fmodstudio.dll 2.2.11) from https://www.fmod.com/download (select Version 2.02 -> 2.02.11)." -ForegroundColor Yellow
+    Write-Warning "FMOD Studio 2.02.x CLI (fmodstudiocl.exe) was not found on this PC."
+    Write-Host "Install FMOD Studio 2.02.xx (e.g. 2.02.11 or 2.02.26) from https://www.fmod.com/download (select Version 2.02)." -ForegroundColor Yellow
     Write-Host "NOTE: FMOD Studio 2.03 / 2.04 banks are NOT compatible with CK3 1.19 (FMOD Runtime 2.02.11 throws FMOD_ERR_VERSION)." -ForegroundColor Red
-    Write-Host "Then either:"
-    Write-Host "  1) Re-run: .\tools\build_audio.ps1 -ActivateAudio"
-    Write-Host "  2) Or open tools\fmod_project\fcl_siege_skeleton.fspro in FMOD Studio 2.02.11, press F7, and copy"
-    Write-Host "     Build\Desktop\A_fcl_siege_skeleton.bank + A_fcl_siege_skeleton.strings.bank into sound\banks\."
+    Write-Host "Then pass -FmodStudioExe 'path\to\fmodstudiocl.exe' or re-run: .\tools\build_audio.ps1 -ActivateAudio"
     exit 1
 }
 
-# Guard against incompatible FMOD Studio 2.03 / 2.04 installations
+# Guard against incompatible FMOD Studio 2.03 / 2.04 installations (when version metadata is present)
 $fmodVer = (Get-Item $FmodStudioExe).VersionInfo.ProductVersion
 if ($fmodVer -and ($fmodVer -notmatch '^2\.0?2\.')) {
-    Write-Error "Incompatible FMOD Studio version detected: $fmodVer ($FmodStudioExe). CK3 1.19 embeds FMOD Runtime 2.02.11 and will fail with FMOD_ERR_VERSION on 2.03/2.04 banks. Please install FMOD Studio 2.02.11 (under Older Versions on fmod.com/download) and pass -FmodStudioExe if multiple versions are installed."
+    Write-Error "Incompatible FMOD Studio version detected: $fmodVer ($FmodStudioExe). CK3 1.19 embeds FMOD Runtime 2.02.11 and will fail with FMOD_ERR_VERSION on 2.03/2.04 banks."
     exit 1
 }
 
@@ -102,9 +102,22 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $builtDir = Join-Path $fmodProjDir "Build\Desktop"
+$mainBank = Join-Path $builtDir "A_fcl_siege_skeleton.bank"
+$stringsBank = Join-Path $builtDir "A_fcl_siege_skeleton.strings.bank"
+
+# Verify compiled bank FMT version matches CK3 1.19 (FMOD 2.02 -> FMT version 142, compat 140)
+$hdr = [IO.File]::ReadAllBytes($mainBank)
+$fmtVer = [BitConverter]::ToUInt32($hdr, 20)
+$compatVer = [BitConverter]::ToUInt32($hdr, 24)
+if ($compatVer -gt 142) {
+    Write-Error "Built bank requires FMOD FMT compat version $compatVer (> 142 / FMOD 2.02). Please rebuild with FMOD Studio 2.02.xx!"
+    exit 1
+}
+Write-Host "Verified bank binary header: FMT=($fmtVer, compat=$compatVer), size=$($hdr.Length) bytes" -ForegroundColor Green
+
 New-Item -ItemType Directory -Force -Path $banksOutDir | Out-Null
-Copy-Item (Join-Path $builtDir "A_fcl_siege_skeleton.bank") (Join-Path $banksOutDir "A_fcl_siege_skeleton.bank") -Force
-Copy-Item (Join-Path $builtDir "A_fcl_siege_skeleton.strings.bank") (Join-Path $banksOutDir "A_fcl_siege_skeleton.strings.bank") -Force
+Copy-Item $mainBank (Join-Path $banksOutDir "A_fcl_siege_skeleton.bank") -Force
+Copy-Item $stringsBank (Join-Path $banksOutDir "A_fcl_siege_skeleton.strings.bank") -Force
 
 Write-Host "Copied A_fcl_siege_skeleton.bank and A_fcl_siege_skeleton.strings.bank -> $banksOutDir" -ForegroundColor Green
 
