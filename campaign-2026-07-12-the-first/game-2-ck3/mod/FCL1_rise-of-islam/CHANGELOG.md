@@ -12,6 +12,11 @@
 - Soften invasion scaling when `scope:defender` is a human player in fallback Passes 4–5: levy multiplier reduced from `2.0x` (cap `120,000`, floor `10,000`) to `1.25x` (cap `40,000`, floor `6,000`), and Men-at-Arms tier stepped down by one (minimum Small).
 - Throttle `fcl1_process_explayer_returns_effect` to launch at most 1 ex-player return invasion per yearly pulse; other eligible dynasties stay at or above threshold and fire on subsequent years (and failed target lookups do not consume the yearly slot).
 
+## v2.0.1
+
+### Fixed
+- Fix invalid `title:$TITULAR_KINGDOM$ = title:...` trigger comparisons in `fcl1_execute_explayer_return_for_nation_effect` (`common/scripted_effects/fcl1_explayer_returns_effects.txt`) that left `limit` blocks empty and caused non-Kavaland returning dynasties to receive `faith:rabbinism` (instead of their target duchy's local faith) and non-Etruria returning claimants to receive `blood_of_the_winner`.
+
 ## v2.0.0
 
 ### Added

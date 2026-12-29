@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T17:06:38+00:00",
+  "source": {
+    "media": "C:\\Users\\fleis\\.gemini\\antigravity\\brain\\e6b3a54a-0d57-4d11-8320-6bf929a7f302\\scratch\\vod_2963833888_audio.mp4",
+    "markers": null,
+    "chat": null,
+    "transcript": null,
+    "media_duration_sec": 14428.0
+  },
+  "params": {
+    "pre_sec": 20.0,
+    "post_sec": 15.0,
+    "merge_gap_sec": 12.0,
+    "min_duration_sec": 10.0,
+    "max_duration_sec": 90.0,
+    "audio_z": 1.7,
+    "chat_z": 2.2
+  },
+  "signals_used": [
+    "audio"
+  ],
+  "raw_event_count": 59,
+  "total_highlights": 10,
+  "highlights": [
+    {
+      "start_sec": 13683.0,
+      "end_sec": 13745.0,
+      "duration_sec": 62.0,
+      "peak_sec": 13703.0,
+      "start_ts": "03:48:03",
+      "end_ts": "03:49:05",
+      "peak_ts": "03:48:23",
+      "score": 1.9,
+      "signals": {
+        "audio": {
+          "z_score": 2.45,
+          "peak_db": -9.2,
+          "baseline_db": -24.0,
+          "spike_seconds": 2,
+          "contribution": 1.47
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 03:48:23",
+      "reason": "Audio spike (z=2.45, -9.2 dBFS)",
+      "rank": 1
+    },
+    {
+      "start_sec": 1073.0,
+      "end_sec": 1128.0,
+      "duration_sec": 55.0,
+      "peak_sec": 1112.0,
+      "start_ts": "00:17:53",
+      "end_ts": "00:18:48",
+      "peak_ts": "00:18:32",
+      "score": 1.81,
+      "signals": {
+        "audio": {
+          "z_score": 1.9,
+          "peak_db": -13.0,
+          "baseline_db": -24.0,
+          "spike_seconds": 1,
+          "contribution": 1.14
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 00:18:32",
+      "reason": "Audio spike (z=1.9, -13.0 dBFS)",
+      "rank": 2
+    },
+    {
+      "start_sec": 13850.0,
+      "end_sec": 13889.0,
+      "duration_sec": 39.0,
+      "peak_sec": 13872.0,
+      "start_ts": "03:50:50",
+      "end_ts": "03:51:29",
+      "peak_ts": "03:51:12",
+      "score": 1.78,
+      "signals": {
+        "audio": {
+          "z_score": 2.97,
+          "peak_db": -16.2,
+          "baseline_db": -49.2,
+          "spike_seconds": 3,
+          "contribution": 1.78
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 03:51:12",
+      "reason": "Audio spike (z=2.97, -16.2 dBFS)",
+      "rank": 3
+    },
+    {
+      "start_sec": 5320.0,
+      "end_sec": 5396.0,
+      "duration_sec": 76.0,
+      "peak_sec": 5378.0,
+      "start_ts": "01:28:40",
+      "end_ts": "01:29:56",
+      "peak_ts": "01:29:38",
+      "score": 1.69,
+      "signals": {
+        "audio": {
+          "z_score": 1.71,
+          "peak_db": -14.3,
+          "baseline_db": -24.6,
+          "spike_seconds": 1,
+          "contribution": 1.03
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 01:29:38",
+      "reason": "Audio spike (z=1.71, -14.3 dBFS)",
+      "rank": 4
+    },
+    {
+      "start_sec": 4313.0,
+      "end_sec": 4352.0,
+      "duration_sec": 39.0,
+      "peak_sec": 4335.0,
+      "start_ts": "01:11:53",
+      "end_ts": "01:12:32",
+      "peak_ts": "01:12:15",
+      "score": 1.67,
+      "signals": {
+        "audio": {
+          "z_score": 2.79,
+          "peak_db": -6.8,
+          "baseline_db": -26.4,
+          "spike_seconds": 4,
+          "contribution": 1.67
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 01:12:15",
+      "reason": "Audio spike (z=2.79, -6.8 dBFS)",
+      "rank": 5
+    },
+    {
+      "start_sec": 11396.0,
+      "end_sec": 11481.0,
+      "duration_sec": 85.0,
+      "peak_sec": 11450.0,
+      "start_ts": "03:09:56",
+      "end_ts": "03:11:21",
+      "peak_ts": "03:10:50",
+      "score": 1.65,
+      "signals": {
+        "audio": {
+          "z_score": 2.0,
+          "peak_db": -20.8,
+          "baseline_db": -38.0,
+          "spike_seconds": 1,
+          "contribution": 1.2
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 03:10:50",
+      "reason": "Audio spike (z=2.0, -20.8 dBFS)",
+      "rank": 6
+    },
+    {
+      "start_sec": 2063.0,
+      "end_sec": 2129.5,
+      "duration_sec": 66.5,
+      "peak_sec": 2114.0,
+      "start_ts": "00:34:23",
+      "end_ts": "00:35:29",
+      "peak_ts": "00:35:14",
+      "score": 1.61,
+      "signals": {
+        "audio": {
+          "z_score": 1.81,
+          "peak_db": -15.6,
+          "baseline_db": -26.9,
+          "spike_seconds": 1,
+          "contribution": 1.09
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 00:35:14",
+      "reason": "Audio spike (z=1.81, -15.6 dBFS)",
+      "rank": 7
+    },
+    {
+      "start_sec": 10847.0,
+      "end_sec": 10915.0,
+      "duration_sec": 68.0,
+      "peak_sec": 10897.0,
+      "start_ts": "03:00:47",
+      "end_ts": "03:01:55",
+      "peak_ts": "03:01:37",
+      "score": 1.52,
+      "signals": {
+        "audio": {
+          "z_score": 1.73,
+          "peak_db": -16.1,
+          "baseline_db": -25.1,
+          "spike_seconds": 1,
+          "contribution": 1.04
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 03:01:37",
+      "reason": "Audio spike (z=1.73, -16.1 dBFS)",
+      "rank": 8
+    },
+    {
+      "start_sec": 8113.0,
+      "end_sec": 8168.0,
+      "duration_sec": 55.0,
+      "peak_sec": 8152.0,
+      "start_ts": "02:15:13",
+      "end_ts": "02:16:08",
+      "peak_ts": "02:15:52",
+      "score": 1.51,
+      "signals": {
+        "audio": {
+          "z_score": 1.85,
+          "peak_db": -11.7,
+          "baseline_db": -27.2,
+          "spike_seconds": 2,
+          "contribution": 1.11
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 02:15:52",
+      "reason": "Audio spike (z=1.85, -11.7 dBFS)",
+      "rank": 9
+    },
+    {
+      "start_sec": 7880.0,
+      "end_sec": 7920.0,
+      "duration_sec": 40.0,
+      "peak_sec": 7903.0,
+      "start_ts": "02:11:20",
+      "end_ts": "02:12:00",
+      "peak_ts": "02:11:43",
+      "score": 1.43,
+      "signals": {
+        "audio": {
+          "z_score": 2.39,
+          "peak_db": -15.8,
+          "baseline_db": -31.8,
+          "spike_seconds": 3,
+          "contribution": 1.43
+        }
+      },
+      "markers": [],
+      "keywords": [],
+      "transcript_excerpt": "",
+      "suggested_title": "Гучна реакція @ 02:11:43",
+      "reason": "Audio spike (z=2.39, -15.8 dBFS)",
+      "rank": 10
+    }
+  ]
+}

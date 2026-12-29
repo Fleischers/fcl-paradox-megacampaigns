@@ -1,0 +1,2942 @@
+{
+  "meta": {
+    "prev_save": "campaign-2026-07-12-the-first\\game-2-ck3\\save-games\\Lugo-FCL1-2026-12-12.ck3",
+    "curr_save": "campaign-2026-07-12-the-first\\game-2-ck3\\save-games\\Lugo-FCL1-2026-12-20.ck3",
+    "prev_date": "908.8.21",
+    "curr_date": "948.3.26",
+    "years_elapsed": 39.6,
+    "game_version": "1.19.0.6",
+    "parse_seconds": 4.29
+  },
+  "players": [
+    {
+      "player_name": "FrankoUA",
+      "active_in_session": true,
+      "new_in_session": true,
+      "previous": {
+        "player_name": "FrankoUA",
+        "active": false,
+        "character_id": 67719,
+        "alive": true,
+        "ruler_name": "Euthalia",
+        "nickname": "",
+        "age": 63,
+        "female": true,
+        "dynasty_id": 1043,
+        "dynasty_name": "Alketides",
+        "house_name": "Alketides",
+        "faith": "Zalmoxian",
+        "culture": "Macedonian",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17592,
+        "primary_title_key": "k_IR_Dacia",
+        "primary_title": "Dacia",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 2,
+        "realm_size": 12,
+        "avg_domain_dev": 26.5,
+        "avg_realm_dev": 22.8,
+        "gold": -42.6,
+        "income": 3.81,
+        "prestige": 2462.4,
+        "piety": 424.4,
+        "dread": 5.0,
+        "military_strength": 1543,
+        "living_dynasty_members": 13,
+        "wars_offensive_total": 0,
+        "wars_defensive_total": 4,
+        "provinces_traversed": 141,
+        "adventurer": null,
+        "legacy_count": 0
+      },
+      "current": {
+        "player_name": "FrankoUA",
+        "active": true,
+        "character_id": 16840562,
+        "alive": true,
+        "ruler_name": "Eutychides",
+        "nickname": "the Unworthy",
+        "age": 39,
+        "female": false,
+        "dynasty_id": 1043,
+        "dynasty_name": "Alketides",
+        "house_name": "Alketides",
+        "faith": "Zalmoxian",
+        "culture": "Zalmoxiani",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17592,
+        "primary_title_key": "k_IR_Dacia",
+        "primary_title": "Dacia",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "tributary",
+          "status_uk": "Данник",
+          "liege_char_id": 33613137,
+          "liege_name": "Brincazis",
+          "liege_title": "Oghuz il",
+          "top_liege_title": null,
+          "contract_group": "tributary_settled"
+        },
+        "held_counties": 1,
+        "realm_size": 17,
+        "avg_domain_dev": 28.0,
+        "avg_realm_dev": 21.9,
+        "gold": 403.2,
+        "income": 7.46,
+        "prestige": 585.0,
+        "piety": 464.1,
+        "dread": 0.0,
+        "military_strength": 3932,
+        "living_dynasty_members": 18,
+        "wars_offensive_total": 4,
+        "wars_defensive_total": 11,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "deltas": {
+        "held_counties": -1,
+        "realm_size": 5,
+        "avg_domain_dev": 1.5,
+        "avg_realm_dev": -0.9,
+        "gold": 445.8,
+        "income": 3.65,
+        "prestige": -1877.4,
+        "piety": 39.7,
+        "dread": -5.0,
+        "military_strength": 2389,
+        "living_dynasty_members": 5,
+        "wars_offensive": 4,
+        "wars_defensive": 7,
+        "title_changed": false,
+        "faith_changed": false,
+        "culture_changed": true,
+        "status_changed": true
+      },
+      "session_wars_won": 2,
+      "session_wars_lost": 2
+    },
+    {
+      "player_name": "Fleischer",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "Fleischer",
+        "active": true,
+        "character_id": 45731,
+        "alive": true,
+        "ruler_name": "Arverus",
+        "nickname": "",
+        "age": 68,
+        "female": false,
+        "dynasty_id": 341,
+        "dynasty_name": "Galbus",
+        "house_name": "Galbus",
+        "faith": "Catholic",
+        "culture": "Brythonic",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 1722,
+        "primary_title_key": "d_utrecht",
+        "primary_title": "Utrecht",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 16788666,
+          "liege_name": "Alfríðr",
+          "liege_title": "Saxony",
+          "top_liege_title": null
+        },
+        "held_counties": 2,
+        "realm_size": 4,
+        "avg_domain_dev": 25.5,
+        "avg_realm_dev": 27.0,
+        "gold": 141.4,
+        "income": 1.19,
+        "prestige": 15402.9,
+        "piety": 1370.3,
+        "dread": 24.2,
+        "military_strength": 708,
+        "living_dynasty_members": 16,
+        "wars_offensive_total": 1,
+        "wars_defensive_total": 6,
+        "provinces_traversed": 85,
+        "adventurer": null,
+        "legacy_count": 1
+      },
+      "current": {
+        "player_name": "Fleischer",
+        "active": true,
+        "character_id": 16804516,
+        "alive": true,
+        "ruler_name": "Buite",
+        "nickname": "",
+        "age": 54,
+        "female": false,
+        "dynasty_id": 341,
+        "dynasty_name": "Galbus",
+        "house_name": "Divicid",
+        "faith": "Catholic",
+        "culture": "Brythonic",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 1164,
+        "primary_title_key": "d_bedford",
+        "primary_title": "Essex",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 33615736,
+          "liege_name": "Buite",
+          "liege_title": "Wales",
+          "top_liege_title": null
+        },
+        "held_counties": 3,
+        "realm_size": 12,
+        "avg_domain_dev": 28.0,
+        "avg_realm_dev": 26.9,
+        "gold": 173.7,
+        "income": 6.45,
+        "prestige": 321.1,
+        "piety": 108.3,
+        "dread": 0.5,
+        "military_strength": 588,
+        "living_dynasty_members": 44,
+        "wars_offensive_total": 4,
+        "wars_defensive_total": 27,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 4
+      },
+      "deltas": {
+        "held_counties": 1,
+        "realm_size": 8,
+        "avg_domain_dev": 2.5,
+        "avg_realm_dev": -0.1,
+        "gold": 32.3,
+        "income": 5.26,
+        "prestige": -15081.8,
+        "piety": -1262.0,
+        "dread": -23.7,
+        "military_strength": -120,
+        "living_dynasty_members": 28,
+        "wars_offensive": 3,
+        "wars_defensive": 21,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 1,
+      "session_wars_lost": 2
+    },
+    {
+      "player_name": "GreenVlad",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "GreenVlad",
+        "active": true,
+        "character_id": 16786111,
+        "alive": true,
+        "ruler_name": "Juliana",
+        "nickname": "",
+        "age": 17,
+        "female": true,
+        "dynasty_id": 381,
+        "dynasty_name": "Argead",
+        "house_name": "Argead",
+        "faith": "Orthodox",
+        "culture": "Macedonian",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 16752,
+        "primary_title_key": "k_IR_Macedon",
+        "primary_title": "Macedon",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 4,
+        "realm_size": 26,
+        "avg_domain_dev": 21.0,
+        "avg_realm_dev": 17.7,
+        "gold": 148.1,
+        "income": 7.69,
+        "prestige": 757.4,
+        "piety": 259.4,
+        "dread": 0.0,
+        "military_strength": 1617,
+        "living_dynasty_members": 4,
+        "wars_offensive_total": 2,
+        "wars_defensive_total": 1,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 2
+      },
+      "current": {
+        "player_name": "GreenVlad",
+        "active": true,
+        "character_id": 33562063,
+        "alive": true,
+        "ruler_name": "Onomarchos",
+        "nickname": "",
+        "age": 52,
+        "female": false,
+        "dynasty_id": 381,
+        "dynasty_name": "Argead",
+        "house_name": "Argead",
+        "faith": "Orthodox",
+        "culture": "Macedonian",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 17742,
+        "primary_title_key": "d_IR_Ouizinia",
+        "primary_title": "Ouizinia",
+        "tier": "d",
+        "tier_uk": "Герцогство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 5,
+        "realm_size": 10,
+        "avg_domain_dev": 17.8,
+        "avg_realm_dev": 18.3,
+        "gold": 73.5,
+        "income": 9.54,
+        "prestige": 3314.5,
+        "piety": 622.7,
+        "dread": 15.0,
+        "military_strength": 2846,
+        "living_dynasty_members": 23,
+        "wars_offensive_total": 9,
+        "wars_defensive_total": 6,
+        "provinces_traversed": 74,
+        "adventurer": null,
+        "legacy_count": 6
+      },
+      "deltas": {
+        "held_counties": 1,
+        "realm_size": -16,
+        "avg_domain_dev": -3.2,
+        "avg_realm_dev": 0.6,
+        "gold": -74.6,
+        "income": 1.85,
+        "prestige": 2557.1,
+        "piety": 363.3,
+        "dread": 15.0,
+        "military_strength": 1229,
+        "living_dynasty_members": 19,
+        "wars_offensive": 7,
+        "wars_defensive": 5,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": false
+      },
+      "session_wars_won": 4,
+      "session_wars_lost": 1
+    },
+    {
+      "player_name": "kavavend",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "kavavend",
+        "active": true,
+        "character_id": 16795998,
+        "alive": true,
+        "ruler_name": "Jesus",
+        "nickname": "",
+        "age": 16,
+        "female": false,
+        "dynasty_id": 383,
+        "dynasty_name": "Babli",
+        "house_name": "Babli",
+        "faith": "Rabbinism",
+        "culture": "Hebrew",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 7191,
+        "primary_title_key": "k_israel",
+        "primary_title": "Israel",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 46207,
+          "liege_name": "Abdallah",
+          "liege_title": "Islamic Caliphate",
+          "top_liege_title": null
+        },
+        "held_counties": 1,
+        "realm_size": 9,
+        "avg_domain_dev": 4.0,
+        "avg_realm_dev": 16.6,
+        "gold": -66.2,
+        "income": 1.68,
+        "prestige": 232.4,
+        "piety": 144.0,
+        "dread": 35.0,
+        "military_strength": 564,
+        "living_dynasty_members": 8,
+        "wars_offensive_total": 3,
+        "wars_defensive_total": 1,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 2
+      },
+      "current": {
+        "player_name": "kavavend",
+        "active": true,
+        "character_id": 33614207,
+        "alive": true,
+        "ruler_name": "Levi",
+        "nickname": "",
+        "age": 37,
+        "female": false,
+        "dynasty_id": 383,
+        "dynasty_name": "Babli",
+        "house_name": "Babli",
+        "faith": "Rabbinism",
+        "culture": "Hebrew",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 7191,
+        "primary_title_key": "k_israel",
+        "primary_title": "Israel",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "vassal",
+          "status_uk": "Васал",
+          "liege_char_id": 33594443,
+          "liege_name": "Mahdi",
+          "liege_title": "Islamic Caliphate",
+          "top_liege_title": null
+        },
+        "held_counties": 1,
+        "realm_size": 3,
+        "avg_domain_dev": 23.0,
+        "avg_realm_dev": 25.0,
+        "gold": 78.3,
+        "income": 6.97,
+        "prestige": 144.2,
+        "piety": 1281.2,
+        "dread": 0.0,
+        "military_strength": 1030,
+        "living_dynasty_members": 18,
+        "wars_offensive_total": 12,
+        "wars_defensive_total": 4,
+        "provinces_traversed": 11,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "deltas": {
+        "held_counties": 0,
+        "realm_size": -6,
+        "avg_domain_dev": 19.0,
+        "avg_realm_dev": 8.4,
+        "gold": 144.5,
+        "income": 5.29,
+        "prestige": -88.2,
+        "piety": 1137.2,
+        "dread": -35.0,
+        "military_strength": 466,
+        "living_dynasty_members": 10,
+        "wars_offensive": 9,
+        "wars_defensive": 3,
+        "title_changed": false,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": false
+      },
+      "session_wars_won": 1,
+      "session_wars_lost": 2
+    },
+    {
+      "player_name": "Lugo Mortinsen",
+      "active_in_session": true,
+      "new_in_session": false,
+      "previous": {
+        "player_name": "Lugo Mortinsen",
+        "active": true,
+        "character_id": 70876,
+        "alive": true,
+        "ruler_name": "Bukkus",
+        "nickname": "",
+        "age": 73,
+        "female": false,
+        "dynasty_id": 380,
+        "dynasty_name": "Setnid",
+        "house_name": "Setnid",
+        "faith": "Canaanite",
+        "culture": "Baranis",
+        "government": "feudal_government",
+        "government_uk": "Феодалізм",
+        "primary_title_id": 16769,
+        "primary_title_key": "k_IR_Numidia",
+        "primary_title": "Numidia",
+        "tier": "k",
+        "tier_uk": "Королівство",
+        "is_adventurer": false,
+        "political_status": {
+          "status": "independent",
+          "status_uk": "Незалежний",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 3,
+        "realm_size": 28,
+        "avg_domain_dev": 11.0,
+        "avg_realm_dev": 8.2,
+        "gold": -133.5,
+        "income": 4.92,
+        "prestige": 1172.0,
+        "piety": 88.0,
+        "dread": 59.0,
+        "military_strength": 1925,
+        "living_dynasty_members": 43,
+        "wars_offensive_total": 5,
+        "wars_defensive_total": 2,
+        "provinces_traversed": 0,
+        "adventurer": null,
+        "legacy_count": 3
+      },
+      "current": {
+        "player_name": "Lugo Mortinsen",
+        "active": true,
+        "character_id": 33608380,
+        "alive": true,
+        "ruler_name": "Iija",
+        "nickname": "the Righteous",
+        "age": 31,
+        "female": true,
+        "dynasty_id": 380,
+        "dynasty_name": "Setnid",
+        "house_name": "Setnid",
+        "faith": "Canaanite",
+        "culture": "Baranis",
+        "government": "landless_adventurer_government",
+        "government_uk": "Авантюрист",
+        "primary_title_id": 67128461,
+        "primary_title_key": "x_d_laamp_2550",
+        "primary_title": "Marrakesh Riders",
+        "tier": "adventurer",
+        "tier_uk": "Авантюрист",
+        "is_adventurer": true,
+        "political_status": {
+          "status": "adventurer",
+          "status_uk": "Авантюрист",
+          "liege_char_id": null,
+          "liege_name": null,
+          "liege_title": null,
+          "top_liege_title": null
+        },
+        "held_counties": 0,
+        "realm_size": 0,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 42.6,
+        "income": 0.11,
+        "prestige": 1562.4,
+        "piety": 990.9,
+        "dread": 1.0,
+        "military_strength": 306,
+        "living_dynasty_members": 48,
+        "wars_offensive_total": 9,
+        "wars_defensive_total": 10,
+        "provinces_traversed": 487,
+        "adventurer": {
+          "camp_name": "Marrakesh Riders",
+          "camp_purpose": "camp_purpose_scholars",
+          "camp_purpose_uk": "Вчені",
+          "camp_tier": 2,
+          "provisions": 1700.5,
+          "contracts_completed": 3,
+          "contracts_noncrim": 3,
+          "contracts_crim": 0,
+          "provinces_traversed": 487
+        },
+        "legacy_count": 6
+      },
+      "deltas": {
+        "held_counties": -3,
+        "realm_size": -28,
+        "avg_domain_dev": null,
+        "avg_realm_dev": null,
+        "gold": 176.1,
+        "income": -4.81,
+        "prestige": 390.4,
+        "piety": 902.9,
+        "dread": -58.0,
+        "military_strength": -1619,
+        "living_dynasty_members": 5,
+        "wars_offensive": 4,
+        "wars_defensive": 8,
+        "title_changed": true,
+        "faith_changed": false,
+        "culture_changed": false,
+        "status_changed": true
+      },
+      "session_wars_won": 0,
+      "session_wars_lost": 3
+    }
+  ],
+  "events": [
+    {
+      "date": "908.8.21",
+      "date_sort": [
+        908,
+        8,
+        21
+      ],
+      "category": "player_joined",
+      "player": "FrankoUA",
+      "character_id": 67719,
+      "summary_uk": "Гравець **FrankoUA** приєднався до кампанії за **Euthalia (Alketides)** (Dacia)"
+    },
+    {
+      "date": "909.3.16",
+      "date_sort": [
+        909,
+        3,
+        16
+      ],
+      "category": "succession",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "summary_uk": "Зміна правителя: **Arverus** помер (меланхолія / самогубство) → новий правитель **Arverus (Galbus)**"
+    },
+    {
+      "date": "910.5.25",
+      "date_sort": [
+        910,
+        5,
+        25
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 16795998,
+      "participants": {
+        "other_party": {
+          "id": 46207,
+          "name": "Abdallah"
+        }
+      },
+      "summary_uk": "**Jesus** розпочав наступальну війну проти Abdallah"
+    },
+    {
+      "date": "910.10.16",
+      "date_sort": [
+        910,
+        10,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "imprisoned",
+      "player": "kavavend",
+      "character_id": 16795998,
+      "participants": {
+        "imprisoner": {
+          "id": 46207,
+          "name": "Abdallah"
+        }
+      },
+      "summary_uk": "**Jesus** потрапив до полону до Abdallah"
+    },
+    {
+      "date": "910.10.16",
+      "date_sort": [
+        910,
+        10,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "kavavend",
+      "character_id": 16795998,
+      "participants": {
+        "winner": {
+          "id": 46207,
+          "name": "Abdallah"
+        },
+        "loser": {
+          "id": 16795998,
+          "name": "Jesus (Babli)"
+        }
+      },
+      "summary_uk": "**Jesus** програв війну проти Abdallah"
+    },
+    {
+      "date": "911.6.16",
+      "date_sort": [
+        911,
+        6,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Lugo Mortinsen",
+      "character_id": 70876,
+      "participants": {
+        "other_party": {
+          "id": 46207,
+          "name": "Abdallah"
+        }
+      },
+      "summary_uk": "**Bukkus** став ціллю нападу з боку Abdallah (за Tahert)"
+    },
+    {
+      "date": "911.6.25",
+      "date_sort": [
+        911,
+        6,
+        25
+      ],
+      "category": "succession",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "summary_uk": "Зміна правителя: **Jesus** помер (страта) → новий правитель **Levi (Babli)**"
+    },
+    {
+      "date": "911.6.25",
+      "date_sort": [
+        911,
+        6,
+        25
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 7191,
+      "title_key": "k_israel",
+      "title_name": "Israel",
+      "player": "kavavend",
+      "summary_uk": "Титул **Israel** (Королівство) перейшов від Jesus (Babli) до Levi (Babli) (успадкування)"
+    },
+    {
+      "date": "911.10.4",
+      "date_sort": [
+        911,
+        10,
+        4
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "FrankoUA",
+      "character_id": 67719,
+      "participants": {
+        "other_party": {
+          "id": 16791287,
+          "name": "Luarsab (Dromichaetus)"
+        }
+      },
+      "summary_uk": "**Euthalia** розпочала наступальну війну проти Luarsab (Dromichaetus) (за Abkhazia)"
+    },
+    {
+      "date": "911.12.14",
+      "date_sort": [
+        911,
+        12,
+        14
+      ],
+      "category": "succession",
+      "player": "Lugo Mortinsen",
+      "character_id": 70880,
+      "summary_uk": "Зміна правителя: **Bukkus** помер (серцевий напад) → новий правитель **Zwira (Setnid)**"
+    },
+    {
+      "date": "911.12.14",
+      "date_sort": [
+        911,
+        12,
+        14
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 6771,
+      "title_key": "k_maghreb",
+      "title_name": "Maghreb",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Maghreb** (Королівство) перейшов від Bukkus (Setnid) до Zwira (Setnid) (успадкування)"
+    },
+    {
+      "date": "911.12.14",
+      "date_sort": [
+        911,
+        12,
+        14
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 6885,
+      "title_key": "k_tahert",
+      "title_name": "Tahert",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Створено титул **Tahert** (Королівство) — власник Bukkus (Setnid)"
+    },
+    {
+      "date": "911.12.14",
+      "date_sort": [
+        911,
+        12,
+        14
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 6885,
+      "title_key": "k_tahert",
+      "title_name": "Tahert",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Tahert** (Королівство) перейшов від Bukkus (Setnid) до Mashah (Bodoni) (успадкування)"
+    },
+    {
+      "date": "911.12.14",
+      "date_sort": [
+        911,
+        12,
+        14
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 16769,
+      "title_key": "k_IR_Numidia",
+      "title_name": "Numidia",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Numidia** (Королівство) перейшов від Bukkus (Setnid) до Zwira (Setnid) (успадкування)"
+    },
+    {
+      "date": "912.6.5",
+      "date_sort": [
+        912,
+        6,
+        5
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "other_party": {
+          "id": 16785347,
+          "name": "Vémundr"
+        }
+      },
+      "summary_uk": "**Arverus** став ціллю нападу з боку Vémundr"
+    },
+    {
+      "date": "912.11.14",
+      "date_sort": [
+        912,
+        11,
+        14
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Lugo Mortinsen",
+      "character_id": 70880,
+      "participants": {
+        "other_party": {
+          "id": 16802045,
+          "name": "Naira (Tejalire)"
+        }
+      },
+      "summary_uk": "**Zwira** розпочала наступальну війну проти Naira (Tejalire) (за Madeira)"
+    },
+    {
+      "date": "912.11.30",
+      "date_sort": [
+        912,
+        11,
+        30
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "GreenVlad",
+      "character_id": 16786111,
+      "participants": {
+        "other_party": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Juliana** стала ціллю нападу з боку Onomarchos (Argead)"
+    },
+    {
+      "date": "913.1.30",
+      "date_sort": [
+        913,
+        1,
+        30
+      ],
+      "category": "title_change",
+      "change_type": "faction_demand",
+      "title_id": 1722,
+      "title_key": "d_utrecht",
+      "title_name": "Utrecht",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Utrecht** (Герцогство) перейшов від Arverus (Galbus) до Epatticus (Divicid) (вимога фракції)"
+    },
+    {
+      "date": "913.1.31",
+      "date_sort": [
+        913,
+        1,
+        31
+      ],
+      "category": "memory",
+      "memory_type": "lost_title_memory",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "new_holder": {
+          "id": 69717,
+          "name": "Epatticus (Divicid)"
+        }
+      },
+      "summary_uk": "**Arverus** втратив титул на користь Epatticus (Divicid)"
+    },
+    {
+      "date": "913.2.18",
+      "date_sort": [
+        913,
+        2,
+        18
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "FrankoUA",
+      "character_id": 67719,
+      "participants": {
+        "loser": {
+          "id": 16791287,
+          "name": "Luarsab (Dromichaetus)"
+        },
+        "winner": {
+          "id": 67719,
+          "name": "Euthalia (Alketides)"
+        }
+      },
+      "summary_uk": "**Euthalia** виграла війну проти Luarsab (Dromichaetus) (за Abkhazia)"
+    },
+    {
+      "date": "913.2.18",
+      "date_sort": [
+        913,
+        2,
+        18
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 939,
+      "title_key": "c_odishi",
+      "title_name": "Odishi",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Odishi** (Графство) перейшов від Luarsab (Dromichaetus) до Euthalia (Alketides) (завоювання)"
+    },
+    {
+      "date": "913.2.18",
+      "date_sort": [
+        913,
+        2,
+        18
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 945,
+      "title_key": "c_svaneti",
+      "title_name": "Svaneti",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Svaneti** (Графство) перейшов від Luarsab (Dromichaetus) до Euthalia (Alketides) (завоювання)"
+    },
+    {
+      "date": "913.8.2",
+      "date_sort": [
+        913,
+        8,
+        2
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 893,
+      "title_key": "d_shirvan",
+      "title_name": "Shirvan",
+      "player": "FrankoUA",
+      "summary_uk": "Створено титул **Shirvan** (Герцогство) — власник Euthalia (Alketides)"
+    },
+    {
+      "date": "913.8.21",
+      "date_sort": [
+        913,
+        8,
+        21
+      ],
+      "category": "succession",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "summary_uk": "Зміна правителя: **Euthalia** померла (старість) → новий правитель **Antipatros (Alketides)**"
+    },
+    {
+      "date": "913.8.21",
+      "date_sort": [
+        913,
+        8,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 17592,
+      "title_key": "k_IR_Dacia",
+      "title_name": "Dacia",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Dacia** (Королівство) перейшов від Euthalia (Alketides) до Antipatros (Alketides) (успадкування)"
+    },
+    {
+      "date": "913.11.6",
+      "date_sort": [
+        913,
+        11,
+        6
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "GreenVlad",
+      "character_id": 16786111,
+      "participants": {
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        },
+        "loser": {
+          "id": 16786111,
+          "name": "Juliana (Argead)"
+        }
+      },
+      "summary_uk": "**Juliana** програла війну проти Onomarchos (Argead)"
+    },
+    {
+      "date": "914.12.19",
+      "date_sort": [
+        914,
+        12,
+        19
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Lugo Mortinsen",
+      "character_id": 70880,
+      "participants": {
+        "winner": {
+          "id": 46207,
+          "name": "Abdallah"
+        },
+        "loser": {
+          "id": 70880,
+          "name": "Zwira (Setnid)"
+        }
+      },
+      "summary_uk": "**Zwira** програла війну проти Abdallah"
+    },
+    {
+      "date": "915.1.1",
+      "date_sort": [
+        915,
+        1,
+        1
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Lugo Mortinsen",
+      "character_id": 70880,
+      "participants": {
+        "winner": {
+          "id": 16802045,
+          "name": "Naira (Tejalire)"
+        },
+        "loser": {
+          "id": 70880,
+          "name": "Zwira (Setnid)"
+        }
+      },
+      "summary_uk": "**Zwira** програла війну проти Naira (Tejalire) (за Madeira)"
+    },
+    {
+      "date": "915.7.5",
+      "date_sort": [
+        915,
+        7,
+        5
+      ],
+      "category": "memory",
+      "memory_type": "held_a_coronation_memory",
+      "player": "GreenVlad",
+      "character_id": 16786111,
+      "participants": {
+        "coronator": {
+          "id": 59511,
+          "name": "Charikles"
+        }
+      },
+      "summary_uk": "**Juliana** провела коронацію (коронував: Charikles)"
+    },
+    {
+      "date": "915.7.20",
+      "date_sort": [
+        915,
+        7,
+        20
+      ],
+      "category": "succession",
+      "player": "Lugo Mortinsen",
+      "character_id": 33567602,
+      "summary_uk": "Зміна правителя: **Zwira** померла (переломи / травми) → новий правитель **Abdul-Rahman (Setnid)**"
+    },
+    {
+      "date": "915.7.20",
+      "date_sort": [
+        915,
+        7,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 6771,
+      "title_key": "k_maghreb",
+      "title_name": "Maghreb",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Maghreb** (Королівство) перейшов від Zwira (Setnid) до Abdul-Rahman (Setnid) (успадкування)"
+    },
+    {
+      "date": "915.7.20",
+      "date_sort": [
+        915,
+        7,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 16769,
+      "title_key": "k_IR_Numidia",
+      "title_name": "Numidia",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Numidia** (Королівство) перейшов від Zwira (Setnid) до Abdul-Rahman (Setnid) (успадкування)"
+    },
+    {
+      "date": "915.9.20",
+      "date_sort": [
+        915,
+        9,
+        20
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 1164,
+      "title_key": "d_bedford",
+      "title_name": "Essex",
+      "player": "Fleischer",
+      "summary_uk": "Створено титул **Essex** (Герцогство) — власник Arverus (Galbus)"
+    },
+    {
+      "date": "916.7.4",
+      "date_sort": [
+        916,
+        7,
+        4
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 1358,
+      "title_key": "k_wales",
+      "title_name": "Wales",
+      "player": "Fleischer",
+      "summary_uk": "Створено титул **Wales** (Королівство) — власник Epatticus (Divicid)"
+    },
+    {
+      "date": "916.9.23",
+      "date_sort": [
+        916,
+        9,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "conquest_oath_memory",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {},
+      "summary_uk": "**Antipatros** склав присягу завоювання"
+    },
+    {
+      "date": "917.7.28",
+      "date_sort": [
+        917,
+        7,
+        28
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 16801429,
+          "name": "Mattanyahu"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Mattanyahu (за Ghazza)"
+    },
+    {
+      "date": "918.5.8",
+      "date_sort": [
+        918,
+        5,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "loser": {
+          "id": 16801429,
+          "name": "Mattanyahu"
+        },
+        "winner": {
+          "id": 33614207,
+          "name": "Levi (Babli)"
+        }
+      },
+      "summary_uk": "**Levi** виграв війну проти Mattanyahu (за Ghazza)"
+    },
+    {
+      "date": "918.5.8",
+      "date_sort": [
+        918,
+        5,
+        8
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 16662,
+      "title_key": "c_ghazza",
+      "title_name": "Ghazza",
+      "player": "kavavend",
+      "summary_uk": "Титул **Ghazza** (Графство) перейшов від Mattanyahu до Levi (Babli) (завоювання за претензією)"
+    },
+    {
+      "date": "918.8.9",
+      "date_sort": [
+        918,
+        8,
+        9
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 915,
+      "title_key": "k_georgia",
+      "title_name": "Georgia",
+      "player": "FrankoUA",
+      "summary_uk": "Створено титул **Georgia** (Королівство) — власник Antipatros (Alketides)"
+    },
+    {
+      "date": "918.8.26",
+      "date_sort": [
+        918,
+        8,
+        26
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "GreenVlad",
+      "character_id": 16786111,
+      "participants": {
+        "other_party": {
+          "id": 33636073,
+          "name": "Timarchos"
+        }
+      },
+      "summary_uk": "**Juliana** стала ціллю нападу з боку Timarchos"
+    },
+    {
+      "date": "919.3.13",
+      "date_sort": [
+        919,
+        3,
+        13
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "GreenVlad",
+      "character_id": 16786111,
+      "participants": {
+        "other_party": {
+          "id": 16791622,
+          "name": "Apollonios (Xenophides)"
+        }
+      },
+      "summary_uk": "**Juliana** стала ціллю нападу з боку Apollonios (Xenophides) (за Serres)"
+    },
+    {
+      "date": "919.8.26",
+      "date_sort": [
+        919,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 6771,
+      "title_key": "k_maghreb",
+      "title_name": "Maghreb",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Maghreb** (Королівство) перейшов від Abdul-Rahman (Setnid) до Galussa (Setnid) (завоювання)"
+    },
+    {
+      "date": "919.8.26",
+      "date_sort": [
+        919,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 6772,
+      "title_key": "d_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Marrakesh** (Герцогство) перейшов від Abdul-Rahman (Setnid) до Galussa (Setnid) (завоювання)"
+    },
+    {
+      "date": "919.8.26",
+      "date_sort": [
+        919,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 6773,
+      "title_key": "c_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Marrakesh** (Графство) перейшов від Abdul-Rahman (Setnid) до Galussa (Setnid) (завоювання)"
+    },
+    {
+      "date": "919.8.26",
+      "date_sort": [
+        919,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 16769,
+      "title_key": "k_IR_Numidia",
+      "title_name": "Numidia",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Numidia** (Королівство) перейшов від Abdul-Rahman (Setnid) до Galussa (Setnid) (завоювання)"
+    },
+    {
+      "date": "919.8.26",
+      "date_sort": [
+        919,
+        8,
+        26
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 67128461,
+      "title_key": "x_d_laamp_2550",
+      "title_name": "Marrakesh Riders",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Створено табір авантюристів **Marrakesh Riders** (лідер: Abdul-Rahman (Setnid))"
+    },
+    {
+      "date": "919.12.31",
+      "date_sort": [
+        919,
+        12,
+        31
+      ],
+      "category": "memory",
+      "memory_type": "imprisoned",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 69717,
+          "name": "Epatticus (Divicid)"
+        }
+      },
+      "summary_uk": "**Arverus** потрапив до полону до Epatticus (Divicid)"
+    },
+    {
+      "date": "920.1.17",
+      "date_sort": [
+        920,
+        1,
+        17
+      ],
+      "category": "succession",
+      "player": "GreenVlad",
+      "character_id": 16835654,
+      "summary_uk": "Зміна правителя: **Juliana** померла (загибель під час облоги) → новий правитель **Alexander (Argead)**"
+    },
+    {
+      "date": "920.1.17",
+      "date_sort": [
+        920,
+        1,
+        17
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 16752,
+      "title_key": "k_IR_Macedon",
+      "title_name": "Macedon",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Macedon** (Королівство) перейшов від Juliana (Argead) до Alexander (Argead) (успадкування)"
+    },
+    {
+      "date": "920.1.17",
+      "date_sort": [
+        920,
+        1,
+        17
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 16752,
+      "title_key": "k_IR_Macedon",
+      "title_name": "Macedon",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Macedon** (Королівство) перейшов від Alexander (Argead) до Venutius (успадкування)"
+    },
+    {
+      "date": "920.5.12",
+      "date_sort": [
+        920,
+        5,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "released_from_prison_memory",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 69717,
+          "name": "Epatticus (Divicid)"
+        }
+      },
+      "summary_uk": "**Arverus** звільнений з полону від Epatticus (Divicid)"
+    },
+    {
+      "date": "920.5.12",
+      "date_sort": [
+        920,
+        5,
+        12
+      ],
+      "category": "character_switch",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "summary_uk": "Зміна персонажа: **Alexander** → **Onomarchos (Argead)**"
+    },
+    {
+      "date": "920.5.16",
+      "date_sort": [
+        920,
+        5,
+        16
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1164,
+      "title_key": "d_bedford",
+      "title_name": "Essex",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Essex** (Герцогство) перейшов від Arverus (Galbus) до Epatticus (Divicid) (відкликання титулу)"
+    },
+    {
+      "date": "920.5.16",
+      "date_sort": [
+        920,
+        5,
+        16
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1165,
+      "title_key": "c_middlesex",
+      "title_name": "Middlesex",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Middlesex** (Графство) перейшов від Arverus (Galbus) до Epatticus (Divicid) (відкликання титулу)"
+    },
+    {
+      "date": "920.5.16",
+      "date_sort": [
+        920,
+        5,
+        16
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1184,
+      "title_key": "c_buckinghamshire",
+      "title_name": "Buckinghamshire",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Buckinghamshire** (Графство) перейшов від Arverus (Galbus) до Epatticus (Divicid) (відкликання титулу)"
+    },
+    {
+      "date": "920.5.16",
+      "date_sort": [
+        920,
+        5,
+        16
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1723,
+      "title_key": "c_nedersticht",
+      "title_name": "Nedersticht",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Nedersticht** (Графство) перейшов від Arverus (Galbus) до Epatticus (Divicid) (відкликання титулу)"
+    },
+    {
+      "date": "920.5.16",
+      "date_sort": [
+        920,
+        5,
+        16
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 16796902,
+      "title_key": "x_d_laamp_2580",
+      "title_name": "Hammer of Galbus",
+      "player": "Fleischer",
+      "summary_uk": "Створено табір авантюристів **Hammer of Galbus** (лідер: Arverus (Galbus))"
+    },
+    {
+      "date": "920.5.17",
+      "date_sort": [
+        920,
+        5,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "lost_title_memory",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "new_holder": {
+          "id": 69717,
+          "name": "Epatticus (Divicid)"
+        }
+      },
+      "summary_uk": "**Arverus** втратив титул на користь Epatticus (Divicid)"
+    },
+    {
+      "date": "920.5.21",
+      "date_sort": [
+        920,
+        5,
+        21
+      ],
+      "category": "character_switch",
+      "player": "GreenVlad",
+      "character_id": 16809387,
+      "summary_uk": "Зміна персонажа: **Onomarchos** → **Tudert**"
+    },
+    {
+      "date": "920.7.28",
+      "date_sort": [
+        920,
+        7,
+        28
+      ],
+      "category": "memory",
+      "memory_type": "became_landless_adventurer_memory",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "flavor_character": {
+          "id": 33586252,
+          "name": "Ifni"
+        }
+      },
+      "summary_uk": "**Iija** стала безземельною авантюристкою (після втрати земель)"
+    },
+    {
+      "date": "920.7.28",
+      "date_sort": [
+        920,
+        7,
+        28
+      ],
+      "category": "succession",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "summary_uk": "Зміна правителя: **Abdul-Rahman** помер (загибель від гігантського ведмедя) → новий правитель **Iija (Setnid)**"
+    },
+    {
+      "date": "920.7.28",
+      "date_sort": [
+        920,
+        7,
+        28
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 67128461,
+      "title_key": "x_d_laamp_2550",
+      "title_name": "Marrakesh Riders",
+      "player": "Lugo Mortinsen",
+      "summary_uk": "Титул **Marrakesh Riders** (Авантюрист) перейшов від Abdul-Rahman (Setnid) до Iija (Setnid) (успадкування)"
+    },
+    {
+      "date": "921.5.13",
+      "date_sort": [
+        921,
+        5,
+        13
+      ],
+      "category": "character_switch",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "summary_uk": "Зміна персонажа: **Tudert** → **Onomarchos (Argead)**"
+    },
+    {
+      "date": "921.5.14",
+      "date_sort": [
+        921,
+        5,
+        14
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 16839341,
+          "name": "Venutius"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Venutius (за Strumica)"
+    },
+    {
+      "date": "921.8.11",
+      "date_sort": [
+        921,
+        8,
+        11
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "other_party": {
+          "id": 16824166,
+          "name": "Demetre"
+        }
+      },
+      "summary_uk": "**Antipatros** став ціллю нападу з боку Demetre"
+    },
+    {
+      "date": "922.11.9",
+      "date_sort": [
+        922,
+        11,
+        9
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "winner": {
+          "id": 16824166,
+          "name": "Demetre"
+        },
+        "loser": {
+          "id": 67724,
+          "name": "Antipatros (Alketides)"
+        }
+      },
+      "summary_uk": "**Antipatros** програв війну проти Demetre"
+    },
+    {
+      "date": "925.5.12",
+      "date_sort": [
+        925,
+        5,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "other_party": {
+          "id": 16785013,
+          "name": "Pytrus (Tiatus)"
+        }
+      },
+      "summary_uk": "**Antipatros** став ціллю нападу з боку Pytrus (Tiatus)"
+    },
+    {
+      "date": "926.2.20",
+      "date_sort": [
+        926,
+        2,
+        20
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "winner": {
+          "id": 16785013,
+          "name": "Pytrus (Tiatus)"
+        },
+        "loser": {
+          "id": 67724,
+          "name": "Antipatros (Alketides)"
+        }
+      },
+      "summary_uk": "**Antipatros** програв війну проти Pytrus (Tiatus)"
+    },
+    {
+      "date": "926.3.3",
+      "date_sort": [
+        926,
+        3,
+        3
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "other_party": {
+          "id": 33557614,
+          "name": "Grigoli"
+        }
+      },
+      "summary_uk": "**Antipatros** став ціллю нападу з боку Grigoli"
+    },
+    {
+      "date": "927.4.10",
+      "date_sort": [
+        927,
+        4,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 69972,
+          "name": "Dizas (Rholicus)"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Dizas (Rholicus) (за Pomoravlje)"
+    },
+    {
+      "date": "928.7.17",
+      "date_sort": [
+        928,
+        7,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 33602664,
+          "name": "Ziles (Rholicus)"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Ziles (Rholicus)"
+    },
+    {
+      "date": "928.7.17",
+      "date_sort": [
+        928,
+        7,
+        17
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2798,
+      "title_key": "c_pomoravlje",
+      "title_name": "Pomoravlje",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Pomoravlje** (Графство) перейшов від Ziles (Rholicus) до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "929.4.17",
+      "date_sort": [
+        929,
+        4,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "other_party": {
+          "id": 16810793,
+          "name": "Petru (Ucrine)"
+        }
+      },
+      "summary_uk": "**Iija** розпочала наступальну війну проти Petru (Ucrine)"
+    },
+    {
+      "date": "929.8.21",
+      "date_sort": [
+        929,
+        8,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "loser": {
+          "id": 33557614,
+          "name": "Grigoli"
+        },
+        "winner": {
+          "id": 67724,
+          "name": "Antipatros (Alketides)"
+        }
+      },
+      "summary_uk": "**Antipatros** виграв війну проти Grigoli"
+    },
+    {
+      "date": "929.10.22",
+      "date_sort": [
+        929,
+        10,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "imprisoned",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "imprisoner": {
+          "id": 16810793,
+          "name": "Petru (Ucrine)"
+        }
+      },
+      "summary_uk": "**Iija** потрапила до полону до Petru (Ucrine)"
+    },
+    {
+      "date": "929.10.22",
+      "date_sort": [
+        929,
+        10,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "winner": {
+          "id": 16810793,
+          "name": "Petru (Ucrine)"
+        },
+        "loser": {
+          "id": 33608380,
+          "name": "Iija (Setnid)"
+        }
+      },
+      "summary_uk": "**Iija** програла війну проти Petru (Ucrine)"
+    },
+    {
+      "date": "930.1.24",
+      "date_sort": [
+        930,
+        1,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "released_from_prison_memory",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "imprisoner": {
+          "id": 16810793,
+          "name": "Petru (Ucrine)"
+        }
+      },
+      "summary_uk": "**Iija** звільнена з полону від Petru (Ucrine)"
+    },
+    {
+      "date": "930.2.10",
+      "date_sort": [
+        930,
+        2,
+        10
+      ],
+      "category": "title_change",
+      "change_type": "faction_demand",
+      "title_id": 6771,
+      "title_key": "k_maghreb",
+      "title_name": "Maghreb",
+      "player": "Світ",
+      "summary_uk": "Титул **Maghreb** (Королівство) перейшов від Galussa (Setnid) до Taninna (Setnid) (вимога фракції)"
+    },
+    {
+      "date": "931.5.7",
+      "date_sort": [
+        931,
+        5,
+        7
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "other_party": {
+          "id": 82350,
+          "name": "Theoderic (Smeldiging)"
+        }
+      },
+      "summary_uk": "**Arverus** розпочав наступальну війну проти Theoderic (Smeldiging)"
+    },
+    {
+      "date": "931.7.16",
+      "date_sort": [
+        931,
+        7,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "imprisoned",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 82350,
+          "name": "Theoderic (Smeldiging)"
+        }
+      },
+      "summary_uk": "**Arverus** потрапив до полону до Theoderic (Smeldiging)"
+    },
+    {
+      "date": "931.7.16",
+      "date_sort": [
+        931,
+        7,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "winner": {
+          "id": 82350,
+          "name": "Theoderic (Smeldiging)"
+        },
+        "loser": {
+          "id": 16793783,
+          "name": "Arverus (Galbus)"
+        }
+      },
+      "summary_uk": "**Arverus** програв війну проти Theoderic (Smeldiging)"
+    },
+    {
+      "date": "931.8.2",
+      "date_sort": [
+        931,
+        8,
+        2
+      ],
+      "category": "memory",
+      "memory_type": "held_a_coronation_memory",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "coronator": {
+          "id": 88946,
+          "name": "Hufn (Metallid)"
+        }
+      },
+      "summary_uk": "**Levi** провів коронацію (коронував: Hufn (Metallid))"
+    },
+    {
+      "date": "931.8.4",
+      "date_sort": [
+        931,
+        8,
+        4
+      ],
+      "category": "memory",
+      "memory_type": "released_from_prison_memory",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 82350,
+          "name": "Theoderic (Smeldiging)"
+        }
+      },
+      "summary_uk": "**Arverus** звільнений з полону від Theoderic (Smeldiging)"
+    },
+    {
+      "date": "931.12.11",
+      "date_sort": [
+        931,
+        12,
+        11
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Machatas (Kephisodotides) (за Ohrid)"
+    },
+    {
+      "date": "932.6.29",
+      "date_sort": [
+        932,
+        6,
+        29
+      ],
+      "category": "title_change",
+      "change_type": "conquest",
+      "title_id": 698,
+      "title_key": "c_thessaliotis",
+      "title_name": "Thessaliotis",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Thessaliotis** (Графство) перейшов від Kleomenes (Kephisodotides) до Tudert (завоювання)"
+    },
+    {
+      "date": "932.8.30",
+      "date_sort": [
+        932,
+        8,
+        30
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Machatas (Kephisodotides) (за Ohrid)"
+    },
+    {
+      "date": "932.8.30",
+      "date_sort": [
+        932,
+        8,
+        30
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2822,
+      "title_key": "c_ohrid",
+      "title_name": "Ohrid",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Ohrid** (Графство) перейшов від Tudert до Nikokles (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "933.2.13",
+      "date_sort": [
+        933,
+        2,
+        13
+      ],
+      "category": "title_change",
+      "change_type": "destroyed",
+      "title_id": 6772,
+      "title_key": "d_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Світ",
+      "summary_uk": "Знищено титул **Marrakesh** (Герцогство)"
+    },
+    {
+      "date": "934.3.29",
+      "date_sort": [
+        934,
+        3,
+        29
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 2515,
+      "title_key": "k_krete",
+      "title_name": "Krete",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Krete** (Королівство) перейшов від Epatticus (Divicid) до Philetas (Aleuadai) (повстання популістів)"
+    },
+    {
+      "date": "934.3.29",
+      "date_sort": [
+        934,
+        3,
+        29
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 2517,
+      "title_key": "c_chandax",
+      "title_name": "Chandax",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Chandax** (Графство) перейшов від Epatticus (Divicid) до Philetas (Aleuadai) (повстання популістів)"
+    },
+    {
+      "date": "934.3.29",
+      "date_sort": [
+        934,
+        3,
+        29
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 2521,
+      "title_key": "c_chania",
+      "title_name": "Chania",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Chania** (Графство) перейшов від Epatticus (Divicid) до Philetas (Aleuadai) (повстання популістів)"
+    },
+    {
+      "date": "934.9.23",
+      "date_sort": [
+        934,
+        9,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 33591491,
+          "name": "Laomedon (Kephisodotides)"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Laomedon (Kephisodotides) (за Epirus)"
+    },
+    {
+      "date": "934.9.24",
+      "date_sort": [
+        934,
+        9,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 6772,
+      "title_key": "d_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Світ",
+      "summary_uk": "Титул **Marrakesh** (Герцогство) перейшов від Galussa (Setnid) до Aksel (повстання популістів)"
+    },
+    {
+      "date": "936.3.27",
+      "date_sort": [
+        936,
+        3,
+        27
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 1722,
+      "title_key": "d_utrecht",
+      "title_name": "Utrecht",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Utrecht** (Герцогство) перейшов від Epatticus (Divicid) до Liudger (Pol) (повстання популістів)"
+    },
+    {
+      "date": "936.3.27",
+      "date_sort": [
+        936,
+        3,
+        27
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 1723,
+      "title_key": "c_nedersticht",
+      "title_name": "Nedersticht",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Nedersticht** (Графство) перейшов від Epatticus (Divicid) до Liudger (Pol) (повстання популістів)"
+    },
+    {
+      "date": "936.11.20",
+      "date_sort": [
+        936,
+        11,
+        20
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "other_party": {
+          "id": 16818779,
+          "name": "Coilus (Correid)"
+        }
+      },
+      "summary_uk": "**Arverus** розпочав наступальну війну проти Coilus (Correid)"
+    },
+    {
+      "date": "937.6.30",
+      "date_sort": [
+        937,
+        6,
+        30
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1722,
+      "title_key": "d_utrecht",
+      "title_name": "Utrecht",
+      "player": "Світ",
+      "summary_uk": "Титул **Utrecht** (Герцогство) перейшов від Liudger (Pol) до Radke (Merjaz) (відкликання титулу)"
+    },
+    {
+      "date": "937.7.15",
+      "date_sort": [
+        937,
+        7,
+        15
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 33591491,
+          "name": "Laomedon (Kephisodotides)"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Laomedon (Kephisodotides) (за Epirus)"
+    },
+    {
+      "date": "937.7.15",
+      "date_sort": [
+        937,
+        7,
+        15
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2432,
+      "title_key": "d_epirus",
+      "title_name": "Epirus",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Epirus** (Герцогство) перейшов від Laomedon (Kephisodotides) до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "937.7.15",
+      "date_sort": [
+        937,
+        7,
+        15
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2438,
+      "title_key": "c_epeiros",
+      "title_name": "Epeiros",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Epeiros** (Графство) перейшов від Laomedon (Kephisodotides) до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "937.7.15",
+      "date_sort": [
+        937,
+        7,
+        15
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 2443,
+      "title_key": "c_aetolia",
+      "title_name": "Aetolia",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Aetolia** (Графство) перейшов від Laomedon (Kephisodotides) до Onomarchos (Argead) (завоювання за претензією)"
+    },
+    {
+      "date": "937.7.15",
+      "date_sort": [
+        937,
+        7,
+        15
+      ],
+      "category": "title_change",
+      "change_type": "destroyed",
+      "title_id": 16752,
+      "title_key": "k_IR_Macedon",
+      "title_name": "Macedon",
+      "player": "Світ",
+      "summary_uk": "Знищено титул **Macedon** (Королівство)"
+    },
+    {
+      "date": "938.3.10",
+      "date_sort": [
+        938,
+        3,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "imprisoned",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 16818779,
+          "name": "Coilus (Correid)"
+        }
+      },
+      "summary_uk": "**Arverus** потрапив до полону до Coilus (Correid)"
+    },
+    {
+      "date": "938.3.10",
+      "date_sort": [
+        938,
+        3,
+        10
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "winner": {
+          "id": 16818779,
+          "name": "Coilus (Correid)"
+        },
+        "loser": {
+          "id": 16793783,
+          "name": "Arverus (Galbus)"
+        }
+      },
+      "summary_uk": "**Arverus** програв війну проти Coilus (Correid)"
+    },
+    {
+      "date": "938.3.10",
+      "date_sort": [
+        938,
+        3,
+        10
+      ],
+      "category": "title_change",
+      "change_type": "destroyed",
+      "title_id": 16796902,
+      "title_key": "x_d_laamp_2580",
+      "title_name": "Hammer of Galbus",
+      "player": "Fleischer",
+      "summary_uk": "Знищено титул **Hammer of Galbus** (Авантюрист)"
+    },
+    {
+      "date": "938.7.23",
+      "date_sort": [
+        938,
+        7,
+        23
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 6772,
+      "title_key": "d_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Світ",
+      "summary_uk": "Титул **Marrakesh** (Герцогство) перейшов від Aksel до Taninna (Setnid) (завоювання за претензією)"
+    },
+    {
+      "date": "938.8.3",
+      "date_sort": [
+        938,
+        8,
+        3
+      ],
+      "category": "memory",
+      "memory_type": "released_from_prison_memory",
+      "player": "Fleischer",
+      "character_id": 16793783,
+      "participants": {
+        "imprisoner": {
+          "id": 16818779,
+          "name": "Coilus (Correid)"
+        }
+      },
+      "summary_uk": "**Arverus** звільнений з полону від Coilus (Correid)"
+    },
+    {
+      "date": "938.11.22",
+      "date_sort": [
+        938,
+        11,
+        22
+      ],
+      "category": "memory",
+      "memory_type": "ce1_contracted_epidemic",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {},
+      "summary_uk": "**Levi** заразився під час епідемії"
+    },
+    {
+      "date": "939.7.20",
+      "date_sort": [
+        939,
+        7,
+        20
+      ],
+      "category": "character_switch",
+      "player": "Fleischer",
+      "character_id": 69717,
+      "summary_uk": "Зміна персонажа: **Arverus** → **Epatticus (Divicid)**"
+    },
+    {
+      "date": "939.8.23",
+      "date_sort": [
+        939,
+        8,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Fleischer",
+      "character_id": 69717,
+      "participants": {
+        "other_party": {
+          "id": 83923807,
+          "name": "Brogimāros (Hrothingaz)"
+        }
+      },
+      "summary_uk": "**Epatticus** став ціллю нападу з боку Brogimāros (Hrothingaz) (за Guelders)"
+    },
+    {
+      "date": "940.10.12",
+      "date_sort": [
+        940,
+        10,
+        12
+      ],
+      "category": "succession",
+      "player": "Fleischer",
+      "character_id": 16804516,
+      "summary_uk": "Зміна правителя: **Epatticus** помер (пияцтво) → новий правитель **Buite (Divicid)**"
+    },
+    {
+      "date": "940.10.12",
+      "date_sort": [
+        940,
+        10,
+        12
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 1358,
+      "title_key": "k_wales",
+      "title_name": "Wales",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Wales** (Королівство) перейшов від Epatticus (Divicid) до Buite (Divicid) (успадкування)"
+    },
+    {
+      "date": "940.10.16",
+      "date_sort": [
+        940,
+        10,
+        16
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 50387982,
+          "name": "Spurie (Pulenas)"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Spurie (Pulenas) (за Neopatras)"
+    },
+    {
+      "date": "941.2.26",
+      "date_sort": [
+        941,
+        2,
+        26
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 33635204,
+          "name": "Lovernisca (Sinatus)"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Lovernisca (Sinatus) (за Famagusta)"
+    },
+    {
+      "date": "941.7.23",
+      "date_sort": [
+        941,
+        7,
+        23
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "Fleischer",
+      "character_id": 16804516,
+      "participants": {
+        "other_party": {
+          "id": 81772,
+          "name": "Senuna (Vodenosus)"
+        }
+      },
+      "summary_uk": "**Buite** став ціллю нападу з боку Senuna (Vodenosus)"
+    },
+    {
+      "date": "941.8.12",
+      "date_sort": [
+        941,
+        8,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "loser": {
+          "id": 50387982,
+          "name": "Spurie (Pulenas)"
+        },
+        "winner": {
+          "id": 33562063,
+          "name": "Onomarchos (Argead)"
+        }
+      },
+      "summary_uk": "**Onomarchos** виграв війну проти Spurie (Pulenas) (за Neopatras)"
+    },
+    {
+      "date": "941.8.12",
+      "date_sort": [
+        941,
+        8,
+        12
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 693,
+      "title_key": "c_neopatras",
+      "title_name": "Neopatras",
+      "player": "GreenVlad",
+      "summary_uk": "Титул **Neopatras** (Графство) перейшов від Spurie (Pulenas) до Onomarchos (Argead) (священна війна)"
+    },
+    {
+      "date": "942.5.24",
+      "date_sort": [
+        942,
+        5,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "other_party": {
+          "id": 16789261,
+          "name": "Smbat (Gnuni)"
+        }
+      },
+      "summary_uk": "**Antipatros** розпочав наступальну війну проти Smbat (Gnuni) (за Mets Hayk')"
+    },
+    {
+      "date": "942.5.27",
+      "date_sort": [
+        942,
+        5,
+        27
+      ],
+      "category": "title_change",
+      "change_type": "created",
+      "title_id": 1329,
+      "title_key": "d_somerset",
+      "title_name": "Wessex",
+      "player": "Fleischer",
+      "summary_uk": "Створено титул **Wessex** (Герцогство) — власник Buite (Divicid)"
+    },
+    {
+      "date": "942.8.24",
+      "date_sort": [
+        942,
+        8,
+        24
+      ],
+      "category": "memory",
+      "memory_type": "war_lost",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "winner": {
+          "id": 33635204,
+          "name": "Lovernisca (Sinatus)"
+        },
+        "loser": {
+          "id": 33614207,
+          "name": "Levi (Babli)"
+        }
+      },
+      "summary_uk": "**Levi** програв війну проти Lovernisca (Sinatus) (за Famagusta)"
+    },
+    {
+      "date": "943.7.7",
+      "date_sort": [
+        943,
+        7,
+        7
+      ],
+      "category": "memory",
+      "memory_type": "war_won",
+      "player": "Fleischer",
+      "character_id": 16804516,
+      "participants": {
+        "loser": {
+          "id": 81772,
+          "name": "Senuna (Vodenosus)"
+        },
+        "winner": {
+          "id": 16804516,
+          "name": "Buite (Divicid)"
+        }
+      },
+      "summary_uk": "**Buite** виграв війну проти Senuna (Vodenosus)"
+    },
+    {
+      "date": "944.7.11",
+      "date_sort": [
+        944,
+        7,
+        11
+      ],
+      "category": "title_change",
+      "change_type": "revoked",
+      "title_id": 1343,
+      "title_key": "c_somerset",
+      "title_name": "Somerset",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Somerset** (Графство) перейшов від Senuna (Vodenosus) до Buite (Divicid) (відкликання титулу)"
+    },
+    {
+      "date": "944.11.8",
+      "date_sort": [
+        944,
+        11,
+        8
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "GreenVlad",
+      "character_id": 33562063,
+      "participants": {
+        "other_party": {
+          "id": 16823754,
+          "name": "Machatas (Kephisodotides)"
+        }
+      },
+      "summary_uk": "**Onomarchos** розпочав наступальну війну проти Machatas (Kephisodotides) (за Thessalia)"
+    },
+    {
+      "date": "945.4.21",
+      "date_sort": [
+        945,
+        4,
+        21
+      ],
+      "category": "title_change",
+      "change_type": "conquest_claim",
+      "title_id": 16769,
+      "title_key": "k_IR_Numidia",
+      "title_name": "Numidia",
+      "player": "Світ",
+      "summary_uk": "Титул **Numidia** (Королівство) перейшов від Galussa (Setnid) до Taninna (Setnid) (завоювання за претензією)"
+    },
+    {
+      "date": "945.8.21",
+      "date_sort": [
+        945,
+        8,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "defensive_war",
+      "player": "FrankoUA",
+      "character_id": 67724,
+      "participants": {
+        "other_party": {
+          "id": 83945846,
+          "name": "Bakur"
+        }
+      },
+      "summary_uk": "**Antipatros** став ціллю нападу з боку Bakur"
+    },
+    {
+      "date": "945.10.17",
+      "date_sort": [
+        945,
+        10,
+        17
+      ],
+      "category": "succession",
+      "player": "FrankoUA",
+      "character_id": 16840562,
+      "summary_uk": "Зміна правителя: **Antipatros** помер (переломи / травми) → новий правитель **Eutychides (Alketides)**"
+    },
+    {
+      "date": "945.10.17",
+      "date_sort": [
+        945,
+        10,
+        17
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 915,
+      "title_key": "k_georgia",
+      "title_name": "Georgia",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Georgia** (Королівство) перейшов від Antipatros (Alketides) до Eutychides (Alketides) (успадкування)"
+    },
+    {
+      "date": "945.10.17",
+      "date_sort": [
+        945,
+        10,
+        17
+      ],
+      "category": "title_change",
+      "change_type": "inheritance",
+      "title_id": 17592,
+      "title_key": "k_IR_Dacia",
+      "title_name": "Dacia",
+      "player": "FrankoUA",
+      "summary_uk": "Титул **Dacia** (Королівство) перейшов від Antipatros (Alketides) до Eutychides (Alketides) (успадкування)"
+    },
+    {
+      "date": "945.11.30",
+      "date_sort": [
+        945,
+        11,
+        30
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 7215,
+      "title_key": "c_jilat",
+      "title_name": "Jilat",
+      "player": "kavavend",
+      "summary_uk": "Титул **Jilat** (Графство) перейшов від Levi (Babli) до Yashhurmalik (повстання популістів)"
+    },
+    {
+      "date": "945.12.17",
+      "date_sort": [
+        945,
+        12,
+        17
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "other_party": {
+          "id": 33629200,
+          "name": "Arnbjörn"
+        }
+      },
+      "summary_uk": "**Iija** розпочала наступальну війну проти Arnbjörn"
+    },
+    {
+      "date": "947.2.21",
+      "date_sort": [
+        947,
+        2,
+        21
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "kavavend",
+      "character_id": 33614207,
+      "participants": {
+        "other_party": {
+          "id": 33594443,
+          "name": "Mahdi"
+        }
+      },
+      "summary_uk": "**Levi** розпочав наступальну війну проти Mahdi"
+    },
+    {
+      "date": "947.10.24",
+      "date_sort": [
+        947,
+        10,
+        24
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 1722,
+      "title_key": "d_utrecht",
+      "title_name": "Utrecht",
+      "player": "Світ",
+      "summary_uk": "Титул **Utrecht** (Герцогство) перейшов від Liudger (Merjaz) до Karl (Karilingaz) (повстання популістів)"
+    },
+    {
+      "date": "947.11.6",
+      "date_sort": [
+        947,
+        11,
+        6
+      ],
+      "category": "title_change",
+      "change_type": "conquest_populist",
+      "title_id": 6772,
+      "title_key": "d_marrakesh",
+      "title_name": "Marrakesh",
+      "player": "Світ",
+      "summary_uk": "Титул **Marrakesh** (Герцогство) перейшов від Taninna (Setnid) до Mastan (повстання популістів)"
+    },
+    {
+      "date": "948.1.6",
+      "date_sort": [
+        948,
+        1,
+        6
+      ],
+      "category": "title_change",
+      "change_type": "conquest_holy_war",
+      "title_id": 1274,
+      "title_key": "c_staffordshire",
+      "title_name": "Staffordshire",
+      "player": "Fleischer",
+      "summary_uk": "Титул **Staffordshire** (Графство) перейшов від Brucetius до Arverus (Galbus) (священна війна)"
+    },
+    {
+      "date": "948.1.12",
+      "date_sort": [
+        948,
+        1,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Fleischer",
+      "character_id": 16804516,
+      "participants": {
+        "other_party": {
+          "id": 89822,
+          "name": "Lugotorix"
+        }
+      },
+      "summary_uk": "**Buite** розпочав наступальну війну проти Lugotorix (за Morgannwg)"
+    },
+    {
+      "date": "948.2.12",
+      "date_sort": [
+        948,
+        2,
+        12
+      ],
+      "category": "memory",
+      "memory_type": "offensive_war",
+      "player": "Lugo Mortinsen",
+      "character_id": 33608380,
+      "participants": {
+        "other_party": {
+          "id": 50411972,
+          "name": "Einarr (Witingaz)"
+        }
+      },
+      "summary_uk": "**Iija** розпочала наступальну війну проти Einarr (Witingaz)"
+    }
+  ]
+}
