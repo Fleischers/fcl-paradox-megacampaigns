@@ -12,7 +12,8 @@ Use when the user asks to summarize a CK3 session, diff `.ck3` saves, update `EV
 - Saves: `campaign-2026-07-12-the-first/game-2-ck3/save-games/*.ck3`
 - Session log: `campaign-2026-07-12-the-first/game-2-ck3/EVENTS.md`
 - CK3 save parser: `src/ck3-parser/parse_ck3.py` (outputs archived per session in `src/ck3-parser/output/YYYY-MM-DD/`)
-- Twitch/video toolkit: `src/twitch-highlights/` (`fetch_twitch_markers.py`, `detect_highlights.py`, `cut_clips.py`, `merge_session_context.py`)
+- Twitch/video toolkit: `src/twitch-highlights/` (`archive_youtube.py`, `search_archive.py`, `build_compilation.py`, `fetch_twitch_markers.py`, `detect_highlights.py`, `cut_clips.py`, `merge_session_context.py`)
+- Session clips folder naming convention: `src/twitch-highlights/output/clips_YYYY-MM-DD_sNN_<game>_<source>` (e.g. `clips_2026-12-26_s24_ck3_tw-2969149721` or `clips_2026-09-12_s11_ir_yt-RvvHnFmSms0`), auto-resolved by `cut_clips.py --output-root src\twitch-highlights\output` from `"session"` metadata in `highlights.json`.
 - Discord playbook & templates: `campaign-2026-07-12-the-first/game-2-ck3/discord/WEEKLY_PLAYBOOK.md`, `TEMPLATES.md`
 - Stellaris Memory Vault: `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/` (`INBOX.md` + `01`–`06` lore ledgers)
 - Discord target channels on FCL: `#хроніки-мегакампанії-1` (chronicles, maps, nominations, public Rule 1.6 ultimatums & IC letters) + forum thread `глобальні-кампанії` → `Мегакампанія #1: Середньовіччя` (OOC chat, save files, memes, Thu/Fri polls) + `Команда тестування моду...` (mod/balance feedback) + `Diplomacy 1x1` voice.
