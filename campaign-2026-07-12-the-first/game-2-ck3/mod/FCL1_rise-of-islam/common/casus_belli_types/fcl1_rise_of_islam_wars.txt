@@ -216,12 +216,10 @@ fcl1_dismantle_islamic_hegemony_cb = {
         }
     }
     allowed_for_character_display_regardless = {
-        OR = {
-            has_character_flag = fcl1_dismantle_hegemony_cb_attacker
-            AND = {
-                highest_held_title_tier >= tier_kingdom
-                current_date >= 1000.1.1
-            }
+        trigger_if = {
+            limit = { NOT = { has_character_flag = fcl1_dismantle_hegemony_cb_attacker } }
+            highest_held_title_tier >= tier_kingdom
+            current_date >= 1000.1.1
         }
     }
     allowed_against_character = {
@@ -229,9 +227,9 @@ fcl1_dismantle_islamic_hegemony_cb = {
         NOT = { this = scope:attacker }
     }
     allowed_against_character_display_regardless = {
-        OR = {
-            scope:attacker = { has_character_flag = fcl1_dismantle_hegemony_cb_attacker }
-            scope:attacker = {
+        scope:attacker = {
+            trigger_if = {
+                limit = { NOT = { has_character_flag = fcl1_dismantle_hegemony_cb_attacker } }
                 custom_tooltip = {
                     text = fcl1_dismantle_hegemony_border_or_realm_size_tt
                     OR = {
@@ -527,7 +525,7 @@ fcl1_abbasid_resurrection_cb = {
                     men_at_arms = { type = light_horsemen stacks = 6 }
                     men_at_arms = { type = bowmen stacks = 6 }
                     men_at_arms = { type = pikemen_unit stacks = 4 }
-                    men_at_arms = { type = trebuchet stacks = 4 }
+                    men_at_arms = { type = mangonel stacks = 4 }
                     location = var:fcl1_abbasid_resurrection_spawn_province
                     war = scope:war
                     inheritable = no
@@ -540,7 +538,7 @@ fcl1_abbasid_resurrection_cb = {
                     men_at_arms = { type = light_horsemen stacks = 6 }
                     men_at_arms = { type = bowmen stacks = 6 }
                     men_at_arms = { type = pikemen_unit stacks = 4 }
-                    men_at_arms = { type = trebuchet stacks = 4 }
+                    men_at_arms = { type = mangonel stacks = 4 }
                     location = var:fcl1_abbasid_resurrection_spawn_province
                     war = scope:war
                     inheritable = no
@@ -613,6 +611,10 @@ fcl1_abbasid_resurrection_cb = {
         resolve_title_and_vassal_change = scope:fcl1_abbasid_resurrection_victory_change
 
         scope:attacker = {
+            if = {
+                limit = { NOT = { faith = faith:ashari } }
+                set_character_faith = faith:ashari
+            }
             every_held_title = {
                 limit = { tier = tier_county }
                 title_province = {
@@ -673,6 +675,7 @@ fcl1_abbasid_resurrection_cb = {
                 }
             }
             while = {
+                count = 20
                 limit = { legitimacy_level < 4 }
                 add_legitimacy = 300
             }
@@ -685,7 +688,7 @@ fcl1_abbasid_resurrection_cb = {
                     men_at_arms = { type = light_horsemen stacks = 4 }
                     men_at_arms = { type = bowmen stacks = 4 }
                     men_at_arms = { type = armored_footmen stacks = 4 }
-                    men_at_arms = { type = trebuchet stacks = 2 }
+                    men_at_arms = { type = mangonel stacks = 2 }
                     location = capital_province
                     inheritable = no
                     name = fcl1_abbasid_resurrection_garrison_army

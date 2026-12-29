@@ -890,6 +890,7 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         NOT = { this = title:h_islamic_caliphate.holder }
         in_diplomatic_range = title:h_islamic_caliphate.holder
         current_military_strength >= 15000
+        current_military_strength >= title:h_islamic_caliphate.holder.eighty_percent_of_current_military_strength
         OR = {
             any_realm_county = {
                 any_neighboring_county = {
@@ -916,6 +917,7 @@ fcl1_ai_dismantle_islamic_hegemony_decision = {
         NOT = { this = title:h_islamic_caliphate.holder }
         in_diplomatic_range = title:h_islamic_caliphate.holder
         current_military_strength >= 15000
+        current_military_strength >= title:h_islamic_caliphate.holder.eighty_percent_of_current_military_strength
         OR = {
             any_realm_county = {
                 any_neighboring_county = {
