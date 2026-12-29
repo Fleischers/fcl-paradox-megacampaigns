@@ -28,6 +28,7 @@ from common import (  # noqa: E402
     TranscriptSegment,
     extract_transcript_excerpt,
     format_timestamp,
+    format_timestamp_slug,
     load_markers,
     load_transcript,
 )
@@ -181,20 +182,22 @@ def build_session_bundle(
     if lang == "en":
         lines.extend(
             [
-                "## Prompt Instructions (Generate Both Outputs in One Shot)",
+                "## Prompt Instructions (Generate All Outputs in One Shot)",
                 "Using the factual CK3 save-diff data AND the Twitch highlights / markers / quotes below, produce:",
                 "1. **`EVENTS.md` Entry**: Concise, factual, chronologically structured bullets grounded strictly in the CK3 save-diff (do not invent dates, wars, or title transfers not present in the data).",
                 "2. **Discord Chronicle**: An engaging, humorous post (~250-450 words) for our multiplayer Discord server that weaves the real in-game events together with the funniest Twitch reactions, stream markers, and spoken quotes (include `[HH:MM:SS]` VOD timestamps for top clips).",
+                "3. **Stellaris Memory Vault Candidates (`game-7-stellaris/memory-vault/`)**: Pick **at most 2–3 standout items** (1–2 best Ukrainian stream quotes/memes with clickable VOD links + 1 notable artifact, wonder, war, or AI boss from `vault_candidates`). Write descriptions in English and keep verbatim stream quotes in Ukrainian.",
                 "",
             ]
         )
     else:
         lines.extend(
             [
-                "## Інструкція для AI (згенеруй обидва тексти за один прохід)",
-                "На основі **фактів із CK3 save-diff** та **моментів із Twitch (хайлайти, маркери, цитати)** нижче створи два блоки:",
+                "## Інструкція для AI (згенеруй усі три блоки за один прохід)",
+                "На основі **фактів із CK3 save-diff** та **моментів із Twitch (хайлайти, маркери, цитати)** нижче створи три блоки:",
                 "1. **Запис для `EVENTS.md`**: чіткий, фактологічний, хронологічний список подій сесії (спирайся строго на факти з save-diff — не вигадуй дат, війн чи титулів, яких немає в даних).",
                 "2. **Хроніка для Discord**: живий, дотепний і атмосферний підсумок сесії українською (~250–450 слів) для нашого мультиплеєрного Discord, де ігрові факти поєднані з найсмішнішими реакціями зі стріму, маркерами та цитатами гравців (додай таймкоди `[HH:MM:SS]` для найкращих кліпів).",
+                "3. **Кандидати до Stellaris Memory Vault (`game-7-stellaris/memory-vault/`)**: відбери **максимум 2–3 найкрутіші елементи** (1–2 найсмішніші українські цитати зі стріму з таймкодом/посиланням на VOD + 1 знаковий артефакт, споруду, війну чи AI-гіганта з `vault_candidates`). Опис для Stellaris пиши англійською, а живі цитати зі стріму залишай українською в оригіналі.",
                 "",
             ]
         )
@@ -267,6 +270,7 @@ def build_session_bundle(
     # --- Section 3: Twitch Highlights ---
     lines.append("## 3. Топ хайлайти Twitch VOD")
     lines.append("")
+    vod_url = str((highlights_manifest or {}).get("vod_url") or "").strip().rstrip("/")
     if highlights:
         for h in highlights:
             start_s = float(h.get("start_sec", 0.0))
@@ -283,7 +287,8 @@ def build_session_bundle(
             if not excerpt and transcript_segments:
                 excerpt = extract_transcript_excerpt(transcript_segments, start_s, end_s, max_chars=360)
 
-            lines.append(f"### #{h.get('rank', '?')} `{start_ts}–{end_ts}` (пік `{peak_ts}`, score {score}) — {title_h}")
+            vod_link = f" • [VOD]({vod_url}?t={format_timestamp_slug(start_s)})" if vod_url else ""
+            lines.append(f"### #{h.get('rank', '?')} `{start_ts}–{end_ts}` (пік `{peak_ts}`, score {score}){vod_link} — {title_h}")
             if reason:
                 lines.append(f"- **Чому цікаво:** {reason}")
             if h.get("markers"):
@@ -318,6 +323,41 @@ def build_session_bundle(
             lines.append("## 5. Оглядові фрагменти транскрипту")
             lines.append("")
             lines.append(digest)
+            lines.append("")
+
+    # --- Section 6: Stellaris Memory Vault Candidates (if present in save_diff) ---
+    vc = save_diff.get("vault_candidates")
+    if isinstance(vc, dict) and any(vc.values()):
+        lines.append("## 6. Кандидати до Stellaris Memory Vault (CK3 Save)")
+        lines.append("")
+        arts = vc.get("artifacts") or []
+        if arts:
+            lines.append("### Артефакти гравців")
+            for a in arts[:8]:
+                p_tag = f" [`{a['player']}`]" if a.get("player") else ""
+                lines.append(f"- **{a.get('name', '?')}** (`{a.get('rarity', '?')}`, q={a.get('quality', 0)}){p_tag} — {a.get('owner_name', '?')}")
+            lines.append("")
+        sbs = vc.get("special_buildings") or []
+        if sbs:
+            lines.append("### Особливі споруди / Святині")
+            for sb in sbs[:6]:
+                p_tag = f" [`{sb['player']}`]" if sb.get("player") else ""
+                lines.append(f"- **{sb.get('building_label', sb.get('building_type', '?'))}** у {sb.get('location', '?')} ({sb.get('realm', '?')}){p_tag}")
+            lines.append("")
+        bdeaths = vc.get("bizarre_deaths") or []
+        nicks = vc.get("nicknames") or []
+        if nicks or bdeaths:
+            lines.append("### Прізвиська та нетипові смерті")
+            for n in nicks[:6]:
+                lines.append(f"- 👑 `{n.get('player', '?')}`: **{n.get('ruler_name', '?')}**")
+            for bd in bdeaths[:6]:
+                lines.append(f"- 💀 `{bd.get('date', '?')}` `{bd.get('player', '?')}`: **{bd.get('ruler_name', '?')}** — {bd.get('death_reason_uk', bd.get('death_reason', '?'))}")
+            lines.append("")
+        ai_threats = vc.get("top_ai_threats") or []
+        if ai_threats:
+            lines.append("### Топ AI-гіганти (Fallen Empire / Marauder watch)")
+            for t in ai_threats[:5]:
+                lines.append(f"- **{t.get('realm', '?')}** ({t.get('counties', 0)} гр., ~{t.get('military_strength', 0)} військ) — {t.get('ruler_name', '?')}")
             lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"

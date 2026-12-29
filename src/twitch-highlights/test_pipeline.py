@@ -352,7 +352,9 @@ class TestEndToEndFusionCuttingAndMerge(unittest.TestCase):
             self.assertIn("Pass 1:", proc.stdout)
             self.assertIn("Pass 2:", proc.stdout)
 
-            # 7. Test merge_session_context.py with synthetic CK3 save-diff JSON
+            # 7. Test merge_session_context.py with synthetic CK3 save-diff JSON (including vault_candidates & vod_url)
+            manifest["vod_url"] = "https://www.twitch.tv/videos/999888777"
+            hl_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
             save_diff = {
                 "session_date": "2026-07-19",
                 "in_game_dates": "1088-03-01 → 1112-09-14",
@@ -364,6 +366,14 @@ class TestEndToEndFusionCuttingAndMerge(unittest.TestCase):
                     {"date": "1091-06-12", "type": "war", "description": "Перший Хрестовий похід за Єрусалим"},
                     {"date": "1095-11-03", "type": "rebellion", "description": "Повстання галицького васала під час війни"},
                 ],
+                "vault_candidates": {
+                    "artifacts": [
+                        {"name": "Arverus' Battle-Axe", "rarity": "illustrious", "quality": 108, "player": "Ostap", "owner_name": "King Yaroslav II"},
+                    ],
+                    "top_ai_threats": [
+                        {"realm": "Abbasid Hegemony", "counties": 435, "military_strength": 3600, "ruler_name": "Caliph Mahdi"},
+                    ],
+                },
             }
             save_diff_path = tmp / "save_diff.json"
             save_diff_path.write_text(json.dumps(save_diff, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -390,6 +400,9 @@ class TestEndToEndFusionCuttingAndMerge(unittest.TestCase):
             self.assertIn("Перший Хрестовий похід", bundle_md)
             self.assertIn("Зрада васала", bundle_md)
             self.assertIn("EVENTS.md", bundle_md)
+            self.assertIn("Stellaris Memory Vault", bundle_md)
+            self.assertIn("Arverus' Battle-Axe", bundle_md)
+            self.assertIn("https://www.twitch.tv/videos/999888777?t=", bundle_md)
 
 
 if __name__ == "__main__":

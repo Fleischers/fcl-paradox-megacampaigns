@@ -299,6 +299,22 @@ def humanize_key(key: str, strip_prefixes: Tuple[str, ...] = ()) -> str:
     return " ".join(w.capitalize() for w in s.split())
 
 
+def clean_ck3_markup(s: str) -> str:
+    """Strip CK3 inline tooltip/onclick control markup from artifact descriptions."""
+    if not s:
+        return ""
+    # Control-char delimited markup (CK3 uses 0x15 NAK)
+    out = re.sub(r"\x15(?:ONCLICK|TOOLTIP):[^\x15\s]+", "", s)
+    out = re.sub(r"\x15[A-Za-z;]+", "", out)
+    out = out.replace("\x15!", "").replace("\x15", "")
+    # Fallback when control bytes were replaced or stripped
+    out = re.sub(r"(?:ONCLICK|TOOLTIP):[A-Z_]+,\d+", "", out)
+    out = re.sub(r"\s*!\s*", " ", out)
+    out = re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"\s+([.,;:?!])", r"\1", out)
+    return out
+
+
 def fmt_delta(val: Optional[float], is_float: bool = False) -> str:
     if val is None:
         return "—"
@@ -515,6 +531,7 @@ class TitleRecord:
     landless: bool = False
     domicile: Optional[int] = None
     capital: Optional[int] = None
+    province: Optional[int] = None
     history_raw: str = ""
 
     @property
@@ -621,6 +638,7 @@ class CK3Save:
         # Parsed lookup tables
         self.titles: Dict[int, TitleRecord] = {}
         self.title_by_key: Dict[str, TitleRecord] = {}
+        self.province_to_title: Dict[int, int] = {}
         self.counties: Dict[str, Dict[str, Any]] = {}
         self.faiths: Dict[int, Dict[str, str]] = {}
         self.cultures: Dict[int, Dict[str, str]] = {}
@@ -760,6 +778,26 @@ class CK3Save:
                 e = min(e, ns)
         return (s, e)
 
+    def _get_top_section(self, name: str) -> Tuple[int, int]:
+        """Locate exact byte span `(start, end)` of any top-level `name={ ... }` section."""
+        if not self._gs:
+            return (-1, -1)
+        needle = f"\n{name}={{".encode()
+        pos = self._gs.find(needle)
+        if pos == -1:
+            if self._gs.startswith(f"{name}={{".encode()):
+                pos = 0
+            else:
+                return (-1, -1)
+        end = self._gs.find(b"\n}\n", pos)
+        if end == -1:
+            end = self._gs.find(b"\n}\r\n", pos)
+        if end == -1:
+            end = len(self._gs)
+        else:
+            end += 2
+        return (pos, end)
+
     def _parse_header(self) -> None:
         head = self._gs[:65536]
         m_date = re.search(rb"(?m)^date=([^\r\n]+)", head)
@@ -887,6 +925,7 @@ class CK3Save:
         re_djl = re.compile(rb"^\tde_jure_liege=(\d+)", re.M)
         re_dom = re.compile(rb"^\tdomicile=(\d+)", re.M)
         re_cap = re.compile(rb"^\tcapital=(\d+)", re.M)
+        re_prov = re.compile(rb"^\tprovince=(\d+)", re.M)
         re_name = re.compile(rb'\t\tname="([^"]*)"')
         re_art = re.compile(rb'\t\tarticle="([^"]*)"')
 
@@ -905,6 +944,7 @@ class CK3Save:
             mdjl = re_djl.search(blk)
             mdom = re_dom.search(blk)
             mcap = re_cap.search(blk)
+            mprov = re_prov.search(blk)
 
             # Extract title_name_data name/article if present
             tname = ""
@@ -939,10 +979,13 @@ class CK3Save:
                 landless=(b"\tlandless=yes" in blk),
                 domicile=int(mdom.group(1)) if mdom else None,
                 capital=int(mcap.group(1)) if mcap else None,
+                province=int(mprov.group(1)) if mprov else None,
                 history_raw=hist_raw,
             )
             self.titles[tid] = tr
             self.title_by_key[key] = tr
+            if tr.province is not None:
+                self.province_to_title[tr.province] = tid
 
     def _parse_vassal_contracts(self) -> None:
         s, e = self._section_span("vassal_contracts", "religion")
@@ -2543,6 +2586,547 @@ def build_single_save_report(save: CK3Save, include_inactive: bool = False) -> T
 
 
 # ---------------------------------------------------------------------------
+# Stellaris Memory Vault Candidate Extractor (`--vault-candidates`)
+# ---------------------------------------------------------------------------
+
+NATURAL_DEATH_REASONS = {
+    "",
+    "death_natural_causes",
+    "death_old_age",
+    "death_ill",
+    "death_sickly",
+}
+
+
+def _scan_special_buildings(save: CK3Save) -> Dict[int, str]:
+    """Scan `provinces` section for `special_building_type=` -> {province_id: building_type}."""
+    s, e = save._get_top_section("provinces")
+    if s == -1:
+        return {}
+    chunk = save._gs[s:e]
+    out: Dict[int, str] = {}
+    re_sb = re.compile(rb"special_building_type=([^\s\}]+)")
+    re_pid = re.compile(rb"\n\t(\d+)=\{\r?\n")
+    # Fast scan: jump directly to each `special_building_type=` and look backwards for its province ID
+    for m in re_sb.finditer(chunk):
+        btype = m.group(1).decode("utf-8", errors="replace").strip('"')
+        # Look back up to 2500 bytes for the enclosing `\n\t<pid>={` header
+        lb_start = max(0, m.start() - 2500)
+        window = chunk[lb_start : m.start()]
+        p_matches = list(re_pid.finditer(window))
+        if p_matches:
+            pid = int(p_matches[-1].group(1))
+            out[pid] = btype
+    return out
+
+
+def _resolve_province_owner(save: CK3Save, pid: int) -> Tuple[Optional[int], str, Optional[int]]:
+    """Return `(top_liege_cid, barony_or_county_name, direct_holder_cid)` for a province ID."""
+    tid = save.province_to_title.get(pid)
+    if tid is None or tid not in save.titles:
+        return (None, f"Province #{pid}", None)
+    tr = save.titles[tid]
+    name = save.resolve_title_name(tid)
+    holder = tr.holder
+    if holder is None and tr.de_jure_liege is not None and tr.de_jure_liege in save.titles:
+        holder = save.titles[tr.de_jure_liege].holder
+    if holder is None:
+        return (None, name, None)
+    top = holder
+    seen = {top}
+    while top in save.char_liege and save.char_liege[top] not in seen:
+        top = save.char_liege[top]
+        seen.add(top)
+    return (top, name, holder)
+
+
+def _scan_bloodlines(save: CK3Save) -> Dict[str, Any]:
+    """Count living carriers of primary `blood_of_*` traits and flag crossovers/extinctions."""
+    gs = save._gs
+    if not gs:
+        return {"counts": {}, "extinction_alerts": [], "crossovers": []}
+    tl_pos = gs.find(b"\ntraits_lookup={")
+    if tl_pos == -1:
+        return {"counts": {}, "extinction_alerts": [], "crossovers": []}
+    tl_end = gs.find(b"}", tl_pos)
+    if tl_end == -1:
+        return {"counts": {}, "extinction_alerts": [], "crossovers": []}
+    trait_names = gs[tl_pos + len(b"\ntraits_lookup={") : tl_end].decode("utf-8", errors="replace").split()
+    primary_idx: Dict[int, str] = {}
+    for idx, tname in enumerate(trait_names):
+        if (
+            tname.startswith("blood_of_")
+            and not tname.endswith("_secondary")
+            and tname not in ("blood_of_the_winner", "blood_of_prophet")
+        ):
+            primary_idx[idx] = tname
+    if not primary_idx:
+        return {"counts": {}, "extinction_alerts": [], "crossovers": []}
+
+    liv_s, liv_e = save._section_span("living", "dead_unprunable")
+    if liv_s == -1:
+        return {"counts": {}, "extinction_alerts": [], "crossovers": []}
+    chunk = gs[liv_s:liv_e]
+
+    counts: Dict[str, int] = {tname: 0 for tname in primary_idx.values()}
+    crossovers_raw: List[Tuple[int, List[str]]] = []
+    re_traits = re.compile(rb"\n\ttraits=\{\s*([^}]+)\}")
+    re_cid = re.compile(rb"\n(\d+)=\{\r?\n")
+
+    for m in re_traits.finditer(chunk):
+        toks = m.group(1).split()
+        matched: List[str] = []
+        for tok in toks:
+            if tok.isdigit():
+                ti = int(tok)
+                if ti in primary_idx:
+                    tname = primary_idx[ti]
+                    counts[tname] += 1
+                    matched.append(tname)
+        if len(matched) >= 2:
+            lb_start = max(0, m.start() - 1500)
+            c_matches = list(re_cid.finditer(chunk[lb_start : m.start()]))
+            if c_matches:
+                cid = int(c_matches[-1].group(1))
+                crossovers_raw.append((cid, matched))
+
+    # Keep notable crossovers (landed rulers first, cap at 8)
+    crossovers_raw.sort(key=lambda item: (0 if item[0] in save.char_titles else 1, -len(item[1]), item[0]))
+    crossovers_top = crossovers_raw[:8]
+    if crossovers_top:
+        save.fetch_characters([cid for cid, _ in crossovers_top])
+
+    crossovers = [
+        {
+            "character_id": cid,
+            "name": save.resolve_char_name(cid, with_house=True),
+            "title": save.resolve_title_name(save.get_primary_title_id(cid)) if cid in save.char_titles else None,
+            "bloodlines": bls,
+        }
+        for cid, bls in crossovers_top
+    ]
+    extinction_alerts = [
+        {"trait": tname, "living_carriers": cnt}
+        for tname, cnt in sorted(counts.items(), key=lambda kv: kv[1])
+        if cnt < 5
+    ]
+    return {
+        "counts": dict(sorted(counts.items(), key=lambda kv: -kv[1])),
+        "extinction_alerts": extinction_alerts,
+        "crossovers": crossovers,
+    }
+
+
+def _scan_player_artifacts(
+    curr_save: CK3Save,
+    player_cids: Set[int],
+    cid_to_player: Dict[int, str],
+    prev_date: Optional[Tuple[int, int, int]] = None,
+) -> List[Dict[str, Any]]:
+    """Extract famed/illustrious artifacts owned by players or stolen/claimed/conquered during the session."""
+    s, e = curr_save._get_top_section("artifacts")
+    if s == -1:
+        return []
+    sub = curr_save._gs.find(b"\n\tartifacts={", s, e)
+    if sub == -1:
+        return []
+    # Bound artifacts={ ... } before house_claims / next sibling at tab-1
+    sub_end = curr_save._gs.find(b"\n\t}\n", sub, e)
+    if sub_end == -1:
+        sub_end = e
+    chunk = curr_save._gs[sub:sub_end]
+
+    matches = list(re.finditer(rb"\n\t\t(\d+)=\{\r?\n", chunk))
+    re_name = re.compile(rb'\t\t\tname="((?:[^"\\]|\\.)*)"')
+    re_desc = re.compile(rb'\t\t\tdescription="((?:[^"\\]|\\.)*)"', re.S)
+    re_type = re.compile(rb"\t\t\ttype=([^\s]+)")
+    re_rarity = re.compile(rb"\t\t\trarity=([^\s]+)")
+    re_owner = re.compile(rb"\t\t\towner=(\d+)")
+    re_qual = re.compile(rb"\t\t\tquality=(\d+)")
+    re_hist_entry = re.compile(
+        rb"type=(taken_in_battle|taken_in_siege|conquest|stolen|won_in_duel|claimed_by_house|created)\s+date=([^\s\}]+)(.*?)\n\t\t\t\t\t\}",
+        re.S,
+    )
+
+    found: List[Dict[str, Any]] = []
+    extra_cids: Set[int] = set()
+
+    for i, m in enumerate(matches):
+        aid = int(m.group(1))
+        bstart = m.end()
+        bend = matches[i + 1].start() if i + 1 < len(matches) else len(chunk)
+        blk = chunk[bstart:bend]
+
+        mo = re_owner.search(blk)
+        owner = int(mo.group(1)) if mo else None
+        mr = re_rarity.search(blk)
+        rarity = mr.group(1).decode("utf-8", errors="replace") if mr else "common"
+        is_excalibur = b"excalibur_modifier" in blk
+
+        owned_by_player = owner in player_cids
+        keep_owned = owned_by_player and (rarity in ("illustrious", "famed") or is_excalibur)
+
+        recent_events: List[Dict[str, Any]] = []
+        if prev_date is not None:
+            for hm in re_hist_entry.finditer(blk):
+                htype = hm.group(1).decode("utf-8", errors="replace")
+                hdate = parse_date(hm.group(2).decode("utf-8", errors="replace"))
+                if not (prev_date < hdate <= curr_save.date):
+                    continue
+                hbody = hm.group(3)
+                actor_m = re.search(rb"actor=(\d+)", hbody)
+                recip_m = re.search(rb"recipient=(\d+)", hbody)
+                actor_id = int(actor_m.group(1)) if actor_m else None
+                recip_id = int(recip_m.group(1)) if recip_m else None
+                if (actor_id in player_cids) or (recip_id in player_cids):
+                    if rarity in ("illustrious", "famed", "masterwork") or is_excalibur or htype != "created":
+                        recent_events.append(
+                            {
+                                "type": htype,
+                                "date": format_date(hdate),
+                                "actor_id": actor_id,
+                                "recipient_id": recip_id,
+                            }
+                        )
+
+        if not (keep_owned or recent_events):
+            continue
+
+        mn = re_name.search(blk)
+        md = re_desc.search(blk)
+        mt = re_type.search(blk)
+        mq = re_qual.search(blk)
+        name = mn.group(1).decode("utf-8", errors="replace") if mn else f"Artifact #{aid}"
+        desc = clean_ck3_markup(md.group(1).decode("utf-8", errors="replace")) if md else ""
+        if len(desc) > 220:
+            desc = desc[:217].rstrip() + "..."
+
+        if owner is not None:
+            extra_cids.add(owner)
+        for ev in recent_events:
+            if ev["actor_id"]:
+                extra_cids.add(ev["actor_id"])
+            if ev["recipient_id"]:
+                extra_cids.add(ev["recipient_id"])
+
+        found.append(
+            {
+                "artifact_id": aid,
+                "name": name,
+                "type": mt.group(1).decode("utf-8", errors="replace") if mt else "",
+                "rarity": rarity,
+                "quality": int(mq.group(1)) if mq else 0,
+                "owner_id": owner,
+                "player": cid_to_player.get(owner) if owner is not None else None,
+                "description": desc,
+                "session_events": recent_events,
+            }
+        )
+
+    if extra_cids:
+        curr_save.fetch_characters(extra_cids)
+    for item in found:
+        item["owner_name"] = curr_save.resolve_char_name(item["owner_id"], with_house=True)
+        for ev in item["session_events"]:
+            ev["actor_name"] = curr_save.resolve_char_name(ev["actor_id"], with_house=True) if ev["actor_id"] else None
+            ev["recipient_name"] = (
+                curr_save.resolve_char_name(ev["recipient_id"], with_house=True) if ev["recipient_id"] else None
+            )
+            if not item["player"]:
+                item["player"] = cid_to_player.get(ev["actor_id"]) or cid_to_player.get(ev["recipient_id"])
+
+    rarity_rank = {"illustrious": 0, "famed": 1, "masterwork": 2, "common": 3}
+    found.sort(
+        key=lambda x: (
+            0 if x["session_events"] else 1,
+            rarity_rank.get(x["rarity"], 4),
+            -x["quality"],
+            x["name"],
+        )
+    )
+    return found[:25]
+
+
+def _scan_player_legends(curr_save: CK3Save, player_cids: Set[int], cid_to_player: Dict[int, str]) -> List[Dict[str, Any]]:
+    """Extract Legends currently owned by active players."""
+    s, e = curr_save._get_top_section("legends")
+    if s == -1:
+        return []
+    chunk = curr_save._gs[s:e]
+    matches = list(re.finditer(rb"\n\t\t(\d+)=\{\r?\n", chunk))
+    re_owner = re.compile(rb"\t\t\towner=(\d+)")
+    re_name = re.compile(rb'\t\t\tname="([^"]+)"')
+    re_type = re.compile(rb"\t\t\ttype=([^\s]+)")
+    re_qual = re.compile(rb"\t\t\tquality=([^\s]+)")
+    out: List[Dict[str, Any]] = []
+    for i, m in enumerate(matches):
+        bstart = m.end()
+        bend = matches[i + 1].start() if i + 1 < len(matches) else len(chunk)
+        blk = chunk[bstart:bend]
+        mo = re_owner.search(blk)
+        if not mo:
+            continue
+        owner = int(mo.group(1))
+        if owner not in player_cids:
+            continue
+        mn = re_name.search(blk)
+        mt = re_type.search(blk)
+        mq = re_qual.search(blk)
+        out.append(
+            {
+                "legend_id": int(m.group(1)),
+                "name": clean_ck3_markup(mn.group(1).decode("utf-8", errors="replace")) if mn else f"Legend #{m.group(1)}",
+                "type": mt.group(1).decode("utf-8", errors="replace") if mt else "",
+                "quality": mq.group(1).decode("utf-8", errors="replace") if mq else "",
+                "owner_id": owner,
+                "owner_name": curr_save.resolve_char_name(owner, with_house=True),
+                "player": cid_to_player.get(owner),
+            }
+        )
+    return out
+
+
+def _scan_top_ai_threats(curr_save: CK3Save, active_player_cids: Set[int], top_n: int = 5) -> List[Dict[str, Any]]:
+    """Find the top-N largest independent non-player realms by county count (Fallen Empire / Marauder watch)."""
+    realm_counts: Dict[int, int] = defaultdict(int)
+    for tr in curr_save.titles.values():
+        if not tr.key.startswith("c_") or tr.holder is None:
+            continue
+        top = tr.holder
+        seen = {top}
+        while top in curr_save.char_liege and curr_save.char_liege[top] not in seen:
+            top = curr_save.char_liege[top]
+            seen.add(top)
+        realm_counts[top] += 1
+
+    ranked = [
+        (cid, cnt)
+        for cid, cnt in realm_counts.items()
+        if cid not in active_player_cids and cnt >= 10
+    ]
+    ranked.sort(key=lambda x: -x[1])
+    top_pairs = ranked[:top_n]
+    curr_save.fetch_characters([cid for cid, _ in top_pairs])
+
+    out: List[Dict[str, Any]] = []
+    for cid, cnt in top_pairs:
+        ch = curr_save.characters.get(cid)
+        pt_id = curr_save.get_primary_title_id(cid)
+        out.append(
+            {
+                "character_id": cid,
+                "ruler_name": curr_save.resolve_char_name(cid, with_house=True, with_nickname=True),
+                "realm": curr_save.resolve_title_name(pt_id),
+                "tier": curr_save.titles[pt_id].tier if pt_id in curr_save.titles else "?",
+                "counties": cnt,
+                "military_strength": ch.strength if ch else 0,
+                "gold": round(ch.gold, 1) if ch else 0.0,
+                "government": ch.government if ch else "",
+                "government_uk": GOVERNMENT_LABELS_UK.get(ch.government, humanize_key(ch.government)) if ch else "—",
+            }
+        )
+    return out
+
+
+def extract_vault_candidates(
+    curr_save: CK3Save,
+    prev_save: Optional[CK3Save] = None,
+    players_diff: Optional[List[Dict[str, Any]]] = None,
+    single_players: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Extract Stellaris Memory Vault candidates from a CK3 save (or prev -> curr session diff)."""
+    current_player_cids: Set[int] = set()
+    session_player_cids: Set[int] = set()
+    cid_to_player: Dict[int, str] = {}
+
+    if players_diff is not None:
+        curr_by_name = {pc.player_name: pc for pc in curr_save.played_characters}
+        for pd in players_diff:
+            pname = pd["player_name"]
+            c = pd["current"]
+            cid = c.get("character_id")
+            if cid is not None:
+                current_player_cids.add(cid)
+                session_player_cids.add(cid)
+                cid_to_player[cid] = pname
+            pc = curr_by_name.get(pname)
+            if pc:
+                for leg in pc.legacy:
+                    session_player_cids.add(leg.character_id)
+                    cid_to_player.setdefault(leg.character_id, pname)
+    elif single_players is not None:
+        for c in single_players:
+            cid = c.get("character_id")
+            if cid is not None:
+                current_player_cids.add(cid)
+                session_player_cids.add(cid)
+                cid_to_player[cid] = c["player_name"]
+
+    # 1. Artifacts
+    prev_date = prev_save.date if prev_save is not None else None
+    artifacts = _scan_player_artifacts(curr_save, session_player_cids, cid_to_player, prev_date=prev_date)
+
+    # 2. Special Buildings (new in diff mode; player-held in single mode)
+    curr_sb = _scan_special_buildings(curr_save)
+    prev_sb = _scan_special_buildings(prev_save) if prev_save is not None else {}
+    special_buildings: List[Dict[str, Any]] = []
+    for pid, btype in curr_sb.items():
+        if prev_save is not None and prev_sb.get(pid) == btype:
+            continue
+        top_cid, pname_loc, holder_cid = _resolve_province_owner(curr_save, pid)
+        owner_player = cid_to_player.get(top_cid) or cid_to_player.get(holder_cid)
+        if prev_save is None and not owner_player:
+            continue
+        if top_cid is not None:
+            curr_save.fetch_characters([top_cid])
+        special_buildings.append(
+            {
+                "province_id": pid,
+                "location": pname_loc,
+                "building_type": btype,
+                "building_label": curr_save.loc.get(f"building_{btype}") or curr_save.loc.get(btype) or humanize_key(btype),
+                "player": owner_player,
+                "realm": curr_save.resolve_title_name(curr_save.get_primary_title_id(top_cid)) if top_cid else "—",
+                "new_in_session": prev_save is not None,
+            }
+        )
+    special_buildings.sort(key=lambda x: (0 if x["player"] else 1, x["location"]))
+
+    # 3. Bloodline health & crossovers
+    bloodlines = _scan_bloodlines(curr_save)
+
+    # 4. Notable nicknames & bizarre deaths
+    nicknames: List[Dict[str, Any]] = []
+    bizarre_deaths: List[Dict[str, Any]] = []
+    curr_save.fetch_characters(session_player_cids)
+    for cid in sorted(current_player_cids):
+        ch = curr_save.characters.get(cid)
+        if not ch:
+            continue
+        nick = curr_save.loc.resolve_nickname(ch.nickname_text, ch.nickname_key)
+        if nick:
+            nicknames.append(
+                {
+                    "player": cid_to_player.get(cid),
+                    "character_id": cid,
+                    "ruler_name": curr_save.resolve_char_name(cid, with_house=True, with_nickname=True),
+                    "nickname": nick,
+                }
+            )
+    for cid in sorted(session_player_cids):
+        ch = curr_save.characters.get(cid)
+        if not ch or ch.alive:
+            continue
+        if prev_date is not None and not (prev_date < ch.death_date <= curr_save.date):
+            continue
+        if ch.death_reason not in NATURAL_DEATH_REASONS:
+            bizarre_deaths.append(
+                {
+                    "player": cid_to_player.get(cid),
+                    "character_id": cid,
+                    "ruler_name": curr_save.resolve_char_name(cid, with_house=True),
+                    "date": format_date(ch.death_date),
+                    "death_reason": ch.death_reason,
+                    "death_reason_uk": DEATH_REASON_LABELS_UK.get(
+                        ch.death_reason, humanize_key(ch.death_reason, ("death_",))
+                    ),
+                }
+            )
+
+    # 5. Player Legends
+    legends = _scan_player_legends(curr_save, session_player_cids, cid_to_player)
+
+    # 6. Top AI Threats (Fallen Empire / Marauder watch)
+    top_ai_threats = _scan_top_ai_threats(curr_save, current_player_cids, top_n=5)
+
+    return {
+        "artifacts": artifacts,
+        "special_buildings": special_buildings[:20],
+        "bloodlines": bloodlines,
+        "nicknames": nicknames,
+        "bizarre_deaths": bizarre_deaths,
+        "legends": legends,
+        "top_ai_threats": top_ai_threats,
+    }
+
+
+def render_vault_candidates_markdown(vc: Dict[str, Any]) -> str:
+    """Render Stellaris Memory Vault candidates as a compact Markdown section."""
+    lines: List[str] = ["## 🌌 Кандидати до Stellaris Memory Vault", ""]
+
+    # Artifacts
+    arts = vc.get("artifacts") or []
+    lines.append("### 🏺 Артефакти гравців (Famed / Illustrious або вкрадені/захоплені)")
+    if arts:
+        for a in arts[:12]:
+            ev_str = ""
+            if a.get("session_events"):
+                ev_bits = [f"{e['date']} `{e['type']}`" for e in a["session_events"][:2]]
+                ev_str = f" — *події сесії: {', '.join(ev_bits)}*"
+            p_tag = f" [`{a['player']}`]" if a.get("player") else ""
+            lines.append(
+                f"- **{a['name']}** (`{a['rarity']}`, q={a['quality']}){p_tag} — власник: {a['owner_name']}{ev_str}"
+            )
+    else:
+        lines.append("- *(Визначних артефактів гравців не знайдено)*")
+    lines.append("")
+
+    # Special buildings
+    sbs = vc.get("special_buildings") or []
+    if sbs:
+        lines.append("### 🏛️ Особливі споруди / Святині")
+        for sb in sbs[:10]:
+            p_tag = f" [`{sb['player']}`]" if sb.get("player") else ""
+            lines.append(f"- **{sb['building_label']}** (`{sb['building_type']}`) у {sb['location']} ({sb['realm']}){p_tag}")
+        lines.append("")
+
+    # Nicknames & bizarre deaths
+    nicks = vc.get("nicknames") or []
+    bdeaths = vc.get("bizarre_deaths") or []
+    if nicks or bdeaths:
+        lines.append("### 🎭 Прізвиська та нетипові смерті")
+        for n in nicks:
+            lines.append(f"- 👑 `{n['player']}`: **{n['ruler_name']}**")
+        for bd in bdeaths:
+            lines.append(f"- 💀 `{bd['date']}` `{bd['player']}`: **{bd['ruler_name']}** — {bd['death_reason_uk']} (`{bd['death_reason']}`)")
+        lines.append("")
+
+    # Legends
+    legs = vc.get("legends") or []
+    if legs:
+        lines.append("### 📜 Активні Легенди гравців")
+        for lg in legs:
+            lines.append(f"- **{lg['name']}** (`{lg['quality']}` {lg['type']}) — {lg['owner_name']} [`{lg['player']}`]")
+        lines.append("")
+
+    # Bloodlines
+    bl = vc.get("bloodlines") or {}
+    bl_counts = bl.get("counts") or {}
+    if bl_counts:
+        lines.append("### 🩸 Стан родоводів (`blood_of_*`)")
+        summary_bits = [f"`{k.replace('blood_of_', '')}`: {v}" for k, v in bl_counts.items()]
+        lines.append("- Носії: " + " • ".join(summary_bits))
+        for alert in bl.get("extinction_alerts") or []:
+            lines.append(f"- ⚠️ **Загроза зникнення:** `{alert['trait']}` — лише **{alert['living_carriers']}** живих!")
+        for cx in bl.get("crossovers") or []:
+            t_str = f" ({cx['title']})" if cx.get("title") else ""
+            lines.append(f"- 🧬 **Кросовер родоводів:** {cx['name']}{t_str} — {', '.join(cx['bloodlines'])}")
+        lines.append("")
+
+    # Top AI Threats
+    ai = vc.get("top_ai_threats") or []
+    if ai:
+        lines.append("### 🐉 Топ AI-гіганти (кандидати у Fallen Empires / Marauders)")
+        for t in ai:
+            lines.append(
+                f"- **{t['realm']}** ({t['counties']} гр., ~{t['military_strength']} військ, {t['gold']:.0f} з., {t['government_uk']}) — {t['ruler_name']}"
+            )
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
 # CLI Entry Point
 # ---------------------------------------------------------------------------
 
@@ -2582,6 +3166,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Also include medium-signal memories (marriages, firstborn, rivalries, allied wars) in the timeline.",
     )
+    parser.add_argument(
+        "--vault-candidates",
+        action="store_true",
+        help="Extract Stellaris Memory Vault candidates (artifacts, special buildings, bloodlines, nicknames/deaths, top AI threats).",
+    )
     args = parser.parse_args(argv)
 
     if len(args.saves) not in (1, 2):
@@ -2599,12 +3188,22 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if len(save_paths) == 1:
         sv = CK3Save(save_paths[0], loc)
-        sv.release_raw()
         payload, md = build_single_save_report(sv, include_inactive=args.include_inactive)
+        vault_md = ""
+        if args.vault_candidates:
+            vc = extract_vault_candidates(sv, single_players=payload["players"])
+            payload["vault_candidates"] = vc
+            vault_md = render_vault_candidates_markdown(vc)
+            md = md.rstrip() + "\n\n" + vault_md
+        sv.release_raw()
         json_path = args.out_dir / "save_summary.json"
         md_path = args.out_dir / "save_report.md"
         json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         md_path.write_text(md, encoding="utf-8")
+        if args.vault_candidates:
+            vc_path = args.out_dir / "vault_candidates.md"
+            vc_path.write_text(vault_md, encoding="utf-8")
+            print(f"Wrote: {vc_path}")
         print(f"Parsed {save_paths[0].name} (date {format_date(sv.date)}) in {sv.parse_time_s:.2f}s")
         print(f"Localization entries loaded: {len(loc.entries)}")
         print(f"Wrote: {json_path}")
@@ -2618,13 +3217,24 @@ def main(argv: Optional[List[str]] = None) -> int:
             include_inactive=args.include_inactive,
             include_medium_memories=args.include_medium_memories,
         )
+        vault_md = ""
+        if args.vault_candidates:
+            vc = extract_vault_candidates(curr_sv, prev_save=prev_sv, players_diff=diff["players"])
+            diff["vault_candidates"] = vc
+            vault_md = render_vault_candidates_markdown(vc)
         prev_sv.release_raw()
         curr_sv.release_raw()
         md = render_diff_markdown(diff)
+        if vault_md:
+            md = md.rstrip() + "\n\n" + vault_md
         json_path = args.out_dir / "session_diff.json"
         md_path = args.out_dir / "session_report.md"
         json_path.write_text(json.dumps(diff, ensure_ascii=False, indent=2), encoding="utf-8")
         md_path.write_text(md, encoding="utf-8")
+        if args.vault_candidates:
+            vc_path = args.out_dir / "vault_candidates.md"
+            vc_path.write_text(vault_md, encoding="utf-8")
+            print(f"Wrote: {vc_path}")
         elapsed = time.perf_counter() - t_total
         print(
             f"Diffed {save_paths[0].name} ({diff['meta']['prev_date']}) -> "

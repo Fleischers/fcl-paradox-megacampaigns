@@ -14,6 +14,7 @@ Use when the user asks to summarize a CK3 session, diff `.ck3` saves, update `EV
 - CK3 save parser: `src/ck3-parser/parse_ck3.py` (outputs archived per session in `src/ck3-parser/output/YYYY-MM-DD/`)
 - Twitch/video toolkit: `src/twitch-highlights/` (`fetch_twitch_markers.py`, `detect_highlights.py`, `cut_clips.py`, `merge_session_context.py`)
 - Discord playbook & templates: `campaign-2026-07-12-the-first/game-2-ck3/discord/WEEKLY_PLAYBOOK.md`, `TEMPLATES.md`
+- Stellaris Memory Vault: `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/` (`INBOX.md` + `01`–`06` lore ledgers)
 - Discord target channels on FCL: `#хроніки-мегакампанії-1` (chronicles, maps, nominations, public Rule 1.6 ultimatums & IC letters) + forum thread `глобальні-кампанії` → `Мегакампанія #1: Середньовіччя` (OOC chat, save files, memes, Thu/Fri polls) + `Команда тестування моду...` (mod/balance feedback) + `Diplomacy 1x1` voice.
 
 ## Workflow
@@ -23,11 +24,12 @@ Use when the user asks to summarize a CK3 session, diff `.ck3` saves, update `EV
 Find the two newest `.ck3` saves in `campaign-2026-07-12-the-first/game-2-ck3/save-games/` (or use the paths the user provides) and run:
 
 ```powershell
-python src\ck3-parser\parse_ck3.py <prev.ck3> <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD
+python src\ck3-parser\parse_ck3.py <prev.ck3> <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD --vault-candidates
 ```
 
 - Always write to a dated subfolder (`--out-dir src\ck3-parser\output\YYYY-MM-DD`) so previous session snapshots stay archived in git instead of being overwritten.
-- Single-save inspection: `python src\ck3-parser\parse_ck3.py <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD`
+- `--vault-candidates` extracts player famed/illustrious/stolen artifacts, newly built special buildings, bloodline carrier counts/crossovers, nicknames/bizarre deaths, legends, and top AI threats into `session_diff.json`, `session_report.md`, and `vault_candidates.md`.
+- Single-save inspection: `python src\ck3-parser\parse_ck3.py <curr.ck3> --out-dir src\ck3-parser\output\YYYY-MM-DD --vault-candidates`
 - Optional flags: `--include-inactive` (include absent/dropped players), `--include-medium-memories` (include marriages, firstborns, rivalries, allied wars), `--loc-dir <path>` (mod `*_l_english.yml` localization is auto-discovered relative to the save).
 - Read `src/ck3-parser/output/YYYY-MM-DD/session_report.md` and `session_diff.json`. Verify there are no unresolved numeric IDs.
 
@@ -75,6 +77,11 @@ Run only when the user provides a Twitch VOD URL, local video/audio file, Twitch
   - Do NOT tag/ping players with `@` in Discord posts (write plain player names without `@`, e.g. `FrankoUA` instead of `@FrankoUA`, so members aren't notified).
   - Keep native Discord Poll options under 55 characters.
   - Reference `#хроніки-мегакампанії-1` as the single chronicle channel.
+
+### 5. Update Stellaris Memory Vault (2–3 highlights max per session)
+
+- Review `vault_candidates.md` (from `parse_ck3.py --vault-candidates`) and Block #3 of `session_bundle.md` (from `merge_session_context.py`).
+- Append **at most 2–3 standout items** (1–2 verbatim Ukrainian stream quotes with clickable VOD links + 1 notable artifact, special building, war, or AI boss) into `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/` (`INBOX.md` or directly into `02`–`06`), keeping descriptions in English and verbatim stream quotes in Ukrainian.
 
 ## Guardrails
 
