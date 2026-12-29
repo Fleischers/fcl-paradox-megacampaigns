@@ -14,6 +14,11 @@
 - Fix `fcl1_decolonize_decision` so released vassals are elevated by at most 1 tier above their current tier and capped at `tier_kingdom` (no more 1-county titular Emperors), scale starter gold to `100` per sub-realm county clamped to `[200, 1000]`, and replace the `current_date <= 900.12.31` cap with a 10-year cooldown (`cooldown = { years = 10 }`).
 - Guard `fcl1_islam.0001` and its `fcl1_islamic_invasion_cb` `on_declaration` hook with `fcl1_christian_sanctuary_defense_used` so it cannot double-fire, and update `fcl1_islam.0001` to bind spawned troops to any defensive war against `h_islamic_caliphate.holder` with `exists = scope:fcl1_defense_war` and `exists = capital_province` safety guards.
 
+## v2.0.1
+
+### Fixed
+- Fix invalid `title:$TITULAR_KINGDOM$ = title:...` trigger comparisons in `fcl1_execute_explayer_return_for_nation_effect` (`common/scripted_effects/fcl1_explayer_returns_effects.txt`) that left `limit` blocks empty and caused non-Kavaland returning dynasties to receive `faith:rabbinism` (instead of their target duchy's local faith) and non-Etruria returning claimants to receive `blood_of_the_winner`.
+
 ## v2.0.0
 
 ### Added
