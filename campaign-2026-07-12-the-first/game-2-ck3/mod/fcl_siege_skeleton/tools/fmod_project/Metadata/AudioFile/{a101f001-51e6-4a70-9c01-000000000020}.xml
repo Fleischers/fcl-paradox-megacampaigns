@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{a101f001-51e6-4a70-9c01-000000000020}">
+		<property name="assetPath">
+			<value>fcl_siege_skeleton_besiege.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.8333333333333335</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000007}</destination>
+		</relationship>
+	</object>
+</objects>

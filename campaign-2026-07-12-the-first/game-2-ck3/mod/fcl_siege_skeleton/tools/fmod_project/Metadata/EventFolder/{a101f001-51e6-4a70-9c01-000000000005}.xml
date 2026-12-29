@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EventFolder" id="{a101f001-51e6-4a70-9c01-000000000005}">
+		<property name="name">
+			<value>FCL_Siege_Skeleton</value>
+		</property>
+		<relationship name="folder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000004}</destination>
+		</relationship>
+	</object>
+</objects>

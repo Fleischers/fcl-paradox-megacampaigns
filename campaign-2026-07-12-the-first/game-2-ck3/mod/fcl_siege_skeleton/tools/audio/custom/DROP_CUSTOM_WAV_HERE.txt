@@ -1,0 +1,5 @@
+Drop your own custom siege skeleton recording (.wav, ideally 48 kHz mono, ~2.83 seconds to match vanilla `infantry_01_besiege.anim`) in this folder.
+
+When you run `tools\build_audio.ps1 -ActivateAudio`, it automatically picks the first `.wav` found here instead of the synthesized placeholder `tools\audio\fcl_siege_skeleton_besiege.wav`, builds the FMOD 2.02 banks, copies them into `sound\banks\`, and switches `fcl_siege_skeleton.asset` to trigger `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`.
+
+Tip: Vanilla `infantry_01_besiege.anim` shield-hit timestamps are at 0.75 s, 1.23 s, and 2.14 s within the 2.833 s loop.

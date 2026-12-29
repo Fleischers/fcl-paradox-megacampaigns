@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="Workspace" id="{a101f001-51e6-4a70-9c01-000000000001}">
+		<property name="builtBanksOutputDirectory">
+			<value>Build</value>
+		</property>
+		<relationship name="masterEventFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000004}</destination>
+		</relationship>
+		<relationship name="masterTagFolder">
+			<destination>{a101f001-51e6-4a70-9c01-00000000000a}</destination>
+		</relationship>
+		<relationship name="masterEffectPresetFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000009}</destination>
+		</relationship>
+		<relationship name="masterParameterPresetFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000008}</destination>
+		</relationship>
+		<relationship name="masterBankFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000006}</destination>
+		</relationship>
+		<relationship name="masterSandboxFolder">
+			<destination>{a101f001-51e6-4a70-9c01-00000000000b}</destination>
+		</relationship>
+		<relationship name="masterAssetFolder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000007}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a101f001-51e6-4a70-9c01-000000000002}</destination>
+		</relationship>
+		<relationship name="profilerSessionFolder">
+			<destination>{a101f001-51e6-4a70-9c01-00000000000c}</destination>
+		</relationship>
+		<relationship name="platforms">
+			<destination>{a101f001-51e6-4a70-9c01-00000000000d}</destination>
+		</relationship>
+	</object>
+</objects>

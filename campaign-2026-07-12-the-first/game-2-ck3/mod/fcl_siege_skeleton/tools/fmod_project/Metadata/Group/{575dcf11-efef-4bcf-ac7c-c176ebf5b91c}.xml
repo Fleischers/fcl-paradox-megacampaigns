@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerGroup" id="{575dcf11-efef-4bcf-ac7c-c176ebf5b91c}">
+		<property name="name">
+			<value>SFX</value>
+		</property>
+		<relationship name="vca">
+			<destination>{9e0deb8a-1644-47a2-b96f-21a0f4ae09ae}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{a101f001-51e6-4a70-9c01-000000000111}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{a101f001-51e6-4a70-9c01-000000000112}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{cb930c67-0464-4d7f-957a-a78b08fc39de}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{a101f001-51e6-4a70-9c01-000000000111}">
+		<relationship name="effects">
+			<destination>{a101f001-51e6-4a70-9c01-000000000113}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{a101f001-51e6-4a70-9c01-000000000112}">
+		<property name="overridingOutputFormat">
+			<value>2</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{a101f001-51e6-4a70-9c01-000000000113}" />
+</objects>
