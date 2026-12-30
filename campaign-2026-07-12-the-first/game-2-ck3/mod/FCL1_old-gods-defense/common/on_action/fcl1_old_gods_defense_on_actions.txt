@@ -18,7 +18,6 @@ fcl1_ogd_on_war_won_defender = {
 	effect = {
 		scope:defender = { save_scope_as = ghw_defender }
 		scope:attacker = { save_scope_as = ghw_attacker }
-		scope:war = { save_scope_as = ghw_war }
 
 		scope:ghw_defender = {
 			add_character_modifier = {
@@ -28,27 +27,12 @@ fcl1_ogd_on_war_won_defender = {
 			trigger_event = fcl1_ogd.0002
 		}
 
-		# Broadcast the chronicle event to all other living war defenders and players.
-		scope:ghw_war = {
-			every_war_defender = {
-				limit = {
-					is_alive = yes
-					NOT = { this = scope:ghw_defender }
-					NOT = { is_in_list = fcl1_ogd_chronicle_recipients }
-				}
-				add_to_list = fcl1_ogd_chronicle_recipients
-			}
-		}
+		# Broadcast the chronicle event to all other living players (including human war defenders).
 		every_player = {
 			limit = {
 				is_alive = yes
 				NOT = { this = scope:ghw_defender }
-				NOT = { is_in_list = fcl1_ogd_chronicle_recipients }
 			}
-			add_to_list = fcl1_ogd_chronicle_recipients
-		}
-		every_in_list = {
-			list = fcl1_ogd_chronicle_recipients
 			trigger_event = fcl1_ogd.0003
 		}
 	}
