@@ -1,0 +1,95 @@
+﻿# Scope: primary defender character
+# Expects scope:ghw_war to be saved.
+fcl1_ogd_spawn_defense_host_effect = {
+	if = {
+		limit = { is_ai = no }
+		set_variable = {
+			name = fcl1_ogd_spawn_levies
+			value = fcl1_ogd_human_levy_size
+		}
+		if = {
+			limit = { var:fcl1_ogd_spawn_levies >= 11000 }
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 6 }
+				men_at_arms = { type = pikemen_unit stacks = 5 }
+				men_at_arms = { type = bowmen stacks = 4 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		else_if = {
+			limit = { var:fcl1_ogd_spawn_levies >= 6000 }
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 4 }
+				men_at_arms = { type = pikemen_unit stacks = 3 }
+				men_at_arms = { type = bowmen stacks = 3 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		else = {
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 2 }
+				men_at_arms = { type = pikemen_unit stacks = 2 }
+				men_at_arms = { type = bowmen stacks = 2 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		remove_variable = fcl1_ogd_spawn_levies
+	}
+	else = {
+		set_variable = {
+			name = fcl1_ogd_spawn_levies
+			value = fcl1_ogd_ai_levy_size
+		}
+		if = {
+			limit = { var:fcl1_ogd_spawn_levies >= 6000 }
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 3 }
+				men_at_arms = { type = pikemen_unit stacks = 2 }
+				men_at_arms = { type = bowmen stacks = 2 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		else_if = {
+			limit = { var:fcl1_ogd_spawn_levies >= 4000 }
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 2 }
+				men_at_arms = { type = pikemen_unit stacks = 2 }
+				men_at_arms = { type = bowmen stacks = 1 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		else = {
+			spawn_army = {
+				levies = var:fcl1_ogd_spawn_levies
+				men_at_arms = { type = armored_footmen stacks = 1 }
+				men_at_arms = { type = pikemen_unit stacks = 1 }
+				men_at_arms = { type = bowmen stacks = 1 }
+				location = capital_province
+				war = scope:ghw_war
+				inheritable = no
+				name = fcl1_ogd_defense_army_name
+			}
+		}
+		remove_variable = fcl1_ogd_spawn_levies
+	}
+}

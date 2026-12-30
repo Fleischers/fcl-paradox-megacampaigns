@@ -1,0 +1,39 @@
+﻿on_war_won_defender = {
+	on_actions = {
+		fcl1_ogd_on_war_won_defender
+	}
+}
+
+fcl1_ogd_on_war_won_defender = {
+	trigger = {
+		scope:war = {
+			fcl1_ogd_is_ghw_war_trigger = yes
+		}
+		scope:defender = {
+			is_alive = yes
+			fcl1_ogd_is_ancient_faith_trigger = yes
+		}
+	}
+
+	effect = {
+		scope:defender = { save_scope_as = ghw_defender }
+		scope:attacker = { save_scope_as = ghw_attacker }
+
+		scope:ghw_defender = {
+			add_character_modifier = {
+				modifier = fcl1_bulwark_of_the_old_gods_modifier
+				years = 20
+			}
+			trigger_event = fcl1_ogd.0002
+		}
+
+		# Broadcast the chronicle event to all other living players (including human war defenders).
+		every_player = {
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:ghw_defender }
+			}
+			trigger_event = fcl1_ogd.0003
+		}
+	}
+}

@@ -1,0 +1,11 @@
+﻿fcl1_old_gods_joined_defense_opinion = {
+	opinion = 30
+	years = 20
+	decaying = no
+}
+
+fcl1_old_gods_subsidies_opinion = {
+	opinion = 15
+	years = 15
+	decaying = no
+}

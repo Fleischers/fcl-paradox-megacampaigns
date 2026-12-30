@@ -1,0 +1,304 @@
+﻿namespace = fcl1_ogd
+
+# Pact of the Old Gods — Defensive Call-In Event
+fcl1_ogd.0001 = {
+	type = character_event
+	title = fcl1_ogd.0001.t
+	desc = fcl1_ogd.0001.desc
+	theme = war
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = anger
+	}
+
+	trigger = {
+		exists = scope:ghw_war
+		exists = scope:ghw_defender
+		exists = scope:ghw_attacker
+		scope:ghw_defender = {
+			is_alive = yes
+			any_character_war = {
+				this = scope:ghw_war
+			}
+		}
+		fcl1_ogd_is_eligible_call_in_ruler_trigger = yes
+	}
+
+	# Join the Defense!
+	option = {
+		name = fcl1_ogd.0001.a
+		if = {
+			limit = {
+				exists = scope:ghw_war
+				scope:ghw_war = {
+					NOR = {
+						is_attacker = root
+						is_defender = root
+					}
+					NOT = {
+						any_war_attacker = {
+							is_allied_in_war = root
+						}
+					}
+					NOT = {
+						any_war_defender = {
+							is_at_war_with = root
+						}
+					}
+				}
+			}
+			scope:ghw_war = {
+				hidden_effect = {
+					set_called_to = root
+				}
+				add_defender = root
+			}
+			add_piety = 250
+			if = {
+				limit = {
+					exists = scope:ghw_war.primary_defender
+					scope:ghw_war.primary_defender = { is_alive = yes }
+				}
+				add_opinion = {
+					target = scope:ghw_war.primary_defender
+					modifier = fcl1_old_gods_joined_defense_opinion
+				}
+				reverse_add_opinion = {
+					target = scope:ghw_war.primary_defender
+					modifier = fcl1_old_gods_joined_defense_opinion
+				}
+				save_scope_as = ghw_invitee
+				scope:ghw_war.primary_defender = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = fcl1_ogd.0001.joined_toast.t
+						left_icon = scope:ghw_invitee
+						custom_tooltip = fcl1_ogd.0001.joined_toast.desc
+					}
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 55
+				faith = scope:ghw_defender.faith
+			}
+			modifier = {
+				add = 20
+				NOT = { faith = scope:ghw_defender.faith }
+				any_neighboring_top_liege_realm_owner = {
+					this = scope:ghw_defender.top_liege
+				}
+			}
+			modifier = {
+				add = 20
+				fcl1_ogd_has_imperator_bloodline_trigger = yes
+			}
+			modifier = {
+				add = 20
+				opinion = {
+					target = scope:ghw_defender
+					value >= 25
+				}
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = zealous
+					has_trait = brave
+				}
+			}
+			modifier = {
+				add = -40
+				has_trait = craven
+			}
+			modifier = {
+				add = -25
+				has_trait = cynical
+			}
+			modifier = {
+				add = -60
+				is_at_war = yes
+			}
+			modifier = {
+				add = -50
+				opinion = {
+					target = scope:ghw_defender
+					value <= -25
+				}
+			}
+			modifier = {
+				factor = 0.2
+				NOT = { faith = scope:ghw_defender.faith }
+				NOT = {
+					any_neighboring_top_liege_realm_owner = {
+						this = scope:ghw_defender.top_liege
+					}
+				}
+				fcl1_ogd_has_imperator_bloodline_trigger = no
+			}
+		}
+	}
+
+	# Send Secret Subsidies
+	option = {
+		name = fcl1_ogd.0001.b
+		trigger = {
+			gold >= 200
+		}
+		if = {
+			limit = {
+				exists = scope:ghw_war
+				exists = scope:ghw_war.primary_defender
+				scope:ghw_war.primary_defender = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			save_scope_as = ghw_invitee
+			add_gold = -200
+			scope:ghw_war.primary_defender = {
+				add_gold = 200
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = fcl1_ogd.0001.subsidies_toast.t
+					left_icon = scope:ghw_invitee
+					custom_tooltip = fcl1_ogd.0001.subsidies_toast.desc
+				}
+			}
+			reverse_add_opinion = {
+				target = scope:ghw_war.primary_defender
+				modifier = fcl1_old_gods_subsidies_opinion
+			}
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 25
+				faith = scope:ghw_defender.faith
+			}
+			modifier = {
+				add = 15
+				NOT = { faith = scope:ghw_defender.faith }
+				any_neighboring_top_liege_realm_owner = {
+					this = scope:ghw_defender.top_liege
+				}
+			}
+			modifier = {
+				add = 15
+				fcl1_ogd_has_imperator_bloodline_trigger = yes
+			}
+			modifier = {
+				add = 20
+				gold >= 500
+			}
+			modifier = {
+				add = 15
+				opinion = {
+					target = scope:ghw_defender
+					value >= 15
+				}
+			}
+			modifier = {
+				add = -30
+				has_trait = greedy
+			}
+			modifier = {
+				factor = 0.2
+				NOT = { faith = scope:ghw_defender.faith }
+				NOT = {
+					any_neighboring_top_liege_realm_owner = {
+						this = scope:ghw_defender.top_liege
+					}
+				}
+				fcl1_ogd_has_imperator_bloodline_trigger = no
+			}
+		}
+	}
+
+	# Stay Neutral
+	option = {
+		name = fcl1_ogd.0001.c
+		custom_tooltip = fcl1_ogd.0001.c.tt
+
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 35
+				NOT = { faith = scope:ghw_defender.faith }
+			}
+			modifier = {
+				add = 50
+				NOT = { faith = scope:ghw_defender.faith }
+				NOT = {
+					any_neighboring_top_liege_realm_owner = {
+						this = scope:ghw_defender.top_liege
+					}
+				}
+				fcl1_ogd_has_imperator_bloodline_trigger = no
+			}
+			modifier = {
+				add = 30
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# Bulwark of the Old Gods — Victor Chronicle Event
+fcl1_ogd.0002 = {
+	type = character_event
+	title = fcl1_ogd.0002.t
+	desc = fcl1_ogd.0002.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = shame
+	}
+
+	option = {
+		name = fcl1_ogd.0002.a
+		custom_tooltip = fcl1_ogd.0002.a.tt
+	}
+}
+
+# Triumph of the Old Gods — World / Ally Chronicle Broadcast
+fcl1_ogd.0003 = {
+	type = character_event
+	title = fcl1_ogd.0003.t
+	desc = fcl1_ogd.0003.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ghw_defender
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:ghw_attacker
+		animation = grief
+	}
+
+	option = {
+		name = fcl1_ogd.0003.a
+		trigger = {
+			fcl1_ogd_is_ancient_faith_trigger = yes
+		}
+	}
+
+	option = {
+		name = fcl1_ogd.0003.b
+		trigger = {
+			fcl1_ogd_is_ancient_faith_trigger = no
+		}
+	}
+}
