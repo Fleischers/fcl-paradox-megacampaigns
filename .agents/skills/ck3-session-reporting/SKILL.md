@@ -34,9 +34,17 @@ python src\ck3-parser\parse_ck3.py <prev.ck3> <curr.ck3> --out-dir src\ck3-parse
 - Optional flags: `--include-inactive` (include absent/dropped players), `--include-medium-memories` (include marriages, firstborns, rivalries, allied wars), `--loc-dir <path>` (mod `*_l_english.yml` localization is auto-discovered relative to the save).
 - Read `src/ck3-parser/output/YYYY-MM-DD/session_report.md` and `session_diff.json`. Verify there are no unresolved numeric IDs.
 
-### 2. Optional: Twitch markers, highlight detection & clip cutting
+### 2. Optional: YouTube transcript archive, Twitch highlights & clip cutting
 
-Run only when the user provides a Twitch VOD URL, local video/audio file, Twitch markers, chat JSON (`TwitchDownloaderCLI`), or transcript (`.srt`/`.vtt`/Whisper `.json`):
+- **Sync permanent YouTube transcript archive first (incremental, ~10s once the stream is uploaded to playlist `PLE0XwIrpfpFg`):**
+  ```powershell
+  python src\twitch-highlights\archive_youtube.py --playlist "https://www.youtube.com/playlist?list=PLE0XwIrpfpFg"
+  ```
+  - This stores searchable `.json` + `.txt` transcripts under `src/twitch-highlights/archive/transcripts/` and updates `archive/INDEX.md`.
+  - Search across all archived sessions anytime with `python src\twitch-highlights\search_archive.py "<query>" --game ck3 --context 2` (outputs permanent clickable YouTube `&t=...s` links).
+  - Pass the archived `.json` transcript directly to `detect_highlights.py --transcript` and `merge_session_context.py --transcript` — and **prefer permanent YouTube `&t=...s` links over expiring Twitch VOD links** in `EVENTS.md` and `memory-vault/`.
+
+Run audio/video cutting when the user provides a Twitch VOD or YouTube URL, local video/audio file, Twitch markers, chat JSON (`TwitchDownloaderCLI`), or transcript:
 
 - **FFmpeg path:** If system `ffmpeg` is not on `PATH`, check Python's bundled `imageio_ffmpeg` (`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`) and pass it via `--ffmpeg <path>` and `yt-dlp --ffmpeg-location <path>`.
 - **Fast 2-step Twitch VOD workflow (avoids downloading ~10 GB `1080p60` VODs):**
@@ -81,8 +89,8 @@ Run only when the user provides a Twitch VOD URL, local video/audio file, Twitch
 
 ### 5. Update Stellaris Memory Vault (2–3 highlights max per session)
 
-- Review `vault_candidates.md` (from `parse_ck3.py --vault-candidates`) and Block #3 of `session_bundle.md` (from `merge_session_context.py`).
-- Append **at most 2–3 standout items** (1–2 verbatim Ukrainian stream quotes with clickable VOD links + 1 notable artifact, special building, war, or AI boss) into `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/` (`INBOX.md` or directly into `02`–`06`), keeping descriptions in English and verbatim stream quotes in Ukrainian.
+- Review `vault_candidates.md` (from `parse_ck3.py --vault-candidates`), Block #3 of `session_bundle.md` (from `merge_session_context.py`), and any standout stream quotes from `src/twitch-highlights/archive/`.
+- Append **at most 2–3 standout items** (1–2 verbatim Ukrainian stream quotes with **permanent YouTube `&t=...s` links** + 1 notable artifact, special building, war, or AI boss) into `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/` (`INBOX.md` or directly into `01`–`06`), keeping descriptions in English and verbatim stream quotes in Ukrainian.
 
 ## Guardrails
 

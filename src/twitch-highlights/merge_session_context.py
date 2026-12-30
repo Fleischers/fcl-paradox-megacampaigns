@@ -18,6 +18,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Optional
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -32,6 +33,24 @@ from common import (  # noqa: E402
     load_markers,
     load_transcript,
 )
+
+
+def format_vod_timestamp_url(vod_url: str, start_sec: float) -> str:
+    """Attach a clickable start-time query param cleanly for YouTube (&t=123s) or Twitch (?t=01h02m03s)."""
+    url = vod_url.strip()
+    if not url:
+        return ""
+    sec_int = max(0, int(round(start_sec)))
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    if "youtube.com" in host or "youtu.be" in host:
+        params = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "t"]
+        params.append(("t", f"{sec_int}s"))
+        return urlunparse(parsed._replace(query=urlencode(params)))
+    # Twitch VOD / generic fallback
+    params = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "t"]
+    params.append(("t", format_timestamp_slug(sec_int)))
+    return urlunparse(parsed._replace(query=urlencode(params)))
 
 
 def _format_player_row(player: Any) -> str:
@@ -186,7 +205,7 @@ def build_session_bundle(
                 "Using the factual CK3 save-diff data AND the Twitch highlights / markers / quotes below, produce:",
                 "1. **`EVENTS.md` Entry**: Concise, factual, chronologically structured bullets grounded strictly in the CK3 save-diff (do not invent dates, wars, or title transfers not present in the data).",
                 "2. **Discord Chronicle**: An engaging, humorous post (~250-450 words) for our multiplayer Discord server that weaves the real in-game events together with the funniest Twitch reactions, stream markers, and spoken quotes (include `[HH:MM:SS]` VOD timestamps for top clips).",
-                "3. **Stellaris Memory Vault Candidates (`game-7-stellaris/memory-vault/`)**: Pick **at most 2–3 standout items** (1–2 best Ukrainian stream quotes/memes with clickable VOD links + 1 notable artifact, wonder, war, or AI boss from `vault_candidates`). Write descriptions in English and keep verbatim stream quotes in Ukrainian.",
+                "3. **Stellaris Memory Vault Candidates (`game-7-stellaris/memory-vault/`)**: Pick **at most 2–3 standout items** (1–2 best Ukrainian stream quotes/memes with clickable links — prefer permanent YouTube `&t=...s` links from `src/twitch-highlights/archive/` over expiring Twitch VODs + 1 notable artifact, wonder, war, or AI boss from `vault_candidates`). Write descriptions in English and keep verbatim stream quotes in Ukrainian.",
                 "",
             ]
         )
@@ -197,7 +216,7 @@ def build_session_bundle(
                 "На основі **фактів із CK3 save-diff** та **моментів із Twitch (хайлайти, маркери, цитати)** нижче створи три блоки:",
                 "1. **Запис для `EVENTS.md`**: чіткий, фактологічний, хронологічний список подій сесії (спирайся строго на факти з save-diff — не вигадуй дат, війн чи титулів, яких немає в даних).",
                 "2. **Хроніка для Discord**: живий, дотепний і атмосферний підсумок сесії українською (~250–450 слів) для нашого мультиплеєрного Discord, де ігрові факти поєднані з найсмішнішими реакціями зі стріму, маркерами та цитатами гравців (додай таймкоди `[HH:MM:SS]` для найкращих кліпів).",
-                "3. **Кандидати до Stellaris Memory Vault (`game-7-stellaris/memory-vault/`)**: відбери **максимум 2–3 найкрутіші елементи** (1–2 найсмішніші українські цитати зі стріму з таймкодом/посиланням на VOD + 1 знаковий артефакт, споруду, війну чи AI-гіганта з `vault_candidates`). Опис для Stellaris пиши англійською, а живі цитати зі стріму залишай українською в оригіналі.",
+                "3. **Кандидати до Stellaris Memory Vault (`game-7-stellaris/memory-vault/`)**: відбери **максимум 2–3 найкрутіші елементи** (1–2 найсмішніші українські цитати зі стріму з клікабельним посиланням — пріоритетно постійне YouTube `&t=...s` із `src/twitch-highlights/archive/` замість тимчасового Twitch VOD + 1 знаковий артефакт, споруду, війну чи AI-гіганта з `vault_candidates`). Опис для Stellaris пиши англійською, а живі цитати зі стріму залишай українською в оригіналі.",
                 "",
             ]
         )
@@ -267,10 +286,16 @@ def build_session_bundle(
         lines.append("_Подій у save-diff не знайдено._")
     lines.append("")
 
-    # --- Section 3: Twitch Highlights ---
-    lines.append("## 3. Топ хайлайти Twitch VOD")
+    # --- Section 3: Twitch / YouTube Stream Highlights ---
+    lines.append("## 3. Топ хайлайти стріму (Twitch / YouTube)")
     lines.append("")
-    vod_url = str((highlights_manifest or {}).get("vod_url") or "").strip().rstrip("/")
+    manifest_session = (highlights_manifest or {}).get("session") or {}
+    default_vod_url = str(
+        (highlights_manifest or {}).get("youtube_url")
+        or (highlights_manifest or {}).get("vod_url")
+        or (manifest_session.get("vod_url") if isinstance(manifest_session, dict) else "")
+        or ""
+    ).strip()
     if highlights:
         for h in highlights:
             start_s = float(h.get("start_sec", 0.0))
@@ -279,7 +304,7 @@ def build_session_bundle(
             start_ts = h.get("start_ts") or format_timestamp(start_s)
             end_ts = h.get("end_ts") or format_timestamp(end_s)
             peak_ts = h.get("peak_ts") or format_timestamp(peak_s)
-            title_h = h.get("suggested_title") or "Момент"
+            title_h = h.get("suggested_title") or h.get("title") or "Момент"
             score = h.get("score", 0)
             reason = h.get("reason") or ""
 
@@ -287,7 +312,12 @@ def build_session_bundle(
             if not excerpt and transcript_segments:
                 excerpt = extract_transcript_excerpt(transcript_segments, start_s, end_s, max_chars=360)
 
-            vod_link = f" • [VOD]({vod_url}?t={format_timestamp_slug(start_s)})" if vod_url else ""
+            item_vod_url = str(h.get("video_url") or h.get("vod_url") or default_vod_url).strip()
+            if item_vod_url:
+                link_label = "YT" if ("youtube.com" in item_vod_url.lower() or "youtu.be" in item_vod_url.lower()) else "VOD"
+                vod_link = f" • [{link_label}]({format_vod_timestamp_url(item_vod_url, start_s)})"
+            else:
+                vod_link = ""
             lines.append(f"### #{h.get('rank', '?')} `{start_ts}–{end_ts}` (пік `{peak_ts}`, score {score}){vod_link} — {title_h}")
             if reason:
                 lines.append(f"- **Чому цікаво:** {reason}")

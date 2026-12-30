@@ -8,7 +8,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_anom_german_guinea_desync` — The Desynced Mirror: Alternate German Guinea
 - **Era / Date:** CK3 (`964.1.1`, Session `2026-12-26`) • **Origin:** `Fleischer` & Lobby Desync
 - **Fact Seed:** A session-ending multiplayer desync opened a parallel timeline exclusively on Fleischer's screen where the Abbasid Caliphate had shattered and **Guinea controlled half of Germany**.
-- **Stream Quote:** *«А у вас розпалися Аббасиди? Бо у мене розпалися — і тут Гвінея на пів-Німеччини!»* ([VOD `2969149721` `03:03:45`](https://www.twitch.tv/videos/2969149721?t=03h03m45s))
+- **Stream Quote:** *«А у вас розпалися Аббасиди? Бо у мене розпалися — і тут Гвінея на пів-Німеччини!»* ([YT `s24` `03:03:39`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=11019s), [`03:04:24`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=11064s))
 - **Stellaris Target:** `anomaly` (Dimensional Portal / Astral Rift style)
 - **Reward Idea:** Physics research + unique *Dimensional Desync* planetary feature (trade/research link to the alternate German-Guinean timeline).
 - **Status:** `canon`
@@ -24,6 +24,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_site_giant_bear_marrakesh` — The Bear That Toppled a Kingdom (Marrakesh to Dresden)
 - **Era / Date:** CK3 (`919.8.26` → `948.5.11`) • **Origin:** `lugomortinsen4664` / Numidia → *Marrakesh Riders* (House Setnid)
 - **Fact Seed:** After losing Maghreb & Numidia (`919`), exiled king **Abdul-Rahman** founded the *Marrakesh Riders*, only to be mauled to death by a giant bear 11 months later (`920.7.28`). His young heir **Iija "the Righteous"** led the camp across **487 provinces** to conquer **Dresden** (`948.5.11`) before losing it in `949`.
+- **Stream Quote:** *«Мене ведмідь вирізав мій табір!»* / *«В цьому винен ведмідь! — До ведмедя в мене було шестеро!»* ([YT `s23` `01:35:06`](https://www.youtube.com/watch?v=J9XM695muxE&t=5706s), [`02:25:41`](https://www.youtube.com/watch?v=J9XM695muxE&t=8741s))
 - **Stellaris Target:** `dig_site` (3 stages)
 - **Chapters:** 1) Shattered Banners of Marrakesh → 2) Fossilized Claws of the Giant Bear (`920.7.28`) → 3) The Dresden Codex (`Astonished, Lascivious, and Terrible`)
 - **Reward Idea:** Society research + unique relic/modifier + explorer trait.
@@ -32,7 +33,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_anom_one_count_vs_caliph` — One Count Against 435 Counties
 - **Era / Date:** CK3 (`958.9.9`) • **Origin:** `Fleischer` / Staffordshire (**Якусь**, House Galbus) vs. Caliph Mahdi
 - **Fact Seed:** Holding a single ultra-developed county (`Staffordshire`, `dev 31.0`, ~370 soldiers) while his kinsman **Це якийсь Iccius** sat on the 49-county throne of England, Earl **Якусь** declared an Artifact War directly on 435-county Caliph Mahdi — only to discover the Caliph's capital had teleported to another continent!
-- **Stream Quote:** *«Аббасид багнутий, гра не розраховувала, що таке може існувати»* ([VOD `2969149721` `02:22:18`](https://www.twitch.tv/videos/2969149721?t=02h22m18s))
+- **Stream Quote:** *«Аббасид багнутий, гра не розраховувала, що таке може існувати»* ([YT `s24` `02:22:54`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=8574s))
 - **Stellaris Target:** `anomaly`
 - **Reward Idea:** Sublight Speed / Evasion buff + military tradition unity ("Audacity of One Corvette").
 - **Status:** `canon`
@@ -40,7 +41,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_site_prince_of_fashion` — Tomb of the Tyrant & The Prince of Fashion
 - **Era / Date:** CK3 (`900.9.17` → `964`) • **Origin:** `zucchini0225` / Tuscia → Central Italy (House Upsiis)
 - **Fact Seed:** Shattered by Albion's `900` Crusade, House Upsiis roared back under Jewish Romano-Etruscan **Husi "the Hideous"** (10 counties in one `950` holy war) and his son **Petru "the Prince of Fashion"** (`13W/0L`, 29 counties) — whose twins were immediately evaluated for Disinherit!
-- **Stream Quotes:** *«УРА! Помер! Вітаю зі смертю!»* + *«A noble of Romano-Etruscan»* ([`02:05:56`](https://www.twitch.tv/videos/2969149721?t=02h05m56s)); *«Ні, обидва бездарі!»* ([`02:42:31`](https://www.twitch.tv/videos/2969149721?t=02h42m31s))
+- **Stream Quotes:** *«УРА! Помер! Вітаю зі смертю!»* + *«A noble of Romano-Etruscan»* ([YT `s24` `02:06:06`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=7566s)); *«Ні, обидва бездарі!»* ([YT `s24` `02:42:31`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=9751s))
 - **Stellaris Target:** `dig_site` (3 stages)
 - **Chapters:** 1) Ashes of the 900 Crusade → 2) Husi's Ten-County Blitz → 3) Reliquary of the Milk Tooth (`ck3_relic_petrus_milk_tooth`)
 - **Reward Idea:** `Petru's Milk Tooth` relic or Amenities/Unity modifier.
@@ -55,7 +56,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 
 ### `ir_site_tower_of_spite` — The Tower of Spite: "Haters Of Tuscia"
 - **Era / Date:** Imperator: Rome (endgame) → CK3 (`900`) • **Origin:** `Fleischer` (Albion) vs. `zucchini0225` (Tuscia)
-- **Fact Seed:** After three Phoenician wars, fighting over Armorica and Crete, selling a Phoenician port for **7 gifts** ([YT `2026-08-16` `03:05:42`](https://www.youtube.com/watch?v=omHDJVQjf6I&t=11139s)), spending `15` AE on a failed plot to assassinate Tuscia's dictator ([YT `2026-11-08` `00:44:05`](https://www.youtube.com/watch?v=8xr1fNL10wM&t=2645s)), and calling a Papal Crusade on Tuscia, Albion literally built a Tier-4 Great Wonder named **`Haters Of Tuscia`**.
+- **Fact Seed:** After three Phoenician wars, fighting over Armorica and Crete, selling a Phoenician port for **7 gifts** ([YT `2026-08-16` `03:05:42`](https://www.youtube.com/watch?v=omHDJVQjf6I&t=11139s)), spending `15` AE on a failed plot to assassinate Tuscia's dictator ([YT `2026-11-08` `00:44:05`](https://www.youtube.com/watch?v=8xr1fNL10wM&t=2645s)), briefly declaring *"the end of the 1,000-year conflict"* via a marriage pact in CK3 Session 1 ([YT `s21` `00:10:51`](https://www.youtube.com/watch?v=V5EPnSoybR4&t=651s)), and then immediately brokering a Papal Crusade on Tuscia (`900`), Albion literally built a Tier-4 Great Wonder named **`Haters Of Tuscia`**.
 - **Stream Quote:** *«Поділи на 400... Я пропоную сім гіфтів! Раз, два, три, чотири, п'ять, шість, сім!»* / *«Нащо вбивати італійського диктатора? Їм же подобається!»*
 - **Stellaris Target:** `dig_site` (3 stages)
 - **Chapters:** 1) The Seven-Gift Port Receipt → 2) Armorican & Cretan Casualty Logs → 3) Monolith of Eternal Spite
@@ -80,7 +81,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_anom_gujarati_brythonic` — The Cursed Colony of Icenian Dvaraka
 - **Era / Date:** CK3 (`908–948`, Session `2026-12-20`) • **Origin:** `Fleischer` & Indian-British culture convergence
 - **Fact Seed:** On stream, Fleischer burst out laughing upon discovering the cursed hybrid culture **«Гуджараті-Бритоніт»** and realm **«Ікеніян Дварака»**.
-- **Stream Clip:** [VOD `2963833888` `01:11:58`](https://www.twitch.tv/videos/2963833888?t=01h11m58s)
+- **Stream Clip:** [YT `s23` `01:12:15`](https://www.youtube.com/watch?v=J9XM695muxE&t=4335s) (*«Гуджараті-Брітонік — тут це якось так мемно!»*)
 - **Stellaris Target:** `anomaly` (or tiny Pre-FTL / Lost Colony Easter egg planet named *Icenian Dvaraka*)
 - **Reward Idea:** Society research + Xenophile ethics attraction / pop-culture modifier.
 - **Status:** `canon`
@@ -88,7 +89,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_anom_siege_920_rescue` — "Game Over, Хлопці!" (The Onomarchos Protocol)
 - **Era / Date:** CK3 (`920.1.17`) • **Origin:** `greenvlad` / Macedonia (House Argead)
 - **Fact Seed:** During a brutal siege, Queen Juliana and her heir died simultaneously (`920.1.17`), triggering panic on stream (*«Game over, хлопці!»*) before GreenVlad pivoted to surviving Argead kinsman **Onomarchos** in Ouizinia and launched a 5W/0L Balkan reconquest.
-- **Stream Clip:** [VOD `2963833888` `01:28:48`](https://www.twitch.tv/videos/2963833888?t=01h28m48s)
+- **Stream Clip:** [YT `s23` `01:28:52`](https://www.youtube.com/watch?v=J9XM695muxE&t=5332s) (*«Ну все, гейм овер!»*)
 - **Stellaris Target:** `anomaly`
 - **Reward Idea:** +15% Emergency FTL Disengagement chance / admiral trait (*"Survivor of 920"*).
 - **Status:** `draft`
@@ -96,7 +97,7 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 ### `ck3_site_baku_temple_and_sitting_king` — Flame Temple of Baku & The Sitting King
 - **Era / Date:** CK3 (`908–964`) • **Origin:** `FrankoUA` / Dacia (House Alketides)
 - **Fact Seed:** King Antipatros authored *"I must sit, for I cannot stand you"*; his son Eutychides built the 1,000-gold **Grand Temple of Baku** while paying nomad tribute, threw off `Oghuz il`, panicked on stream over a 52-year-old seductress wife, and forged three crowns (Dacia, Georgia, Armenia).
-- **Stream Quote:** *«Помри, але дай мені нащадка! Вона спокусниця, у неї жорсткий фертіліті — Romance чи Seduce?!»* ([VOD `2969149721` `01:13:30`](https://www.twitch.tv/videos/2969149721?t=01h13m30s))
+- **Stream Quote:** *«Помри, але дай мені нащадка! Вона спокусниця, у неї жорсткий фертіліті — Romance чи Seduce?!»* ([YT `s24` `01:13:32`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=4412s))
 - **Stellaris Target:** `dig_site` (3 stages)
 - **Reward Idea:** Energy/Unity deposit + *Zalmoxian Flame* modifier.
 - **Status:** `draft`
@@ -138,3 +139,19 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 - **Stellaris Target:** `anomaly`
 - **Reward Idea:** +10% Army Morale / Ship Disengagement → No Retreat military doctrine honor monument.
 - **Status:** `canon`
+
+### `ir_anom_crisis_public_games` — The Great Public Games (Bankrupting an Empire for Bread & Circuses)
+- **Era / Date:** Imperator: Rome (`2026-10-10`, `s15`) • **Origin:** Third Century Crisis (`N5ZxZYEoa7w`)
+- **Fact Seed:** During the brutal *Crisis of the Third Century* mod phase, an unavoidable *Great Public Games* event drained an entire imperial treasury overnight while manpower collapsed under 1,000/mo.
+- **Stream Quote:** *«Фу, я не хочу в це грати! Public Games на мінус всі гроші!»* ([YT `s15` `00:46:15`](https://www.youtube.com/watch?v=N5ZxZYEoa7w&t=2775s))
+- **Stellaris Target:** `anomaly` (Ancient Coliseum Planet / Economic Collapse Event)
+- **Reward Idea:** Choice between huge Amenities/Unity boost for massive Energy Credits, or scrapping the arena for Alloys.
+- **Status:** `draft`
+
+### `ir_anom_diplomatic_triangle` — Open-Channel Treachery ("I'll Help You Against Him, While He Helps You Against Me?!")
+- **Era / Date:** Imperator: Rome (`2026-10-24`, `s17`) • **Origin:** `Fleischer` (Albion) & `zucchini0225` (Tuscia)
+- **Fact Seed:** Albion casually offered a port in exchange for help against Tuscia right inside the public voice channel — while Tuscia was sitting right there listening.
+- **Stream Quote:** *«Я тобі проти Іберії, а він тобі проти мене?! Що це за фігня?!»* ([YT `s17` `00:49:00`](https://www.youtube.com/watch?v=AoRY6vAwm1o&t=2940s))
+- **Stellaris Target:** `anomaly` (Unencrypted Subspace Diplomatic Relay)
+- **Reward Idea:** +15% Intel / Codebreaking insight from intercepted unencrypted negotiations.
+- **Status:** `draft`

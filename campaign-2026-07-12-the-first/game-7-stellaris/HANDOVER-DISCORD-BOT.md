@@ -37,6 +37,7 @@ The server already has an old **FCL Bot** (offline ~10 years, previously likely 
    - Append entries into a clean JSON/Markdown queue (or push via GitHub API / local sync script straight into `campaign-2026-07-12-the-first/game-7-stellaris/memory-vault/INBOX.md`, keeping GM twists in a private channel or gitignored `GM_SECRETS.local.md`).
 
 ### Phase 2 — Nice-to-Have Campaign Automations (Optional Later)
+- **Instant Stream Quote Search (`/quote <query> [game]`):** Search our permanent YouTube transcript archive (`src/twitch-highlights/archive/transcripts/*.json`, 27+ sessions and growing!) right inside Discord and reply with the matching Ukrainian quotes + clickable YouTube `&t=...s` links (e.g., `/quote деколонізація`, `/quote ведмідь`, `/quote бабка`).
 - **Weekly Nomination Bridge:** Read emoji vote counts from Drop 2 (`#хроніки-мегакампанії-1`) before Sunday's session and auto-propose winners for `memory-vault/`.
 - **Rule 1.6 Ultimatum Helper (`/ultimatum`):** Format a clean IC ultimatum card with in-game date tracking so 6-month war warnings never get lost in voice chat.
 - **Session Check-In & Recap Poster:** Post the 3 weekly drops from `ISSUE_YYYY-MM-DD_DRAFT.md` cleanly via bot/webhook.

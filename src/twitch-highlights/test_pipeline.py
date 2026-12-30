@@ -534,6 +534,29 @@ class TestSessionNamingAndArchiveTools(unittest.TestCase):
             self.assertIn("00:00 [Вечір #11 (2026-09-12)] Ізраїль та Албіон", res["chapters_text"])
             self.assertIn("00:30 [Вечір #02 (2026-07-19)] Карфагенський розгром", res["chapters_text"])
 
+    def test_merge_youtube_and_twitch_timestamp_urls(self) -> None:
+        self.assertEqual(
+            msc.format_vod_timestamp_url("https://www.youtube.com/watch?v=tsSknnX9BF4", 4412.0),
+            "https://www.youtube.com/watch?v=tsSknnX9BF4&t=4412s",
+        )
+        self.assertEqual(
+            msc.format_vod_timestamp_url("https://youtu.be/tsSknnX9BF4", 95.0),
+            "https://youtu.be/tsSknnX9BF4?t=95s",
+        )
+        self.assertEqual(
+            msc.format_vod_timestamp_url("https://www.twitch.tv/videos/2969149721", 4412.0),
+            "https://www.twitch.tv/videos/2969149721?t=01h13m32s",
+        )
+        yt_bundle = msc.build_session_bundle(
+            highlights_manifest={
+                "session": {"vod_url": "https://www.youtube.com/watch?v=tsSknnX9BF4"},
+                "highlights": [
+                    {"rank": 1, "start_sec": 8574.0, "end_sec": 8610.0, "title": "Аббасид багнутий", "score": 9.1},
+                ],
+            }
+        )
+        self.assertIn("[YT](https://www.youtube.com/watch?v=tsSknnX9BF4&t=8574s)", yt_bundle)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

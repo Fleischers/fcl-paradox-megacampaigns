@@ -7,7 +7,7 @@ Physical heirlooms, crowns, weapons, books, and absurd trophies tracked across e
 ### `ck3_relic_arverus_battle_axe` — Arverus' Battle-Axe
 - **Era / Date:** CK3 (`903.4.12` forged; `935.4.23` captured; `958.9.9` Caliphate Artifact War) • **Origin:** `Fleischer` / Albion (House Galbus)
 - **Provenance:** Illustrious battle-axe (`id=973`, quality `108`) forged by Arverus on the eve of King Correus's coronation. Captured in battle (`935`) by Andraste of Marash and swept into the Islamic Caliphate's vassal chain under Caliph Mahdi — a prime heirloom driving 1-county Earl **Якусь (Galbus)** to declare an Artifact War directly on the 435-county Abbasid Hegemony (`958.9.9`).
-- **Stream Quote:** *«Аббасид багнутий, гра не розраховувала, що таке може існувати»* ([VOD `2969149721` `02:22:18`](https://www.twitch.tv/videos/2969149721?t=02h22m18s))
+- **Stream Quote:** *«Аббасид багнутий, гра не розраховувала, що таке може існувати»* ([YT `s24` `02:22:54`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=8574s))
 - **Stellaris Target:** `relic`
 - **Mechanic Hook:** Passive: +10% Army Damage & +5% Ship Fire Rate vs. Fallen/Larger Empires; Active: temporary fleet morale/fire-rate surge ("Defiance of One County").
 - **Status:** `canon`
@@ -22,7 +22,7 @@ Physical heirlooms, crowns, weapons, books, and absurd trophies tracked across e
 ### `ck3_relic_petrus_milk_tooth` — Petru's Milk Tooth (Reliquary of the Prince of Fashion)
 - **Era / Date:** CK3 (`945.2.1` → `964`) • **Origin:** `zucchini0225` / Central Italy (House Upsiis)
 - **Provenance:** The literal baby tooth (`id=16778302`) of **Petru "the Prince of Fashion"**, cherished by his father **Husi "the Hideous"** during the 950–957 Jewish Etruscan blitzkrieg of Italy before Petru forged the undefeated (`13W/0L`) Kingdom of Central Italy.
-- **Stream Quote:** *«УРА! Помер! Вітаю зі смертю! Земля йому пухом!»* / *«A noble of Romano-Etruscan»* ([VOD `2969149721` `02:05:56`](https://www.twitch.tv/videos/2969149721?t=02h05m56s))
+- **Stream Quote:** *«УРА! Помер! Вітаю зі смертю! Земля йому пухом!»* / *«A noble of Romano-Etruscan»* ([YT `s24` `02:06:06`](https://www.youtube.com/watch?v=tsSknnX9BF4&t=7566s))
 - **Stellaris Target:** `relic` | `museum_exhibit`
 - **Mechanic Hook:** Passive: +10% Amenities & +5% Unity; Active: "Imperial Couture Showcase" (+15% Happiness & Diplomatic Weight for 10 years).
 - **Status:** `canon`
@@ -75,3 +75,17 @@ Physical heirlooms, crowns, weapons, books, and absurd trophies tracked across e
 - **Stellaris Target:** `relic` (Fallen Empire conquest trophy)
 - **Mechanic Hook:** Awarded when conquering the **Abbasid Fallen Empire** capital world.
 - **Status:** `canon`
+
+### `ck3_relic_zalmoxiani_throne` — The Zalmoxiani Throne
+- **Era / Date:** CK3 (`956.2.5`) • **Origin:** `FrankoUA` / Dacia, Georgia & Armenia (King Eutychides "the Unworthy", House Alketides)
+- **Provenance:** Masterwork court throne (`q=56`) commissioned by Eutychides right between breaking free from `Oghuz il` tribute and forging his third royal crown (`Armenia`, `963.8.31`). Auto-surfaced by `parse_ck3.py --vault-candidates`.
+- **Stellaris Target:** `museum_exhibit` | `empire_modifier`
+- **Mechanic Hook:** +10% Governing Ethics Attraction & +5% Monthly Unity.
+- **Status:** `draft`
+
+### `ck3_relic_upsiis_crown` — The Upsiis Coronation Crown
+- **Era / Date:** CK3 (`960.8.5`) • **Origin:** `zucchini0225` / Central Italy (King Petru "the Prince of Fashion", House Upsiis)
+- **Provenance:** Masterwork crown (`q=49`) forged one month before Petru's grand coronation (`960.9.26`) — the same coronation that spawned the rival Jewish Cataphract Holy Order. Auto-surfaced by `parse_ck3.py --vault-candidates`.
+- **Stellaris Target:** `museum_exhibit` | `empire_modifier`
+- **Mechanic Hook:** +10% Leader Skill / Ruler Happiness.
+- **Status:** `draft`

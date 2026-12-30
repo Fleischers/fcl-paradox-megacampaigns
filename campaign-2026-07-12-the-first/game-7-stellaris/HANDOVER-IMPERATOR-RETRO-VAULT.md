@@ -17,32 +17,26 @@
 
 ---
 
-## 2. What Was Already Seeded vs. What Is Still Missing
+## 2. What Is Done vs. What Remains
 
-### Already Seeded (from `EVENTS.md` + 5 `.rome` saves)
-- Major AI titans: **Ptolemies** (`616` terr), **Carthage** (`249` terr), **Maurya** (`395` terr), **Seleukids** (`325` terr), and late-antiquity **Cypriot Crisis Empires** (`Lapethos` `445` terr).
-- Key player Great Wonders from `1229-EDITED-1.rome`: *Haters Of Tuscia*, *Big Powerful Ben*, *Conquerers of Armorica*, *Tomb of Sveshtari*, *Twin Spires of Borysthenia*, *Tenare Beacons*, *Karidus / Argant Mega-Complex*, *Colossus of Rhodes*.
-- Basic `EVENTS.md` moments: Erased Rome, First Antique War, Wrong Ambassador (Carthage/Mauretania), Secret Pact of Rhodes & Ethiopia, Albion's decolonization meme, Scythia's "some grandma" civil war, Israel's "eternal friendship."
+### Completed (`2026-12-30` — Commit `a6f20d8` + Vault Sync)
+- **Full YouTube Transcript Archive (`src/twitch-highlights/archive/`):** All 20 Imperator: Rome streams (`2026-07-05` → `2026-11-21`, playlist `PLE0XwIrpfpFg`) + CK3 sessions `#21–#24` indexed into searchable `.json`/`.txt` transcripts (`search_archive.py`).
+- **Best of Imperator Compilation:** 18 curated clips in `src/twitch-highlights/output/best_of_imperator_rome_fcl1_manifest.json` + chapters.
+- **Imperator Stream Digest:** `campaign-2026-07-12-the-first/game-1-imperator-rome/STREAM_NOTES_AND_IDEAS.md` (conversion lessons, house rules, lost wonders, and origin of the Stellaris Earth-winner rule).
+- **Memory Vault Seeded with Permanent YouTube Links:** `01-player-heritage.md`, `03-dig-sites-anomalies.md`, `04-wonders-megastructures.md`, `05-fallen-and-marauders.md`, and `06-quotes-memes.md` (`ir_q01`–`ir_q19`) now carry verified quotes and permanent `&t=...s` YouTube timestamps.
 
-### Missing (High-Value Retroactive Targets)
-1. **Verbatim Ukrainian Voice Quotes & VOD Timestamps (`06-quotes-memes.md`):**
-   - Run Imperator VODs through `twitch-highlights` (audio spikes + AI audio curation / `faster-whisper` transcripts).
-   - Pull the exact voice reactions behind the biggest Imperator moments: wiping out Rome, the First Antique War, the Carthage ambassador mix-up, selling the Phoenician port for 7 gifts, Scythia's "якусь бабку" civil war, the Ethiopian war fought in the English Channel, and naming Great Wonders like *"Haters Of Tuscia"*.
-2. **Full Save-by-Save Timeline Diff (all `.rome` snapshots in `save-games/`):**
-   - Extract **exact dates, ruler names, major wars, battle casualties, and Great Wonder build dates** across every intermediate `.rome` save (not just the 5 sampled earlier).
-   - Check for **missing player-built Great Wonders** (especially for Tuscia, Macedonia, Belgia, Germania, Numidia/Mauretania, Armenia, and Israel — some may have been destroyed or renamed before `1229-EDITED-1.rome`!).
-   - Mine **Imperator sacred treasures / relics** (`treasure_manager` in `.rome` saves!) held in player holy sites at the end of Imperator so ancient relics from 300 BC can bridge straight into `02-relics-artifacts.md`!
-3. **Player Heritage Enrichment (`01-player-heritage.md`):**
-   - Fill in exact dynasty names, peak pop counts, iconic rulers, and ethic-drift milestones for all 10 players across the full Imperator arc.
+### Remaining Optional Step 2 (Save-by-Save Deep Dive)
+1. **Imperator Sacred Treasures / Relics (`treasure_manager` in `.rome` saves):**
+   - Mine `treasure_manager` from the final & intermediate `.rome` saves to surface iconic ancient relics held in player holy sites (adding `ir_relic_*` entries to `02-relics-artifacts.md`).
+2. **Intermediate Lost Great Wonders & Exact Dates (all 20 `.rome` snapshots):**
+   - Diff every `.rome` save in `game-1-imperator-rome/save-games/` to catch any player-built Great Wonders destroyed or renamed before `1229-EDITED-1.rome` (especially for Tuscia, Macedonia, Belgia, Germania, Numidia, Armenia, and Israel) plus exact war/battle casualty peaks.
+3. **Optional CK3 Session #21 (`V5EPnSoybR4`) & #22 (`ixZW5taNO-k`) Pass:**
+   - Session #21 has `6,419` archived transcript segments (already spot-checked for the 10-minute Tuscia peace & *"Це не Стелларіс!"* Abbasid quote, but not yet full-mined for clips); Session #22 currently has `none` YouTube captions and would need local Whisper transcription if desired.
 
 ---
 
-## 3. Suggested Execution Workflow for That Session
+## 3. Suggested Workflow for Remaining Step 2
 
-1. **Tooling note:** Prefer **Node.js / TypeScript** for any new Imperator save-mining scripts (building on `src/imperator-rome-parser/` if helpful) since the user is a Node.js developer.
-2. **Step 1 — Process Imperator VODs:** Run `detect_highlights.py` + AI audio curation on the Imperator VODs, saving curated manifests (`vod_<id>_curated.json`) with exact `?t=HHhMMmSSs` links.
-3. **Step 2 — Mine `.rome` Save Archive:** Extract `treasure_manager` relics, intermediate Great Wonders (including any lost before 1229 AUC), war history, and standout ruler dynasties across all saves in `game-1-imperator-rome/save-games/`.
-4. **Step 3 — Merge Into Memory Vault:**
-   - Keep entries bilingual: **English descriptions + verbatim Ukrainian stream quotes inline**.
-   - Update `01-player-heritage.md`, `02-relics-artifacts.md` (with `ir_relic_*`), `03-dig-sites-anomalies.md` (`ir_site_*` / `ir_anom_*`), `04-wonders-megastructures.md`, `05-fallen-and-marauders.md`, and `06-quotes-memes.md` (`ir_q*` with VOD links).
-   - Cap new additions to truly iconic highlights (~10–15 best Imperator quotes/clips, ~3–5 ancient treasures, ~2–4 new dig sites) to keep the final Stellaris mod tight and focused.
+1. **Tooling preference:** Write the `.rome` save-archive scanner in **Node.js / TypeScript** (extending `src/imperator-rome-parser/`), since the user is a Node.js developer.
+2. **Extract `treasure_manager` & Wonder Timeline:** Scan all snapshots in `game-1-imperator-rome/save-games/` for player sacred treasures, lost intermediate Great Wonders, and peak dynasty/war stats.
+3. **Merge selectively into Memory Vault:** Keep descriptions in English and verbatim stream quotes in Ukrainian, capping additions to ~3–5 standout ancient relics and ~2–3 missing wonders so the Stellaris mod stays focused.
