@@ -1,0 +1,67 @@
+﻿# Rise of Islam script values
+
+# Scope: escaping ruler character (shared by Ashkenazi Escape and Flee to Germania).
+# 1,000 flat gold + 10% title compensation (5/barony, 20/county, 75/duchy, 150/kingdom, 300/empire direct;
+# one-fifth for vassal/sub-vassal titles: 1/4/15/30/60), clamped to [1000, 3000].
+fcl1_escape_gold_payout_value = {
+    value = 1000
+    every_held_title = {
+        if = {
+            limit = { tier = tier_barony }
+            add = 5
+        }
+        else_if = {
+            limit = { tier = tier_county }
+            add = 20
+        }
+        else_if = {
+            limit = { tier = tier_duchy }
+            add = 75
+        }
+        else_if = {
+            limit = { tier = tier_kingdom }
+            add = 150
+        }
+        else_if = {
+            limit = { tier >= tier_empire }
+            add = 300
+        }
+    }
+    every_vassal_or_below = {
+        every_held_title = {
+            if = {
+                limit = { tier = tier_barony }
+                add = 1
+            }
+            else_if = {
+                limit = { tier = tier_county }
+                add = 4
+            }
+            else_if = {
+                limit = { tier = tier_duchy }
+                add = 15
+            }
+            else_if = {
+                limit = { tier = tier_kingdom }
+                add = 30
+            }
+            else_if = {
+                limit = { tier >= tier_empire }
+                add = 60
+            }
+        }
+    }
+    min = 1000
+    max = 3000
+}
+
+# Scope: decolonized vassal character.
+# 100 gold per sub-realm county, clamped to [200, 1000].
+fcl1_decolonize_starter_gold_value = {
+    value = 0
+    every_sub_realm_county = {
+        add = 100
+    }
+    min = 200
+    max = 1000
+}

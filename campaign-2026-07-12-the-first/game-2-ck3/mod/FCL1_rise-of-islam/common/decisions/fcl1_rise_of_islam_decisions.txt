@@ -108,6 +108,10 @@ fcl1_petition_caliph_protected_status_decision = {
         title:h_islamic_caliphate.holder = { is_alive = yes }
         NOT = { this = title:h_islamic_caliphate.holder }
         liege = title:h_islamic_caliphate.holder
+        OR = {
+            vassal_contract_obligation_level_can_be_increased = religious_rights
+            vassal_contract_obligation_level_can_be_increased = title_revocation_rights
+        }
     }
     is_valid = {
         is_ai = no
@@ -125,14 +129,16 @@ fcl1_petition_caliph_protected_status_decision = {
     }
     effect = {
         custom_tooltip = fcl1_petition_caliph_protected_status_effect_tt
-        if = {
-            limit = {
-                is_independent_ruler = no
-                government_has_flag = government_is_feudal
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_independent_ruler = no
+                    government_has_flag = government_is_feudal
+                }
+                vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+                vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+                add_character_flag = fcl1_caliph_protected_status_granted
             }
-            vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
-            vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
-            add_character_flag = fcl1_caliph_protected_status_granted
         }
     }
     ai_potential = { always = no }
@@ -230,10 +236,12 @@ fcl1_seek_christian_sanctuary_defense_decision = {
         NOT = { has_character_flag = fcl1_christian_sanctuary_defense_used }
         exists = title:h_islamic_caliphate.holder
         title:h_islamic_caliphate.holder = { is_alive = yes }
+        NOT = { is_vassal_or_below_of = title:h_islamic_caliphate.holder }
         save_temporary_scope_as = fcl1_pagan_defender
         any_character_war = {
             primary_defender = scope:fcl1_pagan_defender
             primary_attacker = title:h_islamic_caliphate.holder
+            using_civil_war_cb_trigger = no
         }
     }
     is_valid = {
@@ -244,10 +252,12 @@ fcl1_seek_christian_sanctuary_defense_decision = {
             text = fcl1_seek_christian_sanctuary_defense_war_tt
             exists = title:h_islamic_caliphate.holder
             title:h_islamic_caliphate.holder = { is_alive = yes }
+            NOT = { is_vassal_or_below_of = title:h_islamic_caliphate.holder }
             save_temporary_scope_as = fcl1_pagan_defender
             any_character_war = {
                 primary_defender = scope:fcl1_pagan_defender
                 primary_attacker = title:h_islamic_caliphate.holder
+                using_civil_war_cb_trigger = no
             }
         }
     }
@@ -333,7 +343,10 @@ fcl1_decolonize_decision = {
                 primary_title = {
                     save_scope_as = old_title
                 }
-                clear_saved_scope = new_title
+                if = {
+                    limit = { exists = scope:new_title }
+                    clear_saved_scope = new_title
+                }
                 # Elevate released vassals by at most 1 tier above their current tier, capped at tier_kingdom.
                 if = {
                     limit = { primary_title.tier = tier_county }
@@ -436,7 +449,10 @@ fcl1_decolonize_decision = {
                         name = TRUCE_GRANT_INDEPENDENCE
                     }
                 }
-                clear_saved_scope = new_title
+                if = {
+                    limit = { exists = scope:new_title }
+                    clear_saved_scope = new_title
+                }
             }
         }
     }
@@ -791,31 +807,23 @@ fcl1_ashkenazi_escape_decision = {
 
         capital_county = { save_scope_as = fcl1_escape_origin_county }
         set_variable = { name = fcl1_escape_saved_legitimacy value = legitimacy }
-        set_variable = { name = fcl1_escape_gold_payout value = 1000 }
+        add_gold = fcl1_escape_gold_payout_value
         every_held_title = {
-            add_to_list = fcl1_escape_surrendered_titles
             add_to_list = fcl1_escape_old_realm_titles
             if = {
                 limit = { tier = tier_county }
                 add_to_list = fcl1_escape_old_counties
             }
         }
-        every_in_list = {
-            list = fcl1_escape_surrendered_titles
-            save_scope_as = fcl1_escape_surrendered_title
-            fcl1_add_surrendered_title_gold_effect = yes
-        }
         every_vassal_or_below = {
             every_held_title = {
                 add_to_list = fcl1_escape_old_realm_titles
-                fcl1_add_vassal_title_gold_effect = yes
                 if = {
                     limit = { tier = tier_county }
                     add_to_list = fcl1_escape_old_counties
                 }
             }
         }
-        fcl1_grant_capped_escape_gold_effect = yes
 
         create_title_and_vassal_change = {
             type = granted

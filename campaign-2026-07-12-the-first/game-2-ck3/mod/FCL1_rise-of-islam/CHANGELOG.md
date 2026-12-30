@@ -3,16 +3,16 @@
 ## [Unreleased]
 
 ### Added
-- Add one-time save-compatible player decision `Petition the Caliph for Protected Status` (`fcl1_petition_caliph_protected_status_decision`) for already-submitted direct feudal human vassals of `h_islamic_caliphate` (such as Israel and Albion in Session 1) to retroactively claim protected `religious_rights` and `title_revocation_rights` (`level = 1`).
-- Add `Seek Christian Sanctuary` (`fcl1_seek_christian_sanctuary_defense_decision`) for pagan human players who are primary defender against `h_islamic_caliphate.holder`, wiring the previously unreachable `fcl1_islam.0001` conversion-for-defense-troops event to an explicit once-per-lifetime defensive decision.
+- Add one-time save-compatible player decision `Petition the Caliph for Protected Status` (`fcl1_petition_caliph_protected_status_decision`) for already-submitted direct feudal human vassals of `h_islamic_caliphate` (such as Israel and Albion in Session 1) whose contract does not yet protect both `religious_rights` and `title_revocation_rights`, retroactively setting both to `level = 1`.
+- Add `Seek Christian Sanctuary` (`fcl1_seek_christian_sanctuary_defense_decision`) for non-vassal pagan human players who are primary defender in an external war against `h_islamic_caliphate.holder`, wiring the previously unreachable `fcl1_islam.0001` conversion-for-defense-troops event to an explicit once-per-lifetime defensive decision.
 
 ### Changed
 - Grant protected `religious_rights` and `title_revocation_rights` (`level = 1`) alongside minimum tax/levy obligations in `fcl1_submit_to_islamic_caliphate_decision` when the submitting ruler is feudal.
-- Reconcile `fcl1_ashkenazi_escape_decision` and `fcl1_flee_to_germania_decision` to share one capped payout formula: `1,000` flat gold plus `10%` title compensation (`5`/barony, `20`/county, `75`/duchy, `150`/kingdom, `300`/empire direct; one-fifth for vassal/sub-vassal titles), capped at `3,000` total gold. Sync `README.md` with actual payouts and the `890`–`1050` timeline (replacing outdated `1100` references).
+- Reconcile `fcl1_ashkenazi_escape_decision` and `fcl1_flee_to_germania_decision` to share one live `script_value` payout (`fcl1_escape_gold_payout_value` in `common/script_values/fcl1_rise_of_islam_values.txt`): `1,000` flat gold plus `10%` title compensation (`5`/barony, `20`/county, `75`/duchy, `150`/kingdom, `300`/empire direct; one-fifth for vassal/sub-vassal titles), capped at `3,000` total gold. Sync `README.md` with actual payouts and the `890`–`1050` timeline (replacing outdated `1100` references).
 
 ### Fixed
-- Fix `fcl1_decolonize_decision` so released vassals are elevated by at most 1 tier above their current tier and capped at `tier_kingdom` (no more 1-county titular Emperors), scale starter gold to `100` per sub-realm county clamped to `[200, 1000]`, and replace the `current_date <= 900.12.31` cap with a 10-year cooldown (`cooldown = { years = 10 }`).
-- Guard `fcl1_islam.0001` and its `fcl1_islamic_invasion_cb` `on_declaration` hook with `fcl1_christian_sanctuary_defense_used` so it cannot double-fire, and update `fcl1_islam.0001` to bind spawned troops to any defensive war against `h_islamic_caliphate.holder` with `exists = scope:fcl1_defense_war` and `exists = capital_province` safety guards.
+- Fix `fcl1_decolonize_decision` so released vassals are elevated by at most 1 tier above their current tier and capped at `tier_kingdom` (no more 1-county titular Emperors), scale starter gold via `fcl1_decolonize_starter_gold_value` to `100` per sub-realm county clamped to `[200, 1000]`, guard `clear_saved_scope = new_title` with `exists = scope:new_title`, and replace the `current_date <= 900.12.31` cap with a 10-year cooldown (`cooldown = { years = 10 }`).
+- Guard `fcl1_islam.0001` and its `fcl1_islamic_invasion_cb` `on_declaration` hook with `fcl1_christian_sanctuary_defense_used` so it cannot double-fire, exclude internal Caliphate civil wars (`using_civil_war_cb_trigger = no` and `NOT = { is_vassal_or_below_of = title:h_islamic_caliphate.holder }`), and update `fcl1_islam.0001` to bind spawned troops to any external defensive war against `h_islamic_caliphate.holder` with `exists = scope:fcl1_defense_war` and `exists = capital_province` safety guards.
 
 ## v2.0.1
 
