@@ -126,3 +126,8 @@ allowedDev = Math.round(allowedDev);
 * **Калібрування `REGULAR_DEV` (250 чи 300):** коли ми дійдемо до фіналу CK3 і зробимо перший тестовий конверт, подивимось на середній сумарний девелопмент карти після конвертера (якщо в нашій партії девелопмент в цілому вийде вищим за ванільний 1444 через високий dev із Imperator: Rome, `REGULAR_DEV` легко підняти до `300`, а `COEFF` до `7–8`).
 * **Данники (Tributaries) у CK3:** вирішити, чи рахувати їх у `totalDev` (наприклад, з коефіцієнтом `0.25` або взагалі виключити, оскільки данники в CK3 і так відпадають після смерті правителя).
 * **Зміна набору гравців / виживання малих:** якщо хтось закінчив CK3 дуже малим (наприклад, `< 80 dev`) або васалом ШІ, можна прописати мінімальний «рятівний» бонус на старт EU4 (незалежність + невеликий буст столиці), щоб усі мали комфортний старт у 1444.
+
+
+## Restore Tuscia decision
+
+Unite the lands from capital region of Imperator: Rome -- receive event to create a new Kingdom of Tuscia which will hold de-jure those lands like in Imperator: Rome (we'd have to define the exact list of counties copied from Imperator: Rome)
