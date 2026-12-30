@@ -1,0 +1,536 @@
+﻿# Save-compatible placement of Imperator: Rome Great Wonders (mid-campaign & new game)
+# Guarded by global variable fcl1_imperator_wonders_placed.
+# Every province is checked with has_special_building_slot = no so existing special buildings and Holy Site slots are never overwritten.
+
+fcl1_place_imperator_wonders_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = fcl1_imperator_wonders_placed }
+		}
+		set_global_variable = {
+			name = fcl1_imperator_wonders_placed
+			value = yes
+		}
+		# Big Powerful Ben (c_middlesex/b_woxbrigge, prov 1528)
+		title:b_woxbrigge ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_big_ben_londinium
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Monument of the Haters of Tuscia (c_gloucestershire/b_gloucester, prov 1580)
+		title:b_gloucester ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_haters_of_tuscia
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Monument of the Conquerors of Armorica (c_wiltshire/b_wilton, prov 1562)
+		title:b_wilton ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_conquerors_of_armorica
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Governor's Estate of Vindomis (c_hampton/b_southampton, prov 1545)
+		title:b_southampton ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_governors_estate_vindomis
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Great Port Tower of Dover (c_kent/b_dover, prov 1502)
+		title:b_dover ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_port_of_dover
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Theatre of Hastings (c_sussex/b_lewes, prov 1506)
+		title:b_lewes ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_theatre_of_hastings
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Ancient Library near Cambridge (c_cambridgeshire/b_radfield, prov 1535)
+		title:b_radfield ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_library_near_cambridge
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Monument of the Colonizers of Cyprus (c_essex/b_colchester, prov 1514)
+		title:b_colchester ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_colonizers_of_cyprus
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Tomb of Sveshtari (c_dorostorum/b_dorostorum, prov 508)
+		title:b_dorostorum ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_tomb_of_sveshtari
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Bastion-Edifice of Piephigiana (c_giurgiu/b_giurgiu, prov 4990)
+		title:b_giurgiu ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_edifice_of_piephigiana
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Great Mausoleum of Napuca (c_torda/b_torda, prov 3924)
+		title:b_torda ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_mausoleum_of_napuca
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Mausoleum of Sornus (c_campulung/b_targoviste, prov 515)
+		title:b_targoviste ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_mausoleum_of_sornus
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Memorial of Buridava (c_craiova/b_craiova, prov 4985)
+		title:b_craiova ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_memorial_of_buridava
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# The Ciln of Borysthenia (c_oleshye/b_oleshye, prov 558)
+		title:b_oleshye ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_ciln_of_borysthenia
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Fortress-Kiln of Kimmeria (c_tmutarakan/b_tmutarakan, prov 598)
+		title:b_tmutarakan ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_ciln_of_kimmeria
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Spire of Tanais (c_kerch/b_theodosia, prov 561)
+		title:b_theodosia ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_spire_of_tanais
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Beacon of Cimus (c_kherson/b_kherson, prov 5269)
+		title:b_kherson ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_beacon_of_cimus
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Spire of Phanagoria (c_khumar/b_yaseni, prov 599)
+		title:b_yaseni ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_spire_of_phanagoria
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Temple of Astarte (c_badajoz/b_badajoz, prov 1835)
+		title:b_badajoz ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_temple_of_astarte
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Tomb of Canine I Kar (c_sevilla/b_sevilla, prov 1981)
+		title:b_sevilla ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_tomb_of_canine
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Lighthouse of Argant (c_cadiz/b_cadiz, prov 1843)
+		title:b_cadiz ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_lighthouse_of_argant
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Pyramid of Menesthei Portus (c_cadiz/b_jerez, prov 1842)
+		title:b_jerez ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_pyramid_of_menesthei
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Lighthouse of Malako (c_malaga/b_malaga, prov 1846)
+		title:b_malaga ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_lighthouse_of_malako
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Lighthouse of Olisipo (c_lisboa/b_lisboa, prov 1754)
+		title:b_lisboa ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_lighthouse_of_olisipo
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Grand Library of Carmo (c_niebla/b_niebla, prov 1991)
+		title:b_niebla ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_library_of_carmo
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Monolith of Corduba (c_granada/b_granada, prov 1978)
+		title:b_granada ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_monolith_of_corduba
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Edifice of Astigi (c_merida/b_merida, prov 1834)
+		title:b_merida ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_edifice_of_astigi
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Temple of Praesidium (c_granada/b_guadiz, prov 1975)
+		title:b_guadiz ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_temple_of_praesidium
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Etruscan Monument of Populonium (c_pisa/b_piombino, prov 2561)
+		title:b_piombino ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_edifice_of_populonium
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Etruscan Spire of Volcii (c_orbetello/b_orbetello, prov 2569)
+		title:b_orbetello ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_edifice_of_volcii
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Acropolis of Rhodes (c_rhodos/b_rhodos, prov 483)
+		title:b_rhodos ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_rhodes_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Palace of Knossos (c_chandax/b_iraklio, prov 480)
+		title:b_iraklio ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_knossos_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Punic Royal Tomb of Melita (c_malta/b_malta, prov 2646)
+		title:b_malta ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_punic_tomb_melita
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Argead Palace of Aigeai (c_veria/b_veria, prov 3784)
+		title:b_veria ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_argead_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Acropolis of Athens (c_attica/b_megara, prov 3731)
+		title:b_megara ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_athenian_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Temple of Zeus at Olympia (c_achaia/b_kalavryta, prov 3738)
+		title:b_kalavryta ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_temple_of_zeus_olympia
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Sanctuary of Asklepios at Epidauros (c_korinthos/b_argos, prov 3798)
+		title:b_argos ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_asklepion_epidauros
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Acropolis of Pergamon (c_aeolis/b_pergamon, prov 5530)
+		title:b_pergamon ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_pergamon_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Temple of Artemis at Ephesus (c_ionia/b_ephesos, prov 746)
+		title:b_ephesos ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_temple_of_artemis
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Mausoleum at Halicarnassus (c_ionia/b_halikarnassos, prov 747)
+		title:b_halikarnassos ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_halicarnassus_mausoleum
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Palace of Aeetes at Phasis (c_odishi/b_kutaisi, prov 601)
+		title:b_kutaisi ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_aeetes_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Cothon of Kition (c_famagusta/b_famagusta, prov 757)
+		title:b_famagusta ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_kition_kothon
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Cothon of Carthage (c_tunis/b_nabeul, prov 4584)
+		title:b_nabeul ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_carthage_cothon
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Fire Sanctuary of Ecbatana (c_hamadan/b_rudhrawar, prov 4331)
+		title:b_rudhrawar ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_ecbatana_fire_temple
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Alexandria on the Oxus (c_badakhshan/b_rustaq, prov 4353)
+		title:b_rustaq ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_ay_khanum
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Ancient Seat of Taxila (c_udabhanda/b_mankiala, prov 3439)
+		title:b_mankiala ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_taxila_university
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Great Temple of Abu Simbel (c_qasr_ibrim/b_qasr_ibrim, prov 6334)
+		title:b_qasr_ibrim ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_abu_simbel
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Terraces of Babylon (c_iskaf/b_iskaf, prov 4797)
+		title:b_iskaf ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_gardens_of_babylon
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Great Ziggurat of Ur (c_basra/b_basra, prov 6022)
+		title:b_basra ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_ur_ziggurat
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+		# Apadana of Susa (c_ahvaz/b_huwaiza, prov 6012)
+		title:b_huwaiza ?= {
+			title_province = {
+				if = {
+					limit = { has_special_building_slot = no }
+					add_special_building = fcl1_gw_apadana_susa
+					county = { add_to_list = fcl1_placed_wonder_counties }
+				}
+			}
+		}
+
+		# Notify human players whose realm holds at least one newly placed Imperator Great Wonder
+		if = {
+			limit = {
+				any_in_list = {
+					list = fcl1_placed_wonder_counties
+					always = yes
+				}
+			}
+			every_player = {
+				limit = {
+					any_sub_realm_county = {
+						is_in_list = fcl1_placed_wonder_counties
+					}
+				}
+				trigger_event = {
+					id = fcl1_imperator_wonders.0001
+					days = 1
+				}
+			}
+		}
+	}
+}

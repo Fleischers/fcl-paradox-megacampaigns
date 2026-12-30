@@ -1,0 +1,36 @@
+﻿# FCL1 Imperator Great Wonders — dual hook for new games AND ongoing mid-campaign saves
+# Runs once via global variable guard fcl1_imperator_wonders_placed.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		fcl1_imperator_wonders_startup
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		fcl1_imperator_wonders_yearly_check
+	}
+}
+
+fcl1_imperator_wonders_startup = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = fcl1_imperator_wonders_placed }
+			}
+			fcl1_place_imperator_wonders_effect = yes
+		}
+	}
+}
+
+fcl1_imperator_wonders_yearly_check = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = fcl1_imperator_wonders_placed }
+			}
+			fcl1_place_imperator_wonders_effect = yes
+		}
+	}
+}
