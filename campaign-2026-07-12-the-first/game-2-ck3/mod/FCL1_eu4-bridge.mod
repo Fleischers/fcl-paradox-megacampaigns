@@ -1,0 +1,3 @@
+name="FCL1 EU4 Bridge"
+dependencies={ "FCL1 core export" }
+path="C:/Users/fleis/Documents/src/fcl-paradox-megacampaigns/campaign-2026-07-12-the-first/game-2-ck3/mod/FCL1_eu4-bridge"

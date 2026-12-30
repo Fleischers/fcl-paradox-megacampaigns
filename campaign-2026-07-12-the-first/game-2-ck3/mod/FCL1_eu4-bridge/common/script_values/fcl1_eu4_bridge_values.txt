@@ -1,0 +1,36 @@
+﻿fcl1_border_consolidation_prestige_value = {
+    value = 0
+    every_vassal = {
+        limit = {
+            fcl1_eu4_bridge_non_dejure_vassal_trigger = { LIEGE = root }
+        }
+        every_sub_realm_county = {
+            add = 30
+        }
+        if = {
+            limit = { highest_held_title_tier = tier_duchy }
+            add = 50
+        }
+        else_if = {
+            limit = { highest_held_title_tier = tier_kingdom }
+            add = 120
+        }
+        else_if = {
+            limit = { highest_held_title_tier >= tier_empire }
+            add = 250
+        }
+    }
+}
+
+fcl1_border_consolidation_dev_progress_value = {
+    value = 0
+    every_vassal = {
+        limit = {
+            fcl1_eu4_bridge_non_dejure_vassal_trigger = { LIEGE = root }
+        }
+        every_sub_realm_county = {
+            add = 10
+        }
+    }
+    max = 200
+}
