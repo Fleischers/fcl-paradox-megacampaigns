@@ -35,7 +35,7 @@
  fcl1_launch_liberation_war_decision_tooltip:0 "Declare the Caliphate Liberation War, summoning Compact members and disgruntled AI vassals against the Caliph."
  fcl1_launch_liberation_war_decision_confirm:0 "Raise the Banner of Liberation"
  fcl1_launch_liberation_war_compact_member_tt:0 "You have joined the Liberation Compact"
- fcl1_launch_liberation_war_not_at_war_tt:0 "You are neither at [war|E] nor bound by a [truce|E] with the Caliph"
+ fcl1_launch_liberation_war_not_at_war_tt:0 "You are not at [war|E], in an [alliance|E], or under a [truce|E] with the Caliph"
  fcl1_launch_liberation_war_effect_tt:0 "Declares the Caliphate Liberation War against the Caliph, summoning other Compact members, disgruntled AI vassals (opinion < 0), and notifying rival neighboring players"
  fcl1_caliphate_liberation_cb:0 "Caliphate Liberation"
  FCL1_CALIPHATE_LIBERATION_WAR_NAME:0 "Caliphate Liberation War"

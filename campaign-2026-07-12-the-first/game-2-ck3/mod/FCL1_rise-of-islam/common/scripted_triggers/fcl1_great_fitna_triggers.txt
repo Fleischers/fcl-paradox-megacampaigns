@@ -33,6 +33,7 @@ fcl1_liberation_compact_time_window_trigger = {
 fcl1_can_join_liberation_compact_trigger = {
     is_ai = no
     is_landed = yes
+    is_imprisoned = no
     exists = title:h_islamic_caliphate.holder
     title:h_islamic_caliphate.holder = { is_alive = yes }
     NOT = { this = title:h_islamic_caliphate.holder }

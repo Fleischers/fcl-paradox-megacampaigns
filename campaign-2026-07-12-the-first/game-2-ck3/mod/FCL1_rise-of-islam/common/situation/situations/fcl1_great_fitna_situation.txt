@@ -78,24 +78,19 @@
         }
     }
 
-    on_yearly = {
-        if = {
-            limit = { fcl1_great_fitna_should_end_trigger = yes }
-            set_global_variable = {
-                name = fcl1_great_fitna_concluded
-                value = yes
-            }
-            end_situation = yes
-        }
-        else = {
-            fcl1_great_fitna_sync_sub_region_effect = yes
-        }
-    }
-
     phases = {
         situation_fcl1_great_fitna_crisis = {
             icon = "gfx/interface/icons/faith/sunni.dds"
             max_duration = { days = 36500 }
+            on_end = {
+                set_global_variable = {
+                    name = fcl1_great_fitna_concluded
+                    value = yes
+                }
+                every_player = {
+                    remove_character_flag = fcl1_liberation_compact_member
+                }
+            }
             modifier_sets = {
                 fcl1_great_fitna_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"

@@ -1,11 +1,12 @@
 ﻿# Scope: fcl1_great_fitna situation
 fcl1_great_fitna_sync_sub_region_effect = {
+    save_temporary_scope_as = fcl1_fitna_situation
     if = {
         limit = { exists = title:h_islamic_caliphate.holder }
         title:h_islamic_caliphate.holder = {
             save_temporary_scope_as = fcl1_fitna_caliph
         }
-        situation_sub_region:caliphate_crisis = {
+        scope:fcl1_fitna_situation.situation_sub_region:caliphate_crisis = {
             add_character_realm_to_sub_region = scope:fcl1_fitna_caliph
         }
         scope:fcl1_fitna_caliph = {
@@ -24,7 +25,7 @@ fcl1_great_fitna_sync_sub_region_effect = {
         every_in_list = {
             list = fcl1_fitna_border_rulers
             save_temporary_scope_as = fcl1_fitna_border_ruler
-            situation_sub_region:caliphate_crisis = {
+            scope:fcl1_fitna_situation.situation_sub_region:caliphate_crisis = {
                 add_character_realm_to_sub_region = scope:fcl1_fitna_border_ruler
             }
         }
@@ -33,6 +34,12 @@ fcl1_great_fitna_sync_sub_region_effect = {
 
 # Scope: global (called from yearly_global_pulse)
 fcl1_update_great_fitna_situation_effect = {
+    if = {
+        limit = { NOT = { exists = title:h_islamic_caliphate.holder } }
+        every_player = {
+            remove_character_flag = fcl1_liberation_compact_member
+        }
+    }
     if = {
         limit = { exists = situation:fcl1_great_fitna }
         if = {
@@ -44,11 +51,8 @@ fcl1_update_great_fitna_situation_effect = {
             situation:fcl1_great_fitna = {
                 end_situation = yes
             }
-            if = {
-                limit = { NOT = { exists = title:h_islamic_caliphate.holder } }
-                every_player = {
-                    remove_character_flag = fcl1_liberation_compact_member
-                }
+            every_player = {
+                remove_character_flag = fcl1_liberation_compact_member
             }
         }
         else = {
