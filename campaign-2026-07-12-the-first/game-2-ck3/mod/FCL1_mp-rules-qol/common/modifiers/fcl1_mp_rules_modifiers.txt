@@ -1,0 +1,18 @@
+﻿fcl1_ultimatum_waiting = {
+	icon = letter_mixed
+}
+
+fcl1_ultimatum_ready = {
+	icon = martial_mixed
+}
+
+fcl1_rome_violation_modifier = {
+	icon = piety_negative
+	monthly_piety = -1.0
+	clergy_opinion = -25
+}
+
+fcl1_exile_sanctuary_modifier = {
+	icon = diplomacy_positive
+	enemy_hostile_scheme_success_chance_add = -25
+}
