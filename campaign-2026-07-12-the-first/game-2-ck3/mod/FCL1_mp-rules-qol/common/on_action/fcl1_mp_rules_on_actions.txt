@@ -51,44 +51,40 @@ quarterly_playable_pulse = {
 
 fcl1_mp_rules_anti_murder_quarterly_pulse = {
 	trigger = {
+		is_ai = no
 		is_alive = yes
-		any_scheme = {
-			scheme_type = murder
-			exists = scheme_target_character
-			scheme_target_character = {
-				fcl1_target_protected_from_murder_trigger = yes
-			}
-		}
 	}
 	effect = {
-		every_scheme = {
+		# Scan targeting schemes directly from protected characters so unlanded/baron schemers
+		# are caught without iterating thousands of AI rulers every quarter.
+		fcl1_cancel_targeting_murder_schemes_effect = yes
+		every_close_family_member = {
 			limit = {
-				scheme_type = murder
-				exists = scheme_target_character
-				scheme_target_character = {
-					fcl1_target_protected_from_murder_trigger = yes
-				}
+				is_alive = yes
 			}
-			save_scope_as = fcl1_blocked_scheme
-			scheme_target_character = {
-				save_scope_as = fcl1_blocked_target
-			}
-			if = {
-				limit = {
-					scheme_owner = {
-						is_ai = no
-					}
-				}
-				scheme_owner = {
-					send_interface_toast = {
-						type = event_toast_effect_bad
-						title = fcl1_murder_scheme_blocked_title
-						desc = fcl1_murder_scheme_blocked_desc
-						left_icon = scope:fcl1_blocked_target
+			fcl1_cancel_targeting_murder_schemes_effect = yes
+		}
+		if = {
+			limit = {
+				exists = dynasty
+				dynasty = {
+					any_dynasty_member = {
+						is_alive = yes
+						count < 10
 					}
 				}
 			}
-			end_scheme = yes
+			save_temporary_scope_as = fcl1_pulse_player
+			dynasty = {
+				every_dynasty_member = {
+					limit = {
+						is_alive = yes
+						this != scope:fcl1_pulse_player
+						NOT = { is_close_family_of = scope:fcl1_pulse_player }
+					}
+					fcl1_cancel_targeting_murder_schemes_effect = yes
+				}
+			}
 		}
 	}
 }

@@ -51,7 +51,7 @@
 
  # Events — Rule 2.18 (Exile Sanctuary)
  fcl1_mp_rules.0020.t: "Exile Sanctuary Invoked"
- fcl1_mp_rules.0020.desc: "Facing imminent loss of their final county before 1444, [fcl1_sanctuary_ruler.GetTitledFirstNameNoTooltip] has invoked the emergency Exile Sanctuary decision under FCL1 Rule 2.18. Their losing defensive wars have been halted in white peace."
+ fcl1_mp_rules.0020.desc: "Facing total unlanding before 1444, [fcl1_sanctuary_ruler.GetTitledFirstNameNoTooltip] has invoked the emergency Exile Sanctuary decision under FCL1 Rule 2.18. Their losing unlanding defensive wars have been halted in white peace."
  fcl1_mp_rules.0020.a: "Understood."
 
  # Anti-Murder Protection — Rules 2.13–2.14
@@ -61,18 +61,18 @@
  # Decisions
  fcl1_export_session_ledger_decision: "Export Session Ledger"
  fcl1_export_session_ledger_decision_desc: "Write a structured snapshot of every human player's realm size, gold, monthly income, military strength, faith, culture, and living dynasty count to CK3's debug.log."
- fcl1_export_session_ledger_decision_tooltip: "Logs one [FCL1_LEDGER] line per human player to debug.log at zero cost."
+ fcl1_export_session_ledger_decision_tooltip: "Logs one [[FCL1_LEDGER] line per human player to debug.log at zero cost."
  fcl1_export_session_ledger_decision_confirm: "Export Ledger"
- fcl1_export_session_ledger_tt: "Check Documents\\Paradox Interactive\\Crusader Kings III\\logs\\debug.log for [FCL1_LEDGER] lines."
+ fcl1_export_session_ledger_tt: "Check Documents/Paradox Interactive/Crusader Kings III/logs/debug.log for [[FCL1_LEDGER] lines (requires CK3 launched with -debug_mode)."
  fcl1_export_session_ledger_toast_title: "Session Ledger Exported"
- fcl1_export_session_ledger_toast_desc: "Structured [FCL1_LEDGER] entries have been written to debug.log."
+ fcl1_export_session_ledger_toast_desc: "Structured [[FCL1_LEDGER] entries have been written to debug.log."
 
  fcl1_exile_sanctuary_decision: "Invoke Exile Sanctuary"
- fcl1_exile_sanctuary_decision_desc: "Emergency Rule 2.18 safeguard: when reduced to your final county in a losing defensive war before 1444, halt the war in white peace and notify all players so your dynasty survives to EU4."
- fcl1_exile_sanctuary_decision_tooltip: "Ends all losing primary defensive wars in white peace, grants 5 years of protection, and notifies all players."
+ fcl1_exile_sanctuary_decision_desc: "Emergency Rule 2.18 safeguard: when facing total unlanding in a losing defensive war before 1444, halt the war in white peace and notify all players so your dynasty survives to EU4."
+ fcl1_exile_sanctuary_decision_tooltip: "Ends all losing unlanding primary defensive wars in white peace, grants 5 years of protection, and notifies all players."
  fcl1_exile_sanctuary_decision_confirm: "Claim Sanctuary"
- fcl1_exile_sanctuary_tt: "All losing primary defensive wars end in white peace and all players are informed."
+ fcl1_exile_sanctuary_tt: "All losing unlanding primary defensive wars end in white peace and all players are informed."
 
  # Session Ledger Log Format (debug_log)
- fcl1_ledger_header_log: "[FCL1_LEDGER] --- BEGIN SESSION LEDGER SNAPSHOT ---"
- fcl1_ledger_entry_log: "[FCL1_LEDGER] Year=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_year').GetValue|0] | Name=[fcl1_ledger_player.GetShortUINameNoTooltip] | Title=[fcl1_ledger_player.GetPrimaryTitle.GetNameNoTooltip] | RealmSize=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_realm_size').GetValue|0] | Gold=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_gold').GetValue|0] | Income=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_income').GetValue|1] | Troops=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_troops').GetValue|0] | Faith=[fcl1_ledger_player.GetFaith.GetNameNoTooltip] | Culture=[fcl1_ledger_player.GetCulture.GetNameNoTooltip] | DynastyLiving=[fcl1_ledger_player.MakeScope.Var('fcl1_ledger_dynasty_living').GetValue|0]"
+ fcl1_ledger_header_log: "[[FCL1_LEDGER] --- BEGIN SESSION LEDGER SNAPSHOT ---"
+ fcl1_ledger_entry_log: "[[FCL1_LEDGER] Year=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_year').GetValue|0] | Name=[SCOPE.sCharacter('fcl1_ledger_player').GetShortUINameNoTooltip] | Title=[SCOPE.sCharacter('fcl1_ledger_player').GetPrimaryTitle.GetNameNoTooltip] | RealmSize=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_realm_size').GetValue|0] | Gold=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_gold').GetValue|0] | Income=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_income').GetValue|1] | Troops=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_troops').GetValue|0] | Faith=[SCOPE.sCharacter('fcl1_ledger_player').GetFaith.GetNameNoTooltip] | Culture=[SCOPE.sCharacter('fcl1_ledger_player').GetCulture.GetNameNoTooltip] | DynastyLiving=[SCOPE.sCharacter('fcl1_ledger_player').MakeScope.Var('fcl1_ledger_dynasty_living').GetValue|0]"
