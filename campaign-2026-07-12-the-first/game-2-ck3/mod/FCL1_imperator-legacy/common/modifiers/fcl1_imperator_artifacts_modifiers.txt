@@ -29,7 +29,7 @@ fcl1_ia_mars_of_todi_modifier = {
 fcl1_ia_stelae_baal_hammon_modifier = {
 	monthly_piety = 0.3
 	court_grandeur_baseline_add = 2
-	development_growth = 0.06
+	development_growth_factor = 0.06
 }
 
 fcl1_ia_lion_headed_tanit_modifier = {
@@ -51,7 +51,7 @@ fcl1_ia_ishtar_gate_modifier = {
 	monthly_prestige = 0.4
 	court_grandeur_baseline_add = 4
 	diplomacy = 1
-	development_growth = 0.06
+	development_growth_factor = 0.06
 }
 
 fcl1_ia_mask_of_sargon_modifier = {
@@ -170,7 +170,7 @@ fcl1_ia_germania_ring_modifier = {
 	monthly_prestige = 0.2
 	diplomacy = 1
 	dynasty_opinion = 4
-	monthly_dynasty_prestige = 0.04
+	monthly_dynasty_prestige_mult = 0.04
 }
 
 fcl1_ia_fetters_of_woden_modifier = {
@@ -251,5 +251,5 @@ fcl1_ia_sveshtari_gold_modifier = {
 	monthly_prestige = 0.3
 	monthly_piety = 0.2
 	court_grandeur_baseline_add = 2
-	development_growth = 0.04
+	development_growth_factor = 0.04
 }

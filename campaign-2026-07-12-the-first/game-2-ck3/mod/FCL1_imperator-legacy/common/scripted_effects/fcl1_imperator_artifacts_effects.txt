@@ -11,7 +11,10 @@
 #   4. Current holder of ancestral kingdom ($KINGDOM$)
 #   5. Current holder of ancestral capital county ($CAPITAL$)
 fcl1_ia_resolve_recipient_effect = {
-	clear_saved_scope = fcl1_ia_recipient
+	if = {
+		limit = { exists = scope:fcl1_ia_recipient }
+		clear_saved_scope = fcl1_ia_recipient
+	}
 
 	# 1. Prefer living human player of this dynasty
 	if = {
@@ -59,6 +62,7 @@ fcl1_ia_resolve_recipient_effect = {
 				}
 				order_by = highest_held_title_tier
 				position = 0
+				check_range_bounds = no
 				save_scope_as = fcl1_ia_recipient
 			}
 		}
@@ -183,7 +187,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_mars_of_todi_name
 			DESC = fcl1_ia_mars_of_todi_desc
 			TYPE = pedestal
-			VISUALS = statue_mena
+			VISUALS = head
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_mars_of_todi_modifier
 		}
@@ -191,7 +195,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = tuscia
 			NAME = fcl1_ia_crown_italic_victor_name
 			DESC = fcl1_ia_crown_italic_victor_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 100
 			MODIFIER = fcl1_ia_crown_italic_victor_modifier
@@ -218,8 +222,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = iberia
 			NAME = fcl1_ia_lion_headed_tanit_name
 			DESC = fcl1_ia_lion_headed_tanit_desc
-			TYPE = pedestal
-			VISUALS = statue_mena
+			TYPE = sculpture
+			VISUALS = statue_roman_woman
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_lion_headed_tanit_modifier
 		}
@@ -236,8 +240,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = iberia
 			NAME = fcl1_ia_spoils_carthage_iberia_name
 			DESC = fcl1_ia_spoils_carthage_iberia_desc
-			TYPE = sculpture
-			VISUALS = chest
+			TYPE = pedestal
+			VISUALS = riches
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_spoils_carthage_iberia_modifier
 		}
@@ -255,7 +259,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_ishtar_gate_name
 			DESC = fcl1_ia_ishtar_gate_desc
 			TYPE = wall_big
-			VISUALS = tapestry
+			VISUALS = icon_court_large
 			RARITY_VAL = 100
 			MODIFIER = fcl1_ia_ishtar_gate_modifier
 		}
@@ -263,7 +267,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = dacia
 			NAME = fcl1_ia_mask_of_sargon_name
 			DESC = fcl1_ia_mask_of_sargon_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_mask_of_sargon_modifier
@@ -272,7 +276,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = dacia
 			NAME = fcl1_ia_crown_amisos_name
 			DESC = fcl1_ia_crown_amisos_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 30
 			MODIFIER = fcl1_ia_crown_amisos_modifier
@@ -308,7 +312,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = macedonia
 			NAME = fcl1_ia_mask_of_agamemnon_name
 			DESC = fcl1_ia_mask_of_agamemnon_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_mask_of_agamemnon_modifier
@@ -317,8 +321,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = macedonia
 			NAME = fcl1_ia_history_of_animals_name
 			DESC = fcl1_ia_history_of_animals_desc
-			TYPE = chronicle
-			VISUALS = pocket_book
+			TYPE = book
+			VISUALS = book
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_history_of_animals_modifier
 		}
@@ -326,7 +330,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = macedonia
 			NAME = fcl1_ia_argead_diadem_name
 			DESC = fcl1_ia_argead_diadem_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 100
 			MODIFIER = fcl1_ia_argead_diadem_modifier
@@ -345,7 +349,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_golden_plough_name
 			DESC = fcl1_ia_golden_plough_desc
 			TYPE = pedestal
-			VISUALS = urn
+			VISUALS = riches
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_golden_plough_modifier
 		}
@@ -353,8 +357,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = scythia
 			NAME = fcl1_ia_statue_of_mithra_name
 			DESC = fcl1_ia_statue_of_mithra_desc
-			TYPE = pedestal
-			VISUALS = statue_mena
+			TYPE = sculpture
+			VISUALS = statue
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_statue_of_mithra_modifier
 		}
@@ -380,7 +384,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = belgia
 			NAME = fcl1_ia_santones_helmet_name
 			DESC = fcl1_ia_santones_helmet_desc
-			TYPE = helmet_simple
+			TYPE = helmet
 			VISUALS = crown
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_santones_helmet_modifier
@@ -407,8 +411,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = armenia
 			NAME = fcl1_ia_statue_of_anahit_name
 			DESC = fcl1_ia_statue_of_anahit_desc
-			TYPE = pedestal
-			VISUALS = statue_mena
+			TYPE = sculpture
+			VISUALS = statue_roman_woman
 			RARITY_VAL = 100
 			MODIFIER = fcl1_ia_statue_of_anahit_modifier
 		}
@@ -416,7 +420,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = armenia
 			NAME = fcl1_ia_cauldron_of_shivini_name
 			DESC = fcl1_ia_cauldron_of_shivini_desc
-			TYPE = pedestal
+			TYPE = urn
 			VISUALS = urn
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_cauldron_of_shivini_modifier
@@ -426,7 +430,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_derafsh_name
 			DESC = fcl1_ia_derafsh_desc
 			TYPE = wall_big
-			VISUALS = wall_banner_kaviani
+			VISUALS = banner
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_derafsh_modifier
 		}
@@ -444,7 +448,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_albion_throne_name
 			DESC = fcl1_ia_albion_throne_desc
 			TYPE = throne_special
-			VISUALS = throne
+			VISUALS = throne_solomon
 			RARITY_VAL = 100
 			MODIFIER = fcl1_ia_albion_throne_modifier
 		}
@@ -453,7 +457,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			NAME = fcl1_ia_icenia_shield_name
 			DESC = fcl1_ia_icenia_shield_desc
 			TYPE = wall_small
-			VISUALS = wall_shield
+			VISUALS = icon_court_small
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_icenia_shield_modifier
 		}
@@ -470,7 +474,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = albion
 			NAME = fcl1_ia_covenant_albion_name
 			DESC = fcl1_ia_covenant_albion_desc
-			TYPE = pedestal
+			TYPE = miscellaneous
 			VISUALS = scroll
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_covenant_albion_modifier
@@ -533,7 +537,7 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = israel
 			NAME = fcl1_ia_covenant_israel_name
 			DESC = fcl1_ia_covenant_israel_desc
-			TYPE = pedestal
+			TYPE = miscellaneous
 			VISUALS = scroll
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_covenant_israel_modifier
@@ -551,8 +555,8 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			REALM = numidia
 			NAME = fcl1_ia_spoils_carthage_numidia_name
 			DESC = fcl1_ia_spoils_carthage_numidia_desc
-			TYPE = sculpture
-			VISUALS = chest
+			TYPE = pedestal
+			VISUALS = riches
 			RARITY_VAL = 70
 			MODIFIER = fcl1_ia_spoils_carthage_numidia_modifier
 		}
@@ -566,8 +570,14 @@ fcl1_ia_spawn_all_artifacts_effect = {
 			MODIFIER = fcl1_ia_seal_canaanite_rite_modifier
 		}
 
-		clear_saved_scope = fcl1_ia_recipient
-		clear_saved_scope = fcl1_ia_new_artifact
+		if = {
+			limit = { exists = scope:fcl1_ia_recipient }
+			clear_saved_scope = fcl1_ia_recipient
+		}
+		if = {
+			limit = { exists = scope:fcl1_ia_new_artifact }
+			clear_saved_scope = fcl1_ia_new_artifact
+		}
 
 		# Notify every human player who received one or more ancient relics.
 		every_player = {

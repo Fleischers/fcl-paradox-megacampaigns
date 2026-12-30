@@ -1,9 +1,9 @@
 ﻿l_english:
  # Notification Event
  fcl1_imperator_artifacts.0001.t: "Heirlooms of the Ancient World"
- fcl1_imperator_artifacts.0001.desc: "Archivists and vault-keepers have finished cataloging ancient treasures carried down from the fallen empires of antiquity. [ROOT.MakeScope.Var('fcl1_ia_received_count').GetValue|0] storied relics tied to your ancestors' realm now rest within your treasury, linking your court directly to the deeds of the ancient age."
+ fcl1_imperator_artifacts.0001.desc: "Archivists and vault-keepers have finished cataloging ancient treasures carried down from the fallen empires of antiquity. [ROOT.Var('fcl1_ia_received_count').GetValue|0] storied relics tied to your ancestors' realm now rest within your treasury, linking your court directly to the deeds of the ancient age."
  fcl1_imperator_artifacts.0001.a: "Guard these heirlooms well."
- fcl1_imperator_artifacts.0001.a.tt: "Inspect your Inventory and Royal Court to view and equip your recovered Imperator: Rome treasures and campaign relics."
+ fcl1_imperator_artifacts.0001.a.tt: "Inspect your Inventory and [royal_court|E] to view and equip your recovered Imperator: Rome treasures and campaign relics."
 
  # Tuscia / Etruria
  fcl1_ia_apollo_of_veii_name: "Apollo of Veii"
