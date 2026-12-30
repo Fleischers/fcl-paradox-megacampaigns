@@ -30,9 +30,11 @@ fcl1_ogd_has_imperator_bloodline_trigger = {
 }
 
 # Scope: character
-# Returns yes if the character's faith is an Imperator/ancient faith (including Rabbinism)
-# or a player-reformed/custom descendant faith (excludes Catholicism, Orthodoxy, and Ash'ari).
-# Note: In FCL1_core-export, Tuscia/Italic uses hellenic_pagan (no italic_pagan ID exists).
+# Returns yes if the character's faith belongs to an explicit Imperator/ancient religion
+# (including Judaism and Zoroastrianism) or any player-reformed/custom descendant faith
+# of those religions (excludes Catholicism, Orthodoxy, Ash'ari, and unrelated global rf_pagan faiths).
+# All religion IDs verified against FCL1_core-export/common/religion/religion_types/IRtoCK3_all_religions.txt.
+# Note: In FCL1_core-export, Tuscia/Italic uses hellenic_pagan under hellenism_religion.
 fcl1_ogd_is_ancient_faith_trigger = {
 	NOR = {
 		faith = faith:catholic
@@ -40,34 +42,8 @@ fcl1_ogd_is_ancient_faith_trigger = {
 		faith = faith:ashari
 	}
 	OR = {
-		# Verified explicit Imperator & ancient faiths
-		faith = faith:hellenic_pagan
-		faith = faith:eleusinian_mysteries
-		faith = faith:mithraic_mysteries
-		faith = faith:canaanite_pagan
-		faith = faith:rabbinism
-		faith = faith:briton_paganism
-		faith = faith:celtic_pagan
-		faith = faith:gallic_celtic
-		faith = faith:gaelic_paganism
-		faith = faith:celtiberian_paganism
-		faith = faith:dacian_pagan
-		faith = faith:illyrian_pagan
-		faith = faith:iberian_pagan
-		faith = faith:scythian_pagan
-		faith = faith:germanic_pagan
-		faith = faith:norse_pagan
-		faith = faith:anglo_pagan
-		faith = faith:egyptian_pagan
-		faith = faith:kushitism_pagan
-		faith = faith:anatolian_pagan
-		faith = faith:armenian_pagan
-		faith = faith:arabic_pagan
-		faith = faith:mesopotamian_pagan
-		faith = faith:berber_pagan
-		faith = faith:north_african_acham_pagan
-		faith = faith:basque_pagan
-		# Religion-level match covers player-reformed and custom-created descendant faiths
+		# Religion-level match covers all base Imperator/ancient faiths plus any
+		# player-reformed or custom-created descendant faiths of those religions.
 		religion = religion:hellenism_religion
 		religion = religion:canaanite_religion
 		religion = religion:celtic_religion
@@ -76,8 +52,15 @@ fcl1_ogd_is_ancient_faith_trigger = {
 		religion = religion:scythian_religion
 		religion = religion:germanic_religion
 		religion = religion:judaism_religion
-		# Fallback for all other pagan-family faiths (and any reformed/custom pagan faiths)
-		faith.religion = { is_in_family = rf_pagan }
+		religion = religion:kushitism_religion
+		religion = religion:north_african_religion
+		religion = religion:anatolian_religion
+		religion = religion:armenian_religion
+		religion = religion:arabic_religion
+		religion = religion:mesopotamian_religion
+		religion = religion:basque_religion
+		religion = religion:caucasian_religion
+		religion = religion:zoroastrianism_religion
 	}
 }
 
@@ -97,6 +80,10 @@ fcl1_ogd_is_eligible_call_in_ruler_trigger = {
 	is_landed = yes
 	is_independent_ruler = yes
 	highest_held_title_tier >= tier_county
+	OR = {
+		is_ai = no
+		highest_held_title_tier >= tier_duchy
+	}
 	is_imprisoned = no
 	NOT = { this = scope:ghw_defender }
 	NOT = { this = scope:ghw_attacker }
@@ -104,10 +91,21 @@ fcl1_ogd_is_eligible_call_in_ruler_trigger = {
 	NOT = { is_at_war_with = scope:ghw_defender }
 	NOT = { is_allied_to = scope:ghw_attacker }
 	in_diplomatic_range = scope:ghw_defender
+	save_temporary_scope_as = fcl1_ogd_candidate_temp
 	scope:ghw_war = {
 		NOR = {
-			is_attacker = prev
-			is_defender = prev
+			is_attacker = scope:fcl1_ogd_candidate_temp
+			is_defender = scope:fcl1_ogd_candidate_temp
+		}
+		NOT = {
+			any_war_attacker = {
+				is_allied_in_war = scope:fcl1_ogd_candidate_temp
+			}
+		}
+		NOT = {
+			any_war_defender = {
+				is_at_war_with = scope:fcl1_ogd_candidate_temp
+			}
 		}
 	}
 	OR = {

@@ -15,35 +15,43 @@ Then enable **FCL1 Old Gods Defense League** in your launcher playset after **FC
 ## Features
 
 - **Call the Defenders of the Ancient Faith** (`fcl1_call_defenders_ancient_faith_decision`):
-  - Available once per Great Holy War to any landed primary defender practicing an ancient/Imperator faith (or any player-reformed/custom pagan or Judaic descendant faith, excluding Catholicism, Orthodoxy, and Ash'ari).
+  - Available once per Great Holy War to any landed primary defender practicing an explicit Imperator/ancient religion (including player-reformed/custom descendant faiths, excluding Catholicism, Orthodoxy, Ash'ari, and unrelated global `rf_pagan` religions).
   - Costs `250` Piety (waived if Piety is below `250`).
   - Spawns a war-bound (`war = scope:ghw_war`, `inheritable = no`) defensive host sized to ~30% of the attacking coalition's current military strength surplus:
     - Human defenders: clamped to `[3000, 15000]` levies + 6–15 Men-at-Arms stacks (`armored_footmen`, `pikemen_unit`, `bowmen`).
     - AI defenders: toned-down 50% version, clamped to `[2000, 7500]` levies + 3–7 Men-at-Arms stacks.
 - **Pact of the Old Gods** (`fcl1_ogd.0001`):
-  - Sent within 1–5 days to independent landed rulers (`county+`) within diplomatic range who share an ancient/Imperator faith or carry an Imperator Bloodline trait (excluding the attacker's faith, active war participants, attacker allies, and rulers at war with the defender).
-  - Choices: **Join the Defense!** (`add_defender`, `+250` Piety, `+30` mutual opinion for 20 years), **Send Secret Subsidies** (`-200` Gold -> `+200` Gold to defender, `+15` defender opinion for 15 years), or **Stay Neutral** (no penalty).
+  - Sent within 1–5 days to independent landed rulers (`county+` for players, `duchy+` for AI) within diplomatic range who practice an eligible ancient/Imperator religion or carry an Imperator Bloodline trait (excluding the attacker's faith, active war participants, attacker allies, rulers allied in war to any war attacker, and rulers at war with any war defender).
+  - Choices: **Join the Defense!** (`add_defender`, `+250` Piety, `+30` mutual opinion for 20 years), **Send Secret Subsidies** (`-200` Gold -> `+200` Gold to the current primary defender, `+15` defender opinion for 15 years), or **Stay Neutral** (no penalty; unrelated distant cross-faith AIs strongly prefer neutrality).
 - **Bulwark of the Old Gods** (`fcl1_bulwark_of_the_old_gods_modifier`):
-  - Granted for 20 years when an ancient/Imperator-faith primary defender wins a Great Holy War (`+1.0` monthly Piety, `+10` same-faith opinion, `+1.0` monthly Prestige), accompanied by chronicle events for the victor (`fcl1_ogd.0002`) and other players/war defenders (`fcl1_ogd.0003`).
+  - Granted for 20 years when an ancient/Imperator-faith primary defender wins a Great Holy War (`+1.0` monthly Piety, `+10` same-faith opinion, `+1.0` monthly Prestige), accompanied by chronicle events for the victor (`fcl1_ogd.0002`) and other players (`fcl1_ogd.0003`).
 
 ## Mid-Campaign Save Compatibility
 
 - No `on_game_start` state is required. All triggers evaluate live wars (`any_character_war`), current faiths, and current bloodline traits, and per-war deduplication is stored directly on the war scope (`fcl1_ogd_defenders_called`).
 - Safe to enable even while a Great Holy War is already active or being prepared.
 
-## Verified Imperator Faith & Religion IDs
+## Verified Imperator & Ancient Religion IDs
 
-Verified against `FCL1_core-export/common/religion/religion_types/IRtoCK3_all_religions.txt` and `IRToCK3_fromImperator.txt`:
+Verified against `FCL1_core-export/common/religion/religion_types/IRtoCK3_all_religions.txt` (matching at the `religion = religion:*` level automatically covers all base faiths plus player-reformed and custom-created descendant faiths while avoiding unrelated global `rf_pagan` religions):
 
 - **Hellenism (`hellenism_religion`)**: `hellenic_pagan` (also used by Tuscia / Italic — no separate `italic_pagan` ID exists in the export), `eleusinian_mysteries`, `mithraic_mysteries`
 - **Canaanite (`canaanite_religion`)**: `canaanite_pagan`
-- **Judaism (`judaism_religion`)**: `rabbinism` (plus `karaism`, `haymanot`, `malabarism`, `samaritan`, `kabarism`, `merkabah`)
+- **Judaism (`judaism_religion`)**: `rabbinism`, `karaism`, `haymanot`, `malabarism`, `samaritan`, `kabarism`, `merkabah`
 - **Celtic (`celtic_religion`)**: `briton_paganism`, `celtic_pagan`, `gallic_celtic`, `gaelic_paganism`, `celtiberian_paganism`
 - **Paleo-Balkan (`paleo_balkan_religion`)**: `dacian_pagan`, `illyrian_pagan`
 - **Iberic (`iberic_religion`)**: `iberian_pagan`
 - **Scythian (`scythian_religion`)**: `scythian_pagan`
 - **Germanic (`germanic_religion`)**: `germanic_pagan`, `norse_pagan`, `anglo_pagan`
-- **Other ancient/pagan faiths**: `egyptian_pagan`, `kushitism_pagan`, `anatolian_pagan`, `armenian_pagan`, `arabic_pagan`, `mesopotamian_pagan`, `berber_pagan`, `north_african_acham_pagan`, `basque_pagan`, plus any `rf_pagan` faith other than `catholic`, `orthodox`, and `ashari` (covers player-reformed and custom-created faiths).
+- **Kushitism (`kushitism_religion`)**: `kushitism_pagan`, `egyptian_pagan`, `atenist_pagan`
+- **North African (`north_african_religion`)**: `north_african_acham_pagan`, `berber_pagan`
+- **Anatolian (`anatolian_religion`)**: `anatolian_pagan`
+- **Armenian (`armenian_religion`)**: `armenian_pagan`
+- **Arabic (`arabic_religion`)**: `arabic_pagan`
+- **Mesopotamian (`mesopotamian_religion`)**: `mesopotamian_pagan`
+- **Basque (`basque_religion`)**: `basque_pagan`
+- **Caucasian (`caucasian_religion`)**: `caucasian_pagan`
+- **Zoroastrianism (`zoroastrianism_religion`)**: `mazdayasna`, `zurvanism`, `gayomarthianism`, `khurmazta`, `mazdakism`, `khurramism`, `urartuism`, `afridunism`, `mithra_religion`
 
 ## In-Game Verification Checklist
 
