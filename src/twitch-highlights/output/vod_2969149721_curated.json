@@ -1,6 +1,14 @@
 {
   "schema_version": "1.0",
   "vod_url": "https://www.twitch.tv/videos/2969149721",
+  "session": {
+    "date": "2026-12-26",
+    "session_num": 24,
+    "game": "ck3",
+    "source_id": "tw-2969149721",
+    "vod_url": "https://www.twitch.tv/videos/2969149721",
+    "title": "Paradox Megacampaign — Crusader Kings 3 - граємо українською: вечір #24"
+  },
   "curated_by": "detect_highlights.py (audio spikes + loudest peak scan) + AI audio curation",
   "highlights": [
     {

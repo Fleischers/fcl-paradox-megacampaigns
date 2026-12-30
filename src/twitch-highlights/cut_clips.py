@@ -25,7 +25,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from common import format_timestamp, format_timestamp_slug, slugify  # noqa: E402
+from common import (  # noqa: E402
+    build_clips_dir_name,
+    build_session_metadata,
+    format_timestamp,
+    format_timestamp_slug,
+    slugify,
+)
 
 
 @dataclass
@@ -68,6 +74,7 @@ def load_highlights_manifest(path: Path) -> tuple[list[dict[str, Any]], dict[str
                 "rank": int(item.get("rank", idx)),
                 "start_sec": start_s,
                 "end_sec": end_s,
+                "vod_start_sec": float(item["vod_start_sec"]) if item.get("vod_start_sec") is not None else None,
                 "duration_sec": round(end_s - start_s, 2),
                 "score": float(item.get("score", 0.0)),
                 "suggested_title": str(item.get("suggested_title") or item.get("title") or f"clip-{idx}"),
@@ -99,6 +106,40 @@ def compute_discord_bitrates(
     return video_kbps, audio_kbps, estimated_mb
 
 
+def resolve_output_dir(
+    output_dir: Optional[Path],
+    output_root: Optional[Path],
+    meta: dict[str, Any],
+    session_date: Optional[str] = None,
+    session_num: Optional[int] = None,
+    game: Optional[str] = None,
+    source_id: Optional[str] = None,
+) -> Path:
+    """Resolve clips output directory using explicit --output-dir or canonical session folder naming."""
+    if output_dir is not None:
+        return output_dir
+
+    sess = meta.get("session") if isinstance(meta, dict) and isinstance(meta.get("session"), dict) else {}
+    resolved = build_session_metadata(
+        session_date=session_date or sess.get("date"),
+        session_num=session_num if session_num is not None else sess.get("session_num"),
+        game=game or sess.get("game"),
+        source_id=source_id or sess.get("source_id"),
+        vod_url=sess.get("vod_url") or (meta.get("vod_url") if isinstance(meta, dict) else None),
+        youtube_url=sess.get("youtube_url") or (meta.get("youtube_url") if isinstance(meta, dict) else None),
+        title=sess.get("title") or (meta.get("title") if isinstance(meta, dict) else None),
+    )
+    folder_name = build_clips_dir_name(
+        session_date=resolved.get("date"),
+        session_num=resolved.get("session_num"),
+        game=resolved.get("game"),
+        source_id=resolved.get("source_id"),
+    )
+    if output_root is not None:
+        return output_root / folder_name
+    return Path(folder_name)
+
+
 def build_clip_plans(
     highlights: list[dict[str, Any]],
     video_path: Path,
@@ -112,6 +153,7 @@ def build_clip_plans(
     min_score: Optional[float] = None,
     ffmpeg_bin: str = "ffmpeg",
     passlog_dir: Optional[Path] = None,
+    timestamp_offset: float = 0.0,
 ) -> list[ClipPlan]:
     """Select target highlights and construct exact ffmpeg commands for each clip."""
     selected = list(highlights)
@@ -133,7 +175,8 @@ def build_clip_plans(
         end_s = float(h["end_sec"])
         dur = round(max(1.0, end_s - start_s), 2)
         title = h["suggested_title"]
-        ts_slug = format_timestamp_slug(start_s)
+        label_sec = h["vod_start_sec"] if h.get("vod_start_sec") is not None else (start_s + timestamp_offset)
+        ts_slug = format_timestamp_slug(label_sec)
         name_slug = slugify(title, max_len=44)
         suffix_tag = "discord" if preset == "discord" else "hq"
         out_file = output_dir / f"{rank:02d}_{ts_slug}_{name_slug}_{suffix_tag}.mp4"
@@ -376,7 +419,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--highlights", "-j", type=Path, required=True, help="Path to highlights.json manifest")
     p.add_argument("--video", "-i", type=Path, help="Source VOD video path (optional during --dry-run)")
-    p.add_argument("--output-dir", "-o", type=Path, default=Path("clips"), help="Output directory for clips (default: clips)")
+    p.add_argument("--output-dir", "-o", type=Path, default=None, help="Explicit output directory for clips (overrides auto session folder naming)")
+    p.add_argument("--output-root", type=Path, default=None, help="Parent directory for auto-named clips_YYYY-MM-DD_sNN_<game>_<source> folder")
+    p.add_argument("--session-date", help="Real session date (YYYY-MM-DD) for auto folder naming")
+    p.add_argument("--session-num", type=int, help="Megacampaign session/evening number (e.g. 24 -> s24)")
+    p.add_argument("--game", help="Short game code (ir, ck3, eu4, vic2, vic3, hoi4, stellaris)")
+    p.add_argument("--source-id", help="Source video ID or URL (e.g. yt-RvvHnFmSms0 or tw-2969149721)")
+    p.add_argument("--timestamp-offset", type=float, default=0.0, help="Seconds offset added to filename timestamp when cutting a pre-trimmed segment")
     p.add_argument("--preset", choices=("discord", "hq"), default="discord", help="Encoding preset (default: discord)")
     p.add_argument("--hq-mode", choices=("copy", "reencode"), default="copy", help="HQ mode: fast stream copy or CRF 18 reencode")
     p.add_argument("--discord-passes", type=int, choices=(1, 2), default=2, help="Discord encoding passes: 2 (exact size) or 1 (faster)")
@@ -409,11 +458,21 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Error: --video is required when not using --dry-run (or when manifest has no source.media).", file=sys.stderr)
             return 2
 
+    resolved_out_dir = resolve_output_dir(
+        output_dir=args.output_dir,
+        output_root=args.output_root,
+        meta=meta,
+        session_date=args.session_date,
+        session_num=args.session_num,
+        game=args.game,
+        source_id=args.source_id,
+    )
+
     with tempfile.TemporaryDirectory(prefix="twitch_hl_pass_") as tmp_dir:
         plans = build_clip_plans(
             highlights=highlights,
             video_path=video_path,
-            output_dir=args.output_dir,
+            output_dir=resolved_out_dir,
             preset=args.preset,
             hq_mode=args.hq_mode,
             discord_passes=args.discord_passes,
@@ -423,6 +482,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             min_score=args.min_score,
             ffmpeg_bin=args.ffmpeg,
             passlog_dir=Path(tmp_dir),
+            timestamp_offset=args.timestamp_offset,
         )
         if not plans:
             print("No highlights matched the selection filters.")

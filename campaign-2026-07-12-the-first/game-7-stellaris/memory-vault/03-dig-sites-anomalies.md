@@ -55,7 +55,8 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 
 ### `ir_site_tower_of_spite` — The Tower of Spite: "Haters Of Tuscia"
 - **Era / Date:** Imperator: Rome (endgame) → CK3 (`900`) • **Origin:** `Fleischer` (Albion) vs. `zucchini0225` (Tuscia)
-- **Fact Seed:** After three Phoenician wars, fighting over Armorica and Crete, selling a Phoenician port for 7 gifts, and calling a Papal Crusade on Tuscia, Albion literally built a Tier-4 Great Wonder named **`Haters Of Tuscia`**.
+- **Fact Seed:** After three Phoenician wars, fighting over Armorica and Crete, selling a Phoenician port for **7 gifts** ([YT `2026-08-16` `03:05:42`](https://www.youtube.com/watch?v=omHDJVQjf6I&t=11139s)), spending `15` AE on a failed plot to assassinate Tuscia's dictator ([YT `2026-11-08` `00:44:05`](https://www.youtube.com/watch?v=8xr1fNL10wM&t=2645s)), and calling a Papal Crusade on Tuscia, Albion literally built a Tier-4 Great Wonder named **`Haters Of Tuscia`**.
+- **Stream Quote:** *«Поділи на 400... Я пропоную сім гіфтів! Раз, два, три, чотири, п'ять, шість, сім!»* / *«Нащо вбивати італійського диктатора? Їм же подобається!»*
 - **Stellaris Target:** `dig_site` (3 stages)
 - **Chapters:** 1) The Seven-Gift Port Receipt → 2) Armorican & Cretan Casualty Logs → 3) Monolith of Eternal Spite
 - **Reward Idea:** Influence + permanent Rival Diplomatic Weight bonus.
@@ -63,7 +64,8 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 
 ### `ir_anom_erased_rome` — The City That Never Was (Erased Rome)
 - **Era / Date:** Imperator: Rome (`2026-07-12`, Session 1) • **Origin:** `zucchini0225` (Etruria / Tuscia)
-- **Fact Seed:** Etruria/Tuscia completely wiped the Roman Republic off the map in the opening session, erasing Rome from world history before it ever expanded out of Italy.
+- **Fact Seed:** Etruria/Tuscia completely wiped the Roman Republic off the map in the opening session, erasing Rome from world history before it ever expanded out of Italy (*«Рим зникає — Рим вже все!»*, later mocked as a tiny village on the Venice–Rome highway).
+- **Stream Clips:** [YT `s01` `01:46:22`](https://www.youtube.com/watch?v=_Ul8cMQzIPw&t=6379s), [YT `s03` `02:00:55`](https://www.youtube.com/watch?v=fSebED5eufc&t=7252s) (*«Рим, Боже, Рим — це таке село!»*)
 - **Stellaris Target:** `anomaly`
 - **Reward Idea:** Society research + Minor Artifacts ("Bronze Eagle Crushed Beneath Etruscan Brickwork").
 - **Status:** `canon`
@@ -111,4 +113,28 @@ Legendary wars, collapses, betrayals, bizarre deaths, and stream-born multiverse
 - **Fact Seed:** Two counterfeit Excaliburs existed simultaneously in Wales and inside the Islamic Caliphate.
 - **Stellaris Target:** `anomaly`
 - **Reward Idea:** Energy Credits + unlocks `ck3_relic_counterfeit_excaliburs` option.
+- **Status:** `canon`
+
+### `ir_anom_unesco_stonehenge` — "Where Is UNESCO?!" (The Lost Wonders of Antiquity)
+- **Era / Date:** Imperator: Rome (`2026-09-05` & `2026-10-24`, `s10` & `s16`) • **Origin:** `Fleischer` & `zucchini0225`
+- **Fact Seed:** Late-antiquity wars and transfers wiped out **Stonehenge**, the **Lighthouse of Alexandria**, and the **Jerusalem Wonder** before the world ever reached the Middle Ages.
+- **Stream Quotes:** *«They destroyed Stonehenge...» — «It's a war crime! Where is UNESCO?!»* ([YT `s16` `00:39:09`](https://www.youtube.com/watch?v=lnmhrEmpyHo&t=2346s)); *«А де Олександрійський маяк?! Ти його зламав?!»* ([YT `s10` `03:37:14`](https://www.youtube.com/watch?v=QsUEDYrS5nA&t=13031s))
+- **Stellaris Target:** `anomaly` (or Galactic Community Cultural Heritage flavor event)
+- **Reward Idea:** Minor Artifacts + Society research (or Diplomatic Weight penalty to any empire that demolishes a planetary feature).
+- **Status:** `canon`
+
+### `ir_anom_399_city_state` — The 399-Province "City-State"
+- **Era / Date:** Imperator: Rome (`2026-10-10`, `s14`) • **Origin:** Lobby (`xa6_kVLw9Uk`)
+- **Fact Seed:** A sprawling 399-territory realm was somehow still classified as a humble **City-State** on the map.
+- **Stream Quote:** *«А чому вона City-State, якщо в неї 399 територій?! — А це мій City-State тепер!»* ([YT `s14` `05:04:07`](https://www.youtube.com/watch?v=xa6_kVLw9Uk&t=18247s))
+- **Stellaris Target:** `anomaly` (Comically oversized Ecumenopolis / "Single-City" Habitat claim)
+- **Reward Idea:** Empire Size reduction modifier or Unity boost ("Legal Fiction of the Single Municipality").
+- **Status:** `canon`
+
+### `ir_anom_first_israeli_legion` — First Israeli Legion ("We Didn't Retreat, We Just Died")
+- **Era / Date:** Imperator: Rome (`2026-09-12`, `s11`) • **Origin:** `kavavend` (Israel)
+- **Fact Seed:** After the First Israeli Legion was wiped out to the last soldier, the lobby pointed out he at least avoided Imperator's legion-retreat dishonor penalty — to which kavavend deadpanned that they never retreated, they just died.
+- **Stream Quote:** *«Перший ізраїльський легіон був знищений... Ми не відступали — ми просто помирали!»* ([YT `s11` `02:55:27`](https://www.youtube.com/watch?v=RvvHnFmSms0&t=10527s))
+- **Stellaris Target:** `anomaly`
+- **Reward Idea:** +10% Army Morale / Ship Disengagement → No Retreat military doctrine honor monument.
 - **Status:** `canon`

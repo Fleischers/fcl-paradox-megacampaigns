@@ -1,6 +1,13 @@
 {
   "schema_version": "1.0",
   "vod_url": "https://www.twitch.tv/videos/2963833888",
+  "session": {
+    "date": "2026-12-20",
+    "session_num": 23,
+    "game": "ck3",
+    "source_id": "tw-2963833888",
+    "vod_url": "https://www.twitch.tv/videos/2963833888"
+  },
   "curated_by": "detect_highlights.py (audio spikes) + AI audio curation",
   "highlights": [
     {

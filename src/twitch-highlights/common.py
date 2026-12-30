@@ -133,6 +133,154 @@ def slugify(text: str, max_len: int = 48) -> str:
     return slug or "clip"
 
 
+_GAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("ir", re.compile(r"\b(?:imperator(?:\s*:\s*rome)?|ir)\b", re.IGNORECASE)),
+    ("ck3", re.compile(r"\b(?:crusader\s*kings\s*3|ck3)\b", re.IGNORECASE)),
+    ("eu4", re.compile(r"\b(?:europa\s*universalis\s*(?:4|iv)|eu4)\b", re.IGNORECASE)),
+    ("eu5", re.compile(r"\b(?:europa\s*universalis\s*(?:5|v)|eu5)\b", re.IGNORECASE)),
+    ("vic3", re.compile(r"\b(?:victoria\s*3|vic3)\b", re.IGNORECASE)),
+    ("vic2", re.compile(r"\b(?:victoria\s*2|vic2)\b", re.IGNORECASE)),
+    ("hoi4", re.compile(r"\b(?:hearts\s*of\s*iron\s*(?:4|iv)|hoi4)\b", re.IGNORECASE)),
+    ("stellaris", re.compile(r"\bstellaris\b", re.IGNORECASE)),
+]
+
+_SESSION_NUM_RE = re.compile(
+    r"(?:вечір|вечер|сесія|сессия|session|episode|ep\.?|#)\s*#?\s*(\d{1,3})\b|\bs(\d{1,3})\b",
+    re.IGNORECASE,
+)
+_DATE_YMD_RE = re.compile(r"(20\d{2})[-_./]?(\d{2})[-_./]?(\d{2})")
+_TWITCH_URL_RE = re.compile(r"twitch\.tv/videos/(\d+)", re.IGNORECASE)
+_YT_URL_RE = re.compile(r"(?:youtube\.com/watch\?[^#\s]*v=|youtu\.be/|youtube\.com/live/)([A-Za-z0-9_-]{11})")
+
+
+def normalize_date(raw: Optional[str]) -> str:
+    """Normalize a date string (YYYYMMDD, YYYY-MM-DD, etc.) into YYYY-MM-DD."""
+    if not raw:
+        return ""
+    m = _DATE_YMD_RE.search(str(raw).strip())
+    if not m:
+        return ""
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+
+
+def infer_game_code(text: Optional[str]) -> str:
+    """Infer short Paradox game code (ir, ck3, eu4, vic2, vic3, hoi4, stellaris) from text."""
+    if not text:
+        return ""
+    low = str(text).strip()
+    for code, pat in _GAME_PATTERNS:
+        if pat.search(low):
+            return code
+    return ""
+
+
+def infer_session_number(text: Optional[str]) -> Optional[int]:
+    """Extract megacampaign session/evening number from a stream title or tag (e.g. 'вечір #24' -> 24)."""
+    if not text:
+        return None
+    m = _SESSION_NUM_RE.search(str(text))
+    if not m:
+        return None
+    num_str = m.group(1) or m.group(2)
+    return int(num_str) if num_str else None
+
+
+def infer_source_id(url_or_id: Optional[str]) -> str:
+    """Normalize a Twitch/YouTube URL or video ID into 'tw-<id>' or 'yt-<id>'."""
+    if not url_or_id:
+        return ""
+    raw = str(url_or_id).strip()
+    if not raw:
+        return ""
+    if re.fullmatch(r"(?:tw|yt)-[A-Za-z0-9_-]+", raw):
+        return raw
+    m_tw = _TWITCH_URL_RE.search(raw)
+    if m_tw:
+        return f"tw-{m_tw.group(1)}"
+    m_yt = _YT_URL_RE.search(raw)
+    if m_yt:
+        return f"yt-{m_yt.group(1)}"
+    if re.fullmatch(r"v?\d{7,14}", raw):
+        return f"tw-{raw.lstrip('v')}"
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", raw):
+        return f"yt-{raw}"
+    return slugify(raw, max_len=24)
+
+
+def build_session_metadata(
+    session_date: Optional[str] = None,
+    session_num: Optional[int] = None,
+    game: Optional[str] = None,
+    source_id: Optional[str] = None,
+    vod_url: Optional[str] = None,
+    youtube_url: Optional[str] = None,
+    title: Optional[str] = None,
+) -> dict[str, Any]:
+    """Build normalized session metadata dict with auto-inference from title and URLs."""
+    date_norm = normalize_date(session_date) or normalize_date(title)
+    num_val = session_num if session_num is not None else infer_session_number(title)
+    game_code = (game or "").strip().lower() or infer_game_code(title)
+    src_id = (
+        infer_source_id(source_id)
+        or infer_source_id(youtube_url)
+        or infer_source_id(vod_url)
+    )
+    meta: dict[str, Any] = {}
+    if date_norm:
+        meta["date"] = date_norm
+    if num_val is not None:
+        meta["session_num"] = int(num_val)
+    if game_code:
+        meta["game"] = game_code
+    if src_id:
+        meta["source_id"] = src_id
+    if vod_url:
+        meta["vod_url"] = str(vod_url).strip()
+    if youtube_url:
+        meta["youtube_url"] = str(youtube_url).strip()
+    if title:
+        meta["title"] = str(title).strip()
+    return meta
+
+
+def build_session_slug(
+    session_date: Optional[str] = None,
+    session_num: Optional[int] = None,
+    game: Optional[str] = None,
+    source_id: Optional[str] = None,
+) -> str:
+    """Build canonical chronological session slug: YYYY-MM-DD_sNN_<game>_<source>."""
+    parts: list[str] = []
+    date_norm = normalize_date(session_date)
+    if date_norm:
+        parts.append(date_norm)
+    if session_num is not None:
+        parts.append(f"s{int(session_num):02d}")
+    game_clean = slugify(game, max_len=12) if game else ""
+    if game_clean and game_clean != "clip":
+        parts.append(game_clean)
+    src_clean = infer_source_id(source_id)
+    if src_clean:
+        parts.append(src_clean)
+    return "_".join(parts)
+
+
+def build_clips_dir_name(
+    session_date: Optional[str] = None,
+    session_num: Optional[int] = None,
+    game: Optional[str] = None,
+    source_id: Optional[str] = None,
+) -> str:
+    """Build canonical clips folder name: clips_YYYY-MM-DD_sNN_<game>_<source>."""
+    slug = build_session_slug(
+        session_date=session_date,
+        session_num=session_num,
+        game=game,
+        source_id=source_id,
+    )
+    return f"clips_{slug}" if slug else "clips"
+
+
 def _extract_marker_from_dict(item: dict[str, Any], default_source: str = "marker") -> Optional[Marker]:
     time_keys = ("position_seconds", "position_sec", "timestamp", "time", "offset", "offset_seconds", "seconds", "start_sec")
     text_keys = ("description", "text", "label", "note", "comment", "title")
@@ -276,10 +424,51 @@ _TIMECODE_RANGE_RE = re.compile(
 def _clean_subtitle_text(lines: Iterable[str]) -> str:
     joined = " ".join(ln.strip() for ln in lines if ln.strip())
     cleaned = _TAG_RE.sub("", joined)
+    cleaned = cleaned.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def load_transcript(path: Path) -> list[TranscriptSegment]:
+def deduplicate_transcript_segments(segments: list[TranscriptSegment]) -> list[TranscriptSegment]:
+    """Clean YouTube auto-caption rolling-line duplicates while preserving exact start timestamps."""
+    if not segments:
+        return []
+    cleaned: list[TranscriptSegment] = []
+    prev_full = ""
+    for seg in segments:
+        text = re.sub(r"\s+", " ", seg.text).strip()
+        if not text:
+            continue
+        # Drop 10ms YouTube VTT transition cues that just repeat previous text
+        if (seg.end_sec - seg.start_sec) <= 0.05 and prev_full and text in prev_full:
+            continue
+        if prev_full and text == prev_full:
+            continue
+
+        # Strip rolling overlap where current cue starts with a suffix of previous cue
+        new_text = text
+        if prev_full:
+            prev_words = prev_full.split()
+            curr_words = text.split()
+            max_ol = min(len(prev_words), len(curr_words))
+            overlap = 0
+            for k in range(max_ol, 0, -1):
+                if [w.lower() for w in prev_words[-k:]] == [w.lower() for w in curr_words[:k]]:
+                    overlap = k
+                    break
+            if overlap == len(curr_words):
+                # Fully contained in previous cue
+                continue
+            if overlap > 0:
+                new_text = " ".join(curr_words[overlap:]).strip()
+
+        prev_full = text
+        if not new_text:
+            continue
+        cleaned.append(TranscriptSegment(start_sec=seg.start_sec, end_sec=max(seg.start_sec, seg.end_sec), text=new_text))
+    return cleaned
+
+
+def load_transcript(path: Path, deduplicate: bool = True) -> list[TranscriptSegment]:
     """Load timestamped transcript segments from .srt, .vtt, or Whisper JSON."""
     path = Path(path)
     suffix = path.suffix.lower()
@@ -335,6 +524,8 @@ def load_transcript(path: Path) -> list[TranscriptSegment]:
         raise ValueError(f"Unsupported transcript format: {path.suffix} (use .srt, .vtt, or .json)")
 
     segments.sort(key=lambda seg: seg.start_sec)
+    if deduplicate and suffix == ".vtt":
+        segments = deduplicate_transcript_segments(segments)
     return segments
 
 

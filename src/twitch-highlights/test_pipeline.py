@@ -21,11 +21,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import archive_youtube as ay  # noqa: E402
+import build_compilation as bc  # noqa: E402
 import common  # noqa: E402
 import cut_clips  # noqa: E402
 import detect_highlights as dh  # noqa: E402
 import fetch_twitch_markers as ftm  # noqa: E402
 import merge_session_context as msc  # noqa: E402
+import search_archive as sa  # noqa: E402
 
 
 def _write_synthetic_wav(path: Path, duration_sec: int, spikes: dict[int, float], sample_rate: int = 8000) -> None:
@@ -403,6 +406,133 @@ class TestEndToEndFusionCuttingAndMerge(unittest.TestCase):
             self.assertIn("Stellaris Memory Vault", bundle_md)
             self.assertIn("Arverus' Battle-Axe", bundle_md)
             self.assertIn("https://www.twitch.tv/videos/999888777?t=", bundle_md)
+
+
+class TestSessionNamingAndArchiveTools(unittest.TestCase):
+    def test_session_metadata_and_folder_naming(self) -> None:
+        meta = common.build_session_metadata(
+            session_date="20260912",
+            youtube_url="https://www.youtube.com/watch?v=RvvHnFmSms0",
+            title="Paradox Megacampaign — Imperator: Rome - вечір #11",
+        )
+        self.assertEqual(meta["date"], "2026-09-12")
+        self.assertEqual(meta["session_num"], 11)
+        self.assertEqual(meta["game"], "ir")
+        self.assertEqual(meta["source_id"], "yt-RvvHnFmSms0")
+
+        folder = common.build_clips_dir_name(
+            session_date=meta["date"],
+            session_num=meta["session_num"],
+            game=meta["game"],
+            source_id=meta["source_id"],
+        )
+        self.assertEqual(folder, "clips_2026-09-12_s11_ir_yt-RvvHnFmSms0")
+
+        # cut_clips.resolve_output_dir auto-uses manifest session block when --output-dir is omitted
+        resolved = cut_clips.resolve_output_dir(
+            output_dir=None,
+            output_root=Path("out_root"),
+            meta={"session": meta},
+        )
+        self.assertEqual(resolved, Path("out_root") / "clips_2026-09-12_s11_ir_yt-RvvHnFmSms0")
+
+    def test_vtt_rolling_caption_deduplication(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            vtt = Path(tmp) / "sample.vtt"
+            vtt.write_text(
+                "WEBVTT\n\n"
+                "00:00:10.000 --> 00:00:12.000\n"
+                "Карфаген має бути\n\n"
+                "00:00:12.000 --> 00:00:12.010\n"
+                "Карфаген має бути\n\n"
+                "00:00:12.010 --> 00:00:15.000\n"
+                "Карфаген має бути зруйнований сьогодні\n\n",
+                encoding="utf-8",
+            )
+            segs = common.load_transcript(vtt, deduplicate=True)
+            self.assertEqual(len(segs), 2)
+            self.assertEqual(segs[0].text, "Карфаген має бути")
+            self.assertEqual(segs[1].text, "зруйнований сьогодні")
+
+    def test_archive_search_and_compilation_dry_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            rec = {
+                "video_id": "RvvHnFmSms0",
+                "session_slug": "2026-09-12_s11_ir_yt-RvvHnFmSms0",
+                "date": "2026-09-12",
+                "session_num": 11,
+                "game": "ir",
+                "title": "Paradox Megacampaign — Imperator: Rome - вечір #11",
+                "url": "https://www.youtube.com/watch?v=RvvHnFmSms0",
+                "duration_sec": 14826.0,
+                "caption_lang": "uk-orig",
+                "segment_count": 2,
+            }
+            segs = [
+                common.TranscriptSegment(100.0, 104.0, "Ізраїль отримав незалежність"),
+                common.TranscriptSegment(104.0, 108.0, "Пообіцяли дружбу навіки з Албіоном"),
+            ]
+            j_rel, t_rel = ay.write_transcript_files(tmp, rec["session_slug"], rec, segs)
+            rec["transcript_json"] = j_rel
+            rec["transcript_txt"] = t_rel
+            manifest = {
+                "schema_version": "1.0",
+                "updated_at": "2026-12-29T00:00:00+00:00",
+                "playlist": {"id": "PLTEST", "title": "Test"},
+                "archived_count": 1,
+                "unavailable_count": 0,
+                "videos": [rec],
+                "unavailable": [],
+            }
+            (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+            md = ay.render_archive_index_md(manifest)
+            self.assertIn("RvvHnFmSms0", md)
+
+            hits = sa.search_transcripts(tmp, "незалежність", game="ir", session_num=11)
+            self.assertEqual(len(hits), 1)
+            self.assertIn("t=97s", hits[0]["youtube_link"])
+            self.assertIn("дружбу навіки", hits[0]["context"])
+
+            # Test build_compilation.py --dry-run
+            comp_manifest = tmp / "comp.json"
+            comp_manifest.write_text(
+                json.dumps(
+                    {
+                        "title": "Best of Imperator",
+                        "clips": [
+                            {
+                                "rank": 1,
+                                "video_id": "RvvHnFmSms0",
+                                "session_label": "Вечір #11 (2026-09-12)",
+                                "start_sec": 95.0,
+                                "end_sec": 125.0,
+                                "title": "Ізраїль та Албіон",
+                            },
+                            {
+                                "rank": 2,
+                                "video_id": "IbZeiJbS3g8",
+                                "session_label": "Вечір #02 (2026-07-19)",
+                                "start_sec": 300.0,
+                                "end_sec": 340.0,
+                                "title": "Карфагенський розгром",
+                            },
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            res = bc.build_compilation(
+                manifest_path=comp_manifest,
+                output_mp4=tmp / "best_of_ir.mp4",
+                work_dir=tmp / "work",
+                dry_run=True,
+            )
+            self.assertEqual(res["clip_count"], 2)
+            self.assertAlmostEqual(res["total_duration_sec"], 70.0)
+            self.assertIn("00:00 [Вечір #11 (2026-09-12)] Ізраїль та Албіон", res["chapters_text"])
+            self.assertIn("00:30 [Вечір #02 (2026-07-19)] Карфагенський розгром", res["chapters_text"])
 
 
 if __name__ == "__main__":

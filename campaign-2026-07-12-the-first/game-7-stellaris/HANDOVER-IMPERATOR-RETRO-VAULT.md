@@ -1,6 +1,7 @@
 # Handover — Retroactive Imperator: Rome Stream & Save Analysis (Stellaris Memory Vault)
 
-> **Status:** Ready to run once Imperator: Rome Twitch VODs/recordings are processed through `src/twitch-highlights/`.  
+> **Status:** **Step 1 Complete (`2026-12-30`)** — All 20 Imperator: Rome YouTube streams (`PLE0XwIrpfpFg`) have been archived with searchable transcripts (`src/twitch-highlights/archive/`), compiled into an 18-clip *Best of Imperator: Rome* montage (`src/twitch-highlights/output/best_of_imperator_rome_fcl1.mp4`), distilled into `game-1-imperator-rome/STREAM_NOTES_AND_IDEAS.md` + `EVENTS.md`, and merged into `memory-vault/03`, `04`, and `06` with clickable YouTube timestamps.  
+> **Remaining Optional Step 2:** Deep `.rome` save-by-save TypeScript diff (`treasure_manager` ancient relics & intermediate lost Great Wonders across all 20 snapshots in `game-1-imperator-rome/save-games/`).  
 > **Goal:** Deep-mine **all Imperator: Rome streams and save files** so Era 1 (`304 BC → ~890 AD`) gets the same hilarious voice quotes, clip timestamps, rivalries, and hidden wonders in `game-7-stellaris/memory-vault/` as CK3 already has.
 
 ---

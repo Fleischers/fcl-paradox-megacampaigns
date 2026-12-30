@@ -38,6 +38,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from common import (  # noqa: E402
     Marker,
     TranscriptSegment,
+    build_session_metadata,
     extract_transcript_excerpt,
     format_timestamp,
     load_markers,
@@ -69,12 +70,15 @@ _CHAT_LAUGH_RE = re.compile(
 # --- Drama & CK3 MP Transcript Keywords (lowercase stem/substring -> weight) ---
 
 DEFAULT_DRAMA_KEYWORDS: dict[str, float] = {
-    # Explicit clip callouts (highest boost)
+    # Explicit clip callouts & YouTube laughter tags (highest boost)
     "кліпніть": 3.0,
     "запиши кліп": 3.0,
     "зроби кліп": 3.0,
     "clip it": 3.0,
     "clip that": 3.0,
+    "[сміх]": 2.6,
+    "[laughter]": 2.6,
+    "[аплодисменти]": 2.0,
     # CK3 / Grand Strategy drama (Ukrainian)
     "війна": 1.6,
     "війну": 1.6,
@@ -124,6 +128,33 @@ DEFAULT_DRAMA_KEYWORDS: dict[str, float] = {
     "шо це": 1.3,
     "що це": 1.3,
     "як так": 1.3,
+    # Imperator: Rome & Megacampaign drama (Ukrainian)
+    "громадянська": 1.9,
+    "цивілка": 1.9,
+    "легіон": 1.4,
+    "легіони": 1.5,
+    "слони": 1.6,
+    "карфаген": 1.5,
+    "тускія": 1.3,
+    "альбіон": 1.3,
+    "скіфія": 1.3,
+    "дакія": 1.3,
+    "македонія": 1.3,
+    "бельгія": 1.3,
+    "іберія": 1.3,
+    "мавританія": 1.3,
+    "коаліція": 1.7,
+    "штурм": 1.4,
+    "флот": 1.3,
+    "дипломатія": 1.3,
+    "перемир'я": 1.4,
+    "піпець": 1.5,
+    "капітулюю": 1.8,
+    "допоможіть": 1.6,
+    "рятуйте": 1.6,
+    "ахах": 1.4,
+    "ржу": 1.5,
+    "ору": 1.5,
     # English CK3 / MP drama
     "betrayal": 2.2,
     "betrayed": 2.2,
@@ -983,6 +1014,7 @@ def run_detection(
     chat_z: float = 2.2,
     chat_min_msgs: int = 4,
     ffmpeg_bin: str = "ffmpeg",
+    session_meta: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
     """Run full multi-signal highlight detection and return the manifest dictionary."""
     cfg = cfg or FusionConfig()
@@ -1042,7 +1074,7 @@ def run_detection(
     cfg.media_duration_sec = media_duration
     highlights = fuse_and_rank_highlights(all_events, transcript_segments, keywords, cfg)
 
-    return {
+    result = {
         "schema_version": "1.0",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "source": {
@@ -1066,6 +1098,9 @@ def run_detection(
         "total_highlights": len(highlights),
         "highlights": highlights,
     }
+    if session_meta:
+        result["session"] = session_meta
+    return result
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -1098,6 +1133,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--weight-chat", type=float, default=2.0)
     p.add_argument("--weight-transcript", type=float, default=1.2)
     p.add_argument("--ffmpeg", default="ffmpeg", help="Path to ffmpeg executable (default: ffmpeg)")
+    p.add_argument("--session-date", help="Real session date (YYYY-MM-DD) stored in manifest for auto clip folder naming")
+    p.add_argument("--session-num", type=int, help="Megacampaign session/evening number (e.g. 24)")
+    p.add_argument("--game", help="Short game code (ir, ck3, eu4, vic2, vic3, hoi4, stellaris)")
+    p.add_argument("--vod-url", help="Twitch or YouTube VOD URL stored in session metadata")
+    p.add_argument("--title", help="Stream title (used to auto-infer game code and session number)")
     return p
 
 
@@ -1122,6 +1162,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         top_n=args.top,
     )
 
+    session_meta = build_session_metadata(
+        session_date=args.session_date,
+        session_num=args.session_num,
+        game=args.game,
+        vod_url=args.vod_url,
+        title=args.title,
+    )
+
     manifest = run_detection(
         media_path=args.media,
         markers_path=args.markers,
@@ -1135,6 +1183,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         chat_z=args.chat_z,
         chat_min_msgs=args.chat_min_msgs,
         ffmpeg_bin=args.ffmpeg,
+        session_meta=session_meta or None,
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

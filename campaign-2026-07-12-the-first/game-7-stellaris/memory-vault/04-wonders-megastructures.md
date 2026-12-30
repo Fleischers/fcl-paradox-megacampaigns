@@ -12,8 +12,8 @@ Imperator: Rome Great Wonders (mined from `1229-EDITED-1.rome`), CK3 Grand Templ
 - **Status:** `canon`
 
 ### `ir_wonder_big_powerful_ben` — "Big Powerful Ben"
-- **Era / Date:** Imperator: Rome • **Builder:** `Fleischer` / Albion (`gw_2022_0`, Britain)
-- **Fact Seed:** Tier-4 Tower with *Tax & Commerce*, *Oratory Science*, and *Army Breeding* (alongside *Port of Dover*, *Theatre of Hastings*, *Library near Cambridge*, and *Edifice of Coilus I Velbus* in `City_of_Coins`).
+- **Era / Date:** Imperator: Rome (`2026-07-26`, `s03`) • **Builder:** `Fleischer` / Albion (`gw_2022_0`, Britain)
+- **Fact Seed:** Tier-4 Tower with *Tax & Commerce*, *Oratory Science*, and *Army Breeding* (alongside *Port of Dover*, *Theatre of Hastings*, *Library near Cambridge*, and *Edifice of Coilus I Velbus* in `City_of_Coins`). Revealed on stream in Session 3 to laughter: *«А от Big Ben я побудував!» — «В якому році ти побудував його?!»* ([YT `s03` `05:57:55`](https://www.youtube.com/watch?v=fSebED5eufc&t=21472s))
 - **Stellaris Target:** `planetary_deposit` (Albion homeworld / Earth feature) or `ruined_megastructure` (**Mega Art Installation**)
 - **Status:** `canon`
 
@@ -47,8 +47,14 @@ Imperator: Rome Great Wonders (mined from `1229-EDITED-1.rome`), CK3 Grand Templ
 - **Stellaris Target:** `ruined_megastructure` (Relic World / Ruined Mega Shipyard or Hyperlane Navigation Beacon)
 - **Status:** `draft`
 
-### `ir_wonder_colossus_of_rhodes` — Colossus of Rhodes (Pact Monument)
-- **Era / Date:** Imperator: Rome (`2026-08-08`) • **Captors:** `.feliss` (Scandia) & `Fleischer` (Albion)
-- **Fact Seed:** Seized via the secret Scandia–Albion Mediterranean pact; stood through 1229 AUC alongside Giza Pyramids, Argead Palace, Hanging Gardens, and Carthage Cothons.
+### `ir_wonder_colossus_of_rhodes` — Colossus of Rhodes, Cothon of Kition & Olympia (Albion's Naval Anchor)
+- **Era / Date:** Imperator: Rome (`2026-08-08` → `2026-11-21`) • **Captors:** `.feliss` (Scandia) & `Fleischer` (Albion)
+- **Fact Seed:** Seized via the secret Scandia–Albion Mediterranean pact; Albion desperately clung to **Rhodes**, the **Cothon of Kition** (`+25%` naval range), and **Olympia** (`+50` max opinion) throughout the 22-year Third Century Crisis ([YT `s16` `00:06:55`](https://www.youtube.com/watch?v=lnmhrEmpyHo&t=412s), [YT `s20` `00:52:18`](https://www.youtube.com/watch?v=xOwRK-o--Ss&t=3135s)).
 - **Stellaris Target:** `planetary_deposit` (Earth / Sol historical wonder pool for the HOI4 winner)
-- **Status:** `draft`
+- **Status:** `canon`
+
+### `ir_wonder_lost_antiquity_trio` — Lost Monuments of Antiquity (Stonehenge, Lighthouse of Alexandria, Jerusalem)
+- **Era / Date:** Imperator: Rome (`2026-09-05` & `2026-10-24`) • **Origin:** Wars & transfers of Sessions 10 & 16
+- **Fact Seed:** All three ancient landmarks were destroyed before CK3 began — prompting the stream line *«It's a war crime! Where is UNESCO?!»* ([YT `s16` `00:39:09`](https://www.youtube.com/watch?v=lnmhrEmpyHo&t=2346s)) and shock over the demolished Lighthouse of Alexandria ([YT `s10` `03:37:14`](https://www.youtube.com/watch?v=QsUEDYrS5nA&t=13031s)).
+- **Stellaris Target:** `ruined_megastructure` (Ruined Sentry Array / "Ghost Beacon of Alexandria") or `ir_anom_unesco_stonehenge`
+- **Status:** `canon`

@@ -1,0 +1,2044 @@
+# Paradox Megacampaign — Imperator: Rome - граємо українською - вечір #20
+# Date: 2026-11-21 | Session: 20 | Game: ir | URL: https://www.youtube.com/watch?v=xOwRK-o--Ss
+# Captions: en-orig (2040 segments)
+
+[00:00:12] Okay. So this is 20th evening and only
+[00:00:12] me is here.
+[00:00:16] Even more unusual as before. We had
+[00:00:21] 10 people at the start.
+[00:00:24] Like
+[00:00:34] schedule
+[00:00:34] declaration with like all the names
+[00:00:36] listed and how many of us were here in
+[00:00:40] Discord.
+[00:00:42] But yeah, like
+[00:00:44] some people got
+[00:00:46] frustrated with the game
+[00:00:48] and said that they will return for
+[00:00:49] Crusader Kings.
+[00:00:56] First of them was like Macedonia
+[00:00:56] and you see Macedonia is already like
+[00:00:59] this really small country with the three
+[00:01:03] small pieces here.
+[00:01:05] If you go to political map, it's not
+[00:01:07] even visible much.
+[00:01:14] Armenia, he said that he will not be
+[00:01:14] playing at all, but I have
+[00:01:17] resurrected his country and it actually
+[00:01:21] extended.
+[00:01:23] Now
+[00:01:26] Israel, he he joined later. I have given
+[00:01:30] him a country. He played
+[00:01:33] for a bit and then
+[00:01:35] also left.
+[00:01:38] So one by one people were dropping.
+[00:01:42] But yeah, I was trying to keep
+[00:01:46] the countries somehow alive
+[00:01:49] much as I could as Albion. I was trying
+[00:01:52] to protect them. For example, with
+[00:01:54] Belgium,
+[00:01:56] I even placed them as my vassal
+[00:02:00] to be to
+[00:02:01] like to help them if anything happens.
+[00:02:04] It didn't help much actually because
+[00:02:08] Lemovitzia
+[00:02:10] a bot has invaded and really
+[00:02:15] did a bit of damage there.
+[00:02:18] I then asked Toskya to give Belgae a bit
+[00:02:22] of land here
+[00:02:24] so they would not die to Lemovitzia,
+[00:02:27] hopefully.
+[00:02:34] Numidia has dropped the game pretty long
+[00:02:34] time ago.
+[00:02:36] Dacia, he was really powerful here, but
+[00:02:40] he had
+[00:02:42] revolt, you know, like one of those
+[00:02:45] civil wars
+[00:02:47] and that split his country in two.
+[00:02:50] And some of the
+[00:02:53] rebellious
+[00:02:55] independence fighters countries like
+[00:02:58] Yasorum, Sania,
+[00:03:01] they actually overwhelmed him and they
+[00:03:04] destroyed his part of the rebellion
+[00:03:07] completely, part of the civil war.
+[00:03:10] And what happens in the game, like you
+[00:03:12] see the end screen
+[00:03:15] and
+[00:03:17] here this part of Dacia is
+[00:03:21] what survived. It was
+[00:03:23] actually the rebellion. It was called
+[00:03:27] it was called the Dacian revolt
+[00:03:29] probably.
+[00:03:30] And then
+[00:03:32] basically they won because
+[00:03:35] original Dacia ceases to exist. So this
+[00:03:38] part of Dacia survived.
+[00:03:41] So yeah, we we also tried to like
+[00:03:45] leave it be.
+[00:03:47] And we have a rule
+[00:03:49] that
+[00:03:52] prohibits players to attack
+[00:03:55] a country
+[00:03:57] which only has like
+[00:04:01] one region, like capital. you can't
+[00:04:03] attack anything in a capital region.
+[00:04:06] Previously Dacia had capital region
+[00:04:08] here,
+[00:04:10] but [laughter]
+[00:04:11] yeah, that happened. He changed regions.
+[00:04:14] Yeah, actually let's
+[00:04:16] play
+[00:04:17] start
+[00:04:18] play a game.
+[00:04:20] Now he lives in Albania. Previously he
+[00:04:22] was living in Dacia. Now he lives in
+[00:04:24] Albania. Wow.
+[00:04:25] But yeah, if we go look at the cultural
+[00:04:29] map, obviously his culture is still
+[00:04:31] here. His religion is still here, but
+[00:04:34] not exactly his country.
+[00:04:38] Because when we look at political map,
+[00:04:41] it's like
+[00:04:48] it's pretty different to what we had
+[00:04:48] maybe like
+[00:04:51] 200 years ago. Definitely 200 years ago
+[00:04:54] it was much
+[00:04:56] better in terms like we had powerful
+[00:04:59] empires. Basically we had all the world
+[00:05:02] split up between all of us.
+[00:05:05] I think at some point there was
+[00:05:08] like
+[00:05:08] no bots whatsoever.
+[00:05:13] Like with some, you know, maybe
+[00:05:15] occasional
+[00:05:16] maybe like smaller bots, but even like
+[00:05:19] you know, you see even here like pretty
+[00:05:22] remote
+[00:05:24] country. I don't know how to check.
+[00:05:28] I'm not sure how to check the diplomacy.
+[00:05:30] I'm playing as nobody, so I can't really
+[00:05:33] check the diplomacy window.
+[00:05:35] I'm not sure why.
+[00:05:37] Ah, okay. We can check it from here. You
+[00:05:40] see it's a tributary of Albion.
+[00:05:46] So it's
+[00:05:46] even countries like that were affected
+[00:05:49] and
+[00:05:51] vassalized by someone or conquered by
+[00:05:53] someone. At some point Scythia, he had a
+[00:05:56] country from Baltic Sea
+[00:05:59] all the way to to this part of Indian
+[00:06:03] Ocean like Sinus Gangeticus.
+[00:06:06] Uh,
+[00:06:07] he for some reason really wanted to have
+[00:06:10] lands here. And I think this Chittagong
+[00:06:14] is still his vassal. Let us check.
+[00:06:17] Uh, how do I check it? Uh,
+[00:06:20] yeah, it's autonomous domain of Scythia
+[00:06:23] and if we go with this
+[00:06:25] mm
+[00:06:27] character interaction suggestion, there
+[00:06:30] is a character who holds those lands and
+[00:06:33] if Scythia makes like friends with him
+[00:06:36] and somehow integrates it, it actually
+[00:06:38] can become
+[00:06:40] part of Scythia back again.
+[00:06:42] Uh, if we go with the diplomatic pop,
+[00:06:45] yeah, we see the Scythia and we see that
+[00:06:48] the green
+[00:06:49] and those vassals still there.
+[00:06:52] And they have uh
+[00:06:55] I don't remember what Ah, Kalai is
+[00:06:57] guaranteed by Scythia and trading. Okay,
+[00:07:00] so Scythia also guarantees Dacia and
+[00:07:04] Kalai. What Kalai is
+[00:07:06] it was um
+[00:07:09] decision introduced by I think it's um
+[00:07:13] part of um
+[00:07:15] not Invictus mod but the
+[00:07:19] crisis of third century mod. Uh, there
+[00:07:22] was a decision to split your country.
+[00:07:25] And if you do that, you will receive
+[00:07:27] bonuses in resistance to monetary
+[00:07:31] um
+[00:07:32] problems because
+[00:07:35] like
+[00:07:36] closer to the third century, we actually
+[00:07:38] currently kind of like yeah in the
+[00:07:40] middle of third century. So the crisis
+[00:07:43] is hits really bad. We had Cyprus
+[00:07:47] plague. Oh, by the way, CYPRUS HAS
+[00:07:49] FORMED. WOW.
+[00:07:51] Congrats to us. I really waited for that
+[00:07:55] moment. I hope Cyprus is still
+[00:07:57] a vassal of
+[00:07:59] Albion. Yeah, it's a federatory. Yeah,
+[00:08:01] nice, nice, nice, nice, nice. It's
+[00:08:03] really
+[00:08:04] what I wanted. I wanted United Cyprus.
+[00:08:07] Um,
+[00:08:09] uh, Phoenicia it's getting smaller,
+[00:08:12] unfortunately.
+[00:08:13] Uh,
+[00:08:18] some small
+[00:08:18] their their lost uh,
+[00:08:21] population.
+[00:08:23] Um, okay. Let's try to do overview of
+[00:08:28] what we have. Uh,
+[00:08:30] wait.
+[00:08:31] If I'm playing as nobody, I can't really
+[00:08:32] check anything. I can't really see
+[00:08:35] anything. Uh, I forgot to describe also
+[00:08:38] what happened to other players. So
+[00:08:39] Scythia couldn't visit one of the games
+[00:08:42] and when the bot was at
+[00:08:46] at place
+[00:08:47] um, Iassorum invaded and Scythia when he
+[00:08:51] came uh,
+[00:08:53] um, back the next evening he couldn't
+[00:08:57] handle the attack by Iassorum and so he
+[00:09:01] kind of gave up.
+[00:09:03] Uh, with Iberia
+[00:09:07] basically similar stuff happened to
+[00:09:11] Dacia except
+[00:09:14] actually big chunk of greater Iberia
+[00:09:17] survived here in India
+[00:09:20] and it's a pretty strong country still.
+[00:09:23] Like it was the best country in the
+[00:09:25] world. It still has 10,000 pops.
+[00:09:28] Um, it's still a powerful country and
+[00:09:31] what's really cool, it has
+[00:09:42] coins for the ruler.
+[00:09:42] Uh, even though we have a limitation for
+[00:09:45] a country gold, it's only 100,000 gold.
+[00:09:49] It's the maximum in this game for some
+[00:09:52] reason. The character has more gold than
+[00:09:55] the country. Like at some point he had
+[00:09:58] like probably
+[00:10:00] right now Iberia doesn't have that much
+[00:10:02] money. Um, but yeah like it it was
+[00:10:06] really um,
+[00:10:08] bad revolt, but also the player was not
+[00:10:11] present at helm at that point. He like
+[00:10:14] didn't have electricity. He
+[00:10:17] couldn't join and
+[00:10:19] he
+[00:10:21] didn't want to continue after that
+[00:10:23] because after he saw what happened to
+[00:10:25] his his country, he also said that he
+[00:10:28] wanted to do the same as Scythia.
+[00:10:30] Scythia managed to do this decision to
+[00:10:34] split the empire to to Kalai
+[00:10:37] like it was like
+[00:10:40] kind of western like you know like with
+[00:10:42] the western Roman empire and eastern
+[00:10:44] Roman empire. It's like a similar
+[00:10:45] concept. So like you leave your original
+[00:10:49] Scythia be as the western part and
+[00:10:52] eastern part you choose
+[00:10:55] where the capital would be and I think
+[00:10:59] depending on what capital you choose
+[00:11:02] it chooses the name. So we can probably
+[00:11:05] find the Kalai city. Yes. So we have
+[00:11:08] Kalai and that's the capital of
+[00:11:12] countries. So whatever you choose will
+[00:11:15] be the name of a new country and like
+[00:11:18] like the Scythia was like this long long
+[00:11:21] long stretch of the country.
+[00:11:24] It was interesting choice to spread like
+[00:11:27] that.
+[00:11:28] He didn't move into like mainland India.
+[00:11:31] He really was in the mountains and he
+[00:11:34] really strove to get here. Maybe he had
+[00:11:37] plans for Crusader Kings. I don't know
+[00:11:40] like because
+[00:11:42] who knows what happens in Crusader
+[00:11:43] Kings. I don't. I almost
+[00:11:46] know like I I kind of have played
+[00:11:49] Crusader Kings for a bit just to like
+[00:11:52] check
+[00:11:53] mechanics.
+[00:11:54] I mean the third part. Like in the
+[00:11:56] second part, I mean Crusader Kings II,
+[00:11:58] I played my my my fair [clears throat]
+[00:12:01] share. I think I even have all the DLCs
+[00:12:04] for for the second game.
+[00:12:06] For the third game, I don't have all of
+[00:12:08] them yet. We'll have to figure something
+[00:12:11] out before we start
+[00:12:13] the continuation of our campaign.
+[00:12:16] But yeah, what happens now? So basically
+[00:12:20] the only people who stayed playing
+[00:12:23] consistently was Albion and Tuskia, so
+[00:12:26] me
+[00:12:27] and Tukini.
+[00:12:30] It was really sad that the most powerful
+[00:12:33] player Iberia stopped playing.
+[00:12:37] And like also the smaller players like
+[00:12:40] Numidia, it still it was it had a really
+[00:12:43] great potential. He could have formed
+[00:12:45] Numidian Empire.
+[00:12:47] I think
+[00:12:49] Iberia player was saying that he could
+[00:12:51] gave up
+[00:12:53] like the Africa region
+[00:12:57] for him and like this
+[00:13:05] how do we say it?
+[00:13:05] Parts of the coast
+[00:13:08] in order for him to have it and there is
+[00:13:11] a decision to form Numidian Empire.
+[00:13:13] I don't remember exactly what it does.
+[00:13:16] Let us see.
+[00:13:19] But we clearly see that it's the cratic
+[00:13:22] monarchy,
+[00:13:24] which is not an empire because if we
+[00:13:26] compare with
+[00:13:28] Germania, for example, it's empire
+[00:13:31] government form. It's clearly a better
+[00:13:33] government form. With empire government
+[00:13:36] form, you receive more slots.
+[00:13:41] I don't remember how we call these
+[00:13:43] slots, but for example, Numidia has
+[00:13:46] three slots active and Germania has four
+[00:13:50] slots active, the most
+[00:13:52] just because he has a better government
+[00:13:54] form.
+[00:13:55] And at this point of the game, basically
+[00:13:58] all the player switched up.
+[00:14:00] But it's not a player, it's a revolt,
+[00:14:03] right?
+[00:14:04] But yeah, the player has imperial cult.
+[00:14:08] It's
+[00:14:09] basically I would say even better form
+[00:14:12] because you receive bonuses to omen
+[00:14:15] power and ornament power you can pick
+[00:14:18] something like plus
+[00:14:20] 15% tax or
+[00:14:23] like plus discipline or whatever
+[00:14:27] you can increase the number with omen
+[00:14:30] power and it will be even more powerful
+[00:14:33] so
+[00:14:34] it made sense to switch to this
+[00:14:36] government form you only losing a bit I
+[00:14:39] don't remember exactly what you we we
+[00:14:42] would have to
+[00:14:44] check exactly
+[00:14:47] but it's already not a problem because
+[00:14:49] what we are doing now
+[00:14:52] we will be transferring this to Crusader
+[00:14:55] Kings in some way I I don't know
+[00:14:59] I
+[00:15:01] don't know
+[00:15:02] how we should do it exactly because we
+[00:15:04] have not finished the crisis of third
+[00:15:07] century we haven't received all the
+[00:15:11] barbarians coming
+[00:15:13] we haven't got Christianity spread
+[00:15:17] to the majority of Europe
+[00:15:21] as you can see Christianity is the
+[00:15:23] yellow one it's kind of
+[00:15:26] in many places even impressively
+[00:15:30] in the middle of India
+[00:15:33] but sadly like
+[00:15:37] it's kind of not to the level that I
+[00:15:40] would expect it to be but we still had
+[00:15:42] to play
+[00:15:44] 200 more years and with our speed we in
+[00:15:48] a bad best case scenario we played 30
+[00:15:52] years
+[00:15:54] per evening
+[00:15:55] so let's say
+[00:15:58] four evening for century so we probably
+[00:16:03] still would have to do eight evenings
+[00:16:06] which means for us eight
+[00:16:08] weeks because we only play one once per
+[00:16:11] week so it's two more months
+[00:16:14] and people didn't really want
+[00:16:18] I mean,
+[00:16:20] I already also got a bit tired with this
+[00:16:23] game.
+[00:16:25] The game is nice, especially in the
+[00:16:27] beginning, but also since we chose to
+[00:16:30] play with this mod and it's dragging
+[00:16:33] out,
+[00:16:35] it's like
+[00:16:36] you already don't have much in terms of
+[00:16:39] technology to
+[00:16:41] be looking forward to because usually
+[00:16:43] you are really interested to get your
+[00:16:46] new technology. But here we already
+[00:16:48] picked all of the stuff that we really
+[00:16:51] wanted. All the military traditions, the
+[00:16:54] other players, they were integrating
+[00:16:57] other cultures and they get really
+[00:17:01] many, many bonuses from that and it felt
+[00:17:05] really overpowered to be able to do
+[00:17:08] that.
+[00:17:09] But also it's only basically possible
+[00:17:12] with timeline extended. Without timeline
+[00:17:15] extended,
+[00:17:17] we probably wouldn't had
+[00:17:20] like the situation where we controlled
+[00:17:23] all the world, only players.
+[00:17:26] Like I mean, thankfully we have crisis
+[00:17:29] of
+[00:17:31] crisis of century to circumvent that
+[00:17:33] like to kind of overcome the
+[00:17:37] whole world situation. The players don't
+[00:17:40] control the whole world anymore, but
+[00:17:46] [laughter]
+[00:17:46] but we have like all those troubles
+[00:17:49] where people get frustrated. Like I was
+[00:17:52] telling them
+[00:17:54] this will happen. I was telling them for
+[00:17:56] hundreds of years since the beginning
+[00:17:59] and I was trying personally to keep my
+[00:18:02] country small and even with me like you
+[00:18:05] see I
+[00:18:07] I have big troubles. Like
+[00:18:10] I originally started playing as Ikenya.
+[00:18:18] Ikenya, I think it's probably
+[00:18:18] correct. So I started playing as a Kania
+[00:18:21] and um
+[00:18:25] um you see it
+[00:18:28] had a rebellion against me
+[00:18:31] so
+[00:18:32] they forgot.
+[00:18:33] They forgot
+[00:18:34] uh even though the whole
+[00:18:38] uh island is a Kania except actually why
+[00:18:41] Etruscans are here what?
+[00:18:45] Uh all of them are Druidic all should be
+[00:18:49] good.
+[00:18:50] Um
+[00:18:51] well yeah okay.
+[00:18:53] So, uh what I want to do right now for a
+[00:18:57] bit actually I should have started
+[00:18:59] already I guess I will just
+[00:19:02] start um
+[00:19:04] on fifth speed to see what happens next.
+[00:19:09] Um ideally I would try to
+[00:19:14] uh keep it running for a bit but I
+[00:19:16] currently don't have electricity and I'm
+[00:19:19] using my battery power so um this will
+[00:19:22] be not a long stream
+[00:19:25] I will just sit here for a bit
+[00:19:28] see how it goes maybe do some
+[00:19:30] screenshots for other players just for
+[00:19:33] them to see
+[00:19:34] how
+[00:19:36] um
+[00:19:37] will it progress because I expected to
+[00:19:40] be pretty bad
+[00:19:42] uh for the players and actually like I I
+[00:19:45] honestly I I'm afraid of my
+[00:19:49] holdings [laughter]
+[00:19:50] I'm afraid something bad happens with
+[00:19:52] Albion I really
+[00:19:55] uh
+[00:19:56] I really tried to do my best with Albion
+[00:19:59] and for example my pride
+[00:20:02] I had at some point I I definitely had
+[00:20:06] full population capacity so
+[00:20:09] um when I started playing this game I
+[00:20:11] didn't even know it was possible to have
+[00:20:14] that many
+[00:20:15] uh pops in one territory like I remember
+[00:20:20] when I hit 100 pops in one territory, I
+[00:20:23] was already impressed. But this amount
+[00:20:27] it's like
+[00:20:28] wow.
+[00:20:29] At that point I didn't expect and the
+[00:20:31] elephants, you know,
+[00:20:33] did it all. Landinium had elephants. I
+[00:20:37] didn't, but I imported here them from
+[00:20:41] Carthage with one quest. There was a
+[00:20:43] cool quest actually like
+[00:20:46] for viewers who haven't played
+[00:20:58] Oh yeah, let's say
+[00:20:59] I want to encourage everyone to try to
+[00:21:01] play in this area to form Albion to
+[00:21:04] receive those quests
+[00:21:08] mission in this mission tree
+[00:21:10] because they are pretty cool.
+[00:21:12] With the mission tree you receive claims
+[00:21:14] all over the goal. Like at first you
+[00:21:17] unite
+[00:21:18] Albion and then you go into Gallia and
+[00:21:23] you will unite it and you have quests
+[00:21:26] against Rome to defeat Rome or maybe to
+[00:21:31] make friends with Rome.
+[00:21:33] It really depends.
+[00:21:36] You see the problem? Toskia attacked
+[00:21:38] Belgia and I'm really anti that.
+[00:21:43] I don't know.
+[00:21:45] How should I do? Should I should I
+[00:21:47] intervene in stuff like that? Because I
+[00:21:50] don't want
+[00:21:51] to lose Macedonia. I was
+[00:21:54] trying to keep them alive for so long.
+[00:21:58] Okay. Unfortunately it doesn't show
+[00:21:59] anywhere.
+[00:22:00] Like I was trying to keep Macedonia for
+[00:22:02] so long
+[00:22:04] and so on so forth. Like every country I
+[00:22:06] was trying to keep for so long.
+[00:22:08] I don't want to lose that. Like it's
+[00:22:11] like a continuation of
+[00:22:20] like original
+[00:22:20] [laughter]
+[00:22:21] original countries.
+[00:22:29] Yeah.
+[00:22:29] I'm I'm having second thoughts on
+[00:22:33] how good this is.
+[00:22:40] Or maybe
+[00:22:40] I will hope that
+[00:22:43] to scare
+[00:22:45] doesn't get any success.
+[00:22:53] But the result is minus 60. Yeah, there
+[00:22:53] is no chance. There is no chance because
+[00:22:55] to scare have so many bonuses compared
+[00:22:58] to Germania. Germania player
+[00:23:00] didn't realize that he had bonuses for
+[00:23:03] military experience and he could have
+[00:23:06] integrated many and many of other
+[00:23:09] cultures. I was actually giving him
+[00:23:12] lands here in Egypt for him to integrate
+[00:23:16] like Levantine
+[00:23:18] um
+[00:23:19] cultures.
+[00:23:21] It was like
+[00:23:22] Egyptian culture, but it also
+[00:23:26] you also receive bonuses the same as
+[00:23:28] Levant
+[00:23:30] cultures.
+[00:23:31] And at the same time
+[00:23:33] in those same lands there were Greeks.
+[00:23:36] So he
+[00:23:38] could have gotten I'm not sure maybe he
+[00:23:40] got
+[00:23:42] I I
+[00:23:44] I'm sure that he didn't get
+[00:23:46] those Levant cultures, but maybe he got
+[00:23:50] the Greek culture.
+[00:23:56] I also know that he exchanged lands with
+[00:23:56] Dacia at some point in order for them to
+[00:23:59] like he was to receive Getae and Dacia
+[00:24:02] player wanted to get Scandinavian.
+[00:24:06] Maybe they did that and maybe Germania
+[00:24:09] received those cultures.
+[00:24:10] But
+[00:24:12] like also like there were like many of
+[00:24:15] opportunities. I was trying to give him
+[00:24:17] opportunities. I actually gave him lands
+[00:24:20] here. You see Germania is even here
+[00:24:24] basically modern day.
+[00:24:26] I think it's
+[00:24:29] Ethiopia because
+[00:24:31] Eritrea is like small here, right? Ah,
+[00:24:34] okay. Now it's probably here.
+[00:24:38] All right. Like in here it's should be
+[00:24:40] Ethiopia, I think.
+[00:24:42] It's
+[00:24:43] kind of hard when it's like
+[00:24:46] this.
+[00:24:47] I more used the thing in like Hearts of
+[00:24:50] Iron map.
+[00:24:54] Um
+[00:24:54] [sighs]
+[00:24:58] Ah, but
+[00:24:59] I suppose Belgia actually did like a
+[00:25:01] funny
+[00:25:02] thing. I gave them an island here.
+[00:25:05] [laughter]
+[00:25:06] So even if they lose
+[00:25:09] all Oh, they already lost a bit of land.
+[00:25:11] Even if Toskya invades them and
+[00:25:16] captured a bunch Senia Senia attacked.
+[00:25:31] Take Rhodope.
+[00:25:31] If I remember earlier, Rhodope is this
+[00:25:35] province.
+[00:25:37] And
+[00:25:48] Who wanted to take Rhodope from what I
+[00:25:48] Ah, Kition is here.
+[00:25:50] Okay. I I suppose
+[00:25:53] Senia might wanted to have Kition.
+[00:25:57] Right?
+[00:26:05] Ah, okay.
+[00:26:05] Sure. What is
+[00:26:12] Uh, oh, Leek City. Okay. Ah, I remember
+[00:26:12] that I had Leek City.
+[00:26:15] Like that Saki. Oh, I I had I made some
+[00:26:18] crazy stuff like I gave Saki a city
+[00:26:22] here.
+[00:26:23] Who who who would have done that?
+[00:26:25] And they even [laughter]
+[00:26:27] They even brought their culture and
+[00:26:30] their religion here.
+[00:26:33] Okay.
+[00:26:34] Nice for them.
+[00:26:49] I really liked this Olympia bonus.
+[00:26:49] Olympia bonus you see as
+[00:26:57] Zeus temple.
+[00:26:57] With this temple what we receive is
+[00:27:00] really important modifier for a country
+[00:27:04] which I was building.
+[00:27:06] Improve opinion maximum plus 50%
+[00:27:11] which is very impressive
+[00:27:13] and
+[00:27:15] what I was doing
+[00:27:16] like when I discovered that
+[00:27:23] wonder
+[00:27:23] I like started like capturing some
+[00:27:26] Greece.
+[00:27:28] I even had a bit of conflict with Toskia
+[00:27:32] on that but he was like okay you can
+[00:27:34] keep that part.
+[00:27:36] So this allowed me to make all the crazy
+[00:27:41] vassals that I had and I still
+[00:27:44] probably have you see all the green here
+[00:27:48] is
+[00:27:49] either
+[00:27:51] like tributary or
+[00:28:09] So it's like a couple of types of
+[00:28:09] vassals.
+[00:28:11] I had more vassals I lost a bit
+[00:28:14] in some places.
+[00:28:17] I could have got them integrated at some
+[00:28:21] point but I wanted to have them
+[00:28:24] because first I receive bonus that I'm a
+[00:28:27] small country
+[00:28:29] and as a small country
+[00:28:32] monetary crisis is not so bad on me.
+[00:28:35] Uh
+[00:28:37] that was my expectation. I didn't really
+[00:28:39] know. I I I didn't play this mod before,
+[00:28:42] so I didn't really know what would
+[00:28:43] happen. I just
+[00:28:45] I just read the description of the mod
+[00:28:48] on on workshop page and I was like,
+[00:28:51] yeah, probably I should should do that.
+[00:28:53] And it kind of played. Uh oh, Albion
+[00:28:57] started
+[00:28:58] integrating,
+[00:29:00] I guess, right? What? What happened?
+[00:29:04] I don't remember I already don't
+[00:29:06] remember what was here. Ah, here was
+[00:29:08] Keros. Okay.
+[00:29:11] Okay.
+[00:29:19] Actually, don't want uh
+[00:29:19] Albion to integrate
+[00:29:21] some of the countries. For example, like
+[00:29:23] Cyprus and Kition, I think. Yeah, those
+[00:29:27] countries with like special
+[00:29:30] flag.
+[00:29:32] Why I don't want that? Because in
+[00:29:34] Crusader Kings, you then have that flag
+[00:29:38] as um dynasty flag.
+[00:29:41] Uh and it's really cool. It's like
+[00:29:44] cool to see that dynasty of this Galbus
+[00:29:47] guy,
+[00:29:49] uh Galbus family.
+[00:29:51] Uh
+[00:29:52] the Galbus family would have this flag
+[00:29:55] and I would be playing with the family,
+[00:29:57] dynasty of this flag. And same will
+[00:30:00] happen with like Germania.
+[00:30:02] Actually,
+[00:30:03] with Germania, it's kind of a yellow
+[00:30:06] flag for them. I'm not sure why it's
+[00:30:09] but
+[00:30:10] I guess it's correct. Here they have
+[00:30:13] this green one. Uh
+[00:30:19] for me it looks like Lithuania.
+[00:30:19] Um
+[00:30:21] Dacia,
+[00:30:24] uh Macedonia, they got the
+[00:30:28] Argead dynasty.
+[00:30:31] Tuscia.
+[00:30:33] Uh
+[00:30:39] Oh, did they change the dynasty?
+[00:30:39] I thought it was different name, but
+[00:30:40] maybe something changed.
+[00:30:42] Um.
+[00:30:47] Nuste. I'm I'm not sure what's the
+[00:30:47] dynasty.
+[00:30:49] Nuste
+[00:30:50] with Iberia.
+[00:30:52] There would be like this
+[00:30:54] bull.
+[00:30:57] Carida. Mm, yeah, yeah.
+[00:31:00] I I I already
+[00:31:02] tried to convert the game a couple of
+[00:31:04] times, so I recognize some of the
+[00:31:07] dynasties.
+[00:31:09] I'm kind of preparing for the future.
+[00:31:21] Huh, interesting that here are already
+[00:31:21] canyons here, here, here.
+[00:31:27] They're quick. Oh, Christians,
+[00:31:27] Christians.
+[00:31:34] I really want Christians to spread more.
+[00:31:34] So I I want
+[00:31:36] it
+[00:31:37] to look closer to vanilla Crusader Kings
+[00:31:41] in terms of like starting situation, in
+[00:31:44] terms of like
+[00:31:45] religion spread. Um I would have to
+[00:31:49] add
+[00:31:51] Islam by hand
+[00:31:53] because
+[00:31:55] I've tried and by default
+[00:31:59] Islam only spawns just a bit here like
+[00:32:02] in Arabian Peninsula and a bit here
+[00:32:06] like in the south of Mauritania.
+[00:32:09] Um it's
+[00:32:12] too little of Islam. I I I think Islam
+[00:32:15] was really powerful and it should spread
+[00:32:17] more.
+[00:32:18] Uh maybe even take the whole
+[00:32:21] Spain, especially since here
+[00:32:24] we could say that
+[00:32:27] Iberia
+[00:32:28] like the ruler of Iberia lost control of
+[00:32:33] the main lands and
+[00:32:36] like
+[00:32:38] Islam spread
+[00:32:40] here and there and I think it could be
+[00:32:43] like a cool
+[00:32:45] role play reason
+[00:32:48] for them like they lost
+[00:32:51] their peninsula. They need to do
+[00:32:55] [laughter]
+[00:32:56] you know.
+[00:33:01] I'm I'm I'm I'm watching I'm watching
+[00:33:01] that we don't lose all our
+[00:33:04] main countries. I I don't want to lose
+[00:33:07] Macedonia.
+[00:33:09] We still have those three
+[00:33:12] territories.
+[00:33:13] I'm keeping an eye on them.
+[00:33:16] I also
+[00:33:17] as I was saying I don't want to lose
+[00:33:21] those vassals with unique
+[00:33:24] flags. So it would be Lapetos,
+[00:33:28] Kition, Salamis,
+[00:33:30] Paphos.
+[00:33:33] Obviously Cyprus.
+[00:33:35] By the way you do you notice that
+[00:33:37] Cyprus,
+[00:33:39] Kition, Salamis
+[00:33:42] they have
+[00:33:44] similar
+[00:33:46] symbol. It's because
+[00:33:50] all of them came from this island.
+[00:33:54] There was some kind of event.
+[00:33:57] I'm not sure like if it's like a
+[00:33:59] historic event or what
+[00:34:02] but
+[00:34:03] in some year
+[00:34:05] the game just pops up a window and says
+[00:34:07] that a bunch of
+[00:34:10] small
+[00:34:12] countries has appeared
+[00:34:15] and they were all independent
+[00:34:17] but what I did I immediately declared
+[00:34:20] war on them
+[00:34:21] and during the peace talks I
+[00:34:25] made them my feudatories.
+[00:34:28] What feudatories do? They
+[00:34:31] like they don't spend slow slot for the
+[00:34:35] vassal. It was really great because I
+[00:34:37] had too many vassals
+[00:34:39] more than I had slots and I decided to
+[00:34:42] make them tributaries. Unfortunately,
+[00:34:43] they don't pay you money, but they pay
+[00:34:45] you and manpower. Manpower
+[00:34:48] is not that important for me as I was
+[00:34:51] not really doing many wars.
+[00:34:54] So it was not that great, but I would I
+[00:34:57] wanted it for role play reasons to to
+[00:34:59] kind of have this
+[00:35:03] same religion. So they also had Ekanian
+[00:35:07] culture and they had the read
+[00:35:09] religion. I wanted them to spread it. So
+[00:35:12] what I started doing, they only had
+[00:35:14] Cyprus
+[00:35:15] and I started giving them all the land,
+[00:35:19] all the lands that I
+[00:35:20] [laughter]
+[00:35:21] didn't want to hold myself.
+[00:35:25] I was giving it them.
+[00:35:28] And they were converting it for me and
+[00:35:30] they actually pretty bad
+[00:35:33] with
+[00:35:34] converting it.
+[00:35:35] So in for example, in Phrygian lands,
+[00:35:40] wait, maybe I'm saying it incorrectly.
+[00:35:42] Ah, sorry.
+[00:35:43] Phrygia is here. Cappadocia, Cappadocia.
+[00:35:46] In Cappadocian lands, I had to first
+[00:35:49] change religion myself and then go start
+[00:35:52] convert the culture myself and only then
+[00:35:56] I gave those lands to Paphos.
+[00:35:59] But
+[00:36:00] I hope Paphos was happy.
+[00:36:03] By the way, there was also created
+[00:36:05] Cilicia country,
+[00:36:08] which is not of my culture, but I
+[00:36:11] forgive them that because they have a
+[00:36:12] cool cool cool flag.
+[00:36:15] And I hope to see the dynasty with this
+[00:36:19] flag in the next game. Same reason was
+[00:36:22] for me to create Phoenicia,
+[00:36:24] Phoenicia,
+[00:36:27] because I want to see this flag. I want
+[00:36:29] to see Phoenician culture. I want to see
+[00:36:32] Canaanite religion.
+[00:36:36] I helped creating Israel.
+[00:36:39] Also I wanted to to see some kind of
+[00:36:42] Israel.
+[00:36:44] It's pretty big. I didn't expected to be
+[00:36:46] that big. Well, good for them.
+[00:36:50] Um,
+[00:36:55] I
+[00:36:55] have created some countries as mercenary
+[00:36:58] state. For example, this
+[00:37:01] It was a temporary decision. I didn't
+[00:37:03] really
+[00:37:05] Like I expected to integrate integrate
+[00:37:07] them at the end.
+[00:37:09] Um, because
+[00:37:11] I don't like it's like a generic some
+[00:37:13] kind of generic
+[00:37:15] flag. I don't really want that.
+[00:37:18] Um, same with
+[00:37:21] is
+[00:37:23] I I I I I think it was some kind of
+[00:37:26] power here that I
+[00:37:28] I captured
+[00:37:30] and then
+[00:37:32] gave them more.
+[00:37:34] I already don't don't remember. I I
+[00:37:36] remember how I created Namnetum because
+[00:37:39] here the city of Namnetum.
+[00:37:43] Uh, so
+[00:37:45] just the capital and they only had one
+[00:37:49] city.
+[00:37:50] It was a mercenary state. Somewhere here
+[00:37:53] it should be here.
+[00:37:55] Uh, same that Yeah, here when we hover
+[00:38:00] on our relationship with them, so we can
+[00:38:02] see that it's a mercenary state. They
+[00:38:04] are paying money, so it's a good vassal
+[00:38:07] compared to tributary.
+[00:38:09] Also, they give you one additional slot
+[00:38:12] to number of mercenary armies, which is
+[00:38:16] pretty useful.
+[00:38:18] In case of me, I was
+[00:38:21] using mercenaries
+[00:38:24] like extensively,
+[00:38:26] especially when I had the money.
+[00:38:29] Uh,
+[00:38:30] and then I decided, why not give them
+[00:38:32] more land?
+[00:38:33] Well, yeah,
+[00:38:35] worked so far.
+[00:38:37] Uh, I gave him the
+[00:38:39] the land here and there and there.
+[00:38:42] How I got those pieces of land? There
+[00:38:46] were small countries. I started to
+[00:38:49] improve the relationship with them.
+[00:38:51] I asked them to be my
+[00:39:00] tributary.
+[00:39:00] I I depends. If it was a civilized
+[00:39:02] country, I can straight away
+[00:39:05] straight away ask them to be my client
+[00:39:08] state. But if it's a barbarian state, I
+[00:39:10] think in this case there was like a
+[00:39:12] small barbarian state. You have to ask
+[00:39:15] them to be your tributary. And then when
+[00:39:18] with some luck
+[00:39:21] with some time they ask you to become
+[00:39:25] they ask you if you want them to become
+[00:39:27] a client state. And you just press yes
+[00:39:30] and it's a client state. And then you
+[00:39:32] can integrate them. So I integrated them
+[00:39:34] and then gave them to Namnetum
+[00:39:37] with the cell province interaction
+[00:39:41] window.
+[00:39:42] I don't remember what the
+[00:39:44] is. Let me check.
+[00:39:47] Seb Seb is also my It's my tributary.
+[00:39:50] Okay.
+[00:39:52] I need religion Maurian
+[00:39:54] culture. Okay. So we are keeping here a
+[00:39:57] bunch of Maurian. By the way, you see
+[00:39:59] all the Maurian here.
+[00:40:01] At some point it was part of big big
+[00:40:05] Numidia, but yeah, as I was saying, the
+[00:40:08] player has
+[00:40:11] dropped the game. He was overwhelmed.
+[00:40:14] He didn't really like the how Imperator
+[00:40:17] Rome works.
+[00:40:18] I personally I like how Imperator Rome
+[00:40:21] works, but as I said,
+[00:40:24] it works much better in original
+[00:40:26] timeline, not with timeline extended
+[00:40:30] with timeline extended it kind of
+[00:40:31] becomes crazy.
+[00:40:33] I I don't remember what exactly Numidia
+[00:40:36] player has struggled with. He probably
+[00:40:38] had some problems with like
+[00:40:42] not revolutions, but like rebellions and
+[00:40:46] loyalty.
+[00:40:47] He didn't like the system. He really
+[00:40:49] prefers Crusader Kings, so he said that
+[00:40:52] he will return it for Crusader Kings.
+[00:40:54] Okay, I see. Halfman, hi, hi, hi.
+[00:40:57] Um
+[00:40:59] yeah, as
+[00:41:02] I actually I I'm doing the whole stream
+[00:41:05] in English today, so
+[00:41:07] um I was already telling a bunch of
+[00:41:09] stuff of the about the countries.
+[00:41:13] If you will be interested, you could go
+[00:41:15] check out the from the beginning of the
+[00:41:19] stream.
+[00:41:20] I was explaining what's happening so far
+[00:41:23] in short in in a couple of words.
+[00:41:26] I'm alone today.
+[00:41:28] Um some yeah, as I was
+[00:41:31] saying,
+[00:41:33] some players don't have electricity.
+[00:41:35] Some decided to just wait for
+[00:41:38] um Crusader Kings, and we just had a
+[00:41:41] small chat
+[00:41:44] with messages that yeah, let's just skip
+[00:41:47] time
+[00:41:49] and we will rejoin the game in Crusader
+[00:41:53] Kings.
+[00:41:54] So the idea is I will skip time until
+[00:41:57] somewhere like
+[00:41:59] end of extended timeline.
+[00:42:02] I don't remember exact year of
+[00:42:05] like in in real history, fall of Roman
+[00:42:08] Empire. I I think it's
+[00:42:10] 474 or something like that of our era.
+[00:42:16] So yeah, my idea is to probably
+[00:42:21] skip time to that in observable in
+[00:42:23] observer mode.
+[00:42:26] And I hope
+[00:42:28] we don't lose all the players. Maybe I
+[00:42:30] will be stopping at some points and
+[00:42:32] trying to save them because
+[00:42:34] I don't want to lose Belgium. I don't
+[00:42:37] want to lose Macedonia, which is like
+[00:42:40] yeah, like
+[00:42:41] my our tiny tiny Macedonia. I hope
+[00:42:45] they survive. I don't what is
+[00:42:53] I guy?
+[00:42:53] Oh, it's a Christian Macedonian.
+[00:42:56] All good.
+[00:42:59] Um
+[00:43:07] Yeah, so far Taftan. What is Taftan? I
+[00:43:07] don't remember it. Oh,
+[00:43:09] who who is Taftan? But it's something
+[00:43:10] new.
+[00:43:11] Hellenic Bactrian.
+[00:43:14] Wow.
+[00:43:16] I don't like Hellenic that it spreads so
+[00:43:19] far.
+[00:43:21] Ah, wait. Hellenic is good.
+[00:43:23] Okay.
+[00:43:24] No, it's already good,
+[00:43:26] but
+[00:43:27] it will be bad in Crusader Kings because
+[00:43:31] they will be united. Italic and
+[00:43:34] Hellenic, they get united into one face.
+[00:43:39] And
+[00:43:41] there would be a problem for Italic
+[00:43:43] player if he wants to stick with
+[00:43:45] Italian.
+[00:43:46] If he wants to reform it in Crusader
+[00:43:49] Kings, you have to capture
+[00:43:52] certain amount of
+[00:43:54] like holy sites.
+[00:43:56] If
+[00:43:58] he has lands
+[00:43:59] of his religion here, he probably will
+[00:44:02] have some kind of holy sites
+[00:44:04] here and there.
+[00:44:06] I haven't
+[00:44:08] like I didn't understand the exact way
+[00:44:11] they integrate
+[00:44:14] and they convert to Crusader Kings, but
+[00:44:16] like randomly there might be like
+[00:44:19] Taftan and
+[00:44:22] Shahristan become holy site for his
+[00:44:25] Hellenic religion and he has to go there
+[00:44:29] somehow, capture it
+[00:44:32] in order to convert not convert, but
+[00:44:36] it's like
+[00:44:38] upgrade the religion. Ah, it's called
+[00:44:40] organized faith.
+[00:44:47] And how Crusader Kings works, a
+[00:44:47] Christian
+[00:44:49] is organized faith at this at the
+[00:44:53] at the beginning of the
+[00:44:54] Also, Muslim Islam religion also
+[00:44:57] organized. And those certainly have
+[00:45:01] benefits and it makes sense for
+[00:45:03] barbarians
+[00:45:05] to like those
+[00:45:07] users of those unreformed religions. It
+[00:45:10] makes sense for them to just go and
+[00:45:12] reform
+[00:45:14] instead of reforming their own religion,
+[00:45:16] they can just go and convert to existing
+[00:45:19] reform reform religion.
+[00:45:24] But
+[00:45:24] if you really really want it, you can go
+[00:45:27] and create your own religion. You can
+[00:45:30] capture those sites.
+[00:45:37] Most of the players said that they want
+[00:45:37] to keep their original religion. I
+[00:45:40] certainly heard it from Iberia. He
+[00:45:42] wanted to stick with Iberic
+[00:45:46] Iberic probably.
+[00:45:48] Italic also to scare said that he wants
+[00:45:51] to stick with that, but
+[00:45:53] converter converts it into Hellenic, but
+[00:45:57] okay and unites them.
+[00:46:05] I like that India is Iberic like
+[00:46:05] majority Iberic.
+[00:46:12] Wow.
+[00:46:12] There are some small survivors of
+[00:46:15] Agamic.
+[00:46:18] I'm not
+[00:46:21] like
+[00:46:22] I don't know much about this region
+[00:46:24] unfortunately, so I have no idea what
+[00:46:26] the Agamic is or
+[00:46:53] maybe not. It's just
+[00:46:53] I can't imagine that.
+[00:47:06] >> It's funny how Arabic and is kind of
+[00:47:06] similar colors
+[00:47:08] on the first glance it's hard to to spot
+[00:47:10] the difference.
+[00:47:18] [snorts] How many years have I skipped
+[00:47:18] and that's
+[00:47:25] Okay, only 20 years it's really slow.
+[00:47:25] It's really slow.
+[00:47:27] I don't know. I'll probably have to put
+[00:47:29] it
+[00:47:34] like
+[00:47:34] AFK during the night.
+[00:47:37] I will be doing it without stream just
+[00:47:40] AFK some nights. I will be trying to
+[00:47:43] skip time, but it really takes a lot of
+[00:47:46] time like
+[00:47:54] or or yes or no? Okay, I I need to go
+[00:47:54] 10:20 10 10:40
+[00:47:57] So only 20 years has passed and I'm
+[00:48:00] already here for like
+[00:48:03] almost an hour doing this
+[00:48:06] I think
+[00:48:07] only 20 years.
+[00:48:09] So like an hour 20 years I need
+[00:48:24] Sounds a bit
+[00:48:24] un un un un unfortunate.
+[00:48:27] By the way, I like that we have this
+[00:48:30] legion here. I explicitly told people
+[00:48:34] like when we like were fighting for this
+[00:48:36] land, especially like when
+[00:48:39] Belgian player he was
+[00:48:43] the first to really stop playing
+[00:48:46] and we kind of started
+[00:48:49] invading lands that he could have gotten
+[00:48:53] because like
+[00:48:55] he kind of had this
+[00:48:58] divine
+[00:49:00] claim on those lands, but
+[00:49:03] I decided that I will go here to like
+[00:49:06] the south of Aquitania to not let Iberia
+[00:49:09] here and
+[00:49:12] to not let Tusca get
+[00:49:15] ports in Atlantic, but
+[00:49:17] eventually they actually got them
+[00:49:20] unfortunately.
+[00:49:30] And I decided to say that with this
+[00:49:30] this will be my vessel and I promised
+[00:49:32] everyone that would be like they will
+[00:49:35] keep their original
+[00:49:38] Aquitanian culture and original religion
+[00:49:41] because I I I with a roleplay reason I I
+[00:49:44] said that I'm protecting
+[00:49:46] those small
+[00:49:49] religions
+[00:49:51] here. I actually had like original
+[00:49:54] religion somewhere here,
+[00:49:56] but
+[00:49:58] I guess we already lost that
+[00:50:00] with all the rebellions and wars.
+[00:50:04] I also was asking people to keep some
+[00:50:07] Illyric religions and so forth. We also
+[00:50:11] had
+[00:50:12] some local religions here, but
+[00:50:17] but like
+[00:50:18] with all the effort
+[00:50:21] I mean after all those hundreds of years
+[00:50:23] at least
+[00:50:25] my original claim survived that I I
+[00:50:29] I kept my promise.
+[00:50:31] Those guys have kept their religion.
+[00:50:35] It's pretty nice.
+[00:50:37] Wow, occupied by Tusca. Oh, who could
+[00:50:39] have thought?
+[00:50:41] You know what I wanted to do?
+[00:50:44] I wanted to unite
+[00:50:46] Macedonian artifacts.
+[00:50:49] There is like a helmet, a sword, and
+[00:50:54] I don't know, some kind of armor. And if
+[00:50:56] you unite them into one artifact, you
+[00:50:59] can receive some kind of cool bonuses. I
+[00:51:02] I don't remember which kind of bonuses I
+[00:51:04] just wanted to see. And I already had
+[00:51:08] two of them because
+[00:51:11] I was
+[00:51:12] one of the I'm
+[00:51:14] not one. I was definitely the first one
+[00:51:16] to attack
+[00:51:18] Ptolemy.
+[00:51:19] Ptolemy was holding Egypt,
+[00:51:22] Cyprus,
+[00:51:25] Crete.
+[00:51:31] So I started with Crete, captured half
+[00:51:31] of it, and then I rushed to capture
+[00:51:35] Cyprus first.
+[00:51:37] And also I really wanted to capture
+[00:51:40] this. Why this order? So I first needed
+[00:51:45] a port here
+[00:51:47] to receive like a range.
+[00:51:50] Like not naval range. By the way, naval
+[00:51:52] range Ah, okay.
+[00:51:54] I was impressed that it's all green, but
+[00:51:57] I'm observer.
+[00:52:03] I had to have a port with a range to
+[00:52:03] capture Cyprus. So I got a port first.
+[00:52:07] Then I got here. Why I really needed
+[00:52:10] Cyprus?
+[00:52:11] Because of this
+[00:52:18] trade wonder.
+[00:52:18] It has navy attrition minus 10 %,
+[00:52:22] navy maintenance cost
+[00:52:24] minus 10 %,
+[00:52:26] diplomatic range minus plus 25, naval
+[00:52:31] range plus 25. I really was a fan of
+[00:52:34] naval range. I really want it wanted it
+[00:52:36] to be improved. I was using technologies
+[00:52:40] for that. I was using quests for that.
+[00:52:44] So I really wanted to improve my naval
+[00:52:46] range because I saw
+[00:52:48] that I would be able to be the first one
+[00:52:52] to get into India.
+[00:53:01] And I kind of was, but also not because
+[00:53:01] I was not powerful enough compared to
+[00:53:03] Iberia.
+[00:53:04] Iberia was really powerful, so like he
+[00:53:07] beated to me beated beat me to it.
+[00:53:12] So yeah, but at least I got the
+[00:53:15] Great Wonder and another important Great
+[00:53:18] Wonder and even two of them
+[00:53:21] is in Rhodes.
+[00:53:22] We have Colossus of Rhodes. It gives you
+[00:53:26] morale of navies plus 10%
+[00:53:29] really cool.
+[00:53:31] Uh national commerce income plus 10% why
+[00:53:33] not it's it's money especially in the
+[00:53:35] beginning of the game most of money I
+[00:53:38] would say comes from trade.
+[00:53:41] Um oh it actually it really depends but
+[00:53:44] for me it was from trade.
+[00:53:47] Um
+[00:53:49] and the the the the second one here
+[00:53:52] even better.
+[00:53:54] What I like here it gives you monthly
+[00:53:57] ship repair at sea plus
+[00:54:01] 0 0 6.
+[00:54:03] What it does like you can be in the
+[00:54:06] middle of the sea and you will be
+[00:54:07] repaired and it's like wow your your
+[00:54:11] ship's just standing there like I don't
+[00:54:13] know in Gibraltar Strait
+[00:54:15] and
+[00:54:16] they will be protecting the Strait and
+[00:54:19] you don't even need to park them like
+[00:54:21] there really like if there is like a
+[00:54:22] small battle
+[00:54:25] maybe
+[00:54:27] like a couple of the ships will get some
+[00:54:28] damage but with this repair at sea will
+[00:54:31] they will be repaired and you don't need
+[00:54:33] to park them go to dock and do all the
+[00:54:37] repairs.
+[00:54:38] You can just
+[00:54:39] you like a kind of AFK.
+[00:54:42] So it it's really great wonder in that
+[00:54:45] regards.
+[00:54:46] Um
+[00:54:48] other bonuses I didn't care about it's
+[00:54:50] like some local bonuses population
+[00:54:52] capacity I like it's great that this
+[00:54:55] city got a bit of population capacity
+[00:54:57] but okay funny thing
+[00:54:59] uh
+[00:55:01] right now it's only 16 out of 96 pops
+[00:55:05] left.
+[00:55:07] With all the
+[00:55:09] diseases, all the I guess maybe
+[00:55:13] some point there were like
+[00:55:15] enemy army going in, maybe capturing
+[00:55:19] someone. So yeah, we maybe they didn't
+[00:55:21] have food and they died because of that.
+[00:55:24] Really the
+[00:55:26] you can see the population
+[00:55:29] growth is really low
+[00:55:32] because
+[00:55:33] a good number would be plus
+[00:55:36] 0 3 or something like that.
+[00:55:39] At some point I had plus 0 5 in some
+[00:55:42] places. And it's like Oh, actually in
+[00:55:45] the capital I still have plus 0 7
+[00:55:48] because I I have built
+[00:55:51] wonder for that.
+[00:55:53] I probably have a bunch of other bonuses
+[00:55:56] for that
+[00:55:58] um
+[00:55:59] like with missions and
+[00:56:11] But like okay, here we have plus 0 7
+[00:56:11] [gasps]
+[00:56:13] but in other places I had like plus 0 3
+[00:56:16] and right now it's really like a small
+[00:56:19] number
+[00:56:24] because of this late antiquity
+[00:56:24] population decline minus 2 2.
+[00:56:36] Then another thing that which is pretty
+[00:56:36] sad is like this Kenya
+[00:56:38] doesn't seem to want to
+[00:56:51] Hey, they they they could could get to
+[00:56:51] work at
+[00:56:53] How how do I tell to my bot
+[00:56:56] the kid goes to war?
+[00:56:59] Oh, of course Germania
+[00:57:02] Germania is at war. Who wants
+[00:57:06] take Clepia?
+[00:57:29] Who wants What?
+[00:57:35] Why?
+[00:57:35] Germanic Brythonic war.
+[00:57:43] Citonia. Citonia is here.
+[00:57:43] Germania is here.
+[00:57:45] Why
+[00:57:46] did they decide to go all the way here
+[00:57:50] [snorts]
+[00:57:56] and try to make war
+[00:57:56] for this land? What what like is it like
+[00:57:58] a like significant importance for them?
+[00:58:01] What what what's happening?
+[00:58:06] I I like how like
+[00:58:06] small
+[00:58:16] By the way, it's already bought because
+[00:58:16] um I only had this
+[00:58:19] province.
+[00:58:21] So bought already captured some of the
+[00:58:23] Like bought actually did better job than
+[00:58:26] me, right?
+[00:58:27] Except he didn't recapture really
+[00:58:29] important lands like here 100 people uh
+[00:58:34] 120 people
+[00:58:36] uh
+[00:58:38] 250 people
+[00:58:41] um
+[00:58:42] 180 people
+[00:58:45] 200 people
+[00:58:47] compared to like okay, of course capital
+[00:58:51] province is like a 800. It's like my
+[00:58:56] best things that I did in this game. I
+[00:58:58] really improved all the capital lands.
+[00:59:03] But when I lost all of this, it's really
+[00:59:08] I really lost like half of my production
+[00:59:11] potential.
+[00:59:13] By the way, what is my current
+[00:59:15] population? 4,000.
+[00:59:18] Yeah, and already we can see with the
+[00:59:20] numbers
+[00:59:22] uh Icenians not [snorts] like
+[00:59:25] overwhelming majority, but like it's a
+[00:59:27] significant majority, but not that
+[00:59:30] overwhelming number that we had in the
+[00:59:32] past.
+[00:59:33] In the past I had like 90% or even more
+[00:59:37] of Icenian.
+[00:59:38] And it was nice. Like I only had
+[00:59:41] some
+[00:59:43] um other cultures
+[00:59:46] Oh, I deleted something. I had other
+[00:59:48] cultures brought up as like slaves
+[00:59:52] during conquests.
+[00:59:54] Um and it was like expected.
+[00:59:57] Like for example, if I had fight against
+[01:00:00] the Truscans, I would bring them
+[01:00:03] and so on.
+[01:00:05] Um
+[01:00:07] and ideally they will integrate over
+[01:00:09] time, right? I even did this trick uh
+[01:00:13] like most of the slaves will come to
+[01:00:16] Icenia to Londinium,
+[01:00:20] to the capital.
+[01:00:21] And I will see what kind of slaves we
+[01:00:24] have. For example,
+[01:00:26] here we we can see that we have 70
+[01:00:28] slaves.
+[01:00:30] How do I
+[01:00:32] Wait.
+[01:00:32] Can't I?
+[01:00:34] It doesn't been like
+[01:00:36] Anyway.
+[01:00:37] Uh for example, we have I don't know
+[01:00:40] five Christian
+[01:00:43] for example, five
+[01:00:45] uh Iberian
+[01:00:47] six Iberian
+[01:00:49] So I what I would do I would move some
+[01:00:52] of them to the neighboring cities.
+[01:00:56] And
+[01:00:57] for example here
+[01:00:59] we don't even have other cultures so
+[01:01:02] far. We don't have no current If we go
+[01:01:05] here, we don't have
+[01:01:06] any cultural assimilation, any religious
+[01:01:09] conversion. So what I would do, I move
+[01:01:12] them by hand. There is move pops
+[01:01:15] um
+[01:01:19] button.
+[01:01:19] I will move them from capital into those
+[01:01:22] smaller cities for them to start
+[01:01:25] assimilation process because
+[01:01:27] in the capital we we have limited
+[01:01:29] numbers. Like we have this number.
+[01:01:31] It's pretty good.
+[01:01:33] Uh it's doing it like two years for one
+[01:01:36] pops.
+[01:01:37] It's like it's reasonable.
+[01:01:39] But if I move it to the other territory,
+[01:01:43] they will move they will have a separate
+[01:01:46] timer for that.
+[01:01:48] So those like out of those 50 here
+[01:01:52] like
+[01:01:53] it looks like most of them are not
+[01:01:55] Icenian
+[01:01:56] and it's a huge potential to move them
+[01:01:59] around
+[01:02:00] to find places for them where
+[01:02:04] non Icenians do not exist
+[01:02:07] and they will get converted. Like it was
+[01:02:10] like a bit of micromanagement, but it
+[01:02:12] was nice I think
+[01:02:15] to do that.
+[01:02:16] Okay, what is not nice?
+[01:02:20] Around 30 years ago, we had
+[01:02:24] 350 people here. Now we have only 220.
+[01:02:30] What's happening? What's happening with
+[01:02:32] my people?
+[01:02:34] Where do they go?
+[01:02:36] Do they like migrate? No, nobody's
+[01:02:38] migrating away.
+[01:02:40] I don't know. Maybe we had another
+[01:02:42] disease and I didn't check.
+[01:02:45] But it's scary, scary.
+[01:02:51] I hope they like
+[01:02:51] grow again. Like it was the pride of my
+[01:02:54] country, Lendinium.
+[01:02:57] Um
+[01:02:58] yeah, but it's pretty sad to see
+[01:03:01] um
+[01:03:02] like for example here.
+[01:03:05] It's just like
+[01:03:07] they
+[01:03:09] they left.
+[01:03:10] I mean
+[01:03:12] usually what happens when
+[01:03:16] they die
+[01:03:18] the population to zero. They first die
+[01:03:21] with negative
+[01:03:29] population growth. I will try to find if
+[01:03:29] anywhere else
+[01:03:31] Here we have plus 0 0 1. [laughter]
+[01:03:35] A bit less and they will die.
+[01:03:38] Here we have plus 0 0.
+[01:03:48] It still says that it will grow.
+[01:03:48] It will grow in
+[01:03:50] in 400 years.
+[01:03:52] [laughter]
+[01:03:59] Oh, okay. Here we have minus 0 0 1.
+[01:03:59] So
+[01:04:00] in 300 years
+[01:04:03] one of them will die
+[01:04:06] and I guess another 300 years another of
+[01:04:09] them will die. They will become zero.
+[01:04:13] Oh,
+[01:04:14] one just died. Like how? Ah, no, he
+[01:04:16] migrated away. Okay. Okay, got it.
+[01:04:19] Probably also migration works.
+[01:04:21] And now we have plus 0 0 1. Okay, okay.
+[01:04:25] Okay, so like it like two modifiers that
+[01:04:29] that's that's play here. One is
+[01:04:31] migration, so people are migrating away
+[01:04:36] to some other places.
+[01:04:38] And another one is negative
+[01:04:41] negative
+[01:04:43] population growth.
+[01:04:45] And that results in neutral
+[01:04:49] territories
+[01:04:50] which could be colonized again, but they
+[01:04:53] will again lose population. Oh, yeah,
+[01:04:57] they colonized it, but probably it will
+[01:04:59] lose population. If we hover here, you
+[01:05:01] see in this territory is the Aida
+[01:05:05] we are losing population and in 200
+[01:05:08] years
+[01:05:10] this population will be lost. And here
+[01:05:13] we have like one population. It was
+[01:05:15] already
+[01:05:17] like
+[01:05:24] Numidia has lost that territory to like
+[01:05:24] everybody died or migrated away.
+[01:05:27] And then when it's neutral
+[01:05:30] they don't have any negative modifier
+[01:05:33] like late antiquity
+[01:05:35] [snorts]
+[01:05:36] era like here. We have late antiquity
+[01:05:40] population decline minus 0 10 2 2.
+[01:05:44] So
+[01:05:45] is minus 0 22 they will die in like 100
+[01:05:50] years.
+[01:05:51] Okay, but here we don't have this
+[01:05:53] limitation.
+[01:05:55] The problem is this will be happening
+[01:05:58] all over the place especially in some
+[01:06:02] like
+[01:06:06] I
+[01:06:06] guess territories where it's hard to
+[01:06:09] produce food I guess.
+[01:06:13] Population will die but population of
+[01:06:16] original country will die but there
+[01:06:18] would be some kind of population which
+[01:06:21] is stateless
+[01:06:23] without a country they will be more
+[01:06:25] successful.
+[01:06:27] [laughter]
+[01:06:28] They just colonized it again
+[01:06:30] and they are dying again you see we had
+[01:06:32] plus 0 0 6 and now we have minus
+[01:06:36] 0 4.
+[01:06:38] And they are spending the population
+[01:06:40] like not like spending but they are
+[01:06:42] moving population from the neighboring
+[01:06:45] territory to do this colonization.
+[01:06:47] [laughter]
+[01:06:49] This happened like it's hilarious to to
+[01:06:51] to to see those things I I
+[01:06:55] [laughter]
+[01:06:56] this model is is kind of funny like
+[01:06:59] that.
+[01:07:01] Okay, let let's check what's the status
+[01:07:02] of Christianity after almost
+[01:07:10] 40 years.
+[01:07:10] And Christianity is good like I I see
+[01:07:12] that it got spread into Germania I guess
+[01:07:17] let's check.
+[01:07:24] Ah, Germania is actually Christian So
+[01:07:24] yeah, it makes sense. What about
+[01:07:26] Carcontea?
+[01:07:28] Carcontea is touristic.
+[01:07:31] So I suppose Carcontea probably captured
+[01:07:38] um
+[01:07:40] lands from Germania.
+[01:07:43] I I didn't see that.
+[01:07:45] Probably that happened at some point.
+[01:07:58] Germania is at war with Albion and they
+[01:07:58] are winning.
+[01:08:01] Good for them.
+[01:08:03] Bad for me.
+[01:08:43] Oh wow, they did they move?
+[01:08:43] [sighs] They moved
+[01:08:45] the capital. [laughter] So
+[01:08:49] the story goes like this.
+[01:08:51] Um Iberia had
+[01:08:55] a revolt, civilian war,
+[01:08:57] civil war.
+[01:08:59] Uh
+[01:09:01] but there was no player
+[01:09:04] so
+[01:09:06] they both kind of lost the mainland and
+[01:09:09] main capital
+[01:09:12] and the capital got moved to
+[01:09:15] somewhere in India.
+[01:09:19] In India they were fighting
+[01:09:21] against revolt and overwhelmed the
+[01:09:23] revolt
+[01:09:25] then like
+[01:09:26] luckily. Then they went here to the
+[01:09:29] south of
+[01:09:31] Arabian peninsula
+[01:09:33] captured this slowly they captured all
+[01:09:36] of the
+[01:09:37] like
+[01:09:39] Nubia
+[01:09:41] like this
+[01:09:43] how we call this
+[01:09:45] um
+[01:09:54] I wanted to say Assam but I'm not sure.
+[01:09:54] Uh like I wanted to say Abyssinia
+[01:09:56] because of
+[01:09:57] because of Ethiopia.
+[01:10:00] Um so they captured like Egypt stuff
+[01:10:04] like that and slowly got
+[01:10:06] into
+[01:10:20] Wait I I forgot
+[01:10:20] is this Sicilia?
+[01:10:22] I think it's Sicilia
+[01:10:24] for some reason I'm confused.
+[01:10:26] Uh wait Corsica, Sardinia, Sicilia okay.
+[01:10:30] So but at first I declared a war on the
+[01:10:35] Iberian revolt.
+[01:10:37] I captured Malta
+[01:10:40] because I really wanted to have Malta
+[01:10:42] for a long time
+[01:10:43] um
+[01:10:46] and Iberia like
+[01:10:50] I was at war
+[01:10:53] with Tuskia
+[01:10:56] with
+[01:10:58] my desire to capture this but Iberia
+[01:11:02] declined they declared a war on
+[01:11:05] Tuskia as well.
+[01:11:08] Accidentally we like we didn't
+[01:11:11] talk about that beforehand and they
+[01:11:13] declared for this province
+[01:11:15] and for them to really win this war
+[01:11:18] they had to capture all of it and I kind
+[01:11:22] of was
+[01:11:29] creating them troubles with my
+[01:11:29] occupation. And I said, okay, I will
+[01:11:31] give you the occupation. I will stop my
+[01:11:34] occupation, but please give me this
+[01:11:37] island after the war. But he never gave
+[01:11:40] it to me. Like I was kind of sad because
+[01:11:43] of that.
+[01:11:44] So later I came and captured it mostly
+[01:11:46] myself at the end. Like it was already
+[01:11:48] not that important in terms of practical
+[01:11:51] reasons. I didn't really need it for
+[01:11:54] naval range,
+[01:11:55] but still I needed it for like my
+[01:11:57] symbolic
+[01:11:59] some kind of
+[01:12:00] roleplay reasons, I guess.
+[01:12:04] Oh, Tuskia beat me to to it. I wanted to
+[01:12:09] to capture
+[01:12:10] the
+[01:12:11] Balearic islands as well. Actually, my
+[01:12:15] my roleplay idea was that I'm
+[01:12:18] an island
+[01:12:21] I live on an island. I I want to capture
+[01:12:24] all the islands. So like here this
+[01:12:26] island [gasps] Germania. Germania
+[01:12:29] occupied
+[01:12:31] [laughter] my island.
+[01:12:33] I actually like
+[01:12:35] with our rules, I couldn't capture those
+[01:12:38] islands.
+[01:12:40] Like if I could, I would probably go for
+[01:12:42] for these islands as well. But since
+[01:12:44] it's part of region of Scandia,
+[01:12:48] with our rules,
+[01:12:50] it was not possible to capture it
+[01:12:52] because it's a capital region for
+[01:12:55] Scandia player.
+[01:12:57] Like I had a vision for for
+[01:13:01] those islands
+[01:13:02] ideally, but
+[01:13:04] like realistically, I don't know.
+[01:13:08] And like yeah yeah, like I was telling
+[01:13:10] people, yeah, I want islands. I want
+[01:13:12] islands.
+[01:13:13] Also
+[01:13:14] like I couldn't capture
+[01:13:17] Corsica and Sardinia because they are
+[01:13:19] part of Italia region, which is
+[01:13:24] it was giving me troubles because we
+[01:13:27] also had
+[01:13:29] a rule which prohibits you from
+[01:13:32] destroying
+[01:13:33] buildings in the
+[01:13:36] capital region.
+[01:13:38] But I had a fleet interaction to destroy
+[01:13:43] forts,
+[01:13:46] fortifications on
+[01:13:53] cities where you have a port.
+[01:13:53] And
+[01:13:55] it was legal with our rules to to make
+[01:13:58] to to do it everywhere else except for
+[01:14:01] the capital region. And I forgot that
+[01:14:04] those two islands are part of capital
+[01:14:06] region because it's like
+[01:14:09] you have to remember that without
+[01:14:11] looking at the map when you do in the
+[01:14:13] middle of war
+[01:14:15] you do that
+[01:14:17] because like when you look at the
+[01:14:19] mainland and you think like okay yeah
+[01:14:22] it's like main region. Okay I'm not
+[01:14:25] doing like any nasty stuff to to that.
+[01:14:30] We also had a rule we should not
+[01:14:34] destroy holy sites in capital region.
+[01:14:38] We should not really
+[01:14:46] like destroy cities and stuff like that
+[01:14:46] like it's protected like we we we
+[01:14:49] decided that
+[01:14:51] the main
+[01:14:52] capital region
+[01:14:54] even if player loses everything else it
+[01:14:57] should have at least one region. Like I
+[01:15:00] I think it's fair.
+[01:15:01] Like I didn't want players to lose
+[01:15:04] everything
+[01:15:07] because we need to play other games
+[01:15:09] after this. I need I I mean we need to
+[01:15:12] play Crusader Kings and what will
+[01:15:14] players play as if they lost everything
+[01:15:18] in the first 100 years in Imperator
+[01:15:21] Rome? Like what do they do? Like they
+[01:15:24] change to some other country? They
+[01:15:26] probably will lose interest. And like
+[01:15:31] I I want
+[01:15:34] [sighs]
+[01:15:34] What's happening here? Like Numidia kind
+[01:15:38] of having troubles. What's
+[01:15:40] What is a Regia?
+[01:15:47] It's a client state of
+[01:15:47] Scare? What
+[01:15:48] the?
+[01:15:54] Interesting. To Scare is a big bully
+[01:15:54] here.
+[01:15:56] Like we viewed it from like that from
+[01:15:58] the beginning, but
+[01:16:00] here it became
+[01:16:03] like automatic.
+[01:16:06] Autonomous domain of To Scare. Okay.
+[01:16:19] Hmm, I don't like that
+[01:16:19] really split Germania.
+[01:16:22] Into smaller pieces.
+[01:16:28] I don't know Germania who is
+[01:16:28] killing you.
+[01:16:51] Oh, wow.
+[01:16:51] Armenia spreading the influence, I
+[01:16:55] guess.
+[01:17:10] Ah, Dacia is protected by Scythia. But
+[01:17:10] Scythia having some troubles,
+[01:17:13] I think.
+[01:17:20] They are at war with Othut.
+[01:17:20] Okay.
+[01:17:26] I guess it's
+[01:17:29] cool.
+[01:17:35] How do I remove
+[01:17:35] messages
+[01:17:37] in Twitch chat. I don't like this.
+[01:18:20] Oh,
+[01:18:20] is spreading influence. I don't remember
+[01:18:22] exactly, but I think there were a bit
+[01:18:25] more
+[01:18:26] countries here, so they are doing
+[01:18:28] something.
+[01:18:33] And they are at war with What what's
+[01:18:33] happening? Why?
+[01:18:35] Why are you doing that? No.
+[01:18:39] The war
+[01:18:40] cut Calai Britannic war.
+[01:18:45] [laughter] The war is what over war
+[01:18:47] goal.
+[01:18:53] Okay, they are just fighting for no
+[01:18:53] reason apparently.
+[01:18:58] They can't even
+[01:18:58] tell me what was the war goal.
+[01:19:01] [snorts]
+[01:19:07] Ah.
+[01:19:07] And it's protected by Scythia
+[01:19:11] which means
+[01:19:14] I know Scythia is not at war. Okay.
+[01:19:17] It was at war with Greater Iberia.
+[01:19:23] Oh, and
+[01:19:23] not Iberia but Armenia.
+[01:19:32] It's easier for me to say Armenia.
+[01:19:32] Armenia, Armenia.
+[01:19:34] Armenia.
+[01:19:36] Too scared.
+[01:19:38] No.
+[01:19:41] Why
+[01:19:47] Some kind of revolt.
+[01:19:47] Of course.
+[01:19:50] Britannic revolt. Of course.
+[01:19:54] And if it's here, like it will take a
+[01:19:58] lot of time to actually kill that
+[01:20:00] revolt.
+[01:20:28] [snorts] Ah, okay. A bit of lands in
+[01:20:28] India as well.
+[01:20:48] And what I don't understand about those
+[01:20:48] vassals, um like couldn't they raise a
+[01:20:51] bit of um like armies here
+[01:20:55] and just go capture like this port, for
+[01:20:58] example?
+[01:21:00] No, they never do that. Just
+[01:21:03] I guess especially it's funny with the
+[01:21:05] Cyprus is they just like
+[01:21:08] sit here on an island, I guess.
+[01:21:16] When I had those um
+[01:21:16] uh smaller vassals in Cyprus and I was
+[01:21:19] giving them uh land elsewhere,
+[01:21:22] they would just had big stacks of armies
+[01:21:26] in the capital, like on on Cyprus. They
+[01:21:29] were not taking fights. They were just
+[01:21:32] chilling here.
+[01:21:41] Kick Claudius
+[01:21:41] Hold Kick Claudius. Kick Claudius as
+[01:21:44] my vassal, which is good. I like to see
+[01:21:48] that.
+[01:21:50] This is also well.
+[01:22:01] Here come on. I don't remember this guy.
+[01:22:01] That's something new.
+[01:22:04] Turdetanian. Okay. Those are some kind
+[01:22:07] of
+[01:22:08] independence fighters from Turdetania.
+[01:22:11] No, I mean Iberia.
+[01:22:23] It's a bit like it exists for already I
+[01:22:23] don't know how many hundreds of years
+[01:22:26] probably
+[01:22:28] and it's still tributary of Albion.
+[01:22:31] Like those
+[01:22:32] small guys in the middle of Scythia like
+[01:22:35] in some kind of step.
+[01:22:38] They [laughter] are paying tribute to
+[01:22:41] Albion.
+[01:22:48] I don't know like
+[01:22:48] there are some
+[01:22:55] kind of travelers. They have to
+[01:22:55] navigate this small river,
+[01:22:57] go [snorts]
+[01:22:58] here
+[01:23:00] to collect
+[01:23:02] the payments
+[01:23:05] to to this small city where only 22
+[01:23:08] population lives. They have
+[01:23:12] maximum population and it's a good
+[01:23:14] population for a step.
+[01:23:16] I think it's step. It's like some kind
+[01:23:18] of limitation. Yeah, I see minus 50
+[01:23:22] population capacity step,
+[01:23:25] a frigid climate and it's a tribe. I
+[01:23:28] didn't realize it's a tribe.
+[01:23:30] We still have some tribes surviving.
+[01:23:34] It's pretty cool.
+[01:23:37] Oh, and it's like big like a unique
+[01:23:39] picture
+[01:23:45] because usually
+[01:23:45] let me check my tribes. I I think this
+[01:23:47] should be still a tribe.
+[01:23:50] No, ah, okay. I forgot I was expecting
+[01:23:53] this picture. Yeah.
+[01:23:55] This is the tribe.
+[01:23:57] And if we go here,
+[01:24:01] it's also tribe.
+[01:24:04] Okay. [snorts]
+[01:24:35] Not that bad but
+[01:24:35] uh
+[01:24:39] What I don't like about this
+[01:24:39] several start
+[01:24:41] religious conversion.
+[01:24:43] They will spread even more italic into
+[01:24:46] my lands.
+[01:24:48] Like it's the beginning of the game.
+[01:24:50] Druidic
+[01:24:52] is like half Europe. Like okay, maybe
+[01:24:54] not half but
+[01:24:56] let's say
+[01:24:57] half western Europe, I guess.
+[01:25:01] And like a whole bunch of modern day
+[01:25:04] France Druidic,
+[01:25:07] big part of modern day Portugal, Spain
+[01:25:11] Druidic.
+[01:25:13] Some were here like you know like
+[01:25:16] Austria Druidic. Even like up to Hungary
+[01:25:21] it was all Druidic.
+[01:25:23] Um
+[01:25:25] but
+[01:25:27] I was trying to fight for those lands.
+[01:25:30] I was trying to be like protector of
+[01:25:32] Druidic
+[01:25:33] religion.
+[01:25:35] Uh I was not that powerful so
+[01:25:39] even though I
+[01:25:41] I asked
+[01:25:43] Germania
+[01:25:45] please don't come over this river. I was
+[01:25:48] saying to him, keep your twisting guys
+[01:25:52] on that
+[01:25:54] like what is it? It's a
+[01:25:57] rain
+[01:25:59] rain how do we call it in English? Rain
+[01:26:03] Frankfurt
+[01:26:09] I don't remember like in in German they
+[01:26:09] say reine, right?
+[01:26:12] I don't remember how it's in English
+[01:26:15] okay let's say rain.
+[01:26:17] This probably not
+[01:26:19] not like that.
+[01:26:22] Okay so I I was saying to Germania
+[01:26:24] please keep your twisting religion like
+[01:26:26] north of rain
+[01:26:29] and my druidic guys will be like to the
+[01:26:32] south to to to to the west so like kind
+[01:26:35] of split and
+[01:26:37] north north south
+[01:26:40] west east. So like ideally all of this
+[01:26:44] should have been still druidic and all
+[01:26:47] of this that it became italic.
+[01:26:50] Like I was not powerful enough I guess.
+[01:26:54] Didn't have enough
+[01:26:56] influence
+[01:26:57] because
+[01:26:58] at first Germania captured all of this
+[01:27:01] converted to
+[01:27:04] to east now they became Christian
+[01:27:08] and twisting is like going away.
+[01:27:11] Huh I I I suppose here some kind of
+[01:27:13] twisting country.
+[01:27:15] Yeah it's a twisting country Teutonia
+[01:27:18] yeah okay.
+[01:27:20] Teutonia still believes
+[01:27:23] in to east
+[01:27:38] Nice they had a rebellion successful
+[01:27:38] rebellion
+[01:27:40] against Tuskia Tuskia didn't even
+[01:27:43] kill them.
+[01:27:45] Nice for them.
+[01:27:47] What about
+[01:27:49] It's still with us.
+[01:27:52] Who is at war with us?
+[01:28:01] Epirus.
+[01:28:01] Epirus already not a threat.
+[01:28:10] Okay, my regular check. Macedonia alive,
+[01:28:10] Israel alive, Dacia alive.
+[01:28:13] Scythia
+[01:28:15] I mean, it's alive, but
+[01:28:17] Germania
+[01:28:18] becomes
+[01:28:20] smaller day by day.
+[01:28:23] But at least they have their
+[01:28:26] Ethiopian
+[01:28:28] lands.
+[01:28:30] And oh, let's check the island of
+[01:28:33] Belgium. Island of Belgium is okay.
+[01:28:36] We have Christians here.
+[01:28:43] Small nice island. Actually not sure if
+[01:28:43] this island can get converted into
+[01:28:46] Crusader Kings. I mean, it's too small
+[01:28:49] of an island. Probably like
+[01:28:52] there are no lands like that
+[01:28:54] and it will not get converted.
+[01:28:58] But we'll see
+[01:29:00] I don't know, maybe
+[01:29:02] what I think I I might do to like edit a
+[01:29:07] bit of lands because
+[01:29:10] I don't want to see much of border gore.
+[01:29:14] I maybe will try to
+[01:29:16] do better
+[01:29:19] borders
+[01:29:20] somewhere like if it's really like
+[01:29:27] Okay, we will have to see what happens.
+[01:29:30] Wow, two scares, two scares do some
+[01:29:32] damage to
+[01:29:51] Take Olbia. Okay, he is trying to do
+[01:29:51] like a recon quest.
+[01:29:59] Ah, no, wait.
+[01:29:59] It was
+[01:30:00] who wanted to take
+[01:30:07] Because yeah, I like I know that
+[01:30:07] is this city, so I thought that
+[01:30:10] attacked to capture it, but no, it was
+[01:30:14] who attacked to
+[01:30:16] capture like a small part. Okay.
+[01:30:19] What about the capital of the Okay,
+[01:30:22] still here.
+[01:30:23] Barisvenia is still alive.
+[01:30:27] It's okay.
+[01:30:43] Oh,
+[01:30:43] Hmm.
+[01:30:50] Nice
+[01:30:50] country.
+[01:30:52] Danquonia, probably
+[01:30:55] it might become Denmark.
+[01:30:58] [laughter]
+[01:30:59] Anglia should become England and
+[01:31:02] Danquonia should become Denmark.
+[01:31:04] [snorts]
+[01:31:47] Wait, I don't understand.
+[01:31:47] Ah, okay. Now I understand.
+[01:31:49] Oh, they are losing money.
+[01:31:52] They had 100,000
+[01:31:55] something something money.
+[01:31:58] They now have only 26,000.
+[01:32:01] I
+[01:33:23] [snorts] I don't even know what to talk
+[01:33:23] about here already.
+[01:33:26] It's kind of
+[01:33:34] hard to understand what's happening
+[01:33:34] anymore.
+[01:33:44] What is Barbarian?
+[01:33:44] Interesting country.
+[01:33:57] Most of
+[01:33:57] Iberian Peninsula is
+[01:34:43] Some kind of a revolt and
+[01:34:43] Sicilia.
+[01:35:26] Okay, I guess I'll stop here. So I
+[01:35:26] did around 100 years.
+[01:35:33] Took me around 2 hours.
+[01:35:33] So
+[01:35:35] Okay, less than 2 hours actually.
+[01:35:39] hm Not that slow that I thought, but not
+[01:35:43] that
+[01:35:48] Wait, did I say 100 years? No, it's only
+[01:35:48] 60 years.
+[01:35:50] My bad.
+[01:35:52] Okay.
+[01:35:58] 60 years.
+[01:35:58] Yeah, makes sense.
+[01:36:05] So far all the player countries
+[01:36:05] survived.
+[01:36:07] Uh we'll just make a screenshot for the
+[01:36:09] guys and
+[01:36:10] [sighs]
+[01:36:12] stop it here I guess. Um so how will we
+[01:36:16] call it?
+[01:36:32] Um I need I probably need to rename it
+[01:36:32] somehow.
+[01:36:34] And server.
+[01:36:41] Probably like this.
+[01:36:41] So yeah, this would be the end of the
+[01:36:43] stream for today and I guess
+[01:36:46] I will not be doing
+[01:36:48] uh
+[01:36:49] the timeline skip on stream. I will
+[01:36:52] probably just uh
+[01:36:54] do like um
+[01:36:58] um how to say it like
+[01:37:00] offline time skip maybe overnight
+[01:37:03] because it's taking too long without
+[01:37:05] much
+[01:37:06] to discuss. Although like it's kind of
+[01:37:09] interesting to see the change. Okay,
+[01:37:12] actually I don't know.
+[01:37:13] Um Half Man, if you are still here,
+[01:37:17] could you tell me if you would like to
+[01:37:20] see the development of um
+[01:37:24] uh
+[01:37:25] timeline
+[01:37:28] or should I just do it offline?
+[01:37:36] Because I I I'm not sure like I'm
+[01:37:36] uh I I the only thing that I need to
+[01:37:39] watch out for is for the player
+[01:37:41] countries not to cease existing.
+[01:37:45] Um
+[01:37:46] but
+[01:37:48] I
+[01:37:49] yeah, I don't know.
+[01:37:51] I don't have clear vision at the moment.
+[01:37:53] I'm kind of tired already.
+[01:37:55] Uh so I will be stopping it here.
+[01:37:59] Oh wait, why did it
+[01:38:01] go
+[01:38:02] without me? Okay, never mind.
+[01:38:05] Now I'll check I'll I'll I guess I'll
+[01:38:07] just start again and save again.
+[01:38:29] Okay guys, thank you for watching the
+[01:38:29] stream. I like
+[01:38:32] I don't know, maybe
+[01:38:38] I could actually come next week and
+[01:38:38] stream the next
+[01:38:41] part of time skip
+[01:38:45] and talk more, but
+[01:38:46] I don't have already what about what to
+[01:38:48] to talk about. Like it's already depends
+[01:38:51] depends
+[01:38:53] on people to come to play the game
+[01:38:55] because without people
+[01:38:58] I personally don't like playing games at
+[01:39:00] all like usually
+[01:39:02] and especially Paradox games for me it's
+[01:39:05] all about like diplomacy
+[01:39:07] between the countries
+[01:39:10] maybe some like interesting stuff like
+[01:39:13] to try
+[01:39:14] because when you play solo you are just
+[01:39:17] capturing like you are like just
+[01:39:20] changing colors on the map, but when you
+[01:39:22] are playing with other players you are
+[01:39:25] doing some kind of
+[01:39:36] You you have to deal with them, you have
+[01:39:36] to
+[01:39:38] talk with each other,
+[01:39:40] decide something. That like
+[01:39:42] part of what
+[01:39:44] makes the game exciting, at least for
+[01:39:46] me.
+[01:39:52] But yeah, we'll see how it goes with
+[01:39:52] Crusader Kings III.
+[01:39:54] For now we'll be preparing for that. I
+[01:39:58] will need to do like
+[01:40:00] full time skip. I will have to do like
+[01:40:06] convert it to Crusader Kings 3.
+[01:40:09] And then we will be ready and we will be
+[01:40:12] switching games and
+[01:40:15] hopefully
+[01:40:17] it becomes exciting for people again to
+[01:40:19] rejoin. I already received a couple of
+[01:40:21] messages that
+[01:40:23] players
+[01:40:24] confirmed that they will play.
+[01:40:28] Dacia said about that.
+[01:40:30] Israel said about that.
+[01:40:33] I mean Tuskia obviously
+[01:40:36] and Numidia.
+[01:40:39] I hope others will join them as well. We
+[01:40:43] will have more players than
+[01:40:46] like probably we will not have more
+[01:40:49] players than we had here. Like
+[01:40:52] I'm not expecting unfortunately 10
+[01:40:54] players. It's
+[01:40:56] it was really great to to to to to have
+[01:40:58] 10 players at the beginning here.
+[01:41:01] I can't expect that.
+[01:41:03] But at least to have like five six core
+[01:41:07] players that would be pretty enough for
+[01:41:10] me to create some you know teams like
+[01:41:13] some alliances between the players to to
+[01:41:16] to really
+[01:41:18] to some diplomacy that's what I'm trying
+[01:41:21] to have here.
+[01:41:23] Yeah, I'm already talking like I should
+[01:41:27] have like if I'm talking I should have
+[01:41:29] continued
+[01:41:31] the game but I already stopped. So yeah,
+[01:41:34] I'm saying bye-bye again. So
+[01:41:36] see you
+[01:41:39] next time. Bye-bye.

@@ -11,12 +11,49 @@
 
 | Файл | Призначення |
 | --- | --- |
+| `archive_youtube.py` | Індексація YouTube-плейлистів мегакампанії: метадані + дедупліковані українські субтитри (`.json` + `.txt`) + `archive/INDEX.md`. |
+| `search_archive.py` | Миттєвий пошук по всьому транскрипт-архіву з фільтрами (`--game`, `--session`, `--date`, `--regex`) і клікабельними YouTube `?t=...s` посиланнями. |
+| `build_compilation.py` | Монтаж мульти-сесійних компіляцій (*Best of Imperator / CK3*) із нормалізацією гучності (`loudnorm`), фейдами та YouTube-главами (`_chapters.txt`). |
 | `detect_highlights.py` | Мультисигнальний детектор хайлайтів: звук (сміх/крики у Discord) + Stream Markers + сплески чату Twitch + ключові слова транскрипту -> `highlights.json` і `score_prompt.md`. |
 | `fetch_twitch_markers.py` | Завантаження Stream Markers і списку останніх VOD через Twitch Helix API (`TWITCH_CLIENT_ID` + `TWITCH_ACCESS_TOKEN`). |
-| `cut_clips.py` | Нарізка топ-N кліпів через `ffmpeg` у двох пресетах: `discord` (720p, < 9.5 MB, 2-pass) та `hq` (швидкий `-c copy` або CRF 18 для YouTube/Twitch). Підтримує `--dry-run`. |
+| `cut_clips.py` | Нарізка топ-N кліпів через `ffmpeg` у двох пресетах: `discord` (720p, < 9.5 MB) та `hq`. Підтримує авто-іменування папок сесій (`clips_YYYY-MM-DD_sNN_<game>_<source>`) і `--dry-run`. |
 | `merge_session_context.py` | Об'єднує CK3 save-diff JSON + `highlights.json` + маркери + транскрипт у `session_bundle.md` для генерації `EVENTS.md` і Discord-хроніки. |
-| `common.py` | Спільні утиліти: парсинг таймкодів, маркерів (JSON/CSV/TXT), субтитрів (`.srt`/`.vtt`/Whisper `.json`) і транслітерація українських назв у безпечні імена файлів. |
+| `common.py` | Спільні утиліти: парсинг таймкодів, маркерів, субтитрів (`.srt`/`.vtt`/Whisper `.json` із дедуплікацією YouTube VTT), транслітерація та канонічне іменування сесій. |
 | `test_pipeline.py` | Автоматичні тести всіх етапів (без потреби в реальному VOD або `ffmpeg`). |
+
+---
+
+## Система іменування папок і файлів сесій
+
+Щоб кожна папка кліпів одразу сортувалася хронологічно та прив'язувалась до реальної дати, номера вечора, гри та відео на YouTube/Twitch, використовується єдиний формат:
+
+```text
+clips_YYYY-MM-DD_sNN_<game>_<source>
+```
+
+Приклади:
+- `clips_2026-07-19_s02_ir_yt-IbZeiJbS3g8` — Imperator: Rome, вечір #2, YouTube `IbZeiJbS3g8`
+- `clips_2026-09-12_s11_ir_yt-RvvHnFmSms0` — Imperator: Rome, вечір #11, YouTube `RvvHnFmSms0`
+- `clips_2026-12-20_s23_ck3_tw-2963833888` — CK3, вечір #23, Twitch VOD `2963833888`
+- `clips_2026-12-26_s24_ck3_tw-2969149721` — CK3, вечір #24, Twitch VOD `2969149721`
+
+`detect_highlights.py` зберігає блок `"session"` у маніфесті (за прапорцями `--session-date`, `--session-num`, `--game`, `--vod-url`, `--title`), а `cut_clips.py` автоматично підхоплює його через `--output-root src\twitch-highlights\output`.
+
+---
+
+## Архів транскриптів YouTube та компіляції (*Best of*)
+
+```powershell
+# 1. Зібрати/оновити архів субтитрів із YouTube-плейлиста (інкрементально):
+python src\twitch-highlights\archive_youtube.py --playlist "https://www.youtube.com/playlist?list=PLE0XwIrpfpFg"
+
+# 2. Пошук по всьому архіву (результати одразу з YouTube ?t=...s):
+python src\twitch-highlights\search_archive.py "карфаген" --game ir --context 2
+python src\twitch-highlights\search_archive.py "зрада|розсинхрон|кліпніть" --regex
+
+# 3. Зібрати компіляцію з кураторського JSON-маніфесту:
+python src\twitch-highlights\build_compilation.py --manifest best_of_imperator.json --output output\best_of_imperator.mp4 --ffmpeg <ffmpeg>
+```
 
 ---
 
