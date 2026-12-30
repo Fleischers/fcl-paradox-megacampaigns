@@ -1,19 +1,21 @@
-﻿fcl1_steppe_storm_is_horde_khan_trigger = {
-	is_alive = yes
-	is_landed = yes
+﻿fcl1_steppe_storm_holds_horde_title_trigger = {
+	is_ai = yes
 	OR = {
-		has_character_flag = fcl1_is_qalai_great_khan
 		AND = {
 			NOT = { has_global_variable = fcl1_steppe_storm_used_titular_horde }
 			has_title = title:e_IR_Qalai
-			is_ai = yes
 		}
 		AND = {
 			has_global_variable = fcl1_steppe_storm_used_titular_horde
 			has_title = title:e_fcl1_qalai_horde
-			is_ai = yes
 		}
 	}
+}
+
+fcl1_steppe_storm_is_horde_khan_trigger = {
+	is_alive = yes
+	is_landed = yes
+	fcl1_steppe_storm_holds_horde_title_trigger = yes
 }
 
 fcl1_steppe_storm_is_in_horde_realm_trigger = {
@@ -83,9 +85,28 @@ fcl1_steppe_storm_bordering_or_frontier_trigger = {
 
 fcl1_steppe_storm_is_bordering_or_at_war_with_horde_trigger = {
 	save_temporary_scope_as = fcl1_horde_check_ruler
-	any_ruler = {
-		fcl1_steppe_storm_is_horde_khan_trigger = yes
-		save_temporary_scope_as = fcl1_horde_khan_check
+	trigger_if = {
+		limit = {
+			has_global_variable = fcl1_steppe_storm_used_titular_horde
+			exists = title:e_fcl1_qalai_horde.holder
+		}
+		title:e_fcl1_qalai_horde.holder = {
+			fcl1_steppe_storm_is_horde_khan_trigger = yes
+			save_temporary_scope_as = fcl1_horde_khan_check
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			NOT = { has_global_variable = fcl1_steppe_storm_used_titular_horde }
+			exists = title:e_IR_Qalai.holder
+		}
+		title:e_IR_Qalai.holder = {
+			fcl1_steppe_storm_is_horde_khan_trigger = yes
+			save_temporary_scope_as = fcl1_horde_khan_check
+		}
+	}
+	trigger_else = {
+		always = no
 	}
 	exists = scope:fcl1_horde_khan_check
 	NOT = { scope:fcl1_horde_check_ruler = scope:fcl1_horde_khan_check }
@@ -104,6 +125,37 @@ fcl1_steppe_storm_is_bordering_or_at_war_with_horde_trigger = {
 			}
 		}
 	}
+}
+
+fcl1_steppe_storm_can_submit_to_khan_trigger = {
+	save_temporary_scope_as = fcl1_submit_check_ruler
+	trigger_if = {
+		limit = {
+			has_global_variable = fcl1_steppe_storm_used_titular_horde
+			exists = title:e_fcl1_qalai_horde.holder
+		}
+		title:e_fcl1_qalai_horde.holder = {
+			fcl1_steppe_storm_is_horde_khan_trigger = yes
+			save_temporary_scope_as = fcl1_submit_khan_check
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			NOT = { has_global_variable = fcl1_steppe_storm_used_titular_horde }
+			exists = title:e_IR_Qalai.holder
+		}
+		title:e_IR_Qalai.holder = {
+			fcl1_steppe_storm_is_horde_khan_trigger = yes
+			save_temporary_scope_as = fcl1_submit_khan_check
+		}
+	}
+	trigger_else = {
+		always = no
+	}
+	exists = scope:fcl1_submit_khan_check
+	NOT = { scope:fcl1_submit_check_ruler = scope:fcl1_submit_khan_check }
+	NOT = { is_allied_to = scope:fcl1_submit_khan_check }
+	scope:fcl1_submit_khan_check.highest_held_title_tier > root.highest_held_title_tier
 }
 
 fcl1_steppe_storm_is_defending_against_horde_trigger = {

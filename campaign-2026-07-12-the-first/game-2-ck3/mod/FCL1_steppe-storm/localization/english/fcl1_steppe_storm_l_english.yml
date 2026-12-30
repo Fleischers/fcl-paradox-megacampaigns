@@ -68,6 +68,7 @@
  fcl1_submit_to_qalai_decision_tooltip:0 "Become a [vassal|E] of the Great Khan, end active wars with the horde, and call the Khan into external defensive wars."
  fcl1_submit_to_qalai_decision_confirm:0 "Offer Submission to the Khan"
  fcl1_submit_to_qalai_border_or_war_tt:0 "You border the Qalai Horde or are at [war|E] with the Great Khan"
+ fcl1_submit_to_qalai_can_submit_tt:0 "You are not [allied|E] to the Great Khan and hold a lower title tier than the Khan"
  fcl1_form_anti_steppe_bulwark_decision:0 "Form the Anti-Steppe Bulwark"
  fcl1_form_anti_steppe_bulwark_decision_desc:0 "Rally border lords and drill disciplined infantry and cavalry to break the momentum of the Scythian Tide. If you are currently defending against the horde, an emergency coalition host joins your [war|E]."
  fcl1_form_anti_steppe_bulwark_decision_tooltip:0 "Spend 250 gold and 250 prestige to gain strong defensive bonuses for 5 years and summon an emergency host if defending against the horde."

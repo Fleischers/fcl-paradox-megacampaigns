@@ -123,7 +123,7 @@
 		}
 		situation_fcl1_steppe_storm_tide = {
 			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
-			max_duration = { days = 21900 }
+			max_duration = { days = 36500 }
 			max_duration_next_phase = random_non_takeover
 			future_phases = {
 				situation_fcl1_steppe_storm_fragmentation = { }
@@ -163,7 +163,7 @@
 		}
 		situation_fcl1_steppe_storm_fragmentation = {
 			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
-			max_duration = { days = 10950 }
+			max_duration = { days = 36500 }
 			modifier_sets = {
 				fcl1_steppe_storm_phase_effects = {
 					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
