@@ -13,6 +13,13 @@ fcl1_imperator_artifacts.0001 = {
 	}
 
 	after = {
-		remove_variable = fcl1_ia_notify_pending
+		if = {
+			limit = { has_variable = fcl1_ia_notify_pending }
+			remove_variable = fcl1_ia_notify_pending
+		}
+		if = {
+			limit = { has_variable = fcl1_ia_received_count }
+			remove_variable = fcl1_ia_received_count
+		}
 	}
 }
