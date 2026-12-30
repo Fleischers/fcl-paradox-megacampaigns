@@ -60,9 +60,9 @@ powershell -ExecutionPolicy Bypass -File .\tools\import_skyrim_assets.ps1 -Skyri
 CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX exclusively from `.bank` files in `sound/banks/` (loose `.wav` files are not played directly).
 
 ### Out-of-the-box behavior
-- Compiled **non-master** additive FMOD 2.02 banks (`sound/banks/z_fcl_siege_skeleton.bank` + `sound/banks/z_fcl_siege_skeleton.strings.bank`, binary header `FMT=(142, compat=140)` matching CK3 1.19's `Animation.bank`) are **pre-built and active out of the box** (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`).
+- Compiled `z_`-prefixed additive FMOD 2.02 banks (`sound/banks/z_fcl_siege_skeleton.bank`, `sound/banks/z_fcl_siege_skeleton_master.bank`, `sound/banks/z_fcl_siege_skeleton.strings.bank`, binary header `FMT=(142, compat=140)` matching CK3 1.19's `Animation.bank`) are **pre-built and active out of the box** (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`).
 - Uses a clean 6.92 s mono loop of the original Skyrim Siege Skeleton meme audio (`tools/audio/custom/skyrim_siege_skeleton_meme.wav`), with a royalty-free synthesized fallback (`tools/audio/fcl_siege_skeleton_besiege.wav`) if `tools/audio/custom/` is emptied.
-- Because `z_fcl_siege_skeleton.bank` is a **non-master** bank (`isMasterBank = false`, no mixer override), CK3's vanilla `Master Bank.bank`, `Ambience.bank`, `Animation.bank`, and `Events.bank` load untouched with zero FMOD errors.
+- Because all three mod banks are prefixed with `z_`, they load alphabetically **after** CK3's vanilla `Master Bank.bank`, `Ambience.bank`, `Animation.bank`, and `Events.bank` — keeping 100% of vanilla audio intact while supplying the FMOD 2.02 mixer handle needed for custom event playback.
 - `tools/fmod_project/Assets/fcl_siege_skeleton_besiege.wav` is gitignored and automatically populated by `tools/build_audio.ps1`.
 
 ### How to swap in your own `.wav` and build the FMOD bank
@@ -76,14 +76,15 @@ CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX ex
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\tools\build_audio.ps1 -ActivateAudio
    ```
-   This syncs the FMOD event's length to your `.wav`, compiles the pre-wired project (`tools/fmod_project/fcl_siege_skeleton.fspro` — already mapped to CK3 1.19's exact `bus:/SFX/Animations/Units/Infantry` and `vca:/Sound Effects` GUIDs), copies ONLY the **non-master** additive banks:
+   This syncs the FMOD event's length to your `.wav`, compiles the pre-wired project (`tools/fmod_project/fcl_siege_skeleton.fspro` — already mapped to CK3 1.19's exact `bus:/SFX/Animations/Units/Infantry` and `vca:/Sound Effects` GUIDs), copies the three `z_`-prefixed additive banks:
    - `sound/banks/z_fcl_siege_skeleton.bank`
+   - `sound/banks/z_fcl_siege_skeleton_master.bank` (renamed `Master.bank`, sorted after CK3's `Master Bank.bank`)
    - `sound/banks/z_fcl_siege_skeleton.strings.bank`
-   (never copying `Master.bank`, so **vanilla audio is never muted or broken**), and activates `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`.
+   and activates `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`.
 4. **Full game restart required:** CK3 does not hot-reload `.bank` files while running.
 5. To revert to vanilla siege audio at any time: `powershell -ExecutionPolicy Bypass -File .\tools\build_audio.ps1 -UseVanillaAudio`.
 
-*(Manual FMOD GUI alternative: open `tools/fmod_project/fcl_siege_skeleton.fspro` in FMOD Studio 2.02.xx, press `F7`, copy `Build/Desktop/z_fcl_siege_skeleton.bank` and `Build/Desktop/Master.strings.bank` renamed to `z_fcl_siege_skeleton.strings.bank` into `sound/banks/`, and never copy `Master.bank`.)*
+*(Manual FMOD GUI alternative: open `tools/fmod_project/fcl_siege_skeleton.fspro` in FMOD Studio 2.02.xx, press `F7`, copy `Build/Desktop/z_fcl_siege_skeleton.bank`, `Master.bank` renamed to `z_fcl_siege_skeleton_master.bank`, and `Master.strings.bank` renamed to `z_fcl_siege_skeleton.strings.bank` into `sound/banks/`.)*
 
 ---
 

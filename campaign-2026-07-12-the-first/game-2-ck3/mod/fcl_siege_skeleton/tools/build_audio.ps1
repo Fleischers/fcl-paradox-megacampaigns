@@ -130,10 +130,15 @@ if ($LASTEXITCODE -ne 0) {
 
 $builtDir = Join-Path $fmodProjDir "Build\Desktop"
 $mainBank = Join-Path $builtDir "z_fcl_siege_skeleton.bank"
+$masterBank = Join-Path $builtDir "Master.bank"
 $stringsBank = Join-Path $builtDir "Master.strings.bank"
 
 if (-not (Test-Path $mainBank)) {
     Write-Error "Expected built non-master FMOD bank not found: $mainBank"
+    exit 1
+}
+if (-not (Test-Path $masterBank)) {
+    Write-Error "Expected built FMOD project master bank not found: $masterBank"
     exit 1
 }
 if (-not (Test-Path $stringsBank)) {
@@ -153,15 +158,20 @@ if ($compatVer -gt 142) {
     Write-Error "Built bank requires FMOD FMT compat version $compatVer (> 142 / FMOD 2.02). Please rebuild with FMOD Studio 2.02.xx!"
     exit 1
 }
-Write-Host "Verified non-master bank binary header: FMT=($fmtVer, compat=$compatVer), size=$($hdr.Length) bytes" -ForegroundColor Green
+Write-Host "Verified bank binary header: FMT=($fmtVer, compat=$compatVer), size=$($hdr.Length) bytes" -ForegroundColor Green
 
-# Copy ONLY the non-master event bank + renamed strings bank (NEVER copy Master.bank!)
+# Copy all three z_-prefixed banks so they ALWAYS load alphabetically AFTER CK3's vanilla Master Bank.bank:
+#   - z_fcl_siege_skeleton.bank        (event + FSB5 audio sample data)
+#   - z_fcl_siege_skeleton_master.bank (renamed Master.bank; required by FMOD 2.02 to avoid FMOD_ERR_INVALID_HANDLE on update,
+#                                       while z_ ordering keeps CK3's vanilla Master Bank / Ambience / Animation / Events 100% intact)
+#   - z_fcl_siege_skeleton.strings.bank (renamed Master.strings.bank for event:/ path lookup)
 New-Item -ItemType Directory -Force -Path $banksOutDir | Out-Null
 Remove-Item (Join-Path $banksOutDir "A_fcl_siege_skeleton*.bank") -Force -ErrorAction SilentlyContinue
 Copy-Item $mainBank (Join-Path $banksOutDir "z_fcl_siege_skeleton.bank") -Force
+Copy-Item $masterBank (Join-Path $banksOutDir "z_fcl_siege_skeleton_master.bank") -Force
 Copy-Item $stringsBank (Join-Path $banksOutDir "z_fcl_siege_skeleton.strings.bank") -Force
 
-Write-Host "Copied z_fcl_siege_skeleton.bank and z_fcl_siege_skeleton.strings.bank -> $banksOutDir" -ForegroundColor Green
+Write-Host "Copied z_fcl_siege_skeleton.bank, z_fcl_siege_skeleton_master.bank, and z_fcl_siege_skeleton.strings.bank -> $banksOutDir" -ForegroundColor Green
 
 if ($ActivateAudio) {
     Set-AssetAudioHook -EnableCustom $true

@@ -61,12 +61,12 @@ ev.relationships.banks.add(modBank);
 
 var spat = ev.masterTrack.mixerGroup.effectChain.addEffect("SpatialiserEffect");
 if (spat) {
-    spat.minimumDistance = 12;
-    spat.maximumDistance = 180;
+    spat.minimumDistance = 15;
+    spat.maximumDistance = 240;
 }
 ev.automatableProperties.maxVoices = 2;
-ev.automatableProperties.maximumDistance = 180;
-ev.masterTrack.mixerGroup.volume = -4.0;
+ev.automatableProperties.maximumDistance = 240;
+ev.masterTrack.mixerGroup.volume = 0.0;
 
 var track = ev.addGroupTrack("SkeletonSiegeAudio");
 var snd = track.addSound(ev.timeline, "SingleSound", 0, audioFile.length);
