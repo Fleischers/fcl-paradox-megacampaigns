@@ -37,12 +37,21 @@ The mod ships with **pre-built** `.mesh` and 512x512 PBR `.dds` files ready to t
 - `fcl_siege_skeleton_collider.mesh` (invisible `Collision`-shader box keeping wrapped armies clickable)
 - 6 PBR textures (`_diffuse.dds`, `_normal.dds` in CK3 `RRxG` format, `_properties.dds` with metalness/roughness, full 10-level mipmaps)
 
-To edit or rebuild the assets:
+To edit or rebuild the original CC0 procedural assets:
 ```powershell
 .\tools\build_skeleton.ps1
 ```
 - Editable Blender source file: `tools/source/fcl_siege_skeleton.blend`.
 - `tools/build_skeleton.py` writes CK3 1.19's verified `@@b@` binary `.mesh` format directly (no `io_pdx_mesh` addon required), while remaining compatible with `io_pdx_mesh` if you install it later.
+
+### Optional: Import Assets from Your Own Local Skyrim Installation
+If you own **The Elder Scrolls V: Skyrim (Legendary Edition)** locally and want to use the authentic in-game Skyrim skeleton (`draugrskeleton.nif`), **Banded Iron Shield** (`meshes/armor/iron/shield.nif`), and **Ancient Nord Sword** (`draugrsword.nif`) for personal local use, run:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\import_skyrim_assets.ps1 -SkyrimDataDir "M:\SteamLibrary\steamapps\common\Skyrim\Data"
+```
+- Requires Python 3.9+ with Pillow (`python -m pip install pillow`).
+- Reads directly from your local `Skyrim - Meshes.bsa` / `Skyrim - Textures.bsa` (or extracted loose files), retargets the 53 Skyrim bones onto CK3 1.19's 61-bone `THE_RIG` A-pose with a screaming open jaw (`-JawOpenDeg 32`), and converts the textures to CK3 PBR `.dds` with full mipmap chains.
+- **Important (Copyright / Git Hygiene):** Do **not** commit or redistribute Skyrim-derived `.mesh` or `.dds` binaries. Restore the original CC0 procedural assets anytime with `git checkout -- gfx/models/units/infantry/fcl_siege_skeleton/` or `.\tools\build_skeleton.ps1`.
 
 ---
 
