@@ -13,6 +13,7 @@ $banksOutDir = Join-Path $modRoot "sound\banks"
 $fmodProjDir = Join-Path $toolsDir "fmod_project"
 $fmodProjFile = Join-Path $fmodProjDir "fcl_siege_skeleton.fspro"
 $fmodAssetWav = Join-Path $fmodProjDir "Assets\fcl_siege_skeleton_besiege.wav"
+$syncScript = Join-Path $toolsDir "sync_fmod_event.js"
 $customWavDir = Join-Path $toolsDir "audio\custom"
 $synthWav = Join-Path $toolsDir "audio\fcl_siege_skeleton_besiege.wav"
 
@@ -22,17 +23,17 @@ function Set-AssetAudioHook([bool]$EnableCustom) {
     if ($text.Length -gt 0 -and [int][char]$text[0] -eq 0xFEFF) { $text = $text.Substring(1) }
 
     $vanillaLine = 'event = { time = 0.0 soundparameter = { "tier_unit_armourlayer_fullplate" = 0.0 } soundparameter = { "props_wood_metal" = 1.0 } sound = { soundeffect = "event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege" } }'
-    $customLine  = 'event = { time = 0.0 sound = { soundeffect = "event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege" } }'
+    $customLine  = 'event = { time = 0.0 trigger_once = yes sound = { soundeffect = "event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege" } }'
 
     if ($EnableCustom) {
         $replacement = "`t`t# FCL_AUDIO_HOOK_START (managed by tools/build_audio.ps1)`n" +
-            "`t`t# Active: custom Siege Skeleton FMOD event (requires sound/banks/A_fcl_siege_skeleton.bank + .strings.bank).`n" +
+            "`t`t# Active: custom Siege Skeleton FMOD event (non-master additive bank z_fcl_siege_skeleton.bank + .strings.bank).`n" +
             "`t`t# $vanillaLine`n" +
             "`t`t$customLine`n" +
             "`t`t# FCL_AUDIO_HOOK_END"
     } else {
         $replacement = "`t`t# FCL_AUDIO_HOOK_START (managed by tools/build_audio.ps1)`n" +
-            "`t`t# Active by default: vanilla siege shield-bang SFX (safe until one-shot FMOD bank is built on Windows).`n" +
+            "`t`t# Active: vanilla siege shield-bang SFX fallback.`n" +
             "`t`t# Run tools/build_audio.ps1 -ActivateAudio on Windows (FMOD Studio 2.02.xx) to compile & activate the custom event below.`n" +
             "`t`t$vanillaLine`n" +
             "`t`t# $customLine`n" +
@@ -111,19 +112,28 @@ if ($fmodVer -and ($fmodVer -notmatch '^2\.0?2\.')) {
     exit 1
 }
 
+# Clear stale AudioFile metadata so re-import never causes path conflicts, then sync WAV length & non-master bank
+Remove-Item (Join-Path $fmodProjDir "Metadata\AudioFile\*.xml") -Force -ErrorAction SilentlyContinue
+Write-Host "Syncing FMOD event metadata to WAV length..." -ForegroundColor Cyan
+& $FmodStudioExe -script $syncScript $fmodProjFile
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "FMOD Studio sync script failed with exit code $LASTEXITCODE"
+    exit $LASTEXITCODE
+}
+
 Write-Host "Building FMOD banks with: $FmodStudioExe" -ForegroundColor Cyan
-& $FmodStudioExe -build $fmodProjFile
+& $FmodStudioExe -build -export-guids $fmodProjFile
 if ($LASTEXITCODE -ne 0) {
     Write-Error "FMOD Studio build failed with exit code $LASTEXITCODE"
     exit $LASTEXITCODE
 }
 
 $builtDir = Join-Path $fmodProjDir "Build\Desktop"
-$mainBank = Join-Path $builtDir "A_fcl_siege_skeleton.bank"
-$stringsBank = Join-Path $builtDir "A_fcl_siege_skeleton.strings.bank"
+$mainBank = Join-Path $builtDir "z_fcl_siege_skeleton.bank"
+$stringsBank = Join-Path $builtDir "Master.strings.bank"
 
 if (-not (Test-Path $mainBank)) {
-    Write-Error "Expected built FMOD bank not found: $mainBank"
+    Write-Error "Expected built non-master FMOD bank not found: $mainBank"
     exit 1
 }
 if (-not (Test-Path $stringsBank)) {
@@ -143,13 +153,15 @@ if ($compatVer -gt 142) {
     Write-Error "Built bank requires FMOD FMT compat version $compatVer (> 142 / FMOD 2.02). Please rebuild with FMOD Studio 2.02.xx!"
     exit 1
 }
-Write-Host "Verified bank binary header: FMT=($fmtVer, compat=$compatVer), size=$($hdr.Length) bytes" -ForegroundColor Green
+Write-Host "Verified non-master bank binary header: FMT=($fmtVer, compat=$compatVer), size=$($hdr.Length) bytes" -ForegroundColor Green
 
+# Copy ONLY the non-master event bank + renamed strings bank (NEVER copy Master.bank!)
 New-Item -ItemType Directory -Force -Path $banksOutDir | Out-Null
-Copy-Item $mainBank (Join-Path $banksOutDir "A_fcl_siege_skeleton.bank") -Force
-Copy-Item $stringsBank (Join-Path $banksOutDir "A_fcl_siege_skeleton.strings.bank") -Force
+Remove-Item (Join-Path $banksOutDir "A_fcl_siege_skeleton*.bank") -Force -ErrorAction SilentlyContinue
+Copy-Item $mainBank (Join-Path $banksOutDir "z_fcl_siege_skeleton.bank") -Force
+Copy-Item $stringsBank (Join-Path $banksOutDir "z_fcl_siege_skeleton.strings.bank") -Force
 
-Write-Host "Copied A_fcl_siege_skeleton.bank and A_fcl_siege_skeleton.strings.bank -> $banksOutDir" -ForegroundColor Green
+Write-Host "Copied z_fcl_siege_skeleton.bank and z_fcl_siege_skeleton.strings.bank -> $banksOutDir" -ForegroundColor Green
 
 if ($ActivateAudio) {
     Set-AssetAudioHook -EnableCustom $true

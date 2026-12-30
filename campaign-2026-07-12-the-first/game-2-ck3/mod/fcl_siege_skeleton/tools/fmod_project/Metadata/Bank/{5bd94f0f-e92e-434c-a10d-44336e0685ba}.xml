@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="Bank" id="{5bd94f0f-e92e-434c-a10d-44336e0685ba}">
+		<property name="name">
+			<value>z_fcl_siege_skeleton</value>
+		</property>
+		<relationship name="folder">
+			<destination>{a101f001-51e6-4a70-9c01-000000000006}</destination>
+		</relationship>
+	</object>
+</objects>

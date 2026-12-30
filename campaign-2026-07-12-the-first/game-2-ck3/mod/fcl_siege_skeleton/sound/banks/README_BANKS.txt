@@ -1,9 +1,10 @@
-Place compiled FMOD Studio 2.02.xx (e.g. 2.02.11 or 2.02.26) additive banks here:
-  - A_fcl_siege_skeleton.bank
-  - A_fcl_siege_skeleton.strings.bank
+Compiled FMOD Studio 2.02 additive banks (non-master):
+  - z_fcl_siege_skeleton.bank          (isMasterBank = false; event + FSB5 audio only)
+  - z_fcl_siege_skeleton.strings.bank  (renamed Master.strings.bank; event path lookup only)
 
-Do NOT place a file named `Master Bank.bank` or `Master Bank.strings.bank` here, as doing so would override CK3's vanilla master bank and mute vanilla audio.
-The `A_` prefix ensures FMOD loads the mod's additive bank cleanly alongside vanilla banks without muting anything.
+IMPORTANT: NEVER copy a mod's `Master.bank` (or any bank with isMasterBank = true)
+into `sound/banks/`, as doing so overrides CK3's global mixer and causes vanilla
+`Ambience.bank`, `Animation.bank`, and `Events.bank` to fail loading.
 
-NOTE: The currently committed `A_fcl_siege_skeleton.bank` was built from an older looping FMOD event definition, so `fcl_siege_skeleton.asset` currently defaults to vanilla `sfx_anim_unit_infantry_besiege`.
-Re-run `..\..\tools\build_audio.ps1 -ActivateAudio` on Windows with FMOD Studio 2.02.xx installed to rebuild the fixed one-shot `.bank` and re-enable the custom siege audio (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`).
+Rebuild after changing `tools\audio\custom\*.wav` with:
+  powershell -ExecutionPolicy Bypass -File ..\..\tools\build_audio.ps1 -ActivateAudio

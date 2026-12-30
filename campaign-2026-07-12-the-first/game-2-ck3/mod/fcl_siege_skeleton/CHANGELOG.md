@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- Replaced the placeholder siege audio with a clean 6.92 s mono loop of the original Skyrim Siege Skeleton meme audio (`tools/audio/custom/skyrim_siege_skeleton_meme.wav`) and added `tools/sync_fmod_event.js` so `tools/build_audio.ps1` automatically syncs FMOD event/loop length to any swapped `.wav`.
+
 ### Fixed
+- Switched from a master bank (`A_fcl_siege_skeleton.bank`) to a **non-master** additive bank (`sound/banks/z_fcl_siege_skeleton.bank` + `z_fcl_siege_skeleton.strings.bank`, never copying `Master.bank`) so CK3's vanilla `Master Bank.bank`, `Ambience.bank`, `Animation.bank`, and `Events.bank` load cleanly with zero `audio2_fmod.cpp` errors.
+- Activated `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes` in `fcl_siege_skeleton.asset` so the 6.92 s looping meme audio never overlaps when the 2.833 s siege animation loops.
 - Converted `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` in `tools/fmod_project/Metadata/Event/{7292be6e-e0b3-414c-a257-d1ee76a8be79}.xml` and `tools/generate_fmod_project.py` from an endless looping event to a clean 2.833 s one-shot (removed `LoopRegion`, unused `MarkerTrack`, and `looping = true`; separated `MixerInput` vs `EventMixerMaster` effectChain/panner/fader GUIDs).
 - Switched the default active audio hook in `gfx/models/units/infantry/fcl_siege_skeleton/fcl_siege_skeleton.asset` (and `tools/generate_asset_files.py`) back to vanilla `sfx_anim_unit_infantry_besiege` until the fixed one-shot `.bank` is rebuilt on Windows with `tools/build_audio.ps1 -ActivateAudio`.
 - Fixed swapped PBR channel packing in `tools/build_skeleton.py` and repacked all 10 mip levels of both `fcl_siege_skeleton_properties.dds` and `fcl_siege_skeleton_weapons_properties.dds` to CK3 `pdxmesh.shader` (`standard`) layout `(R=0, G=specular, B=metalness, A=roughness)`.

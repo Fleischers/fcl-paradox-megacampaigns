@@ -51,10 +51,10 @@ To edit or rebuild the assets:
 CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX exclusively from `.bank` files in `sound/banks/` (loose `.wav` files are not played directly).
 
 ### Out-of-the-box behavior
-- By default, `fcl_siege_skeleton.asset` activates the safe **vanilla siege shield-bang SFX** (`event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege`).
-- The currently committed `sound/banks/A_fcl_siege_skeleton.bank` predates the one-shot event fix in `tools/fmod_project/Metadata/Event/{7292be6e-e0b3-414c-a257-d1ee76a8be79}.xml`. Run `.\tools\build_audio.ps1 -ActivateAudio` on Windows with FMOD Studio 2.02.xx to rebuild the fixed 2.833 s **one-shot** `.bank` (no `LoopRegion`) and re-enable `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`.
-- The bundled audio is a synthesized, royalty-free 2.833 s WAV (`tools/audio/fcl_siege_skeleton_besiege.wav`) featuring a gravelly skeletal war-cry + bone rattle + wooden/iron shield bangs synced to `infantry_01_besiege.anim`'s exact hit frames at **0.75 s**, **1.23 s**, and **2.14 s**.
-- `tools/fmod_project/Assets/fcl_siege_skeleton_besiege.wav` is gitignored and automatically populated by `tools/build_audio.ps1` (copy `tools/audio/fcl_siege_skeleton_besiege.wav` there manually only if opening `fcl_siege_skeleton.fspro` directly in the FMOD Studio GUI without running `build_audio.ps1`).
+- Compiled **non-master** additive FMOD 2.02 banks (`sound/banks/z_fcl_siege_skeleton.bank` + `sound/banks/z_fcl_siege_skeleton.strings.bank`, binary header `FMT=(142, compat=140)` matching CK3 1.19's `Animation.bank`) are **pre-built and active out of the box** (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`).
+- Uses a clean 6.92 s mono loop of the original Skyrim Siege Skeleton meme audio (`tools/audio/custom/skyrim_siege_skeleton_meme.wav`), with a royalty-free synthesized fallback (`tools/audio/fcl_siege_skeleton_besiege.wav`) if `tools/audio/custom/` is emptied.
+- Because `z_fcl_siege_skeleton.bank` is a **non-master** bank (`isMasterBank = false`, no mixer override), CK3's vanilla `Master Bank.bank`, `Ambience.bank`, `Animation.bank`, and `Events.bank` load untouched with zero FMOD errors.
+- `tools/fmod_project/Assets/fcl_siege_skeleton_besiege.wav` is gitignored and automatically populated by `tools/build_audio.ps1`.
 
 ### How to swap in your own `.wav` and build the FMOD bank
 1. *(Optional)* Drop your own `.wav` recording (48 kHz mono recommended, ~2.83 s loop) into:
@@ -65,16 +65,16 @@ CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX ex
 2. Install **FMOD Studio 2.02.11** (free from [fmod.com/download](https://www.fmod.com/download) — select **2.02 → 2.02.11** under Older/Previous Versions to match CK3 1.19's `fmodstudio.dll` 2.2.11; **do not use 2.03 or 2.04**, as FMOD minor versions are not bank-compatible and CK3's 2.02.11 runtime rejects 2.03/2.04 banks with `FMOD_ERR_VERSION`).
 3. Run the 1-click builder from the mod root:
    ```powershell
-   .\tools\build_audio.ps1 -ActivateAudio
+   powershell -ExecutionPolicy Bypass -File .\tools\build_audio.ps1 -ActivateAudio
    ```
-   This compiles the pre-wired project (`tools/fmod_project/fcl_siege_skeleton.fspro` — already mapped to CK3 1.19's exact `bus:/SFX/Animations/Units/Infantry` and `vca:/Sound Effects` GUIDs), copies the **additive** banks:
-   - `sound/banks/A_fcl_siege_skeleton.bank`
-   - `sound/banks/A_fcl_siege_skeleton.strings.bank`
-   (the `A_` prefix loads alphabetically before `Master Bank.bank` so **vanilla audio is never muted**), and flips `fcl_siege_skeleton.asset` to trigger `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`.
+   This syncs the FMOD event's length to your `.wav`, compiles the pre-wired project (`tools/fmod_project/fcl_siege_skeleton.fspro` — already mapped to CK3 1.19's exact `bus:/SFX/Animations/Units/Infantry` and `vca:/Sound Effects` GUIDs), copies ONLY the **non-master** additive banks:
+   - `sound/banks/z_fcl_siege_skeleton.bank`
+   - `sound/banks/z_fcl_siege_skeleton.strings.bank`
+   (never copying `Master.bank`, so **vanilla audio is never muted or broken**), and activates `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` with `trigger_once = yes`.
 4. **Full game restart required:** CK3 does not hot-reload `.bank` files while running.
-5. To revert to vanilla siege audio at any time: `.\tools\build_audio.ps1 -UseVanillaAudio`.
+5. To revert to vanilla siege audio at any time: `powershell -ExecutionPolicy Bypass -File .\tools\build_audio.ps1 -UseVanillaAudio`.
 
-*(Manual FMOD GUI alternative: open `tools/fmod_project/fcl_siege_skeleton.fspro` in FMOD Studio 2.02.11, press `F7`, copy `Build/Desktop/A_fcl_siege_skeleton*.bank` into `sound/banks/`, then uncomment the custom event line in `fcl_siege_skeleton.asset`.)*
+*(Manual FMOD GUI alternative: open `tools/fmod_project/fcl_siege_skeleton.fspro` in FMOD Studio 2.02.xx, press `F7`, copy `Build/Desktop/z_fcl_siege_skeleton.bank` and `Build/Desktop/Master.strings.bank` renamed to `z_fcl_siege_skeleton.strings.bank` into `sound/banks/`, and never copy `Master.bank`.)*
 
 ---
 
