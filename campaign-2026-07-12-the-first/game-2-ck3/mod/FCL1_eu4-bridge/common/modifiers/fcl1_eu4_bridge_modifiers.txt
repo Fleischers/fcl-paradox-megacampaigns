@@ -1,11 +1,4 @@
-﻿fcl1_imperial_overextension_modifier = {
-    icon = economy_negative
-    vassal_opinion = -10
-    domain_tax_mult = -0.10
-    vassal_tax_mult = -0.10
-}
-
-fcl1_grand_treasury_modifier = {
+﻿fcl1_grand_treasury_modifier = {
     icon = economy_positive
     development_growth_factor = 0.25
     tax_mult = 0.15

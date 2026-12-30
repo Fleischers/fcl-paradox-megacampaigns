@@ -56,19 +56,16 @@
                 add_character_realm_to_sub_region = scope:fcl1_ind_ruler
             }
         }
-        fcl1_sync_imperial_overextension_effect = yes
     }
 
     on_yearly = {
         fcl1_refresh_dusk_of_feudalism_sub_region_effect = yes
-        fcl1_update_dusk_of_feudalism_situation_phase_effect = yes
-        fcl1_sync_imperial_overextension_effect = yes
     }
 
     phases = {
         situation_fcl1_dusk_centralization = {
             icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
-            max_duration = { days = 14610 }
+            max_duration = { days = 14600 }
             max_duration_next_phase = random_non_takeover
             future_phases = {
                 situation_fcl1_dusk_eve_of_modernity = { }
@@ -99,7 +96,7 @@
         }
         situation_fcl1_dusk_eve_of_modernity = {
             icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
-            max_duration = { days = 9132 }
+            max_duration = { days = 9125 }
             modifier_sets = {
                 fcl1_dusk_modernity_effects = {
                     icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
@@ -117,6 +114,9 @@
                         character_modifier = {
                             development_growth_factor = 0.15
                             build_speed = -0.15
+                            vassal_opinion = -10
+                            domain_tax_mult = -0.10
+                            vassal_tax_mult = -0.10
                         }
                         parameters = {
                             fcl1_border_consolidation_unlocked = yes

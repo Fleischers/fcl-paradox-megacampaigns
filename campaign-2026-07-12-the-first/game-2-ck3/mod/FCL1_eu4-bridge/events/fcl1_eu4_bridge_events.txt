@@ -5,14 +5,12 @@ fcl1_eu4_bridge.0001 = {
     title = fcl1_eu4_bridge.0001.t
     desc = {
         desc = fcl1_eu4_bridge.0001.desc
-        first_valid = {
-            triggered_desc = {
-                trigger = {
-                    is_independent_ruler = yes
-                    realm_size >= 250
-                }
-                desc = fcl1_eu4_bridge.0001.desc_overextended
+        triggered_desc = {
+            trigger = {
+                is_independent_ruler = yes
+                realm_size >= 250
             }
+            desc = fcl1_eu4_bridge.0001.desc_overextended
         }
     }
     theme = realm
