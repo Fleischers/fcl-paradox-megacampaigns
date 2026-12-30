@@ -11,10 +11,13 @@
     attacker_score_from_occupation_scale = 150
     attacker_score_from_battles_scale = 150
     defender_score_from_battles_scale = 150
+    max_attacker_score_from_battles = 100
+    max_defender_score_from_battles = 50
     max_defender_score_from_occupation = 150
     max_attacker_score_from_occupation = 150
     ticking_war_score_targets_entire_realm = yes
     attacker_ticking_warscore = 0
+    defender_ticking_warscore = 0
     attacker_wargoal_percentage = 0.8
 
     on_primary_attacker_death = inherit
@@ -26,6 +29,7 @@
     allowed_for_character = {
         is_ai = no
         has_character_flag = fcl1_liberation_compact_member
+        has_character_flag = fcl1_liberation_cb_launcher
         fcl1_liberation_compact_time_window_trigger = yes
     }
     allowed_against_character = {
@@ -41,6 +45,7 @@
         }
         scope:attacker = {
             has_character_flag = fcl1_liberation_compact_member
+            has_character_flag = fcl1_liberation_cb_launcher
             is_vassal_or_below_of = scope:defender
         }
     }
@@ -170,6 +175,24 @@
             add_prestige = major_prestige_value
         }
 
+        # Give external rival joiners a 10-year truce with the Caliph as well
+        root.war = {
+            every_war_attacker = {
+                limit = {
+                    NOT = { this = scope:attacker }
+                    NOT = { has_truce = scope:defender }
+                }
+                hidden_effect = {
+                    add_truce_both_ways = {
+                        character = scope:defender
+                        days = 3650
+                        war = root.war
+                        result = victory
+                    }
+                }
+            }
+        }
+
         # Shatter the Caliphate if >= 2 human vassals or >= 4 total vassals joined
         if = {
             limit = {
@@ -186,6 +209,7 @@
                     add_claim_on_loss = no
                 }
                 every_vassal = {
+                    limit = { primary_title.tier >= tier_county }
                     becomes_independent = {
                         change = scope:fcl1_liberation_dissolve_change
                     }
@@ -224,7 +248,9 @@
         scope:attacker = { show_pow_release_message_effect = yes }
         root.war = {
             every_war_attacker = {
-                limit = { is_vassal_or_below_of = scope:defender }
+                limit = {
+                    NOT = { this = scope:attacker }
+                }
                 hidden_effect = {
                     add_truce_both_ways = {
                         character = scope:defender
@@ -264,10 +290,12 @@
             every_war_attacker = {
                 limit = {
                     NOT = { this = scope:attacker }
-                    is_vassal_or_below_of = scope:defender
                 }
-                pay_short_term_gold_reparations_effect = {
-                    GOLD_VALUE = 2
+                if = {
+                    limit = { is_vassal_or_below_of = scope:defender }
+                    pay_short_term_gold_reparations_effect = {
+                        GOLD_VALUE = 2
+                    }
                 }
                 hidden_effect = {
                     add_truce_both_ways = {

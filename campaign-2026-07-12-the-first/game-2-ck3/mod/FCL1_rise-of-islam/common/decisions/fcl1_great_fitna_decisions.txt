@@ -70,6 +70,7 @@ fcl1_launch_liberation_war_decision = {
             text = fcl1_launch_liberation_war_not_at_war_tt
             exists = title:h_islamic_caliphate.holder
             NOT = { is_at_war_with = title:h_islamic_caliphate.holder }
+            NOT = { is_allied_to = title:h_islamic_caliphate.holder }
             NOT = { has_truce = title:h_islamic_caliphate.holder }
         }
     }
@@ -79,11 +80,15 @@ fcl1_launch_liberation_war_decision = {
             save_scope_as = fcl1_fitna_caliph
         }
         custom_tooltip = fcl1_launch_liberation_war_effect_tt
+        hidden_effect = {
+            add_character_flag = fcl1_liberation_cb_launcher
+        }
         start_war = {
             cb = fcl1_caliphate_liberation_cb
             target = scope:fcl1_fitna_caliph
         }
         hidden_effect = {
+            remove_character_flag = fcl1_liberation_cb_launcher
             random_character_war = {
                 limit = {
                     using_cb = fcl1_caliphate_liberation_cb
@@ -104,17 +109,19 @@ fcl1_launch_liberation_war_decision = {
                         is_vassal_or_below_of = scope:fcl1_fitna_caliph
                         has_character_flag = fcl1_liberation_compact_member
                         NOT = { is_at_war_with = scope:fcl1_fitna_caliph }
+                        NOT = { is_at_war_with = scope:fcl1_liberation_leader }
                         NOT = { is_allied_to = scope:fcl1_fitna_caliph }
                     }
                     scope:fcl1_liberation_war = {
                         add_attacker = prev
                     }
                 }
-                # Rally willing disgruntled AI duke/king+ vassals (opinion < 0)
+                # Rally willing disgruntled direct AI duke/king+ vassals (opinion < 0)
                 scope:fcl1_fitna_caliph = {
-                    every_vassal_or_below = {
+                    every_vassal = {
                         limit = {
                             NOT = { this = scope:fcl1_liberation_leader }
+                            NOT = { is_at_war_with = scope:fcl1_liberation_leader }
                             fcl1_ai_willing_liberation_vassal_trigger = yes
                         }
                         scope:fcl1_liberation_war = {
