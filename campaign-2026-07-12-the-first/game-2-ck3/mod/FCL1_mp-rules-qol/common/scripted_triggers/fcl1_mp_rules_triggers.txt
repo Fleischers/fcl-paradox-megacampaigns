@@ -27,23 +27,57 @@ fcl1_target_protected_from_murder_trigger = {
 	}
 }
 
-# Scope: war — true if the war's casus belli directly targets c_roma
-# (or d_latium when the primary defender currently holds c_roma).
+# Scope: war — true if the war's casus belli targets c_roma or any de jure title above it
+# (e.g. d_latium, k_central_italy, e_western_roman_empire) while the primary defender or a vassal below them holds c_roma.
 fcl1_war_directly_targets_roma_trigger = {
 	exists = casus_belli
 	exists = primary_defender
+	exists = title:c_roma.holder
 	primary_defender = {
 		save_temporary_scope_as = fcl1_war_defender
 	}
+	title:c_roma.holder = {
+		OR = {
+			this = scope:fcl1_war_defender
+			is_vassal_or_below_of = scope:fcl1_war_defender
+		}
+	}
 	casus_belli = {
-		any_in_list = {
-			list = target_titles
-			OR = {
-				this = title:c_roma
-				AND = {
-					this = title:d_latium
-					scope:fcl1_war_defender = {
-						has_title = title:c_roma
+		any_target_title = {
+			save_temporary_scope_as = fcl1_war_target_title
+			title:c_roma = {
+				any_this_title_or_de_jure_above = {
+					this = scope:fcl1_war_target_title
+				}
+			}
+		}
+	}
+}
+
+# Scope: war — true if the war is a land-taking war (excluding independence_faction_war)
+# that would leave primary_defender with no sub-realm county outside the war's target titles
+# (or their de jure titles above). Uses no temporary lists so it is safe inside any_/every_ war loops.
+fcl1_war_would_unland_defender_trigger = {
+	exists = casus_belli
+	exists = primary_defender
+	NOT = { using_cb = independence_faction_war }
+	save_temporary_scope_as = fcl1_unland_war
+	casus_belli = {
+		any_target_title = { }
+	}
+	NOT = {
+		primary_defender = {
+			any_sub_realm_county = {
+				NOT = {
+					any_this_title_or_de_jure_above = {
+						save_temporary_scope_as = fcl1_candidate_de_jure_title
+						scope:fcl1_unland_war = {
+							casus_belli = {
+								any_target_title = {
+									this = scope:fcl1_candidate_de_jure_title
+								}
+							}
+						}
 					}
 				}
 			}

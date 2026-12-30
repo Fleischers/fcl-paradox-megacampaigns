@@ -17,7 +17,9 @@ fcl1_export_session_ledger_decision = {
 	}
 
 	effect = {
-		fcl1_log_session_ledger_effect = yes
+		hidden_effect = {
+			fcl1_log_session_ledger_effect = yes
+		}
 		send_interface_toast = {
 			type = event_toast_effect_good
 			title = fcl1_export_session_ledger_toast_title
@@ -41,20 +43,20 @@ fcl1_exile_sanctuary_decision = {
 		is_ai = no
 		current_date < 1444.1.1
 		is_landed = yes
-		sub_realm_size <= 1
 		any_character_war = {
 			primary_defender = root
 			attacker_war_score >= 25
+			fcl1_war_would_unland_defender_trigger = yes
 		}
 	}
 
 	is_valid = {
 		current_date < 1444.1.1
 		is_landed = yes
-		sub_realm_size <= 1
 		any_character_war = {
 			primary_defender = root
 			attacker_war_score >= 25
+			fcl1_war_would_unland_defender_trigger = yes
 		}
 	}
 
@@ -64,6 +66,7 @@ fcl1_exile_sanctuary_decision = {
 			limit = {
 				primary_defender = root
 				attacker_war_score >= 25
+				fcl1_war_would_unland_defender_trigger = yes
 			}
 			end_war = white_peace
 		}
@@ -72,12 +75,14 @@ fcl1_exile_sanctuary_decision = {
 			days = 1825
 		}
 		custom_tooltip = fcl1_exile_sanctuary_tt
-		every_player = {
-			limit = {
-				this != root
-			}
-			trigger_event = {
-				id = fcl1_mp_rules.0020
+		hidden_effect = {
+			every_player = {
+				limit = {
+					this != root
+				}
+				trigger_event = {
+					id = fcl1_mp_rules.0020
+				}
 			}
 		}
 	}

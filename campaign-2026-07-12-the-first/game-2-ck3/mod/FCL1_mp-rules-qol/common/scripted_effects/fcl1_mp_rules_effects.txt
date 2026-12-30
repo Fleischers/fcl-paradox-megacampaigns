@@ -16,7 +16,7 @@ fcl1_log_session_ledger_effect = {
 		}
 		set_variable = {
 			name = fcl1_ledger_realm_size
-			value = realm_size
+			value = sub_realm_size
 		}
 		set_variable = {
 			name = fcl1_ledger_gold
@@ -55,5 +55,76 @@ fcl1_log_session_ledger_effect = {
 		remove_variable = fcl1_ledger_income
 		remove_variable = fcl1_ledger_troops
 		remove_variable = fcl1_ledger_dynasty_living
+	}
+}
+
+# Scope: character — ends any active murder scheme targeting this character and notifies human schemers.
+fcl1_cancel_targeting_murder_schemes_effect = {
+	every_targeting_scheme = {
+		limit = {
+			scheme_type = murder
+			exists = scheme_target_character
+		}
+		scheme_target_character = {
+			save_scope_as = fcl1_blocked_target
+		}
+		if = {
+			limit = {
+				exists = scheme_owner
+				scheme_owner = {
+					is_ai = no
+				}
+			}
+			scheme_owner = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = fcl1_murder_scheme_blocked_title
+					desc = fcl1_murder_scheme_blocked_desc
+					left_icon = scope:fcl1_blocked_target
+				}
+			}
+		}
+		end_scheme = yes
+	}
+}
+
+# Scope: character (attacker violating Rule 1.8 Catholic Rome Guard)
+fcl1_apply_rome_guard_violation_effect = {
+	add_piety = -1000
+	add_character_modifier = {
+		modifier = fcl1_rome_violation_modifier
+		days = 3650
+	}
+	if = {
+		limit = {
+			exists = faith:catholic.religious_head
+			faith:catholic.religious_head != root
+		}
+		faith:catholic.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = fcl1_rome_guard_papal_outrage_opinion
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			exists = title:k_papal_state.holder
+			title:k_papal_state.holder != root
+		}
+		title:k_papal_state.holder = {
+			add_opinion = {
+				target = root
+				modifier = fcl1_rome_guard_papal_outrage_opinion
+			}
+		}
+	}
+	hidden_effect = {
+		every_player = {
+			limit = { this != root }
+			trigger_event = {
+				id = fcl1_mp_rules.0011
+			}
+		}
 	}
 }

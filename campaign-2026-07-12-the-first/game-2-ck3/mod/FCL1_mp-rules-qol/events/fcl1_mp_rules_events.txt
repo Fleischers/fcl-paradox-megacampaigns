@@ -95,6 +95,10 @@ fcl1_mp_rules.0010 = {
 	left_portrait = root
 	right_portrait = scope:fcl1_rome_defender
 
+	trigger = {
+		exists = scope:fcl1_rome_war
+	}
+
 	# Option A: Honor Rule 1.8 and stand down via white peace
 	option = {
 		name = fcl1_mp_rules.0010.a
@@ -103,48 +107,27 @@ fcl1_mp_rules.0010 = {
 			scope:fcl1_rome_war = {
 				end_war = white_peace
 			}
+			custom_tooltip = fcl1_mp_rules.0010.a.tt
 		}
-		custom_tooltip = fcl1_mp_rules.0010.a.tt
+		else_if = {
+			limit = {
+				exists = title:c_roma.holder
+				title:c_roma.holder = {
+					OR = {
+						this = root
+						is_vassal_or_below_of = root
+					}
+				}
+			}
+			fcl1_apply_rome_guard_violation_effect = yes
+			custom_tooltip = fcl1_mp_rules.0010.b.tt
+		}
 	}
 
 	# Option B: Override Rule 1.8 with heavy piety loss, Papal outrage, and world notice
 	option = {
 		name = fcl1_mp_rules.0010.b
-		add_piety = -1000
-		add_character_modifier = {
-			modifier = fcl1_rome_violation_modifier
-			days = 3650
-		}
-		if = {
-			limit = {
-				exists = faith:catholic.religious_head
-				faith:catholic.religious_head != root
-			}
-			faith:catholic.religious_head = {
-				add_opinion = {
-					target = root
-					modifier = fcl1_rome_guard_papal_outrage_opinion
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				exists = title:k_papal_state.holder
-				title:k_papal_state.holder != root
-			}
-			title:k_papal_state.holder = {
-				add_opinion = {
-					target = root
-					modifier = fcl1_rome_guard_papal_outrage_opinion
-				}
-			}
-		}
-		every_player = {
-			limit = { this != root }
-			trigger_event = {
-				id = fcl1_mp_rules.0011
-			}
-		}
+		fcl1_apply_rome_guard_violation_effect = yes
 		custom_tooltip = fcl1_mp_rules.0010.b.tt
 	}
 }
