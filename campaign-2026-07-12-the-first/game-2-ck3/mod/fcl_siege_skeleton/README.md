@@ -1,6 +1,6 @@
 # Siege Skeleton (`fcl_siege_skeleton`)
 
-Standalone **Crusader Kings III (v1.19.\*)** cosmetic mod that replaces **only besieging army map soldiers** (during `state = "besiege"` and `siege_won`) with a low-poly Skyrim-style **Skeleton Warrior** banging a notched ancient Nord war-axe against a rusted round shield, complete with an optional skeletal war-cry + shield-bang FMOD audio pipeline.
+Standalone **Crusader Kings III (v1.19.\*)** cosmetic mod that replaces **only besieging army map soldiers** (during `state = "besiege"` and `siege_won`) with a low-poly Skyrim-style bare **Skeleton Warrior** banging an **Ancient Nord Sword** against a **Banded Iron Shield**, complete with the original meme skeletal war-cry + shield-bang FMOD audio pipeline.
 
 ---
 
@@ -31,9 +31,9 @@ Standalone **Crusader Kings III (v1.19.\*)** cosmetic mod that replaces **only b
 ## 3D Model & Textures Pipeline (Blender 5.3+)
 
 The mod ships with **pre-built** `.mesh` and 512x512 PBR `.dds` files ready to test in-game immediately under `gfx/models/units/infantry/fcl_siege_skeleton/`:
-- `fcl_siege_skeleton.mesh` (rigged to CK3 1.19's exact 61-bone `THE_RIG` infantry hierarchy so vanilla `infantry_01_besiege.anim` plays cleanly)
-- `fcl_siege_skeleton_shield.mesh` (battered oak & rusted-iron round shield attached to `Left_hand_node_1`)
-- `fcl_siege_skeleton_weapon.mesh` (notched ancient Nord war-axe attached to `Right_hand_node_1`)
+- `fcl_siege_skeleton.mesh` (bare antique-ochre anatomical skeleton rigged to CK3 1.19's exact 61-bone `THE_RIG` infantry hierarchy so vanilla `infantry_01_besiege.anim` plays cleanly)
+- `fcl_siege_skeleton_shield.mesh` (Skyrim Banded Iron Shield — chestnut planks, giant hammered silver-iron center boss, 4 flared cross brackets, rim & rivets — attached to `Left_hand_node_1`)
+- `fcl_siege_skeleton_weapon.mesh` (Skyrim Ancient Nord Sword with winged crossguard & tapered diamond blade attached to `Right_hand_node_1`)
 - `fcl_siege_skeleton_collider.mesh` (invisible `Collision`-shader box keeping wrapped armies clickable)
 - 6 PBR textures (`_diffuse.dds`, `_normal.dds` in CK3 `RRxG` format, `_properties.dds` with metalness/roughness, full 10-level mipmaps)
 

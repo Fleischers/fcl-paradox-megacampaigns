@@ -195,162 +195,147 @@ def write_dds_rgba8(path, rgba_u8, is_normal=False):
 
 def generate_textures():
     """
-    Generate two 512x512 4-quadrant PBR texture sets:
+    Generate two 512x512 4-quadrant PBR texture sets matching the Skyrim meme skeleton:
       Body atlas (fcl_siege_skeleton_*.dds):
-        Q0 (u 0..0.5, v 0..0.5): Aged yellowed ivory bone (cracks + grime)
-        Q1 (u 0.5..1, v 0..0.5): Hollow charcoal/obsidian socket & shadow void
-        Q2 (u 0..0.5, v 0.5..1): Tattered ancient dark wool/leather loincloth & straps
-        Q3 (u 0.5..1, v 0.5..1): Corroded Nordic iron pauldron/bracers with rust
+        Q0 (u 0..0.5, v 0..0.5): Warm antique ochre/sepia aged bone (pops on snow & grass)
+        Q1 (u 0.5..1, v 0..0.5): Deep obsidian hollow eye/nose/mouth socket void
+        Q2 (u 0..0.5, v 0.5..1): Dark weathered crevice bone (spine, joints, inner rib/pelvis shadow)
+        Q3 (u 0.5..1, v 0.5..1): Sun-bleached ivory highlight bone (skull dome, teeth, sternum)
       Weapons atlas (fcl_siege_skeleton_weapons_*.dds):
-        Q0 (u 0..0.5, v 0..0.5): Weathered oak shield planks (woodgrain + plank seams)
-        Q1 (u 0.5..1, v 0..0.5): Rusted iron shield rim/boss & notched axe head
-        Q2 (u 0..0.5, v 0.5..1): Faded dried-ochre/crimson Nordic warpaint & leather grip
-        Q3 (u 0.5..1, v 0.5..1): Aged ash weapon haft wood
+        Q0 (u 0..0.5, v 0..0.5): Warm chestnut/walnut wood planks (Banded Iron Shield body)
+        Q1 (u 0.5..1, v 0..0.5): Bright hammered weathered silver-iron (shield boss, flared bands, rim, sword edge)
+        Q2 (u 0..0.5, v 0.5..1): Dark forged Ancient Nord iron (sword blade fuller, winged crossguard, pommel)
+        Q3 (u 0.5..1, v 0.5..1): Dark weathered leather (sword grip & shield back strap)
     Note: PDX/DirectX DDS V=0 is TOP of image (row 0), so v in [0..0.5] -> rows 0..255.
+    CK3 pdxmesh.shader (`standard`) _properties.dds channel layout:
+      R=0 (unused), G=specular, B=metalness, A=roughness
     """
     S = 512
     H = S // 2
+    yy, xx = np.mgrid[0:H, 0:H]
 
     # --- 1. BODY ATLAS ---
     diff = np.zeros((S, S, 4), dtype=np.uint8)
-    # CK3 pdxmesh.shader (`standard`) _properties.dds channel layout:
-    # R=0 (unused), G=specular, B=metalness, A=roughness
     prop = np.zeros((S, S, 4), dtype=np.uint8)
     hmap = np.zeros((S, S), dtype=np.float32)
 
-    # Q0: Aged ivory bone (top-left: rows 0..256, cols 0..256)
-    n_bone = _fbm(H, H, 32, 4, seed=101)
+    # Q0: Warm antique ochre/sepia bone (top-left)
+    n_bone = _fbm(H, H, 28, 4, seed=101)
     n_fine = _fbm(H, H, 8, 3, seed=102)
     cracks = (np.abs(_fbm(H, H, 16, 3, seed=103) - 0.5) < 0.018).astype(np.float32)
-    bone_r = np.clip(218 - 42 * n_bone - 22 * n_fine - 65 * cracks, 65, 240)
-    bone_g = np.clip(202 - 46 * n_bone - 22 * n_fine - 60 * cracks, 58, 225)
-    bone_b = np.clip(164 - 48 * n_bone - 18 * n_fine - 50 * cracks, 45, 190)
-    diff[0:H, 0:H, 0] = bone_r
-    diff[0:H, 0:H, 1] = bone_g
-    diff[0:H, 0:H, 2] = bone_b
+    diff[0:H, 0:H, 0] = np.clip(192 - 48 * n_bone - 20 * n_fine - 58 * cracks, 68, 212)
+    diff[0:H, 0:H, 1] = np.clip(158 - 46 * n_bone - 18 * n_fine - 52 * cracks, 52, 180)
+    diff[0:H, 0:H, 2] = np.clip(104 - 40 * n_bone - 14 * n_fine - 40 * cracks, 30, 128)
     diff[0:H, 0:H, 3] = 255
-    prop[0:H, 0:H, 0] = 0    # unused in CK3 standard shader
-    prop[0:H, 0:H, 1] = 45   # dielectric specular
+    prop[0:H, 0:H, 0] = 0
+    prop[0:H, 0:H, 1] = 48   # subtle dry bone specular
     prop[0:H, 0:H, 2] = 0    # non-metal
-    prop[0:H, 0:H, 3] = np.clip(195 + 35 * n_bone, 170, 240)  # matte bone
-    hmap[0:H, 0:H] = 0.5 + 0.18 * n_fine - 0.35 * cracks
+    prop[0:H, 0:H, 3] = np.clip(182 + 40 * n_bone, 155, 232)
+    hmap[0:H, 0:H] = 0.5 + 0.20 * n_fine - 0.36 * cracks
 
-    # Q1: Deep hollow socket black (top-right: rows 0..256, cols 256..512)
+    # Q1: Deep hollow obsidian socket void (top-right)
     n_void = _fbm(H, H, 16, 2, seed=201)
-    diff[0:H, H:S, 0] = np.clip(18 + 14 * n_void, 10, 40)
-    diff[0:H, H:S, 1] = np.clip(15 + 12 * n_void, 8, 35)
-    diff[0:H, H:S, 2] = np.clip(14 + 10 * n_void, 8, 32)
+    diff[0:H, H:S, 0] = np.clip(12 + 10 * n_void, 6, 26)
+    diff[0:H, H:S, 1] = np.clip(10 + 8 * n_void, 5, 22)
+    diff[0:H, H:S, 2] = np.clip(9 + 7 * n_void, 4, 20)
     diff[0:H, H:S, 3] = 255
     prop[0:H, H:S, 0] = 0
-    prop[0:H, H:S, 1] = 10   # deep shadow void low specular
-    prop[0:H, H:S, 2] = 0    # non-metal
-    prop[0:H, H:S, 3] = 245
-    hmap[0:H, H:S] = 0.2 + 0.05 * n_void
+    prop[0:H, H:S, 1] = 8
+    prop[0:H, H:S, 2] = 0
+    prop[0:H, H:S, 3] = 248
+    hmap[0:H, H:S] = 0.15 + 0.04 * n_void
 
-    # Q2: Tattered dark ancient wool & leather (bottom-left: rows 256..512, cols 0..256)
-    n_cloth = _fbm(H, H, 20, 4, seed=301)
-    yy, xx = np.mgrid[0:H, 0:H]
-    weave = 0.5 * np.sin(xx * 0.9) * np.sin(yy * 0.9)
-    diff[H:S, 0:H, 0] = np.clip(62 + 30 * n_cloth + 8 * weave, 28, 105)
-    diff[H:S, 0:H, 1] = np.clip(48 + 24 * n_cloth + 6 * weave, 22, 85)
-    diff[H:S, 0:H, 2] = np.clip(38 + 18 * n_cloth + 5 * weave, 18, 70)
+    # Q2: Dark crevice/weathered umber bone (bottom-left: spine gaps, joints, inner pelvis)
+    n_dark = _fbm(H, H, 20, 4, seed=301)
+    diff[H:S, 0:H, 0] = np.clip(112 - 36 * n_dark, 48, 134)
+    diff[H:S, 0:H, 1] = np.clip(86 - 30 * n_dark, 36, 106)
+    diff[H:S, 0:H, 2] = np.clip(54 - 22 * n_dark, 22, 72)
     diff[H:S, 0:H, 3] = 255
     prop[H:S, 0:H, 0] = 0
-    prop[H:S, 0:H, 1] = 35   # matte dielectric specular
-    prop[H:S, 0:H, 2] = 0    # non-metal
-    prop[H:S, 0:H, 3] = np.clip(218 + 25 * n_cloth, 195, 248)
-    hmap[H:S, 0:H] = 0.5 + 0.14 * weave + 0.22 * n_cloth
+    prop[H:S, 0:H, 1] = 32
+    prop[H:S, 0:H, 2] = 0
+    prop[H:S, 0:H, 3] = np.clip(212 + 28 * n_dark, 185, 245)
+    hmap[H:S, 0:H] = 0.42 + 0.22 * n_dark
 
-    # Q3: Corroded ancient Nordic iron (bottom-right: rows 256..512, cols 256..512)
-    n_iron = _fbm(H, H, 24, 4, seed=401)
-    n_rust = _fbm(H, H, 14, 4, seed=402)
-    rust_mask = np.clip((n_rust - 0.52) * 3.2, 0.0, 1.0)
-    iron_r = (86 + 38 * n_iron) * (1 - rust_mask) + (128 + 30 * n_rust) * rust_mask
-    iron_g = (90 + 36 * n_iron) * (1 - rust_mask) + (62 + 22 * n_rust) * rust_mask
-    iron_b = (96 + 34 * n_iron) * (1 - rust_mask) + (34 + 14 * n_rust) * rust_mask
-    diff[H:S, H:S, 0] = np.clip(iron_r, 35, 195)
-    diff[H:S, H:S, 1] = np.clip(iron_g, 30, 175)
-    diff[H:S, H:S, 2] = np.clip(iron_b, 25, 165)
+    # Q3: Highlighted antique ivory bone (bottom-right: skull crown, teeth, sternum)
+    n_hi = _fbm(H, H, 26, 4, seed=401)
+    cracks_hi = (np.abs(_fbm(H, H, 18, 3, seed=402) - 0.5) < 0.014).astype(np.float32)
+    diff[H:S, H:S, 0] = np.clip(216 - 36 * n_hi - 55 * cracks_hi, 85, 232)
+    diff[H:S, H:S, 1] = np.clip(186 - 38 * n_hi - 50 * cracks_hi, 72, 204)
+    diff[H:S, H:S, 2] = np.clip(134 - 36 * n_hi - 38 * cracks_hi, 48, 156)
     diff[H:S, H:S, 3] = 255
     prop[H:S, H:S, 0] = 0
-    prop[H:S, H:S, 1] = 48   # dielectric specular for rust; unrusted iron F0 comes from albedo
-    prop[H:S, H:S, 2] = np.clip(225 * (1 - 0.75 * rust_mask), 40, 235)  # metallic iron, matte rust
-    prop[H:S, H:S, 3] = np.clip(115 + 95 * rust_mask + 25 * n_iron, 95, 235)
-    hmap[H:S, H:S] = 0.5 + 0.25 * n_iron - 0.18 * rust_mask
+    prop[H:S, H:S, 1] = 56
+    prop[H:S, H:S, 2] = 0
+    prop[H:S, H:S, 3] = np.clip(168 + 34 * n_hi, 145, 220)
+    hmap[H:S, H:S] = 0.55 + 0.16 * n_hi - 0.30 * cracks_hi
 
-    norm = _height_to_rrxg_normal(hmap, strength=2.4)
+    norm = _height_to_rrxg_normal(hmap, strength=2.6)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_diffuse.dds"), diff)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_normal.dds"), norm, is_normal=True)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_properties.dds"), prop)
 
     # --- 2. WEAPONS & SHIELD ATLAS ---
     wdiff = np.zeros((S, S, 4), dtype=np.uint8)
-    # CK3 pdxmesh.shader (`standard`) _properties.dds channel layout:
-    # R=0 (unused), G=specular, B=metalness, A=roughness
     wprop = np.zeros((S, S, 4), dtype=np.uint8)
     whmap = np.zeros((S, S), dtype=np.float32)
 
-    # Q0: Weathered oak shield planks (top-left)
-    n_wood = _fbm(H, H, 28, 4, seed=501)
-    grain = np.sin((xx * 0.22 + n_wood * 6.0) * math.pi) * 0.5 + 0.5
-    plank_seam = ((xx % 42) < 3).astype(np.float32)
-    plank_tint = (((xx // 42) * 37) % 19 - 9) * 1.4
-    wdiff[0:H, 0:H, 0] = np.clip(92 + 34 * grain + plank_tint - 52 * plank_seam, 22, 150)
-    wdiff[0:H, 0:H, 1] = np.clip(70 + 26 * grain + plank_tint * 0.8 - 42 * plank_seam, 18, 120)
-    wdiff[0:H, 0:H, 2] = np.clip(50 + 18 * grain + plank_tint * 0.6 - 30 * plank_seam, 14, 92)
+    # Q0: Rich warm chestnut/walnut planks for Skyrim Banded Iron Shield (top-left)
+    n_wood = _fbm(H, H, 26, 4, seed=501)
+    grain = np.sin((xx * 0.24 + n_wood * 6.5) * math.pi) * 0.5 + 0.5
+    plank_seam = ((xx % 40) < 3).astype(np.float32)
+    plank_tint = (((xx // 40) * 37) % 17 - 8) * 1.8
+    wdiff[0:H, 0:H, 0] = np.clip(118 + 34 * grain + plank_tint - 58 * plank_seam, 26, 165)
+    wdiff[0:H, 0:H, 1] = np.clip(72 + 22 * grain + plank_tint * 0.7 - 38 * plank_seam, 18, 108)
+    wdiff[0:H, 0:H, 2] = np.clip(44 + 14 * grain + plank_tint * 0.5 - 24 * plank_seam, 12, 72)
     wdiff[0:H, 0:H, 3] = 255
     wprop[0:H, 0:H, 0] = 0
-    wprop[0:H, 0:H, 1] = 35  # dielectric specular
-    wprop[0:H, 0:H, 2] = 0   # non-metal
-    wprop[0:H, 0:H, 3] = np.clip(200 + 30 * n_wood, 175, 242)
-    whmap[0:H, 0:H] = 0.55 + 0.16 * grain - 0.42 * plank_seam
+    wprop[0:H, 0:H, 1] = 38
+    wprop[0:H, 0:H, 2] = 0
+    wprop[0:H, 0:H, 3] = np.clip(192 + 34 * n_wood, 165, 238)
+    whmap[0:H, 0:H] = 0.55 + 0.18 * grain - 0.45 * plank_seam
 
-    # Q1: Rusted iron shield rim, boss, & notched Nord axe blade (top-right)
-    n_steel = _fbm(H, H, 18, 4, seed=601)
-    n_rust2 = _fbm(H, H, 12, 4, seed=602)
-    rmask2 = np.clip((n_rust2 - 0.50) * 3.0, 0.0, 1.0)
-    # Brighter worn cutting edge streak near bottom of Q1
-    edge_gleam = np.clip((yy - (H - 36)) / 36.0, 0.0, 1.0) * (1.0 - 0.6 * rmask2)
-    sr = (102 + 42 * n_steel) * (1 - rmask2) + (138 + 28 * n_rust2) * rmask2 + 55 * edge_gleam
-    sg = (108 + 40 * n_steel) * (1 - rmask2) + (64 + 18 * n_rust2) * rmask2 + 55 * edge_gleam
-    sb = (116 + 38 * n_steel) * (1 - rmask2) + (34 + 12 * n_rust2) * rmask2 + 58 * edge_gleam
-    wdiff[0:H, H:S, 0] = np.clip(sr, 38, 225)
-    wdiff[0:H, H:S, 1] = np.clip(sg, 32, 220)
-    wdiff[0:H, H:S, 2] = np.clip(sb, 26, 225)
+    # Q1: Bright hammered silver-iron for Banded Iron Shield boss, flared bands, rim & rivets (top-right)
+    n_ham = _fbm(H, H, 10, 4, seed=601)
+    n_pit = _fbm(H, H, 18, 3, seed=602)
+    pit_mask = np.clip((0.40 - n_pit) * 3.5, 0.0, 1.0)
+    wdiff[0:H, H:S, 0] = np.clip(162 + 38 * n_ham - 68 * pit_mask, 58, 212)
+    wdiff[0:H, H:S, 1] = np.clip(164 + 36 * n_ham - 70 * pit_mask, 56, 214)
+    wdiff[0:H, H:S, 2] = np.clip(168 + 34 * n_ham - 72 * pit_mask, 56, 218)
     wdiff[0:H, H:S, 3] = 255
     wprop[0:H, H:S, 0] = 0
-    wprop[0:H, H:S, 1] = 50  # dielectric specular for rust; unrusted iron F0 comes from albedo
-    wprop[0:H, H:S, 2] = np.clip(235 * (1 - 0.72 * rmask2), 45, 245)  # metallic iron/steel
-    wprop[0:H, H:S, 3] = np.clip(102 + 100 * rmask2 - 32 * edge_gleam, 65, 232)
-    whmap[0:H, H:S] = 0.5 + 0.22 * n_steel - 0.20 * rmask2
+    wprop[0:H, H:S, 1] = 52
+    wprop[0:H, H:S, 2] = np.clip(232 - 90 * pit_mask, 110, 245)  # bright hammered metal
+    wprop[0:H, H:S, 3] = np.clip(98 + 85 * pit_mask + 28 * n_ham, 72, 215)
+    whmap[0:H, H:S] = 0.55 + 0.28 * n_ham - 0.34 * pit_mask
 
-    # Q2: Faded dark crimson/ochre Nordic shield trim & leather grip wrap (bottom-left)
-    n_paint = _fbm(H, H, 16, 4, seed=701)
-    chip = (n_paint < 0.34).astype(np.float32)
-    wdiff[H:S, 0:H, 0] = np.clip((118 + 25 * n_paint) * (1 - chip) + 74 * chip, 35, 160)
-    wdiff[H:S, 0:H, 1] = np.clip((42 + 16 * n_paint) * (1 - chip) + 56 * chip, 24, 95)
-    wdiff[H:S, 0:H, 2] = np.clip((34 + 12 * n_paint) * (1 - chip) + 42 * chip, 20, 78)
+    # Q2: Dark forged Ancient Nord sword iron (bottom-left: blade fuller, winged crossguard, pommel)
+    n_nord = _fbm(H, H, 14, 4, seed=701)
+    n_etch = _fbm(H, H, 6, 3, seed=702)
+    wdiff[H:S, 0:H, 0] = np.clip(74 + 36 * n_nord + 14 * n_etch, 36, 132)
+    wdiff[H:S, 0:H, 1] = np.clip(76 + 34 * n_nord + 14 * n_etch, 36, 134)
+    wdiff[H:S, 0:H, 2] = np.clip(82 + 34 * n_nord + 14 * n_etch, 40, 142)
     wdiff[H:S, 0:H, 3] = 255
     wprop[H:S, 0:H, 0] = 0
-    wprop[H:S, 0:H, 1] = 35  # dielectric specular
-    wprop[H:S, 0:H, 2] = 0   # non-metal
-    wprop[H:S, 0:H, 3] = np.clip(210 + 25 * n_paint, 185, 245)
-    whmap[H:S, 0:H] = 0.52 + 0.14 * n_paint - 0.12 * chip
+    wprop[H:S, 0:H, 1] = 50
+    wprop[H:S, 0:H, 2] = np.clip(218 - 55 * (1 - n_nord), 120, 238)
+    wprop[H:S, 0:H, 3] = np.clip(112 + 52 * (1 - n_nord), 80, 195)
+    whmap[H:S, 0:H] = 0.50 + 0.26 * n_etch - 0.16 * n_nord
 
-    # Q3: Aged ash axe haft (bottom-right)
-    n_haft = _fbm(H, H, 22, 3, seed=801)
-    hgrain = np.sin((yy * 0.25 + n_haft * 4.5) * math.pi) * 0.5 + 0.5
-    wdiff[H:S, H:S, 0] = np.clip(108 + 28 * hgrain, 48, 155)
-    wdiff[H:S, H:S, 1] = np.clip(82 + 22 * hgrain, 36, 122)
-    wdiff[H:S, H:S, 2] = np.clip(56 + 16 * hgrain, 24, 88)
+    # Q3: Dark weathered leather grip & back shield strap (bottom-right)
+    n_lth = _fbm(H, H, 18, 3, seed=801)
+    wrap = np.sin(yy * 0.45) * 0.5 + 0.5
+    wdiff[H:S, H:S, 0] = np.clip(68 + 20 * n_lth + 8 * wrap, 34, 98)
+    wdiff[H:S, H:S, 1] = np.clip(46 + 14 * n_lth + 6 * wrap, 22, 70)
+    wdiff[H:S, H:S, 2] = np.clip(30 + 10 * n_lth + 4 * wrap, 14, 48)
     wdiff[H:S, H:S, 3] = 255
     wprop[H:S, H:S, 0] = 0
-    wprop[H:S, H:S, 1] = 35  # dielectric specular
-    wprop[H:S, H:S, 2] = 0   # non-metal
-    wprop[H:S, H:S, 3] = 208
-    whmap[H:S, H:S] = 0.5 + 0.14 * hgrain
+    wprop[H:S, H:S, 1] = 32
+    wprop[H:S, H:S, 2] = 0
+    wprop[H:S, H:S, 3] = 218
+    whmap[H:S, H:S] = 0.48 + 0.18 * wrap + 0.12 * n_lth
 
-    wnorm = _height_to_rrxg_normal(whmap, strength=2.6)
+    wnorm = _height_to_rrxg_normal(whmap, strength=2.8)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_weapons_diffuse.dds"), wdiff)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_weapons_normal.dds"), wnorm, is_normal=True)
     write_dds_rgba8(os.path.join(OUT_GFX_DIR, "fcl_siege_skeleton_weapons_properties.dds"), wprop)
@@ -856,271 +841,404 @@ def build_armature(skeleton):
 
 
 def build_skeleton_warrior(skeleton, arm_obj):
+    """
+    Pure, bare anatomical Skyrim-style Skeleton Warrior matching the YouTube meme
+    reference (https://www.youtube.com/watch?v=79JwJT4SCvQ):
+      - Bare weathered antique-ochre skull (no helmet/circlet), deep obsidian sockets,
+        high cheekbones, and wide-open screaming jaw with ivory teeth.
+      - Segmented bare vertebral spine with dark intervertebral crevices.
+      - 6-pair hollow sculpted ribcage + central highlighted sternum + curved clavicles
+        & dorsal scapulae (zero armor/pauldrons/cloth hiding the silhouette).
+      - Iconic flared bare butterfly pelvis with dark hip sockets.
+      - Slender anatomical bare limbs (humerus, twin radius/ulna, bony hands,
+        femur, patella, twin tibia/fibula, skeletal feet).
+    """
     pos = {b["name"]: pdx_to_bl(b["world_pos"]) for b in skeleton}
     bnames = [b["name"] for b in skeleton]
     B = RiggedMeshBuilder("fcl_siege_skeleton", bone_names=bnames)
 
-    # Quadrant IDs in body atlas:
-    BONE = 0
-    VOID = 1
-    CLOTH = 2
-    IRON = 3
+    # Body atlas quadrants:
+    BONE = 0   # warm antique ochre/sepia bone
+    VOID = 1   # pitch-black hollow sockets & open throat
+    DARK = 2   # deep aged umber crevice/joint bone
+    HIGH = 3   # sun-bleached ivory highlight bone (skull dome, teeth, sternum)
 
-    # ---- 1. SKULL & ROARING JAW (slightly scaled up 1.18x for crisp map readability) ----
+    # ---- 1. BARE SKULL & WIDE-OPEN SCREAMING JAW (smooth anatomical proportions) ----
     head_p = pos["Character1_Head"]
     neck_p = pos["Character1_Neck"]
     w_head = {"Character1_Head": 1.0}
     w_neck = {"Character1_Neck": 1.0}
 
-    # Cranium dome
-    B.add_sphere(head_p + Vector((0, 1.5, 11.5)), (11.2, 12.8, 12.2), BONE, w_head, segs=12, rings=8)
-    # Pronounced Skyrim-style brow ridge (angry/menacing slant)
-    B.add_box(head_p + Vector((0, -9.8, 13.8)), (17.5, 4.8, 3.6), BONE, w_head, rot_euler=(0.14, 0, 0))
-    # Cheekbones / zygomatic arches
-    for side in (-1.0, 1.0):
-        B.add_sphere(head_p + Vector((side * 7.2, -7.8, 6.2)), (4.4, 4.6, 3.8), BONE, w_head, segs=8, rings=6)
-        # Deep hollow eye sockets (obsidian void)
-        B.add_sphere(head_p + Vector((side * 4.4, -9.8, 10.4)), (3.3, 3.4, 2.9), VOID, w_head, segs=8, rings=6)
-    # Nasal cavity dark triangle + maxilla (upper jaw)
-    B.add_box(head_p + Vector((0, -11.0, 6.4)), (3.2, 3.2, 4.0), VOID, w_head)
-    B.add_box(head_p + Vector((0, -8.5, 3.5)), (11.5, 7.6, 4.4), BONE, w_head)
-    # Upper teeth bar
-    for tx in (-3.6, -1.8, 0.0, 1.8, 3.6):
-        B.add_box(head_p + Vector((tx, -11.6, 0.9)), (1.35, 1.6, 2.1), BONE, w_head)
-    # Open roaring mandible (jaw) + dark mouth cavity
-    B.add_box(head_p + Vector((0, -7.2, -1.8)), (9.6, 6.8, 4.8), VOID, w_head)
-    B.add_box(head_p + Vector((0, -7.8, -5.2)), (10.6, 8.6, 3.2), BONE, w_head, rot_euler=(0.24, 0, 0))
+    # Smooth elongated cranium dome + subtle face/brow integration (zero circlet!)
+    B.add_sphere(head_p + Vector((0, 1.4, 12.2)), (10.0, 12.4, 12.0), HIGH, w_head, segs=16, rings=10)
+    B.add_sphere(head_p + Vector((0, 5.6, 8.6)), (8.2, 8.2, 8.4), BONE, w_head, segs=12, rings=8)
+    # Recessed dark face backing plate behind eye sockets & nose (creates true hollow sockets!)
+    B.add_sphere(head_p + Vector((0, -5.8, 8.6)), (8.0, 4.8, 6.2), VOID, w_head, segs=12, rings=8)
+    # Sculpted curved brow ridge arching over the sockets (smooth rounded spheres/segments, no boxy corners)
     for side in (-1.0, 1.0):
         B.add_segment(
-            head_p + Vector((side * 6.4, -2.5, 4.2)),
-            head_p + Vector((side * 4.8, -7.2, -4.6)),
-            2.0, 1.8, BONE, w_head, segs=6,
+            head_p + Vector((0.0, -9.6, 12.4)),
+            head_p + Vector((side * 7.2, -7.8, 13.4)),
+            2.3, 2.0, HIGH, w_head, segs=8, smooth=True,
         )
-    # Lower teeth row
-    for tx in (-3.0, -1.5, 0.0, 1.5, 3.0):
-        B.add_box(head_p + Vector((tx, -11.2, -3.2)), (1.2, 1.4, 1.8), BONE, w_head)
-    # Cracked Nordic iron circlet/helmet rim (optional subtle warrior silhouette detail!)
-    B.add_box(head_p + Vector((0, 0.5, 16.5)), (21.5, 24.0, 2.8), IRON, w_head, rot_euler=(-0.10, 0, 0))
+        # Outer orbital rim wrapping around outside of eye socket down to cheekbone
+        B.add_segment(
+            head_p + Vector((side * 7.2, -7.8, 13.4)),
+            head_p + Vector((side * 7.4, -7.4, 7.0)),
+            1.9, 2.3, BONE, w_head, segs=7, smooth=True,
+        )
+        # Sculpted cheekbone blending smoothly into maxilla & back zygomatic arch
+        B.add_sphere(head_p + Vector((side * 6.0, -7.8, 6.0)), (3.4, 3.6, 2.8), HIGH, w_head, segs=10, rings=7)
+        B.add_segment(
+            head_p + Vector((side * 6.4, -7.0, 6.2)),
+            head_p + Vector((side * 7.6, 0.8, 7.2)),
+            1.8, 1.5, BONE, w_head, segs=6, smooth=True,
+        )
+        # Recessed dark orbital shadow disc INSIDE the bony eye rim (never protrudes!)
+        B.add_sphere(head_p + Vector((side * 3.8, -8.5, 9.8)), (2.9, 1.6, 2.7), VOID, w_head, segs=10, rings=6)
 
-    # ---- 2. SPINE & RIBCAGE ----
+    # Central nasal bridge bone + dark recessed nasal cavity
+    B.add_segment(
+        head_p + Vector((0, -9.8, 12.2)),
+        head_p + Vector((0, -10.4, 8.6)),
+        1.7, 1.2, HIGH, w_head, segs=7, smooth=True,
+    )
+    B.add_sphere(head_p + Vector((0, -9.5, 6.4)), (1.7, 1.3, 2.3), VOID, w_head, segs=8, rings=6)
+
+    # Sculpted curved maxilla (upper jaw) + upper teeth row
+    B.add_sphere(head_p + Vector((0, -7.2, 3.6)), (5.6, 4.8, 2.8), BONE, w_head, segs=12, rings=7)
+    for tx in (-3.2, -1.9, -0.65, 0.65, 1.9, 3.2):
+        # Curve teeth slightly along dental arch
+        ty = -10.7 + (tx * tx) * 0.08
+        B.add_box(head_p + Vector((tx, ty, 1.2)), (1.05, 1.2, 2.2), HIGH, w_head)
+
+    # Wide-open screaming jaw (mandible hinged wide with dark hollow throat!)
+    B.add_sphere(head_p + Vector((0, -6.2, -2.4)), (4.6, 3.8, 4.0), VOID, w_head, segs=10, rings=6)
+    # Rounded skeletal chin & mandible arch (smooth segments, no blocky cube!)
+    B.add_sphere(head_p + Vector((0, -8.8, -7.2)), (4.2, 3.2, 2.2), BONE, w_head, segs=10, rings=6)
+    for side in (-1.0, 1.0):
+        B.add_segment(
+            head_p + Vector((side * 6.0, -1.6, 4.8)),
+            head_p + Vector((side * 4.8, -4.6, -5.6)),
+            1.8, 1.6, DARK, w_head, segs=7, smooth=True,
+        )
+        B.add_segment(
+            head_p + Vector((side * 4.8, -4.6, -5.6)),
+            head_p + Vector((side * 2.8, -9.4, -7.4)),
+            1.7, 1.6, BONE, w_head, segs=7, smooth=True,
+        )
+    # Lower teeth row curved inside the roaring mandible
+    for tx in (-2.7, -1.6, -0.55, 0.55, 1.6, 2.7):
+        ty = -10.2 + (tx * tx) * 0.09
+        B.add_box(head_p + Vector((tx, ty, -5.1)), (0.95, 1.1, 2.0), HIGH, w_head, rot_euler=(0.24, 0, 0))
+
+    # ---- 2. SEGMENTED BARE SPINE & HOLLOW TEARDROP 6-PAIR RIBCAGE ----
     hips_p = pos["Character1_Hips"]
     sp0 = pos["Character1_Spine"]
     sp1 = pos["Character1_Spine1"]
     sp2 = pos["Character1_Spine2"]
 
-    spine_pts = [
-        (hips_p, sp0, {"Character1_Hips": 0.5, "Character1_Spine": 0.5}),
-        (sp0, sp1, {"Character1_Spine": 0.5, "Character1_Spine1": 0.5}),
-        (sp1, sp2, {"Character1_Spine1": 0.5, "Character1_Spine2": 0.5}),
-        (sp2, neck_p, {"Character1_Spine2": 0.5, "Character1_Neck": 0.5}),
-        (neck_p, head_p + Vector((0, 1.0, 3.0)), w_neck),
+    # Build individual sculpted vertebrae discs with dark gaps along neck + torso + bare waist
+    spine_chain = [
+        (hips_p + Vector((0, 2.2, 3.0)),  sp0 + Vector((0, 3.8, 0.0)),    {"Character1_Hips": 0.5, "Character1_Spine": 0.5}, 3, 4.0),
+        (sp0 + Vector((0, 3.8, 0.0)),     sp1 + Vector((0, 5.0, 0.0)),    {"Character1_Spine": 0.5, "Character1_Spine1": 0.5}, 3, 3.7),
+        (sp1 + Vector((0, 5.0, 0.0)),     sp2 + Vector((0, 5.4, 0.0)),    {"Character1_Spine1": 0.5, "Character1_Spine2": 0.5}, 3, 3.4),
+        (sp2 + Vector((0, 5.4, 0.0)),     neck_p + Vector((0, 3.4, 0.0)), {"Character1_Spine2": 0.5, "Character1_Neck": 0.5}, 3, 3.0),
+        (neck_p + Vector((0, 3.4, 0.0)),  head_p + Vector((0, 1.8, 2.2)), w_neck, 3, 2.7),
     ]
-    for a, b, w in spine_pts:
-        B.add_segment(a + Vector((0, 5.5, 0)), b + Vector((0, 5.5, 0)), 4.6, 4.4, BONE, w, segs=7)
-        # Vertebra dorsal knobs
-        mid = 0.5 * (a + b) + Vector((0, 8.8, 0))
-        B.add_box(mid, (4.2, 4.4, 4.0), BONE, w)
+    for a, b, w, count, rad in spine_chain:
+        B.add_segment(a, b, rad * 0.62, rad * 0.60, DARK, w, segs=7)
+        for k in range(count):
+            t = (k + 0.5) / count
+            vp = a.lerp(b, t)
+            B.add_sphere(vp, (rad * 1.08, rad * 0.90, rad * 0.62), BONE, w, segs=8, rings=5)
+            B.add_box(vp + Vector((0, rad * 1.10, -0.5)), (2.0, 3.2, 2.0), DARK, w)
 
-    # Ribcage (5 bold curved rib pairs so gaps clearly read on the campaign map)
+    # 6 crisp, slender teardrop rib pairs with generous open hollow gaps (exact frame 00:02!)
     rib_specs = [
-        (sp2 + Vector((0, 5.0, 5.0)),  17.5, 11.0, 2.3, 3.0, {"Character1_Spine2": 1.0}),
-        (sp2 + Vector((0, 5.0, -1.5)), 18.8, 12.2, 2.4, 3.5, {"Character1_Spine2": 0.8, "Character1_Spine1": 0.2}),
-        (sp1 + Vector((0, 5.0, 5.5)),  18.2, 12.0, 2.3, 3.5, {"Character1_Spine1": 0.8, "Character1_Spine2": 0.2}),
-        (sp1 + Vector((0, 5.0, -1.0)), 16.5, 11.2, 2.2, 3.0, {"Character1_Spine1": 1.0}),
-        (sp0 + Vector((0, 5.0, 4.5)),  14.2, 9.8,  2.0, 2.5, {"Character1_Spine": 0.7, "Character1_Spine1": 0.3}),
+        (sp2 + Vector((0, 5.0, 8.2)),  14.8, 8.6,  1.35, 2.8, {"Character1_Spine2": 1.0}),
+        (sp2 + Vector((0, 5.0, 3.4)),  17.8, 11.2, 1.48, 3.8, {"Character1_Spine2": 0.85, "Character1_Spine1": 0.15}),
+        (sp2 + Vector((0, 5.0, -1.6)), 18.8, 12.2, 1.52, 4.4, {"Character1_Spine2": 0.5, "Character1_Spine1": 0.5}),
+        (sp1 + Vector((0, 5.0, 5.4)),  18.2, 12.0, 1.48, 4.4, {"Character1_Spine1": 0.85, "Character1_Spine2": 0.15}),
+        (sp1 + Vector((0, 5.0, 0.2)),  16.4, 10.8, 1.40, 3.8, {"Character1_Spine1": 0.85, "Character1_Spine": 0.15}),
+        (sp1 + Vector((0, 5.0, -4.8)), 13.6, 8.8,  1.28, 3.0, {"Character1_Spine": 0.6, "Character1_Spine1": 0.4}),
     ]
     for rpos, rw, rd, rth, rtilt, rwt in rib_specs:
         B.add_rib_arch(rpos, rw, rd, rth, rtilt, BONE, rwt)
 
-    # Sternum breastbone plate (front of ribcage)
-    B.add_box(sp2 + Vector((0, -9.8, -2.0)), (7.2, 3.4, 21.0), BONE, {"Character1_Spine2": 0.65, "Character1_Spine1": 0.35})
+    # Sculpted tapered Sternum breastbone (bright ivory highlight down front of chest!)
+    B.add_sphere(sp2 + Vector((0, -8.2, 5.8)), (4.0, 2.0, 3.6), HIGH, {"Character1_Spine2": 1.0}, segs=8, rings=6)
+    B.add_segment(
+        sp2 + Vector((0, -9.2, 4.2)),
+        sp1 + Vector((0, -8.8, -2.5)),
+        2.8, 1.9, HIGH, {"Character1_Spine2": 0.5, "Character1_Spine1": 0.5}, segs=7, smooth=True,
+    )
 
-    # Clavicles (collarbones)
+    # Bare graceful S-curved Clavicles + dorsal Scapulae (angling cleanly into shoulders)
     for side, sname in ((1.0, "Character1_LeftShoulder"), (-1.0, "Character1_RightShoulder")):
         aname = sname.replace("Shoulder", "Arm")
-        B.add_segment(
-            sp2 + Vector((0, -5.5, 7.5)),
-            pos[aname] + Vector((0, -2.5, 4.5)),
-            2.6, 2.5, BONE, {sname: 0.7, "Character1_Spine2": 0.3}, segs=6,
+        sw = {sname: 0.7, "Character1_Spine2": 0.3}
+        mid_cl = Vector((side * 10.5, -7.2, sp2.z + 8.6))
+        B.add_segment(sp2 + Vector((side * 2.2, -7.8, 7.2)), mid_cl, 1.7, 1.6, HIGH, sw, segs=6)
+        B.add_segment(mid_cl, pos[aname] + Vector((0, -1.2, 2.8)), 1.6, 1.9, HIGH, {sname: 0.85, "Character1_Spine2": 0.15}, segs=6)
+        B.add_box(
+            sp2 + Vector((side * 10.2, 9.0, 1.0)), (8.8, 2.2, 13.0), DARK, sw,
+            rot_euler=(0.15, side * 0.22, side * -0.25),
         )
 
-    # Asymmetric Skyrim Draugr-style rusty iron pauldron on LEFT (shield) shoulder + diagonal leather strap
-    larm_p = pos["Character1_LeftArm"]
-    B.add_sphere(
-        larm_p + Vector((2.5, 0.0, 5.5)), (11.5, 11.0, 7.5), IRON,
-        {"Character1_LeftShoulder": 0.6, "Character1_LeftArm": 0.4}, segs=9, rings=6, smooth=False,
-    )
-    # Rusted shoulder rim ridge
-    B.add_box(
-        larm_p + Vector((4.5, 0.0, 2.5)), (13.5, 14.5, 3.2), IRON,
-        {"Character1_LeftShoulder": 0.5, "Character1_LeftArm": 0.5}, rot_euler=(0, 0.35, 0),
-    )
-    # Diagonal tattered leather baldric strap across ribcage
-    B.add_segment(
-        larm_p + Vector((-4.0, -7.5, 5.0)),
-        hips_p + Vector((-13.0, -9.5, 3.0)),
-        3.2, 3.0, CLOTH, {"Character1_Spine2": 0.5, "Character1_Spine1": 0.5}, segs=6,
-    )
-
-    # ---- 3. PELVIS & TATTERED WAR-SKIRT ----
+    # ---- 3. ICONIC FLARED BARE BUTTERFLY PELVIS (ZERO LOINCLOTH!) ----
     w_hips = {"Character1_Hips": 1.0}
-    B.add_box(hips_p + Vector((0, 0.0, 1.5)), (27.5, 15.0, 12.0), BONE, w_hips)
-    # Hip sockets / iliac crests
+    # Sacrum central triangle
+    B.add_box(hips_p + Vector((0, 4.2, 2.2)), (11.5, 6.4, 11.5), DARK, w_hips, rot_euler=(0.18, 0, 0))
+    # Flared left & right iliac pelvic wings (unmistakable silhouette from frame 00:02!)
     for side in (-1.0, 1.0):
-        B.add_sphere(hips_p + Vector((side * 12.5, -1.0, 4.5)), (7.2, 8.2, 7.8), BONE, w_hips, segs=8, rings=6)
-    # Rusted iron belt buckle & tattered ancient cloth loincloth flaps
-    B.add_box(hips_p + Vector((0, -9.2, 4.2)), (9.0, 3.6, 6.2), IRON, w_hips)
-    B.add_box(hips_p + Vector((0, 0.0, 4.5)), (30.5, 18.0, 4.4), CLOTH, w_hips)
-    # Front & back tattered loincloth strips (weighted to hips + skirt bones)
-    B.add_box(
-        hips_p + Vector((0, -10.5, -14.0)), (14.0, 2.6, 26.0), CLOTH,
-        {"Character1_Hips": 0.7, "Left_skirt_front_1": 0.15, "Rright_skirt_front_1": 0.15},
-        rot_euler=(0.08, 0, 0),
-    )
-    B.add_box(
-        hips_p + Vector((0, 10.5, -15.0)), (16.5, 2.6, 28.0), CLOTH,
-        {"Character1_Hips": 0.7, "Left_skirt_back_1": 0.15, "Rright_skirt_back_1": 0.15},
-        rot_euler=(-0.10, 0, 0),
-    )
+        B.add_sphere(
+            hips_p + Vector((side * 12.2, -0.5, 4.2)), (6.6, 8.8, 8.6), BONE, w_hips,
+            segs=9, rings=6, rot_euler=(0.15, side * -0.32, side * 0.28),
+        )
+        # Iliac crest ridge highlight along top rim of hip wing
+        B.add_segment(
+            hips_p + Vector((side * 6.5, 4.5, 9.0)),
+            hips_p + Vector((side * 16.2, -4.8, 8.2)),
+            2.4, 2.2, HIGH, w_hips, segs=6,
+        )
+        # Dark recessed hip socket (acetabulum) + lower ischium/pubic loop
+        hip_j = pos[f"Character1_{'Left' if side > 0 else 'Right'}UpLeg"]
+        B.add_sphere(hip_j + Vector((side * -1.0, 0, 1.0)), (4.8, 5.0, 4.8), DARK, w_hips, segs=7, rings=5)
+        B.add_segment(
+            hip_j + Vector((0, -1.5, -2.5)),
+            hips_p + Vector((side * 2.5, -5.2, -6.5)),
+            2.4, 2.2, BONE, w_hips, segs=6,
+        )
+    # Pubic symphysis bridge connecting left & right pelvis fronts
+    B.add_box(hips_p + Vector((0, -5.6, -5.8)), (8.5, 4.0, 4.2), HIGH, w_hips)
 
-    # ---- 4. ARMS & HANDS ----
+    # ---- 4. BARE SLENDER ARMS & SKELETAL HANDS (ZERO BRACERS!) ----
     for prefix in ("Left", "Right"):
         b_arm = f"Character1_{prefix}Arm"
         b_fa = f"Character1_{prefix}ForeArm"
         b_roll = f"Character1_{prefix}ForeArmRoll"
         b_hand = f"Character1_{prefix}Hand"
         b_idx = f"Character1_{prefix}HandIndex1"
+        b_rng = f"Character1_{prefix}HandRing1"
+        b_thm = f"Character1_{prefix}HandThumb1"
 
-        # Humerus (upper arm bone)
-        B.add_segment(pos[b_arm], pos[b_fa], 4.4, 3.8, BONE, {b_arm: 1.0}, segs=7, end_knobs=1.35)
-        # Forearm: radius + ulna twin bones + rusty iron bracer cuff
+        # Slender anatomical humerus with sculpted shoulder ball & elbow condyles
+        B.add_sphere(pos[b_arm], (4.8, 4.6, 4.8), HIGH, {b_arm: 1.0}, segs=8, rings=6)
+        B.add_segment(pos[b_arm], pos[b_fa], 3.1, 2.7, BONE, {b_arm: 1.0}, segs=7)
+        B.add_sphere(pos[b_fa], (4.2, 3.8, 4.0), DARK, {b_arm: 0.5, b_fa: 0.5}, segs=7, rings=5)
+
+        # Bare twin forearm bones (radius + ulna clearly separated!)
         dir_fa = (pos[b_hand] - pos[b_fa]).normalized()
-        perp = dir_fa.cross(Vector((0, 0, 1))).normalized() * 1.8
-        B.add_segment(pos[b_fa] + perp, pos[b_hand] + perp * 0.7, 2.5, 2.1, BONE, {b_fa: 0.65, b_roll: 0.35}, segs=6)
-        B.add_segment(pos[b_fa] - perp, pos[b_hand] - perp * 0.7, 2.3, 2.0, BONE, {b_fa: 0.65, b_roll: 0.35}, segs=6)
-        # Rusty iron vambrace around lower forearm
-        B.add_segment(
-            pos[b_fa].lerp(pos[b_hand], 0.42),
-            pos[b_fa].lerp(pos[b_hand], 0.88),
-            5.2, 4.4, IRON, {b_roll: 0.7, b_fa: 0.3}, segs=8, smooth=False,
-        )
-        # Skeletal hand & claw-like finger block
-        B.add_sphere(pos[b_hand], (4.2, 3.6, 3.8), BONE, {b_hand: 1.0}, segs=7, rings=5)
-        B.add_segment(pos[b_hand], pos[b_idx] + (pos[b_idx] - pos[b_hand]) * 0.45, 3.6, 2.4, BONE, {b_hand: 1.0}, segs=6)
+        perp = dir_fa.cross(Vector((0, 0, 1))).normalized() * 2.1
+        B.add_segment(pos[b_fa] + perp, pos[b_hand] + perp * 0.65, 2.0, 1.7, BONE, {b_fa: 0.65, b_roll: 0.35}, segs=6)
+        B.add_segment(pos[b_fa] - perp, pos[b_hand] - perp * 0.65, 1.8, 1.5, DARK, {b_fa: 0.65, b_roll: 0.35}, segs=6)
 
-    # ---- 5. LEGS & FEET ----
+        # Bony skeletal wrist & clutching fingers
+        B.add_sphere(pos[b_hand], (3.4, 3.0, 3.2), BONE, {b_hand: 1.0}, segs=7, rings=5)
+        for fb in (b_idx, b_rng, b_thm):
+            if fb in pos:
+                B.add_segment(pos[b_hand], pos[fb] + (pos[fb] - pos[b_hand]) * 0.5, 1.9, 1.2, HIGH, {b_hand: 1.0}, segs=5)
+
+    # ---- 5. BARE SLENDER LEGS & SKELETAL FEET (ZERO GREAVES!) ----
     for prefix in ("Left", "Right"):
         b_up = f"Character1_{prefix}UpLeg"
         b_leg = f"Character1_{prefix}Leg"
         b_foot = f"Character1_{prefix}Foot"
         b_toe = f"Character1_{prefix}ToeBase"
 
-        # Femur (thigh bone)
-        B.add_segment(pos[b_up], pos[b_leg], 5.4, 4.6, BONE, {b_up: 1.0}, segs=8, end_knobs=1.35)
-        # Kneecap (patella)
-        B.add_sphere(pos[b_leg] + Vector((0, -4.5, 0)), (4.4, 3.2, 4.6), BONE, {b_leg: 0.6, b_up: 0.4}, segs=7, rings=5)
-        # Shin: tibia + fibula twin bones
-        B.add_segment(pos[b_leg], pos[b_foot], 4.2, 3.4, BONE, {b_leg: 1.0}, segs=7, end_knobs=1.25)
-        offset_x = 3.0 if prefix == "Left" else -3.0
+        # Femur with bulbous hip trochanter & knee condyles
+        B.add_sphere(pos[b_up], (5.2, 5.0, 5.2), BONE, {b_up: 1.0}, segs=8, rings=6)
+        B.add_segment(pos[b_up], pos[b_leg], 3.8, 3.3, BONE, {b_up: 1.0}, segs=8)
+        B.add_sphere(pos[b_leg], (5.0, 4.6, 4.8), DARK, {b_up: 0.5, b_leg: 0.5}, segs=8, rings=6)
+        # Distinct patella (kneecap)
+        B.add_sphere(pos[b_leg] + Vector((0, -4.4, 0.5)), (3.4, 2.4, 3.6), HIGH, {b_leg: 0.6, b_up: 0.4}, segs=7, rings=5)
+
+        # Bare twin shin bones (tibia + slender fibula clearly visible!)
+        B.add_segment(pos[b_leg], pos[b_foot], 3.1, 2.5, BONE, {b_leg: 1.0}, segs=7)
+        offset_x = 3.2 if prefix == "Left" else -3.2
         B.add_segment(
-            pos[b_leg] + Vector((offset_x, 1.5, -2.0)),
-            pos[b_foot] + Vector((offset_x * 0.8, 1.2, 2.0)),
-            2.0, 1.8, BONE, {b_leg: 1.0}, segs=6,
+            pos[b_leg] + Vector((offset_x, 1.4, -2.5)),
+            pos[b_foot] + Vector((offset_x * 0.75, 1.0, 2.0)),
+            1.7, 1.4, DARK, {b_leg: 1.0}, segs=6,
         )
-        # Rusty iron shin greave wrap
-        B.add_segment(
-            pos[b_leg].lerp(pos[b_foot], 0.30),
-            pos[b_leg].lerp(pos[b_foot], 0.82),
-            5.8, 4.6, IRON, {b_leg: 1.0}, segs=8, smooth=False,
-        )
-        # Skeletal foot & toes
-        B.add_segment(pos[b_foot], pos[b_toe], 4.2, 3.8, BONE, {b_foot: 1.0}, segs=6)
-        B.add_box(pos[b_toe] + Vector((0, -3.0, -0.5)), (9.5, 8.5, 3.4), BONE, {b_toe: 0.6, b_foot: 0.4})
+        # Ankle knob + skeletal foot metatarsals
+        B.add_sphere(pos[b_foot], (3.8, 4.0, 3.4), DARK, {b_foot: 1.0}, segs=7, rings=5)
+        B.add_segment(pos[b_foot], pos[b_toe], 3.2, 2.8, BONE, {b_foot: 1.0}, segs=6)
+        for tx in (-2.8, 0.0, 2.8):
+            B.add_segment(
+                pos[b_foot] + Vector((tx * 0.6, -1.0, -1.0)),
+                pos[b_toe] + Vector((tx, -5.5, -1.2)),
+                1.6, 1.1, HIGH, {b_toe: 0.6, b_foot: 0.4}, segs=5,
+            )
 
     return B.build_object(armature_obj=arm_obj)
 
 
 def build_rusty_round_shield():
     """
-    Skyrim-style battered Nordic round shield aligned to Left_hand_node_1.
-    Matches vanilla unit_western_infantry_02_shield.mesh bounds:
-      PDX center ~(10.9, -6.4, 3.8), front facing -Z (Blender -Y).
+    Iconic Skyrim Banded Iron Shield matching the YouTube meme skeleton:
+      - Slightly domed warm chestnut-wood round body (radius ~33.5 cm)
+      - Thick hammered bright silver-iron rim ring
+      - HUGE bright hammered silver-iron domed center boss (~45% of shield diameter!)
+        with raised collar ring
+      - 4 wide flared trapezoidal hammered-steel cross arms radiating to the rim
+      - Prominent bright iron rivets on the 4 exposed chestnut wood wedges
+    Aligned to Left_hand_node_1 (PDX center ~(10.9, -6.4, 3.8), front facing -Z / Blender -Y).
     """
     WOOD = 0
-    IRON = 1
-    PAINT = 2
+    SILVER = 1
+    DARK_IRON = 2
+    LEATHER = 3
     B = RiggedMeshBuilder("fcl_siege_skeleton_shield")
 
     # Center in Blender coords: pdx (10.9, -6.4, 3.8) -> bl (10.9, 3.8, -6.4)
     c = Vector((10.9, 3.8, -6.4))
-    radius = 31.5
+    radius = 33.5
 
-    # Main wooden round shield disc (cylinder axis along Y in Blender -> Z in PDX)
-    # Build face-normal-aligned disc
-    B.add_segment(c + Vector((0, -2.2, 0)), c + Vector((0, 2.6, 0)), radius, radius, WOOD, segs=18, smooth=False)
+    # 1. Convex/domed chestnut wooden shield body (2 stepped rings for gentle dome profile)
+    B.add_segment(c + Vector((0, -1.6, 0)), c + Vector((0, 2.6, 0)), radius, radius * 0.98, WOOD, segs=24, smooth=False)
+    B.add_segment(c + Vector((0, -3.2, 0)), c + Vector((0, -1.4, 0)), radius * 0.86, radius * 0.96, WOOD, segs=24, smooth=False)
 
-    # Outer corroded iron rim ring (18 segmented rim brackets with battle dents/gaps)
-    n_rim = 18
+    # 2. Thick hammered bright silver-iron outer rim ring (24 smooth segments)
+    n_rim = 24
     for i in range(n_rim):
-        if i == 5:
-            # Battle-broken notch in rim for authentic ancient skeleton vibe!
-            continue
         a0 = (i / n_rim) * 2.0 * math.pi
         a1 = ((i + 1) / n_rim) * 2.0 * math.pi
-        p0 = c + Vector((math.cos(a0) * radius, 0.0, math.sin(a0) * radius))
-        p1 = c + Vector((math.cos(a1) * radius, 0.0, math.sin(a1) * radius))
-        B.add_segment(p0, p1, 3.4, 3.4, IRON, segs=6, smooth=False)
+        p0 = c + Vector((math.cos(a0) * radius, -0.8, math.sin(a0) * radius))
+        p1 = c + Vector((math.cos(a1) * radius, -0.8, math.sin(a1) * radius))
+        B.add_segment(p0, p1, 3.3, 3.3, SILVER, segs=7, smooth=False)
 
-    # Faded dark Nordic war-paint ring band on the front (-Y in Blender -> -Z in PDX)
-    B.add_segment(c + Vector((0, -2.8, 0)), c + Vector((0, -2.1, 0)), radius * 0.72, radius * 0.72, PAINT, segs=16, smooth=False)
-    B.add_segment(c + Vector((0, -3.1, 0)), c + Vector((0, -2.4, 0)), radius * 0.48, radius * 0.48, WOOD, segs=16, smooth=False)
+    # 3. 4 iconic wide flared trapezoidal silver-iron cross bands (rotated 20 deg like frame 00:01!)
+    base_rot = math.radians(18.0)
+    for arm_idx in range(4):
+        ang = base_rot + arm_idx * (math.pi * 0.5)
+        ca, sa = math.cos(ang), math.sin(ang)
+        # Flared silhouette built from 3 layered tapered brackets from boss (r=14) to rim (r=32.5)
+        for seg_r0, seg_r1, w_half, y_off in (
+            (13.5, 21.0, 5.2, -3.6),
+            (20.0, 27.5, 6.8, -3.2),
+            (26.5, 32.8, 8.6, -2.5),
+        ):
+            rmid = 0.5 * (seg_r0 + seg_r1)
+            rlen = (seg_r1 - seg_r0) + 1.2
+            pos_b = c + Vector((ca * rmid, y_off, sa * rmid))
+            # Outer bright silver band
+            B.add_box(pos_b, (rlen, 1.8, w_half * 2.0), SILVER, rot_euler=(0, -ang, 0))
+            # Inner dark forged recess inlay stripe for authentic Banded Iron filigree look
+            B.add_box(pos_b + Vector((0, -0.35, 0)), (rlen * 0.72, 1.4, w_half * 0.95), DARK_IRON, rot_euler=(0, -ang, 0))
 
-    # Iron cross-straps across the front face + rivets
-    B.add_box(c + Vector((0, -3.4, 0)), (radius * 1.9, 1.4, 4.2), IRON)
-    B.add_box(c + Vector((0, -3.4, 0)), (4.2, 1.4, radius * 1.9), IRON)
-    for ang_deg in range(0, 360, 45):
-        ang = math.radians(ang_deg)
-        rp = c + Vector((math.cos(ang) * (radius - 3.0), -3.8, math.sin(ang) * (radius - 3.0)))
-        B.add_sphere(rp, (1.9, 1.6, 1.9), IRON, segs=6, rings=4, smooth=False)
+    # 4. Prominent silver rivets on each of the 4 exposed chestnut wood wedges (3 rivets per wedge!)
+    for q_idx in range(4):
+        q_ang = base_rot + (q_idx + 0.5) * (math.pi * 0.5)
+        for d_ang, r_riv in ((-0.26, 26.0), (0.0, 27.2), (0.26, 26.0)):
+            ra = q_ang + d_ang
+            rp = c + Vector((math.cos(ra) * r_riv, -3.4, math.sin(ra) * r_riv))
+            B.add_sphere(rp, (2.2, 1.6, 2.2), SILVER, segs=7, rings=4, smooth=False)
 
-    # Protruding dented iron center umbo (boss) on front face (-Y -> PDX -Z)
-    B.add_sphere(c + Vector((0, -4.6, 0)), (9.2, 6.2, 9.2), IRON, segs=10, rings=6, smooth=False)
+    # 5. HUGE bright hammered silver-iron center boss (umbo, ~45% of shield diameter!)
+    # Raised outer collar ring around boss
+    n_col = 18
+    col_r = 15.6
+    for i in range(n_col):
+        a0 = (i / n_col) * 2.0 * math.pi
+        a1 = ((i + 1) / n_col) * 2.0 * math.pi
+        p0 = c + Vector((math.cos(a0) * col_r, -3.8, math.sin(a0) * col_r))
+        p1 = c + Vector((math.cos(a1) * col_r, -3.8, math.sin(a1) * col_r))
+        B.add_segment(p0, p1, 1.9, 1.9, SILVER, segs=6, smooth=False)
+    # Giant hammered domed umbo protruding forward (-Y in Blender -> -Z in PDX)
+    B.add_sphere(c + Vector((0, -4.0, 0)), (15.0, 6.8, 15.0), SILVER, segs=16, rings=9, smooth=True)
 
-    # Back handle grip bar (at origin near hand grip)
-    B.add_box(Vector((2.0, 5.2, -3.0)), (16.0, 3.6, 3.4), PAINT)
+    # 6. Back leather grip strap at hand origin
+    B.add_box(Vector((2.0, 5.2, -3.0)), (17.0, 3.4, 3.6), LEATHER)
 
     return B.build_object()
 
 
 def build_notched_nord_axe():
     """
-    Skyrim-style Ancient Nord War-Axe aligned to Right_hand_node_1.
-    Matches vanilla unit_western_infantry_02_weapon.mesh bounds:
-      PDX Y (Blender Z) in [-8.7, +67.1], grip at origin (0,0,0), edge along X.
+    Iconic Skyrim Ancient Nord Sword matching the YouTube meme skeleton:
+      - Broad dark-forged iron blade with recessed etched fuller & bright worn steel edges
+      - Signature sweeping/hooked Ancient Nord winged crossguard
+      - Dark leather-wrapped grip & flanged dark-iron pommel
+    Aligned to Right_hand_node_1: PDX Y (Blender Z) in [-10, +70], grip at (0,0,0), edge along X.
     """
-    IRON = 1
-    LEATHER = 2
-    HAFT = 3
+    SILVER = 1
+    DARK_IRON = 2
+    LEATHER = 3
     B = RiggedMeshBuilder("fcl_siege_skeleton_weapon")
 
-    # Wooden haft (Blender Z = PDX Y)
-    B.add_segment((0, 0, -9.0), (0, 0, 62.0), 2.1, 2.3, HAFT, segs=8, smooth=True)
-    # Leather grip wrap around hand origin
-    B.add_segment((0, 0, -6.5), (0, 0, 12.5), 2.6, 2.6, LEATHER, segs=8, smooth=True)
-    # Iron pommel cap & top finial spike
-    B.add_sphere((0, 0, -9.5), (3.4, 3.4, 3.8), IRON, segs=7, rings=5, smooth=False)
-    B.add_segment((0, 0, 60.0), (0, 0, 67.5), 2.8, 0.5, IRON, segs=6, smooth=False)
-    # Iron collar socket around axe head
-    B.add_box((0, 0, 50.0), (7.6, 6.2, 13.0), IRON)
+    # 1. Leather-wrapped grip around Right_hand_node_1 origin (Z in [-7.5, +8.5])
+    B.add_segment((0, 0, -7.5), (0, 0, 8.8), 2.1, 2.3, LEATHER, segs=8, smooth=True)
 
-    # Broad curved bearded Nord axe blade (+X side) with battle notches
-    B.add_box((8.5, 0, 50.5), (12.5, 3.4, 15.5), IRON, rot_euler=(0, 0.08, 0))
-    # Upper sweeping blade horn
-    B.add_box((15.5, 0, 57.0), (9.5, 2.2, 11.5), IRON, rot_euler=(0, -0.35, 0))
-    # Lower bearded blade sweep (classic Skyrim Nord silhouette!)
-    B.add_box((14.8, 0, 41.0), (10.5, 2.2, 14.5), IRON, rot_euler=(0, 0.28, 0))
-    # Back counter-spike poll (-X side)
-    B.add_segment((-3.5, 0, 50.5), (-13.0, 0, 51.5), 3.4, 0.7, IRON, segs=5, smooth=False)
+    # 2. Flanged dark-iron Ancient Nord pommel
+    B.add_sphere((0, 0, -9.8), (3.8, 3.0, 3.2), DARK_IRON, segs=8, rings=5, smooth=False)
+    B.add_box((0, 0, -8.0), (6.2, 2.8, 2.0), DARK_IRON)
+
+    # 3. Signature Ancient Nord curved/hooked winged crossguard (Z ~ 9..13)
+    B.add_box((0, 0, 10.2), (9.0, 4.0, 3.6), DARK_IRON)
+    for side in (-1.0, 1.0):
+        # Swept guard arm angling slightly up toward the blade with curled wing tip
+        B.add_box((side * 7.2, 0, 11.4), (7.6, 3.2, 3.0), DARK_IRON, rot_euler=(0, side * -0.28, 0))
+        B.add_box((side * 11.0, 0, 13.0), (3.2, 2.6, 4.2), DARK_IRON, rot_euler=(0, side * -0.55, 0))
+        # Subtle scroll barb underneath crossguard
+        B.add_sphere((side * 6.4, 0, 8.8), (1.8, 1.6, 1.8), SILVER, segs=6, rings=4, smooth=False)
+
+    # 4. Smoothly tapered diamond-profile Ancient Nord sword blade (Z in [11.2, 71.0])
+    # Single continuous lofted hexagonal blade cross-section (zero stair-stepping!)
+    rings_spec = [
+        # (z, half_width, half_thick_center, half_thick_bevel)
+        (11.2, 5.0, 1.55, 0.85),
+        (18.0, 4.6, 1.45, 0.80),
+        (34.0, 4.1, 1.30, 0.70),
+        (52.0, 3.4, 1.05, 0.55),
+        (62.0, 2.5, 0.78, 0.40),
+    ]
+    ring_verts = []
+    for z, hw, tc, tb in rings_spec:
+        # 6-point symmetric sword cross-section: +X edge, +X/+Y bevel, -X/+Y bevel, -X edge, -X/-Y bevel, +X/-Y bevel
+        pts = [
+            Vector((hw, 0.0, z)),
+            Vector((hw * 0.55, tc, z)),
+            Vector((-hw * 0.55, tc, z)),
+            Vector((-hw, 0.0, z)),
+            Vector((-hw * 0.55, -tc, z)),
+            Vector((hw * 0.55, -tc, z)),
+        ]
+        ring_verts.append([B.bm.verts.new(p) for p in pts])
+    tip_v = B.bm.verts.new(Vector((0.0, 0.0, 71.2)))
+
+    blade_faces_dark = []
+    blade_faces_silver = []
+    # Connect consecutive rings
+    for r_i in range(len(ring_verts) - 1):
+        r0 = ring_verts[r_i]
+        r1 = ring_verts[r_i + 1]
+        for k in range(6):
+            kn = (k + 1) % 6
+            f = B.bm.faces.new((r0[k], r0[kn], r1[kn], r1[k]))
+            # Faces 1 and 4 are the flat dark-forged central fuller faces; 0,2,3,5 are the bright beveled steel edges!
+            if k in (1, 4):
+                blade_faces_dark.append(f)
+            else:
+                blade_faces_silver.append(f)
+    # Connect last ring to spear tip
+    last_r = ring_verts[-1]
+    for k in range(6):
+        kn = (k + 1) % 6
+        f = B.bm.faces.new((last_r[k], last_r[kn], tip_v))
+        if k in (1, 4):
+            blade_faces_dark.append(f)
+        else:
+            blade_faces_silver.append(f)
+    # Cap hilt base
+    B.bm.faces.new(tuple(reversed(ring_verts[0])))
+
+    all_bverts = [v for r in ring_verts for v in r] + [tip_v]
+    B._apply_uv_and_weights(all_bverts, blade_faces_dark, DARK_IRON, None, smooth=False)
+    B._apply_uv_and_weights(all_bverts, blade_faces_silver, SILVER, None, smooth=False)
+    # Central dark-iron decorative fuller rib running up lower two-thirds of blade
+    B.add_segment((0, 0, 11.5), (0, 0, 52.0), 1.45, 0.75, DARK_IRON, segs=6, smooth=False)
 
     return B.build_object()
 

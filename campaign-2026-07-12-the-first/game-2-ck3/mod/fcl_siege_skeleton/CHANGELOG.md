@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Remodeled the 3D Siege Skeleton (`fcl_siege_skeleton.mesh`, `_shield.mesh`, `_weapon.mesh`, and all 6 PBR `.dds` textures in `tools/build_skeleton.py`) to match the iconic YouTube Skyrim meme skeleton: bare antique-ochre anatomical skeleton (zero helmet/pauldron/cloth/greaves) with recessed hollow sockets, wide-open screaming jaw, hollow 6-pair teardrop ribcage, flared bare pelvis, Skyrim **Banded Iron Shield** (warm chestnut planks, giant hammered silver-iron center boss, 4 flared cross brackets with dark iron inlays, rim, and rivets), and smoothly tapered **Ancient Nord Sword** with winged crossguard.
+
 ### Added
 - Replaced the placeholder siege audio with a clean 6.92 s mono loop of the original Skyrim Siege Skeleton meme audio (`tools/audio/custom/skyrim_siege_skeleton_meme.wav`) and added `tools/sync_fmod_event.js` so `tools/build_audio.ps1` automatically syncs FMOD event/loop length to any swapped `.wav`.
 
