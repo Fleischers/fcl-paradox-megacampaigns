@@ -8,6 +8,10 @@ fcl1_islam.0001 = {
 
     trigger = {
         NOT = { has_character_flag = fcl1_christian_sanctuary_defense_used }
+        trigger_if = {
+            limit = { exists = title:h_islamic_caliphate.holder }
+            NOT = { is_vassal_or_below_of = title:h_islamic_caliphate.holder }
+        }
     }
 
     immediate = {
@@ -28,6 +32,7 @@ fcl1_islam.0001 = {
                 limit = {
                     primary_defender = root
                     primary_attacker = title:h_islamic_caliphate.holder
+                    using_civil_war_cb_trigger = no
                 }
                 save_scope_as = fcl1_defense_war
             }

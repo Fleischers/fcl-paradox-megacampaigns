@@ -94,7 +94,7 @@
  fcl1_seek_christian_sanctuary_defense_decision_desc:0 "With the Islamic Caliphate's armies marching against our pagan realm, send word to Rome or Constantinople. Embracing Christianity brings an emergency defensive host pledged to this war."
  fcl1_seek_christian_sanctuary_defense_decision_tooltip:0 "Convert to Catholicism or Orthodoxy and summon an emergency defensive army (3,500 levies, bowmen, and pikemen) bound to your war against the Caliphate (once per lifetime)."
  fcl1_seek_christian_sanctuary_defense_decision_confirm:0 "Seek Christian Aid"
- fcl1_seek_christian_sanctuary_defense_war_tt:0 "You are the primary defender in a [war|E] declared by the living Islamic Caliphate [holder|E]"
+ fcl1_seek_christian_sanctuary_defense_war_tt:0 "You are not a [vassal|E] of the Islamic Caliphate and are the primary defender in an external [war|E] declared by its living [holder|E]"
  fcl1_seek_christian_sanctuary_defense_effect_tt:0 "Choose between Catholicism and Orthodoxy and receive an emergency force bound to your defensive [war|E] against the Caliphate"
  fcl1_decolonize_decision:0 "Decolonize"
  fcl1_decolonize_decision_desc:0 "Pay 1,000 gold (10-year cooldown) to release every direct vassal outside your held de jure titles. Released counts and dukes are elevated by one tier (capped at Kingdom; existing kings keep their current title) and each released ruler receives 100 gold per sub-realm county (min 200, max 1,000). Earn Prestige scaled to the lands released (25 per county, plus 50 per Duke, 100 per King, and 400 per Emperor) alongside a 10-year mutual truce."
