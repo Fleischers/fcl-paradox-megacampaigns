@@ -4,8 +4,13 @@
 
 ### Added
 - Add **The Great Fitna** Situation (`fcl1_great_fitna`, active `1050`–`1150`) starting automatically on `yearly_global_pulse` when `h_islamic_caliphate` exists with `realm_size >= 150` and ending if destroyed, below `80` counties, or on `1150.1.1` (mid-campaign save compatible). Applies Overextension penalties to `caliph_loyalists` (`-20` vassal opinion, `-15%` vassal levy contribution, `+20%` mercenary hire cost) and grants `caliphate_dissidents` `+10%` levy reinforcement and access to Liberation Compact decisions.
-- Add **Liberation Compact** decision chain (`fcl1_join_liberation_compact_decision` for `250` prestige and `fcl1_launch_liberation_war_decision`, available from `1025.1.1` or during the Great Fitna) and custom `fcl1_caliphate_liberation_cb` (`group = independence`). Calls fellow Compact members, willing disgruntled AI duke/king+ vassals (`opinion < 0`, excluding zealous Ash'ari), and notifies external rival/bordering human players (`fcl1_great_fitna.0002`) to join or send `250` gold.
-- On Liberation War victory, all attacking vassals gain independence with titles intact, and if at least `2` human vassals or `4` total vassals joined, remaining direct vassals are freed and `h_islamic_caliphate` is destroyed (`fcl1_great_fitna.0003`); on defeat, rebels pay war reparations with a 10-year truce without imprisonment or unlanding (Rule 2.15).
+- Add **Liberation Compact** decision chain (`fcl1_join_liberation_compact_decision` for `250` prestige and `fcl1_launch_liberation_war_decision`, available from `1025.1.1` or during the Great Fitna) and decision-launched `fcl1_caliphate_liberation_cb` (`group = independence`, `max_attacker_score_from_battles = 100`, `max_defender_score_from_battles = 50`, `defender_ticking_warscore = 0`). Calls fellow Compact members, willing disgruntled direct AI duke/king+ vassals (`opinion < 0`, excluding zealous Ash'ari), and notifies external rival/bordering human players (`fcl1_great_fitna.0002`) to join or send `250` gold.
+- On Liberation War victory, all attacking vassals gain independence with titles intact, all attacking participants receive a 10-year truce with the Caliph, and if at least `2` human vassals or `4` total vassals joined, remaining county-tier+ direct vassals are freed and `h_islamic_caliphate` is destroyed (`fcl1_great_fitna.0003`); on defeat, rebel vassals pay war reparations and all attackers accept a 10-year truce without imprisonment or unlanding (Rule 2.15).
+
+## v2.0.1
+
+### Fixed
+- Fix invalid `title:$TITULAR_KINGDOM$ = title:...` trigger comparisons in `fcl1_execute_explayer_return_for_nation_effect` (`common/scripted_effects/fcl1_explayer_returns_effects.txt`) that left `limit` blocks empty and caused non-Kavaland returning dynasties to receive `faith:rabbinism` (instead of their target duchy's local faith) and non-Etruria returning claimants to receive `blood_of_the_winner`.
 
 ## v2.0.0
 
