@@ -1,0 +1,11 @@
+﻿yearly_global_pulse = {
+    on_actions = {
+        fcl1_great_fitna_yearly_pulse
+    }
+}
+
+fcl1_great_fitna_yearly_pulse = {
+    effect = {
+        fcl1_update_great_fitna_situation_effect = yes
+    }
+}
