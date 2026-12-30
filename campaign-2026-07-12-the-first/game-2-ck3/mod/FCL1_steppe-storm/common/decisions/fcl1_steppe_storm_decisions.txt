@@ -27,7 +27,10 @@
 		is_landed = yes
 		custom_tooltip = {
 			text = fcl1_fortify_eastern_marches_frontier_tt
-			fcl1_steppe_storm_bordering_or_frontier_trigger = yes
+			any_held_title = {
+				tier = tier_county
+				fcl1_steppe_storm_is_frontier_county_trigger = yes
+			}
 		}
 	}
 
@@ -96,18 +99,21 @@ fcl1_submit_to_qalai_decision = {
 			text = fcl1_submit_to_qalai_border_or_war_tt
 			fcl1_steppe_storm_is_bordering_or_at_war_with_horde_trigger = yes
 		}
+		custom_tooltip = {
+			text = fcl1_submit_to_qalai_can_submit_tt
+			fcl1_steppe_storm_can_submit_to_khan_trigger = yes
+		}
 	}
 
 	effect = {
 		save_scope_as = fcl1_qalai_submitting_ruler
-		every_ruler = {
-			limit = { fcl1_steppe_storm_is_horde_khan_trigger = yes }
-			save_scope_as = fcl1_qalai_khan_liege
-		}
+		fcl1_steppe_storm_save_active_khan_effect = { SCOPE = fcl1_qalai_khan_liege }
 		if = {
 			limit = {
 				exists = scope:fcl1_qalai_khan_liege
 				NOT = { scope:fcl1_qalai_submitting_ruler = scope:fcl1_qalai_khan_liege }
+				NOT = { is_allied_to = scope:fcl1_qalai_khan_liege }
+				scope:fcl1_qalai_khan_liege.highest_held_title_tier > root.highest_held_title_tier
 			}
 			every_character_war = {
 				limit = {

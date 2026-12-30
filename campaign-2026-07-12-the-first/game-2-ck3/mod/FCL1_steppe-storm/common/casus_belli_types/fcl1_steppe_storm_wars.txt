@@ -82,6 +82,7 @@
 	war_name = "FCL1_QALAI_STEPPE_CONQUEST_WAR_NAME"
 	cb_name = "FCL1_QALAI_STEPPE_CONQUEST_CB_NAME"
 
+	ai_only_against_neighbors = yes
 	ai_can_target_all_titles = {
 		always = yes
 	}
@@ -145,7 +146,8 @@
 		scope:attacker = { show_pow_release_message_effect = yes }
 		add_legitimacy_attacker_victory_effect = yes
 
-		# Rules 2.15-2.16: Always preserve every human holder's capital/last county so no player is ever unlanded
+		# Rules 2.15-2.16: Always preserve every human holder's capital/last county so no player is ever unlanded.
+		# Only vassalize human holders when their spared capital county is in target_titles OR they hold zero counties outside target_titles.
 		every_in_list = {
 			list = target_titles
 			every_in_de_jure_hierarchy = {
@@ -154,13 +156,51 @@
 					exists = holder
 					holder = {
 						target_is_same_character_or_above = scope:defender
-						is_ai = no
 					}
 				}
+				add_to_list = fcl1_conquest_target_counties
+			}
+		}
+
+		every_in_list = {
+			list = fcl1_conquest_target_counties
+			limit = {
+				holder = { is_ai = no }
+			}
+			if = {
+				limit = {
+					exists = holder.capital_county
+					this = holder.capital_county
+				}
+				add_to_list = fcl1_protected_human_capitals
 				holder = {
-					capital_county ?= {
+					add_to_list = fcl1_affected_human_rulers
+				}
+			}
+			else_if = {
+				limit = {
+					holder = {
+						NOT = {
+							any_held_title = {
+								tier = tier_county
+								NOT = { is_in_list = fcl1_conquest_target_counties }
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						exists = holder.capital_county
+						holder.capital_county = { is_in_list = fcl1_conquest_target_counties }
+					}
+					holder.capital_county = {
 						add_to_list = fcl1_protected_human_capitals
 					}
+				}
+				else = {
+					add_to_list = fcl1_protected_human_capitals
+				}
+				holder = {
 					add_to_list = fcl1_affected_human_rulers
 				}
 			}
@@ -173,22 +213,19 @@
 		}
 
 		every_in_list = {
+			list = fcl1_conquest_target_counties
+			limit = {
+				NOT = { is_in_list = fcl1_protected_human_capitals }
+			}
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:fcl1_steppe_conquest_change
+			}
+		}
+
+		every_in_list = {
 			list = target_titles
 			save_scope_as = fcl1_target_kingdom
-			every_in_de_jure_hierarchy = {
-				limit = {
-					tier = tier_county
-					exists = holder
-					holder = {
-						target_is_same_character_or_above = scope:defender
-					}
-					NOT = { is_in_list = fcl1_protected_human_capitals }
-				}
-				change_title_holder = {
-					holder = scope:attacker
-					change = scope:fcl1_steppe_conquest_change
-				}
-			}
 			# Only usurp the kingdom title if doing so does not strip a human player's last held county/title
 			if = {
 				limit = {

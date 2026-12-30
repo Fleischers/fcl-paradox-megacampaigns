@@ -5,7 +5,10 @@ fcl1_steppe_storm.0001 = {
 	title = fcl1_steppe_storm.0001.t
 	desc = fcl1_steppe_storm.0001.desc
 	theme = war
-	left_portrait = scope:fcl1_great_khan
+	left_portrait = {
+		trigger = { exists = scope:fcl1_great_khan }
+		character = scope:fcl1_great_khan
+	}
 
 	option = {
 		name = fcl1_steppe_storm.0001.a
@@ -18,7 +21,10 @@ fcl1_steppe_storm.0002 = {
 	title = fcl1_steppe_storm.0002.t
 	desc = fcl1_steppe_storm.0002.desc
 	theme = war
-	left_portrait = scope:fcl1_great_khan
+	left_portrait = {
+		trigger = { exists = scope:fcl1_great_khan }
+		character = scope:fcl1_great_khan
+	}
 
 	option = {
 		name = fcl1_steppe_storm.0002.a
@@ -30,7 +36,10 @@ fcl1_steppe_storm.0003 = {
 	title = fcl1_steppe_storm.0003.t
 	desc = fcl1_steppe_storm.0003.desc
 	theme = realm
-	left_portrait = scope:fcl1_great_khan
+	left_portrait = {
+		trigger = { exists = scope:fcl1_great_khan }
+		character = scope:fcl1_great_khan
+	}
 
 	option = {
 		name = fcl1_steppe_storm.0003.a
@@ -46,5 +55,37 @@ fcl1_steppe_storm.0004 = {
 
 	option = {
 		name = fcl1_steppe_storm.0004.a
+	}
+}
+
+fcl1_steppe_storm.0005 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = situation:fcl1_steppe_storm
+				NOT = { has_global_variable = fcl1_steppe_storm_fragmented }
+			}
+			if = {
+				limit = {
+					has_global_variable = fcl1_steppe_storm_khan_deaths
+					global_var:fcl1_steppe_storm_khan_deaths >= 3
+				}
+				fcl1_steppe_storm_enter_fragmentation_effect = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { has_global_variable = fcl1_steppe_storm_second_gen_host_spawned }
+					situation:fcl1_steppe_storm = {
+						situation_sub_region:steppe_storm_corridor = {
+							sub_region_current_phase = situation_fcl1_steppe_storm_tide
+						}
+					}
+				}
+				fcl1_steppe_storm_grant_heir_continuation_effect = yes
+			}
+		}
 	}
 }
