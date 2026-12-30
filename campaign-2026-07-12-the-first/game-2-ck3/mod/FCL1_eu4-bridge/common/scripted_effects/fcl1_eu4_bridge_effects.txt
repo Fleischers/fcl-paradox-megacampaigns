@@ -44,7 +44,6 @@ fcl1_update_dusk_of_feudalism_situation_phase_effect = {
         limit = { exists = situation:fcl1_dusk_of_feudalism }
         if = {
             limit = { current_date >= 1445.1.1 }
-            fcl1_clear_all_imperial_overextension_effect = yes
             situation:fcl1_dusk_of_feudalism = {
                 end_situation = yes
             }
@@ -64,50 +63,6 @@ fcl1_update_dusk_of_feudalism_situation_phase_effect = {
                 }
             }
         }
-    }
-}
-
-fcl1_sync_imperial_overextension_for_character_effect = {
-    if = {
-        limit = {
-            fcl1_eu4_bridge_phase_2_active_trigger = yes
-            is_landed = yes
-            is_independent_ruler = yes
-            realm_size >= 250
-        }
-        if = {
-            limit = { NOT = { has_character_modifier = fcl1_imperial_overextension_modifier } }
-            add_character_modifier = {
-                modifier = fcl1_imperial_overextension_modifier
-            }
-        }
-    }
-    else_if = {
-        limit = { has_character_modifier = fcl1_imperial_overextension_modifier }
-        remove_character_modifier = fcl1_imperial_overextension_modifier
-    }
-}
-
-fcl1_sync_imperial_overextension_effect = {
-    every_ruler = {
-        limit = {
-            OR = {
-                AND = {
-                    is_landed = yes
-                    is_independent_ruler = yes
-                    realm_size >= 250
-                }
-                has_character_modifier = fcl1_imperial_overextension_modifier
-            }
-        }
-        fcl1_sync_imperial_overextension_for_character_effect = yes
-    }
-}
-
-fcl1_clear_all_imperial_overextension_effect = {
-    every_ruler = {
-        limit = { has_character_modifier = fcl1_imperial_overextension_modifier }
-        remove_character_modifier = fcl1_imperial_overextension_modifier
     }
 }
 
