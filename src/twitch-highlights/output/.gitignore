@@ -1,0 +1,7 @@
+# Ignore generated video/audio clip binaries; keep manifests/bundles if desired
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.wav
