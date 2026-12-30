@@ -17,6 +17,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_big_ben_londinium
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -26,6 +27,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_haters_of_tuscia
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -35,6 +37,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_conquerors_of_armorica
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -44,6 +47,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_governors_estate_vindomis
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -53,6 +57,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_port_of_dover
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -62,6 +67,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_theatre_of_hastings
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -71,6 +77,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_library_near_cambridge
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -80,6 +87,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_colonizers_of_cyprus
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -89,6 +97,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_tomb_of_sveshtari
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -98,6 +107,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_edifice_of_piephigiana
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -107,6 +117,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_mausoleum_of_napuca
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -116,6 +127,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_mausoleum_of_sornus
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -125,6 +137,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_memorial_of_buridava
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -134,6 +147,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_ciln_of_borysthenia
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -143,6 +157,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_ciln_of_kimmeria
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -152,6 +167,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_spire_of_tanais
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -161,6 +177,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_beacon_of_cimus
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -170,6 +187,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_spire_of_phanagoria
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -179,6 +197,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_temple_of_astarte
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -188,6 +207,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_tomb_of_canine
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -197,6 +217,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_lighthouse_of_argant
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -206,6 +227,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_pyramid_of_menesthei
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -215,6 +237,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_lighthouse_of_malako
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -224,6 +247,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_lighthouse_of_olisipo
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -233,6 +257,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_library_of_carmo
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -242,6 +267,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_monolith_of_corduba
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -251,6 +277,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_edifice_of_astigi
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -260,6 +287,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_temple_of_praesidium
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -269,6 +297,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_edifice_of_populonium
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -278,6 +307,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_edifice_of_volcii
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -287,6 +317,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_rhodes_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -296,6 +327,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_knossos_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -305,6 +337,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_punic_tomb_melita
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -314,6 +347,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_argead_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -323,6 +357,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_athenian_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -332,6 +367,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_temple_of_zeus_olympia
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -341,6 +377,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_asklepion_epidauros
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -350,6 +387,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_pergamon_acropolis
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -359,6 +397,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_temple_of_artemis
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -368,6 +407,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_halicarnassus_mausoleum
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -377,6 +417,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_aeetes_palace
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -386,6 +427,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_kition_kothon
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -395,6 +437,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_carthage_cothon
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -404,6 +447,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_ecbatana_fire_temple
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -413,6 +457,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_ay_khanum
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -422,6 +467,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_taxila_university
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -431,6 +477,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_abu_simbel
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -440,6 +487,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_gardens_of_babylon
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -449,6 +497,7 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_ur_ziggurat
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
@@ -458,68 +507,29 @@ fcl1_place_imperator_wonders_effect = {
 				if = {
 					limit = { has_special_building_slot = no }
 					add_special_building = fcl1_gw_apadana_susa
+					county = { add_to_list = fcl1_placed_wonder_counties }
 				}
 			}
 		}
 
-		# Notify human players whose realm holds at least one newly recognized Imperator Great Wonder
-		every_player = {
+		# Notify human players whose realm holds at least one newly placed Imperator Great Wonder
+		if = {
 			limit = {
-				any_sub_realm_county = {
-					OR = {
-						this = title:c_achaia
-						this = title:c_aeolis
-						this = title:c_ahvaz
-						this = title:c_attica
-						this = title:c_badajoz
-						this = title:c_badakhshan
-						this = title:c_basra
-						this = title:c_cadiz
-						this = title:c_cambridgeshire
-						this = title:c_campulung
-						this = title:c_chandax
-						this = title:c_craiova
-						this = title:c_dorostorum
-						this = title:c_essex
-						this = title:c_famagusta
-						this = title:c_giurgiu
-						this = title:c_gloucestershire
-						this = title:c_granada
-						this = title:c_hamadan
-						this = title:c_hampton
-						this = title:c_ionia
-						this = title:c_iskaf
-						this = title:c_kent
-						this = title:c_kerch
-						this = title:c_kherson
-						this = title:c_khumar
-						this = title:c_korinthos
-						this = title:c_lisboa
-						this = title:c_malaga
-						this = title:c_malta
-						this = title:c_merida
-						this = title:c_middlesex
-						this = title:c_niebla
-						this = title:c_odishi
-						this = title:c_oleshye
-						this = title:c_orbetello
-						this = title:c_pisa
-						this = title:c_qasr_ibrim
-						this = title:c_rhodos
-						this = title:c_sevilla
-						this = title:c_sussex
-						this = title:c_tmutarakan
-						this = title:c_torda
-						this = title:c_tunis
-						this = title:c_udabhanda
-						this = title:c_veria
-						this = title:c_wiltshire
-					}
+				any_in_list = {
+					list = fcl1_placed_wonder_counties
+					always = yes
 				}
 			}
-			trigger_event = {
-				id = fcl1_imperator_wonders.0001
-				days = 1
+			every_player = {
+				limit = {
+					any_sub_realm_county = {
+						is_in_list = fcl1_placed_wonder_counties
+					}
+				}
+				trigger_event = {
+					id = fcl1_imperator_wonders.0001
+					days = 1
+				}
 			}
 		}
 	}
