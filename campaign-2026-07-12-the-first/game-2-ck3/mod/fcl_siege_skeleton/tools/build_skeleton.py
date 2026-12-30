@@ -213,7 +213,9 @@ def generate_textures():
 
     # --- 1. BODY ATLAS ---
     diff = np.zeros((S, S, 4), dtype=np.uint8)
-    prop = np.zeros((S, S, 4), dtype=np.uint8)  # R=spec, G=metal, B=ao, A=roughness
+    # CK3 pdxmesh.shader (`standard`) _properties.dds channel layout:
+    # R=0 (unused), G=specular, B=metalness, A=roughness
+    prop = np.zeros((S, S, 4), dtype=np.uint8)
     hmap = np.zeros((S, S), dtype=np.float32)
 
     # Q0: Aged ivory bone (top-left: rows 0..256, cols 0..256)
@@ -227,9 +229,9 @@ def generate_textures():
     diff[0:H, 0:H, 1] = bone_g
     diff[0:H, 0:H, 2] = bone_b
     diff[0:H, 0:H, 3] = 255
-    prop[0:H, 0:H, 0] = 45   # low dielectric spec
-    prop[0:H, 0:H, 1] = 0    # non-metal
-    prop[0:H, 0:H, 2] = np.clip(235 - 70 * cracks, 120, 255)
+    prop[0:H, 0:H, 0] = 0    # unused in CK3 standard shader
+    prop[0:H, 0:H, 1] = 45   # dielectric specular
+    prop[0:H, 0:H, 2] = 0    # non-metal
     prop[0:H, 0:H, 3] = np.clip(195 + 35 * n_bone, 170, 240)  # matte bone
     hmap[0:H, 0:H] = 0.5 + 0.18 * n_fine - 0.35 * cracks
 
@@ -239,9 +241,9 @@ def generate_textures():
     diff[0:H, H:S, 1] = np.clip(15 + 12 * n_void, 8, 35)
     diff[0:H, H:S, 2] = np.clip(14 + 10 * n_void, 8, 32)
     diff[0:H, H:S, 3] = 255
-    prop[0:H, H:S, 0] = 10
-    prop[0:H, H:S, 1] = 0
-    prop[0:H, H:S, 2] = 60
+    prop[0:H, H:S, 0] = 0
+    prop[0:H, H:S, 1] = 10   # deep shadow void low specular
+    prop[0:H, H:S, 2] = 0    # non-metal
     prop[0:H, H:S, 3] = 245
     hmap[0:H, H:S] = 0.2 + 0.05 * n_void
 
@@ -253,9 +255,9 @@ def generate_textures():
     diff[H:S, 0:H, 1] = np.clip(48 + 24 * n_cloth + 6 * weave, 22, 85)
     diff[H:S, 0:H, 2] = np.clip(38 + 18 * n_cloth + 5 * weave, 18, 70)
     diff[H:S, 0:H, 3] = 255
-    prop[H:S, 0:H, 0] = 28
-    prop[H:S, 0:H, 1] = 0
-    prop[H:S, 0:H, 2] = 200
+    prop[H:S, 0:H, 0] = 0
+    prop[H:S, 0:H, 1] = 35   # matte dielectric specular
+    prop[H:S, 0:H, 2] = 0    # non-metal
     prop[H:S, 0:H, 3] = np.clip(218 + 25 * n_cloth, 195, 248)
     hmap[H:S, 0:H] = 0.5 + 0.14 * weave + 0.22 * n_cloth
 
@@ -270,9 +272,9 @@ def generate_textures():
     diff[H:S, H:S, 1] = np.clip(iron_g, 30, 175)
     diff[H:S, H:S, 2] = np.clip(iron_b, 25, 165)
     diff[H:S, H:S, 3] = 255
-    prop[H:S, H:S, 0] = 140
-    prop[H:S, H:S, 1] = np.clip(225 * (1 - 0.75 * rust_mask), 40, 235)  # metallic iron, matte rust
-    prop[H:S, H:S, 2] = 220
+    prop[H:S, H:S, 0] = 0
+    prop[H:S, H:S, 1] = 48   # dielectric specular for rust; unrusted iron F0 comes from albedo
+    prop[H:S, H:S, 2] = np.clip(225 * (1 - 0.75 * rust_mask), 40, 235)  # metallic iron, matte rust
     prop[H:S, H:S, 3] = np.clip(115 + 95 * rust_mask + 25 * n_iron, 95, 235)
     hmap[H:S, H:S] = 0.5 + 0.25 * n_iron - 0.18 * rust_mask
 
@@ -283,6 +285,8 @@ def generate_textures():
 
     # --- 2. WEAPONS & SHIELD ATLAS ---
     wdiff = np.zeros((S, S, 4), dtype=np.uint8)
+    # CK3 pdxmesh.shader (`standard`) _properties.dds channel layout:
+    # R=0 (unused), G=specular, B=metalness, A=roughness
     wprop = np.zeros((S, S, 4), dtype=np.uint8)
     whmap = np.zeros((S, S), dtype=np.float32)
 
@@ -295,9 +299,9 @@ def generate_textures():
     wdiff[0:H, 0:H, 1] = np.clip(70 + 26 * grain + plank_tint * 0.8 - 42 * plank_seam, 18, 120)
     wdiff[0:H, 0:H, 2] = np.clip(50 + 18 * grain + plank_tint * 0.6 - 30 * plank_seam, 14, 92)
     wdiff[0:H, 0:H, 3] = 255
-    wprop[0:H, 0:H, 0] = 35
-    wprop[0:H, 0:H, 1] = 0
-    wprop[0:H, 0:H, 2] = np.clip(230 - 110 * plank_seam, 90, 255)
+    wprop[0:H, 0:H, 0] = 0
+    wprop[0:H, 0:H, 1] = 35  # dielectric specular
+    wprop[0:H, 0:H, 2] = 0   # non-metal
     wprop[0:H, 0:H, 3] = np.clip(200 + 30 * n_wood, 175, 242)
     whmap[0:H, 0:H] = 0.55 + 0.16 * grain - 0.42 * plank_seam
 
@@ -314,9 +318,9 @@ def generate_textures():
     wdiff[0:H, H:S, 1] = np.clip(sg, 32, 220)
     wdiff[0:H, H:S, 2] = np.clip(sb, 26, 225)
     wdiff[0:H, H:S, 3] = 255
-    wprop[0:H, H:S, 0] = 155
-    wprop[0:H, H:S, 1] = np.clip(235 * (1 - 0.72 * rmask2), 45, 245)
-    wprop[0:H, H:S, 2] = 225
+    wprop[0:H, H:S, 0] = 0
+    wprop[0:H, H:S, 1] = 50  # dielectric specular for rust; unrusted iron F0 comes from albedo
+    wprop[0:H, H:S, 2] = np.clip(235 * (1 - 0.72 * rmask2), 45, 245)  # metallic iron/steel
     wprop[0:H, H:S, 3] = np.clip(102 + 100 * rmask2 - 32 * edge_gleam, 65, 232)
     whmap[0:H, H:S] = 0.5 + 0.22 * n_steel - 0.20 * rmask2
 
@@ -327,9 +331,9 @@ def generate_textures():
     wdiff[H:S, 0:H, 1] = np.clip((42 + 16 * n_paint) * (1 - chip) + 56 * chip, 24, 95)
     wdiff[H:S, 0:H, 2] = np.clip((34 + 12 * n_paint) * (1 - chip) + 42 * chip, 20, 78)
     wdiff[H:S, 0:H, 3] = 255
-    wprop[H:S, 0:H, 0] = 35
-    wprop[H:S, 0:H, 1] = 0
-    wprop[H:S, 0:H, 2] = 210
+    wprop[H:S, 0:H, 0] = 0
+    wprop[H:S, 0:H, 1] = 35  # dielectric specular
+    wprop[H:S, 0:H, 2] = 0   # non-metal
     wprop[H:S, 0:H, 3] = np.clip(210 + 25 * n_paint, 185, 245)
     whmap[H:S, 0:H] = 0.52 + 0.14 * n_paint - 0.12 * chip
 
@@ -340,9 +344,9 @@ def generate_textures():
     wdiff[H:S, H:S, 1] = np.clip(82 + 22 * hgrain, 36, 122)
     wdiff[H:S, H:S, 2] = np.clip(56 + 16 * hgrain, 24, 88)
     wdiff[H:S, H:S, 3] = 255
-    wprop[H:S, H:S, 0] = 35
-    wprop[H:S, H:S, 1] = 0
-    wprop[H:S, H:S, 2] = 215
+    wprop[H:S, H:S, 0] = 0
+    wprop[H:S, H:S, 1] = 35  # dielectric specular
+    wprop[H:S, H:S, 2] = 0   # non-metal
     wprop[H:S, H:S, 3] = 208
     whmap[H:S, H:S] = 0.5 + 0.14 * hgrain
 

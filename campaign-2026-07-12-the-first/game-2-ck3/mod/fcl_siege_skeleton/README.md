@@ -21,7 +21,7 @@ Standalone **Crusader Kings III (v1.19.\*)** cosmetic mod that replaces **only b
    ```
 2. Verify the `path="..."` line inside that `.mod` file points to your local `fcl_siege_skeleton` folder (forward slashes `/`), e.g.:
    ```pdx
-   path="C:/Users/fleis/Documents/src/fcl-paradox-megacampaigns-siege-skeleton/campaign-2026-07-12-the-first/game-2-ck3/mod/fcl_siege_skeleton"
+   path="C:/Users/fleis/Documents/src/fcl-paradox-megacampaigns/campaign-2026-07-12-the-first/game-2-ck3/mod/fcl_siege_skeleton"
    ```
    *(If you move or merge the mod into your main repo checkout, update `path="..."` to match.)*
 3. Open the **Paradox Launcher**, add **Siege Skeleton** to your playset, and launch CK3.
@@ -51,8 +51,10 @@ To edit or rebuild the assets:
 CK3 1.19 uses **FMOD Studio 2.02.11** (`fmodstudio.dll` 2.2.11) and loads SFX exclusively from `.bank` files in `sound/banks/` (loose `.wav` files are not played directly).
 
 ### Out-of-the-box behavior
-- Compiled additive FMOD 2.02 banks (`sound/banks/A_fcl_siege_skeleton.bank` + `sound/banks/A_fcl_siege_skeleton.strings.bank`, binary header `FMT=(142, compat=140)` matching CK3 1.19's `Animation.bank`) are **pre-built and active out of the box** (`event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`).
-- The bundled audio is a synthesized, royalty-free 2.833 s loopable WAV (`tools/audio/fcl_siege_skeleton_besiege.wav`) featuring a gravelly skeletal war-cry + bone rattle + wooden/iron shield bangs synced to `infantry_01_besiege.anim`'s exact hit frames at **0.75 s**, **1.23 s**, and **2.14 s**.
+- By default, `fcl_siege_skeleton.asset` activates the safe **vanilla siege shield-bang SFX** (`event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege`).
+- The currently committed `sound/banks/A_fcl_siege_skeleton.bank` predates the one-shot event fix in `tools/fmod_project/Metadata/Event/{7292be6e-e0b3-414c-a257-d1ee76a8be79}.xml`. Run `.\tools\build_audio.ps1 -ActivateAudio` on Windows with FMOD Studio 2.02.xx to rebuild the fixed 2.833 s **one-shot** `.bank` (no `LoopRegion`) and re-enable `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege`.
+- The bundled audio is a synthesized, royalty-free 2.833 s WAV (`tools/audio/fcl_siege_skeleton_besiege.wav`) featuring a gravelly skeletal war-cry + bone rattle + wooden/iron shield bangs synced to `infantry_01_besiege.anim`'s exact hit frames at **0.75 s**, **1.23 s**, and **2.14 s**.
+- `tools/fmod_project/Assets/fcl_siege_skeleton_besiege.wav` is gitignored and automatically populated by `tools/build_audio.ps1` (copy `tools/audio/fcl_siege_skeleton_besiege.wav` there manually only if opening `fcl_siege_skeleton.fspro` directly in the FMOD Studio GUI without running `build_audio.ps1`).
 
 ### How to swap in your own `.wav` and build the FMOD bank
 1. *(Optional)* Drop your own `.wav` recording (48 kHz mono recommended, ~2.83 s loop) into:

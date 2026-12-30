@@ -219,8 +219,8 @@ entity = {
 \t\tstart_event = { node = Right_hand_node_1 entity = "fcl_siege_skeleton_weapon_entity" }
 \t\tstart_event = { node = Left_hand_node_1 entity = "fcl_siege_skeleton_shield_entity" }
 \t\t# FCL_AUDIO_HOOK_START (managed by tools/build_audio.ps1)
-\t\t# Active by default: vanilla siege shield-bang SFX (keeps error.log completely clean until FMOD bank is built).
-\t\t# After running tools/build_audio.ps1 -ActivateAudio (requires FMOD Studio 2.02.11), the custom event below activates.
+\t\t# Active by default: vanilla siege shield-bang SFX (safe until one-shot FMOD bank is built on Windows).
+\t\t# Run tools/build_audio.ps1 -ActivateAudio on Windows (FMOD Studio 2.02.xx) to compile & activate the custom event below.
 \t\tevent = { time = 0.0 soundparameter = { "tier_unit_armourlayer_fullplate" = 0.0 } soundparameter = { "props_wood_metal" = 1.0 } sound = { soundeffect = "event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege" } }
 \t\t# event = { time = 0.0 sound = { soundeffect = "event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege" } }
 \t\t# FCL_AUDIO_HOOK_END

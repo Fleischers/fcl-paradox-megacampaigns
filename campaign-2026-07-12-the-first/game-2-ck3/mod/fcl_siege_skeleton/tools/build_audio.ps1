@@ -32,14 +32,19 @@ function Set-AssetAudioHook([bool]$EnableCustom) {
             "`t`t# FCL_AUDIO_HOOK_END"
     } else {
         $replacement = "`t`t# FCL_AUDIO_HOOK_START (managed by tools/build_audio.ps1)`n" +
-            "`t`t# Active by default: vanilla siege shield-bang SFX (keeps error.log completely clean until FMOD bank is built).`n" +
-            "`t`t# After running tools/build_audio.ps1 -ActivateAudio (requires FMOD Studio 2.02.11), the custom event below activates.`n" +
+            "`t`t# Active by default: vanilla siege shield-bang SFX (safe until one-shot FMOD bank is built on Windows).`n" +
+            "`t`t# Run tools/build_audio.ps1 -ActivateAudio on Windows (FMOD Studio 2.02.xx) to compile & activate the custom event below.`n" +
             "`t`t$vanillaLine`n" +
             "`t`t# $customLine`n" +
             "`t`t# FCL_AUDIO_HOOK_END"
     }
 
-    $updated = [regex]::Replace($text, '(?s)\t\t# FCL_AUDIO_HOOK_START.*?# FCL_AUDIO_HOOK_END', $replacement)
+    $hookPattern = '(?s)\t\t# FCL_AUDIO_HOOK_START.*?# FCL_AUDIO_HOOK_END'
+    if (-not [regex]::IsMatch($text, $hookPattern)) {
+        Write-Error "Could not find FCL_AUDIO_HOOK_START..FCL_AUDIO_HOOK_END markers in $assetPath"
+        exit 1
+    }
+    $updated = [regex]::Replace($text, $hookPattern, $replacement)
     [IO.File]::WriteAllText($assetPath, $updated, $utf8Bom)
     Write-Host ("Updated audio hook in fcl_siege_skeleton.asset -> " + ($(if ($EnableCustom) { "CUSTOM FMOD EVENT" } else { "VANILLA FALLBACK" }))) -ForegroundColor Cyan
 }
@@ -50,31 +55,43 @@ if ($UseVanillaAudio) {
 }
 
 # 1. Pick custom WAV from tools/audio/custom/*.wav if provided, else use synthesized placeholder
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $fmodAssetWav) | Out-Null
 $customWavs = @(Get-ChildItem $customWavDir -Filter "*.wav" -File -ErrorAction SilentlyContinue | Sort-Object Name)
 if ($customWavs.Count -gt 0) {
     Write-Host "Using custom WAV: $($customWavs[0].FullName)" -ForegroundColor Green
     Copy-Item $customWavs[0].FullName $fmodAssetWav -Force
 } else {
     if (-not (Test-Path $synthWav)) {
-        python (Join-Path $toolsDir "synth_siege_audio.py")
+        & python (Join-Path $toolsDir "synth_siege_audio.py")
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error "synth_siege_audio.py failed with exit code $LASTEXITCODE"
+            exit $LASTEXITCODE
+        }
+        if (-not (Test-Path $synthWav)) {
+            Write-Error "Expected synthesized WAV not found after running synth_siege_audio.py: $synthWav"
+            exit 1
+        }
     }
     Write-Host "Using synthesized placeholder WAV: $synthWav" -ForegroundColor Yellow
     Copy-Item $synthWav $fmodAssetWav -Force
 }
 
 # 2. Locate FMOD Studio 2.02.x CLI (`fmodstudiocl.exe` preferred for headless build)
+if (-not $FmodStudioExe -and $env:FMOD_STUDIO_EXE) {
+    $FmodStudioExe = $env:FMOD_STUDIO_EXE
+}
 if (-not $FmodStudioExe) {
     $candidates = @(
-        "E:\Programs\FMOD Studio\fmodstudiocl.exe",
         "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.26\fmodstudiocl.exe",
         "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.11\fmodstudiocl.exe",
         "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.24\fmodstudiocl.exe",
         "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.22\fmodstudiocl.exe",
         "C:\Program Files\FMOD SoundSystem\FMOD Studio 2.02.15\fmodstudiocl.exe"
     )
-    $globbed = Get-ChildItem "C:\Program Files\FMOD SoundSystem" -Filter "fmodstudiocl.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
-    $running = Get-Process | Where-Object { $_.ProcessName -match 'fmod' -and $_.Path } | ForEach-Object { Join-Path (Split-Path $_.Path -Parent) "fmodstudiocl.exe" }
-    foreach ($c in ($candidates + $running + $globbed)) {
+    $globbed = @(Get-ChildItem "C:\Program Files\FMOD SoundSystem" -Filter "fmodstudiocl.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
+    $running = @(Get-Process | Where-Object { $_.ProcessName -match 'fmod' -and $_.Path } | ForEach-Object { Join-Path (Split-Path $_.Path -Parent) "fmodstudiocl.exe" })
+    $fallback = @("E:\Programs\FMOD Studio\fmodstudiocl.exe")
+    foreach ($c in ($candidates + $running + $globbed + $fallback)) {
         if ($c -and (Test-Path $c)) { $FmodStudioExe = $c; break }
     }
 }
@@ -105,8 +122,21 @@ $builtDir = Join-Path $fmodProjDir "Build\Desktop"
 $mainBank = Join-Path $builtDir "A_fcl_siege_skeleton.bank"
 $stringsBank = Join-Path $builtDir "A_fcl_siege_skeleton.strings.bank"
 
+if (-not (Test-Path $mainBank)) {
+    Write-Error "Expected built FMOD bank not found: $mainBank"
+    exit 1
+}
+if (-not (Test-Path $stringsBank)) {
+    Write-Error "Expected built FMOD strings bank not found: $stringsBank"
+    exit 1
+}
+
 # Verify compiled bank FMT version matches CK3 1.19 (FMOD 2.02 -> FMT version 142, compat 140)
 $hdr = [IO.File]::ReadAllBytes($mainBank)
+if ($hdr.Length -lt 28) {
+    Write-Error "Built FMOD bank is unexpectedly small ($($hdr.Length) bytes): $mainBank"
+    exit 1
+}
 $fmtVer = [BitConverter]::ToUInt32($hdr, 20)
 $compatVer = [BitConverter]::ToUInt32($hdr, 24)
 if ($compatVer -gt 142) {

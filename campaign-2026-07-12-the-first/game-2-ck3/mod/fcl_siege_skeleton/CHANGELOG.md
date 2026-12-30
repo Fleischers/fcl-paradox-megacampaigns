@@ -1,5 +1,15 @@
 # fcl_siege_skeleton changes
 
+## [Unreleased]
+
+### Fixed
+- Converted `event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege` in `tools/fmod_project/Metadata/Event/{7292be6e-e0b3-414c-a257-d1ee76a8be79}.xml` and `tools/generate_fmod_project.py` from an endless looping event to a clean 2.833 s one-shot (removed `LoopRegion`, unused `MarkerTrack`, and `looping = true`; separated `MixerInput` vs `EventMixerMaster` effectChain/panner/fader GUIDs).
+- Switched the default active audio hook in `gfx/models/units/infantry/fcl_siege_skeleton/fcl_siege_skeleton.asset` (and `tools/generate_asset_files.py`) back to vanilla `sfx_anim_unit_infantry_besiege` until the fixed one-shot `.bank` is rebuilt on Windows with `tools/build_audio.ps1 -ActivateAudio`.
+- Fixed swapped PBR channel packing in `tools/build_skeleton.py` and repacked all 10 mip levels of both `fcl_siege_skeleton_properties.dds` and `fcl_siege_skeleton_weapons_properties.dds` to CK3 `pdxmesh.shader` (`standard`) layout `(R=0, G=specular, B=metalness, A=roughness)`.
+- Deduplicated the identical `tools/fmod_project/Assets/fcl_siege_skeleton_besiege.wav` copy (ignored via `tools/fmod_project/.gitignore` and populated on demand by `tools/build_audio.ps1`; `tools/synth_siege_audio.py` now writes only `tools/audio/fcl_siege_skeleton_besiege.wav`).
+- Hardened `tools/build_audio.ps1` with `$LASTEXITCODE` checking after Python synth, hook-marker regex match validation, `Test-Path` / header-length guards on built `.bank` files, `Assets\` directory creation, and `$env:FMOD_STUDIO_EXE` support before fallback paths.
+- Fixed stale worktree path in `README.md` (`fcl-paradox-megacampaigns-siege-skeleton` → `fcl-paradox-megacampaigns`) and updated `README.md` / `sound/banks/README_BANKS.txt` with one-shot `.bank` rebuild instructions.
+
 ## v0.1.0
 
 ### Added

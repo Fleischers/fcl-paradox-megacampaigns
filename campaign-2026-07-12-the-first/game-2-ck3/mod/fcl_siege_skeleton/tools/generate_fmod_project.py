@@ -50,25 +50,30 @@ G_ENC_DESKTOP = "{a101f001-51e6-4a70-9c01-00000000000e}"
 
 G_BANK_CUSTOM = "{a101f001-51e6-4a70-9c01-000000000010}"
 G_AUDIO_FILE = "{a101f001-51e6-4a70-9c01-000000000020}"
-G_EVENT_BESIEGE = "{a101f001-51e6-4a70-9c01-000000000030}"
-G_EV_MIXER = "{a101f001-51e6-4a70-9c01-000000000031}"
-G_EV_MASTER_TRACK = "{a101f001-51e6-4a70-9c01-000000000032}"
-G_EV_MIXER_INPUT = "{a101f001-51e6-4a70-9c01-000000000033}"
-G_EV_AUTOMATABLE = "{a101f001-51e6-4a70-9c01-000000000034}"
-G_EV_MARKER_TRACK = "{a101f001-51e6-4a70-9c01-000000000035}"
-G_EV_GROUP_TRACK = "{a101f001-51e6-4a70-9c01-000000000036}"
-G_EV_TIMELINE = "{a101f001-51e6-4a70-9c01-000000000037}"
-G_EV_BANKS = "{a101f001-51e6-4a70-9c01-000000000038}"
-G_EV_SINGLE_SOUND = "{a101f001-51e6-4a70-9c01-000000000039}"
-G_EV_LOOP_REGION = "{a101f001-51e6-4a70-9c01-00000000003a}"
-G_EV_MASTER_CHAIN = "{a101f001-51e6-4a70-9c01-00000000003b}"
-G_EV_MASTER_PANNER = "{a101f001-51e6-4a70-9c01-00000000003c}"
-G_EV_MASTER_FADER = "{a101f001-51e6-4a70-9c01-00000000003d}"
-G_EV_SPATIALIZER = "{a101f001-51e6-4a70-9c01-00000000003e}"
-G_EV_GROUP_OUT = "{a101f001-51e6-4a70-9c01-00000000003f}"
-G_EV_GROUP_CHAIN = "{a101f001-51e6-4a70-9c01-000000000040}"
-G_EV_GROUP_PANNER = "{a101f001-51e6-4a70-9c01-000000000041}"
-G_EV_GROUP_FADER = "{a101f001-51e6-4a70-9c01-000000000042}"
+
+# Event GUIDs matching committed Metadata/Event/{7292be6e-e0b3-414c-a257-d1ee76a8be79}.xml
+# (separate MixerInput vs EventMixerMaster effectChain/panner/fader GUIDs).
+G_EVENT_BESIEGE = "{7292be6e-e0b3-414c-a257-d1ee76a8be79}"
+G_EV_MIXER = "{6d63d894-e2d5-42ce-8ce7-b09c622cc160}"
+G_EV_MASTER_TRACK = "{53d16e1c-9b59-499b-8dd7-1881480d786b}"
+G_EV_MIXER_INPUT = "{e437c7bd-9815-4871-ae01-02c5f1dd2e54}"
+G_EV_INPUT_CHAIN = "{0631a6ae-343b-4d3f-be87-6532ede71f1e}"
+G_EV_INPUT_PANNER = "{270bbc3b-456b-426d-a708-ba1799628588}"
+G_EV_INPUT_FADER = "{a602b4d1-0807-40b8-9d40-495ddab02485}"
+G_EV_AUTOMATABLE = "{f770418e-8d24-4603-9081-e7a04910de95}"
+G_EV_MARKER_TRACK = "{7c2e24f1-233f-437f-b37d-2530bee695fd}"
+G_EV_GROUP_TRACK = "{01c6d484-2eff-4568-8e84-06e30017370a}"
+G_EV_TIMELINE = "{53ef75b5-8c19-41ba-8e65-7de83bcf5464}"
+G_EV_MASTER_BUS = "{0e00f549-9574-43cd-a023-521faf48d179}"
+G_EV_SINGLE_SOUND = "{87289602-041f-4ae5-8d73-d208747e8e64}"
+G_EV_MASTER_CHAIN = "{e9a405cd-dcff-4182-af8e-7a3346fb5a6b}"
+G_EV_MASTER_PANNER = "{ed745bdb-aae5-43e6-8f23-b3a671f6676f}"
+G_EV_MASTER_FADER = "{b2ddd3b8-55f1-4754-a05e-348900482eb6}"
+G_EV_SPATIALIZER = "{e47cd2c8-cb33-4250-87bf-10b062f3e7ce}"
+G_EV_GROUP_OUT = "{72801d59-17a3-45a2-8435-9dc06f3b27fb}"
+G_EV_GROUP_CHAIN = "{dfc0adb8-1ad0-4b7e-ab43-cc928eb101a9}"
+G_EV_GROUP_PANNER = "{9460b93c-6531-4de0-a2f1-3acee44e7745}"
+G_EV_GROUP_FADER = "{06db900a-3cb4-4c73-9fd5-1c016c38f106}"
 
 # Bus chains/panners/faders
 BUS_IDS = [
@@ -427,7 +432,8 @@ def generate_project():
 </objects>
 """)
 
-    # 7. 3D Looping Siege Event: event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege
+    # 7. 3D One-Shot Siege Event: event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege
+    # Triggered once per animation cycle at `time = 0.0` (2.833 s one-shot, no LoopRegion).
     write_xml(f"Metadata/Event/{G_EVENT_BESIEGE}.xml", f"""
 <objects serializationModel="Studio.02.02.00">
 	<object class="Event" id="{G_EVENT_BESIEGE}">
@@ -467,20 +473,20 @@ def generate_project():
 	</object>
 	<object class="EventMixer" id="{G_EV_MIXER}">
 		<relationship name="masterBus">
-			<destination>{G_EV_BANKS}</destination>
+			<destination>{G_EV_MASTER_BUS}</destination>
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{G_EV_MASTER_TRACK}">
 		<relationship name="mixerGroup">
-			<destination>{G_EV_BANKS}</destination>
+			<destination>{G_EV_MASTER_BUS}</destination>
 		</relationship>
 	</object>
 	<object class="MixerInput" id="{G_EV_MIXER_INPUT}">
 		<relationship name="effectChain">
-			<destination>{G_EV_MASTER_CHAIN}</destination>
+			<destination>{G_EV_INPUT_CHAIN}</destination>
 		</relationship>
 		<relationship name="panner">
-			<destination>{G_EV_MASTER_PANNER}</destination>
+			<destination>{G_EV_INPUT_PANNER}</destination>
 		</relationship>
 		<relationship name="output">
 			<destination>{G_BUS_INFANTRY}</destination>
@@ -507,13 +513,10 @@ def generate_project():
 		<relationship name="modules">
 			<destination>{G_EV_SINGLE_SOUND}</destination>
 		</relationship>
-		<relationship name="markers">
-			<destination>{G_EV_LOOP_REGION}</destination>
-		</relationship>
 	</object>
-	<object class="EventMixerMaster" id="{G_EV_BANKS}">
+	<object class="EventMixerMaster" id="{G_EV_MASTER_BUS}">
 		<property name="volume">
-			<value>-3</value>
+			<value>-2</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{G_EV_MASTER_CHAIN}</destination>
@@ -525,46 +528,19 @@ def generate_project():
 			<destination>{G_EV_MIXER}</destination>
 		</relationship>
 	</object>
+	<object class="MixerBusEffectChain" id="{G_EV_INPUT_CHAIN}">
+		<relationship name="effects">
+			<destination>{G_EV_INPUT_FADER}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{G_EV_INPUT_PANNER}" />
 	<object class="SingleSound" id="{G_EV_SINGLE_SOUND}">
 		<property name="length">
 			<value>2.8333333333333335</value>
 		</property>
-		<property name="looping">
-			<value>true</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{G_AUDIO_FILE}</destination>
 		</relationship>
-	</object>
-	<object class="LoopRegion" id="{G_EV_LOOP_REGION}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="length">
-			<value>2.8333333333333335</value>
-		</property>
-		<relationship name="timeline">
-			<destination>{G_EV_TIMELINE}</destination>
-		</relationship>
-		<relationship name="markerTrack">
-			<destination>{G_EV_MARKER_TRACK}</destination>
-		</relationship>
-	</object>
-	<object class="MixerBusEffectChain" id="{G_EV_MASTER_CHAIN}">
-		<relationship name="effects">
-			<destination>{G_EV_MASTER_FADER}</destination>
-			<destination>{G_EV_SPATIALIZER}</destination>
-		</relationship>
-	</object>
-	<object class="MixerBusPanner" id="{G_EV_MASTER_PANNER}" />
-	<object class="MixerBusFader" id="{G_EV_MASTER_FADER}" />
-	<object class="SpatialiserEffect" id="{G_EV_SPATIALIZER}">
-		<property name="minimumDistance">
-			<value>18</value>
-		</property>
-		<property name="maximumDistance">
-			<value>220</value>
-		</property>
 	</object>
 	<object class="EventMixerGroup" id="{G_EV_GROUP_OUT}">
 		<property name="name">
@@ -577,15 +553,32 @@ def generate_project():
 			<destination>{G_EV_GROUP_PANNER}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{G_EV_BANKS}</destination>
+			<destination>{G_EV_MASTER_BUS}</destination>
 		</relationship>
 	</object>
+	<object class="MixerBusEffectChain" id="{G_EV_MASTER_CHAIN}">
+		<relationship name="effects">
+			<destination>{G_EV_MASTER_FADER}</destination>
+			<destination>{G_EV_SPATIALIZER}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{G_EV_MASTER_PANNER}" />
+	<object class="MixerBusFader" id="{G_EV_INPUT_FADER}" />
 	<object class="MixerBusEffectChain" id="{G_EV_GROUP_CHAIN}">
 		<relationship name="effects">
 			<destination>{G_EV_GROUP_FADER}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{G_EV_GROUP_PANNER}" />
+	<object class="MixerBusFader" id="{G_EV_MASTER_FADER}" />
+	<object class="SpatialiserEffect" id="{G_EV_SPATIALIZER}">
+		<property name="minimumDistance">
+			<value>18</value>
+		</property>
+		<property name="maximumDistance">
+			<value>220</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{G_EV_GROUP_FADER}" />
 </objects>
 """)

@@ -24,7 +24,6 @@ N = int(round(SR * DURATION))
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 AUDIO_DIR = os.path.join(TOOLS_DIR, "audio")
 OUT_WAV = os.path.join(AUDIO_DIR, "fcl_siege_skeleton_besiege.wav")
-FMOD_ASSET_WAV = os.path.join(TOOLS_DIR, "fmod_project", "Assets", "fcl_siege_skeleton_besiege.wav")
 
 
 def add_shield_bang(buf, t_hit, gain=1.0, pitch_mul=1.0, seed=1):
@@ -198,14 +197,12 @@ def generate_wav():
         s16 = max(-32767, min(32767, int(round(v * 32767.0))))
         pcm += struct.pack("<h", s16)
 
-    for target in (OUT_WAV, FMOD_ASSET_WAV):
-        os.makedirs(os.path.dirname(target), exist_ok=True)
-        with wave.open(target, "wb") as wf:
-            wf.setnchannels(1)
-            wf.setsampwidth(2)
-            wf.setframerate(SR)
-            wf.writeframes(pcm)
-        print(f"[AUDIO] Wrote {target} ({DURATION:.3f}s, {SR} Hz, 16-bit mono)")
+    with wave.open(OUT_WAV, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm)
+    print(f"[AUDIO] Wrote {OUT_WAV} ({DURATION:.3f}s, {SR} Hz, 16-bit mono)")
 
 
 if __name__ == "__main__":
