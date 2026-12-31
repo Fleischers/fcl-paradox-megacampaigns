@@ -1,6 +1,6 @@
 # fcl_siege_skeleton changes
 
-## v1.0.1
+## v0.1.1
 
 ### Changed
 - Added custom beat-synced 6.92 s siege animation (`gfx/models/units/infantry/fcl_siege_skeleton/fcl_siege_skeleton_besiege.anim`, built by `tools/build_siege_anim.py`) matching the exact 1x → 2x → 4x shield-bang bursts (`0.40/0.90/1.40s`, `3.50/3.75/4.00s`, `5.40/5.53/5.65s`), roar head-shakes, and silent pauses of the meme audio loop.

@@ -1,5 +1,5 @@
 name="Siege Skeleton"
-version="1.0.1"
+version="0.1.1"
 tags={
 	"1.19 'Scribe'"
 	"Graphics"
