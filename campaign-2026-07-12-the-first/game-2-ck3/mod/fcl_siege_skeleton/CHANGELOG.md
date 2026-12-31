@@ -4,7 +4,7 @@
 
 ### Changed
 - Added custom beat-synced 6.92 s siege animation (`gfx/models/units/infantry/fcl_siege_skeleton/fcl_siege_skeleton_besiege.anim`, built by `tools/build_siege_anim.py`) matching the exact 1x → 2x → 4x shield-bang bursts (`0.40/0.90/1.40s`, `3.50/3.75/4.00s`, `5.40/5.53/5.65s`), roar head-shakes, and silent pauses of the meme audio loop.
-- Lowered custom siege audio volume by ~10% (`-1.5 dB` in `tools/sync_fmod_event.js`) and switched the FMOD event to a clean 6.92 s one-shot re-triggered at `time = 0.0` of `fcl_siege_skeleton_besiege.anim` so animation and audio stay locked in sync with zero drift.
+- Lowered custom siege audio volume by ~10% (`-1.5 dB` in `tools/sync_fmod_event.js`), matched vanilla CK3's comfortable 3D stereo spread (`extentMode = 1`, `soundSize = 2.2`, `minimumExtent = 220°` so audio never hard-pans 100% into one ear), and switched the FMOD event to a clean 6.92 s one-shot re-triggered at `time = 0.0` of `fcl_siege_skeleton_besiege.anim` so animation and audio stay locked in sync with zero drift.
 - Remodeled the 3D Siege Skeleton (`fcl_siege_skeleton.mesh`, `_shield.mesh`, `_weapon.mesh`, and all 6 PBR `.dds` textures in `tools/build_skeleton.py`) to match the iconic YouTube Skyrim meme skeleton: bare antique-ochre anatomical skeleton (zero helmet/pauldron/cloth/greaves) with recessed hollow sockets, wide-open screaming jaw, hollow 6-pair teardrop ribcage, flared bare pelvis, Skyrim **Banded Iron Shield** (warm chestnut planks, giant hammered silver-iron center boss, 4 flared cross brackets with dark iron inlays, rim, and rivets), and smoothly tapered **Ancient Nord Sword** with winged crossguard.
 
 ### Added

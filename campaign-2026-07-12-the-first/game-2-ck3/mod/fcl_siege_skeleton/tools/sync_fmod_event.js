@@ -63,11 +63,16 @@ ev.relationships.banks.add(modBank);
 
 var spat = ev.masterTrack.mixerGroup.effectChain.addEffect("SpatialiserEffect");
 if (spat) {
-    spat.minimumDistance = 15;
-    spat.maximumDistance = 240;
+    spat.minimumDistance = 12;
+    spat.maximumDistance = 200;
+    // Match vanilla CK3 `sfx_anim_unit_infantry_besiege` wide 3D spread so audio never hard-pans 100% into one ear:
+    // extentMode = 1 (User), soundSize = 2.2, minimumExtent = 220 deg (verified via CK3 fmodstudio.dll DSP inspection).
+    spat.extentMode = 1;
+    spat.soundSize = 2.2;
+    spat.minimumExtent = 220;
 }
 ev.automatableProperties.maxVoices = 2;
-ev.automatableProperties.maximumDistance = 240;
+ev.automatableProperties.maximumDistance = 200;
 ev.masterTrack.mixerGroup.volume = -1.5;
 
 var track = ev.addGroupTrack("SkeletonSiegeAudio");

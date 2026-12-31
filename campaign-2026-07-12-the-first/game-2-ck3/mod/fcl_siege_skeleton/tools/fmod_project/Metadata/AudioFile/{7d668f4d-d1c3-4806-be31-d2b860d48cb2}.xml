@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
-	<object class="AudioFile" id="{056fc464-4a4b-4188-8630-245d24264c38}">
+	<object class="AudioFile" id="{7d668f4d-d1c3-4806-be31-d2b860d48cb2}">
 		<property name="assetPath">
 			<value>fcl_siege_skeleton_besiege.wav</value>
 		</property>
