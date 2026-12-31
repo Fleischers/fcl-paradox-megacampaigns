@@ -23,11 +23,11 @@ function Set-AssetAudioHook([bool]$EnableCustom) {
     if ($text.Length -gt 0 -and [int][char]$text[0] -eq 0xFEFF) { $text = $text.Substring(1) }
 
     $vanillaLine = 'event = { time = 0.0 soundparameter = { "tier_unit_armourlayer_fullplate" = 0.0 } soundparameter = { "props_wood_metal" = 1.0 } sound = { soundeffect = "event:/SFX/Animations/Units/Infantry/sfx_anim_unit_infantry_besiege" } }'
-    $customLine  = 'event = { time = 0.0 trigger_once = yes sound = { soundeffect = "event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege" } }'
+    $customLine  = 'event = { time = 0.0 sound = { soundeffect = "event:/FCL_Siege_Skeleton/sfx_anim_siege_skeleton_besiege" } }'
 
     if ($EnableCustom) {
         $replacement = "`t`t# FCL_AUDIO_HOOK_START (managed by tools/build_audio.ps1)`n" +
-            "`t`t# Active: custom Siege Skeleton FMOD event (non-master additive bank z_fcl_siege_skeleton.bank + .strings.bank).`n" +
+            "`t`t# Active: custom Siege Skeleton FMOD one-shot synced to 6.92s fcl_siege_skeleton_besiege.anim.`n" +
             "`t`t# $vanillaLine`n" +
             "`t`t$customLine`n" +
             "`t`t# FCL_AUDIO_HOOK_END"

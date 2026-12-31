@@ -182,9 +182,9 @@ pdxmesh = {
 \tscale = 0.06
 \tcull_distance = 3000
 
-\t# Vanilla CK3 1.19 infantry animations (compatible with exact 61-bone THE_RIG skeleton)
+\t# Vanilla CK3 1.19 idle/victory + custom 6.92s beat-synced besiege animation (exact 61-bone THE_RIG skeleton)
 \tanimation = { id = "idle_base_animation"          type = "../animations/infantry_01_idle_base.anim" }
-\tanimation = { id = "besiege_animation"            type = "../animations/infantry_01_besiege.anim" }
+\tanimation = { id = "besiege_animation"            type = "fcl_siege_skeleton_besiege.anim" }
 \tanimation = { id = "victorious_siege_animation"   type = "../animations/infantry_01_victorious_siege.anim" }
 
 \tmeshsettings = {

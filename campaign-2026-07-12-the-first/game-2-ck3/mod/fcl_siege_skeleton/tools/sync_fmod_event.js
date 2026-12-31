@@ -49,7 +49,9 @@ if (!audioFile) {
     throw new Error("Failed to import fcl_siege_skeleton_besiege.wav");
 }
 
-// Create clean 3D looping Event assigned ONLY to non-master `z_fcl_siege_skeleton` bank
+// Create clean 3D one-shot Event assigned ONLY to non-master `z_fcl_siege_skeleton` bank.
+// Fired at time=0.0 on each 6.92s loop of `fcl_siege_skeleton_besiege.anim` so animation
+// beats and sound stay locked in sync with zero drift.
 var ev = proj.create("Event");
 ev.name = "sfx_anim_siege_skeleton_besiege";
 ev.folder = evFolder;
@@ -66,19 +68,12 @@ if (spat) {
 }
 ev.automatableProperties.maxVoices = 2;
 ev.automatableProperties.maximumDistance = 240;
-ev.masterTrack.mixerGroup.volume = 0.0;
+ev.masterTrack.mixerGroup.volume = -1.5;
 
 var track = ev.addGroupTrack("SkeletonSiegeAudio");
 var snd = track.addSound(ev.timeline, "SingleSound", 0, audioFile.length);
 snd.audioFile = audioFile;
-snd.looping = true;
-
-var mtrack = ev.addMarkerTrack();
-var loop = proj.create("LoopRegion");
-loop.position = 0;
-loop.length = audioFile.length;
-loop.timeline = ev.timeline;
-loop.markerTrack = mtrack;
+snd.looping = false;
 
 proj.save();
 console.log("SYNCED_FMOD_EVENT_OK len=" + audioFile.length);
