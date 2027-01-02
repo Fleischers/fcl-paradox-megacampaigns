@@ -8,7 +8,7 @@
 - Keep `blood_of_muhammad_development_modifier` `development_growth_factor = 10.0` (`+1000%`) and add flat `development_growth = 1.0` (`+1.0`/month), updating its localization descriptions accordingly.
 - Rebalance underpowered secondary bloodline traits and `blood_of_the_winner` in `00_bloodlines.txt` for parity (mid-campaign save compatible):
   - `blood_of_the_winner`: `monthly_prestige` `0.1` → `0.25`, add `monthly_prestige_gain_mult = 0.05` (+5% Monthly Prestige) and `legitimacy_gain_mult = 0.05`.
-  - `blood_of_tuscia_secondary`: `defender_advantage` `1` → `3`, add `build_gold_cost = -0.05`.
+  - `blood_of_tuscia_secondary`: keep `defender_advantage = 1`, add `build_gold_cost = -0.05`.
   - `blood_of_greater_iberia_secondary`: `monthly_income_mult` `0.01` → `0.05`, `coastal_advantage` `2` → `3`.
   - `blood_of_armenia_secondary`: `mountains_advantage` `1` → `3`, fix invalid `diplomacy_lifestyle_xp_gain_mult = 0.05` to `monthly_diplomacy_lifestyle_xp_gain_mult = 0.08` (+8% Monthly Diplomacy Lifestyle XP).
 
